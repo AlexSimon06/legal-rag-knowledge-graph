@@ -113,6 +113,15 @@ judge    --split dev --mode lr3_full   # S14 optional (OpenAI)
 Ausführliche Schrittbeschreibung: [`docs/ablaufplan.md`](docs/ablaufplan.md).
 Hinweise zur Reproduzierbarkeit: [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
+### Hinweis zum LLM-Cache
+Der mitgelieferte LLM-Cache deckt die in der Arbeit verwendeten 100-Query-
+Judge-/Planner-Läufe ab. Für reproduzierbare Läufe ohne eigenen OpenAI-Key
+sollten die LLM-basierten Schritte daher mit `--limit 100` ausgeführt werden,
+z. B.:
+```bash
+docker compose run --rm app judge --split dev --mode bm25 --limit 100
+docker compose run --rm app judge --split dev --mode lr3_full --limit 100
+
 ### Retrieval-Modi
 
 Die Bachelorarbeit evaluiert **sechs** Modi. Ihre Arbeitsnamen im Text
