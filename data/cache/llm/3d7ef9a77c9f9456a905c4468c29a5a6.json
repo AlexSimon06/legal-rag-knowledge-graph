@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Anbau für mein Haus beantragt, der alle Bauvorschriften erfüllt. Die Stadt hat jedoch meinen Antrag abgelehnt, ohne mir eine klare Begründung zu geben. Ich habe bereits alle notwendigen Unterlagen eingereicht und weiß nicht, was ich jetzt tun soll.\n\nFall-Text (gekürzt):\nDer Antragsgegner lehnt den zuständigen Richter am Amtsgericht RA wegen der Besorgnis der Befangenheit mit Schriftsatz vom [DATE] ab und führt zur Begründung zusammenfassend aus, es hätten sich in vermehrter Form Rechtsanwendungsfehler gezeigt, die nach objektiver Betrachtungsweise schlicht und einfach nicht mehr verständlich seien und schlechthin unangemessen erscheinen würden.\nGemäß [REF] findet die Ablehnung wegen Besorgnis der Befangenheit statt, wenn ein Grund vorliegt, der geeignet ist, Misstrauen gegen die Unparteilichkeit eines Richters zu rechtfertigen.\nDabei ist die Befangenheitsablehnung grundsätzlich kein Instrument zur Fehler und Verfahrenskontrolle. Auch fehlerhafte Entscheidungen sind grundsätzlich kein Ablehnungsgrund. Etwas anderes gilt nur dann, wenn Gründe dargetan werden, die dafür sprechen, dass die Fehlerhaftigkeit auf Voreingenommenheit des Richters beruht .\nGegen diesen Beschluss ist das Rechtsmittel der sofortigen Beschwerde gegeben. Sie steht jedem zu, dessen Rechte durch den Beschluss beeinträchtigt sind. Die sofortige Beschwerde ist bei dem Amtsgericht Familiengericht Beckum, Elisabethstr. 0/0, 0 Beckum oder dem Beschwerdegericht, dem Oberlandesgericht Hamm, Heßlerstr. 0, 0 Hamm schriftlich in deutscher Sprache oder, sofern die Vertretung durch einen Rechtsanwalt nicht geboten ist, zur Niederschrift der Geschäftsstelle einzulegen. Die Beschwerde kann auch zur Niederschrift der Geschäftsstelle eines jeden Amtsgerichtes abgegeben werden.\nDie sofortige Beschwerde muss spätestens innerhalb von zwei Wochen bei dem Amtsgericht Familiengericht Beckum oder dem Oberlandesgericht Hamm eingegangen sein. Dies gilt auch dann, wenn die Beschwerde zur Niederschrift der Geschäftsstelle eines anderen Amtsgerichtes abgegeben wurde. Die Frist beginnt mit der Zustellung des Beschlusses, spätestens mit Ablauf von fünf Monaten nach Erlass des Beschlusses. Fällt das Ende der Frist auf einen Sonntag, einen allgemeinen Feiertag oder Sonnabend, so endet die Frist mit Ablauf des nächsten Werktages.\nDie sofortige Beschwerde muss die Bezeichnung des angefochtenen Beschlusses sowie die Erklärung enthalten, dass sofortige Beschwerde gegen diesen Beschluss eingelegt wird. Sie ist zu unterzeichnen und soll begründet werden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Richterablehnung wegen Befangenheit und sofortige Beschwerde; kein Bezug zu Baugenehmigungen, Verwaltungsverfahren oder Begründungspflichten der Behörde."
+  }
+}

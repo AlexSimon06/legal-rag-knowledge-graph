@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEs entspricht auch der bislang weitgehend einhelligen obergerichtlichen Rechtsprechung, dass die jeweiligen landesrechtlichen Verbote, in der Umgebung eines Baudenkmals Anlagen zu errichten, zu ändern oder zu beseitigen, wenn dadurch das Erscheinungsbild des Baudenkmals beeinträchtigt wird, keine abwehrfähige Rechtsposition des Eigentümers eines Denkmals begründen . Zwar hat das Bundesverfassungsgericht in seinem Beschluss vom [DATE] [REF] darauf hingewiesen, dass höchstrichterlich bislang nicht geklärt sei, ob der Denkmaleigentümer wegen [REF] orschriften des Umgebungsschutzes geltend machen können muss, und in diesem Zusammenhang auf die von der bislang überwiegenden obergerichtlichen Rechtsprechung abweichende Auffassung hingewiesen, nach welcher es schwer verständlich sei, wenn der Eigentümer eines Baudenkmals, dem durch Gesetz besondere Erhaltungspflichten auferlegt seien, auch solche Veränderungen in der Umgebung dieses Baudenkmals hinzunehmen hätte, die seine Erhaltungsinvestitionen entwerteten. Aus der im kulturstaatlichen Interesse liegenden Erhaltungspflicht des Eigentümers folgt jedoch nicht zugleich, dass sich dieser spiegelbildlich auf ein ihn schützendes Beeinträchtigungsverbot berufen können muss . Verfassungsrechtlich geboten und auch ausreichend ist nach Auffassung des Senats, dass die dem Eigentümer zur Erhaltung des Kulturdenkmals auferlegten Pflichten diesen nicht unverhältnismäßig treffen und im Einzelfall begrenzt werden, wie dies im Landesrecht über die Regelung zu den Grenzen der Erhaltungspflicht in § 0 NDSchG sichergestellt wird . Auch unter Berücksichtigung des Umstandes, dass das Bundesverwaltungsgericht in dem vom OVG Rheinland-Pfalz entschiedenen Fall mit Beschluss vom [DATE] [REF] wegen grundsätzlicher Bedeutung der Rechtssache die Revision zugelassen hat, sieht der Senat daher keinen Anlass, von seiner bisherigen Auffassung abzuweichen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Rechtsprechung Denkmalschutz Umgebungsschutz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Denkmalschutz",
+      "Umgebungsschutz",
+      "Erhaltungspflicht",
+      "Baudenkmale",
+      "Rechtsposition"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Denkmalschutzrecht",
+      "Verfassungsrecht und Eigentumsschutz",
+      "Bau- und Planungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

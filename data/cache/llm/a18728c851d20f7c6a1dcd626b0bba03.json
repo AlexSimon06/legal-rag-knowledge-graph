@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach Erkenntnissen des Hohen Flüchtlingskommissars der Vereinten Nationen und der christlichen Hilfsorganisation Open Doors führt eine öffentliche Konversion zum Christentum im Irak wahrscheinlich zu Ausgrenzung und/oder Gewalt durch die Gemeinschaft, die Familie des Betroffenen oder seinen Stamm , ferner durch islamistische bewaffnete Gruppen. Konvertiten würden ihre Konversion in Anbetracht der ihnen gegenüber weit verbreiteten Feindseligkeit geheim halten, zumal Familien und Stämme die Konversion eines ihrer Mitglieder wahrscheinlich als Verletzung ihrer kollektiven „Ehre“ ansähen. Sie würden riskieren, ihre Erbschaftsrechte zu verlieren sowie das Recht auf und die Mittel für eine Eheschließung. Es wird weitergehend angeführt, dass im [DATE] ein Konvertit zum Christentum von seinem Schwiegervater getötet worden sei, nachdem dieser von seiner Konversion Kenntnis erlangt habe , Anfragebeantwortung zum Irak: Rechtliche Folgen bei Konversion eines Sunniten zu christlicher Gemeinschaft [...] [a-0], [DATE] ).\n\nFall-Text (gekürzt):\nTenor Der Antrag der Beklagten auf Zulassung der Berufung gegen das auf Grund der mündlichen Verhandlung vom 0. März [DATE] ergangene Urteil des Verwaltungsgerichts Gelsenkirchen wird zurückgewiesen.Die Beklagte trägt die Kosten des Antragsverfahrens, für das Gerichtskosten nicht erhoben werden.\nob eine eine Verfolgung auslösende Konversion zum christlichen Glauben bereits dann anzunehmen ist, wenn allein eine äußere Hinwendung zu einer christlichen Glaubensgemeinschaft erfolgt ist oder ob es nicht vielmehr der förmlichen christlichen Taufe bedarf, um den eventuelle Verfolgungsmaßnahmen auslösenden Übertritt zum christlichen Glauben zu begründen,\nrechtfertigt nicht die Zulassung der Berufung. Für das Verwaltungsgericht war eine äußere Hinwendung zu einer christlichen Glaubensgemeinschaft für die Annahme einer Verfolgungsgefahr bereits nicht entscheidungserheblich. Es hat vielmehr maßgeblich auf die inneren Beweggründe für einen geltend gemachten Glaubenswechsel und eine entsprechende tatsächliche Ausübung des neuen Glaubens abgestellt. Entscheidend war für das Verwaltungsgericht, dass der Glaubenswechsel auf einer festen Überzeugung und einem ernst gemeinten religiösen Einstellungswandel beruht und in dieser Weise die religiöse Identität des Schutzsuchenden prägt.\nVor allem aber ist die aufgeworfene Frage in ihrer Allgemeinheit einer grundsätzlichen Klärung nicht zugänglich. Die Prüfung, ob ein Glaubenswechsel vorliegt, kann jeweils nur anhand der individuellen Gegebenheiten des jeweiligen Sachverhalts erfolgen. Bei der Beurteilung, ob einem Schutzsuchenden nach § 0 Abs. 0 Satz 0 AufenthG Verfolgung wegen seiner Religion droht, kommt es maßgeblich darauf an, ob er auf Grund der Religionsausübung in seinem Herkunftsland tatsächlich Gefahr läuft, verfolgt oder unmenschlicher oder erniedrigender Behandlung unterworfen zu werden. Bei der Prüfung einer solchen Gefahr sind objektive und subjektive Ge-\nsichtspunkte zu berücksichtigen. Dazu gehört maßgeblich, wie der einzelne Gläubige seinen Glauben lebt und ob eine verfolgungsträchtige Glaubensbetätigung für ihn persönlich nach seinem Glaubensverständnis unverzichtbar ist.\nOb eine Taufe stattgefunden hat, ist bei der danach gebotenen Einzelfallprüfung eines geltend gemachten Wechsels zum christlichen Glauben stets nur ein einzelnes Merkmal, dem regelmäßig keine alleinige oder abschließende Bedeutung zukommt.\nZwar wird eine erfolgte Taufe wegen ihrer Bedeutung für christliche Glaubensgemeinschaften häufig ein wesentlicher Gesichtspunkt bei der Prüfung sein, ob ein Übertritt zum christlichen Glauben die religiöse Identität eines Schutzsuchenden prägt. Dies kann jedoch in besonderen Einzelfällen auch schon vor der Taufe der Fall sein. Damit steht das bloße Fehlen der Taufe der Annahme einer Verfolgungsgefahr aus religiösen Gründen nach den bezeichneten höchstrichterlich geklärten Maßstäben nicht notwendig entgegen. Insbesondere bei der in Rede stehenden Hinwendung zu den Zeugen Jehovas kommt dies in Betracht, weil deren Statut als Vorstufe zur Taufe den Status des ungetauften Verkündigers vorsieht, der dem Betroffenen bereits die verfolgungsträchtige volle Anteilnahme am Versammlungsleben unter Einschluss der Predigttätigkeit ermöglicht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Klären zur asylrechtlichen Bewertung von Konversion (innere Überzeugung, Taufe nicht zwingend), aber ohne spezifische Feststellungen zu Irak. Daher nur teilweise relevant zur Länderfrage Irak."
+  }
+}

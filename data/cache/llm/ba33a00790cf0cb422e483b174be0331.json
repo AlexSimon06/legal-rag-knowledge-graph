@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Monaten einen neuen Fernseher online gekauft und wollte den nach einem Defekt zurückschicken. Der Händler hat meine Rücksendung mit der Begründung abgelehnt, dass ich nicht innerhalb der Garantiezeit reklamiert hätte. Ich bin mir aber sicher, dass ich meine Reklamation rechtzeitig eingereicht habe.\n\nFall-Text (gekürzt):\nDie Revision kann dem Senat Gelegenheit zur Klärung der Frage geben, ob und gegebenenfalls unter welchen Voraussetzungen im vertriebenenrechtlichen Aufnahmeverfahren nach bestandskräftiger Ablehnung ein neuer Antrag statthaft oder ob nur ein Wiederaufgreifen nach [REF] möglich ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Verwaltungsrechtliches Verfahren (vertriebenenrechtliches Aufnahmeverfahren, neuer Antrag vs. Wiederaufgreifen), keine Relevanz für Verbrauchergewährleistung/Garantie bei Onlinekauf eines Fernsehers."
+  }
+}

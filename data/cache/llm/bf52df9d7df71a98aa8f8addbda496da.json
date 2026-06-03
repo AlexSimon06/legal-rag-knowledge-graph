@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEs besteht kein Anspruch darauf, dass die zu Beginn des Studiums geltende Prüfungsordnung bis zum Abschluss nicht mehr geändert wird, vielmehr darf eine Prüfungsordnung grundsätzlich mit Wirkung für die Zukunft geändert werden, wobei der zu beachtende Vertrauensschutz jedoch gebietet, dass ein Prüfling die Möglichkeit erhält, sich in zumutbarer Weise auf die Rechtsänderung einzurichten .\n\nFall-Text (gekürzt):\nDer Antragsteller/Die Antragstellerin begehrt im Verfahren der einstweiligen Anordnung die vorläufige Zulassung zum Studium der Medizin an der Westfälischen Wilhelms-Universität Münster als Studienanfänger/in nach den tatsächlichen und rechtlichen Verhältnissen des Sommersemesters [DATE] außerhalb ggf. hilfsweise innerhalb der festgesetzten Aufnahmekapazität bzw. die Teilnahme an einem Losverfahren zur Verteilung entsprechend vorhandener freier Studienplätze.\nDas Ministerium für Innovation, Wissenschaft und Forschung des Landes Nordrhein-Westfalen hat durch die Verordnung über die Festsetzung von Zulassungszahlen und die Vergabe von Studienplätzen im ersten Fachsemester für das Sommersemester [DATE] vom [DATE] die Zahl der von der WWU Münster im ersten vorklinischen Fachsemester aufzunehmenden Bewerberinnen und Bewerber für den Studiengang Medizin auf 0 festgesetzt.\nNach Mitteilung der Antragsgegnerin sind im 0. vorklinischen Fachsemester des Studiengangs Medizin zum SS [DATE] tatsächlich 0 Studienanfänger/innen eingeschrieben.\nWegen der weiteren Einzelheiten des Sach und Streitstandes wird auf den Inhalt der Gerichtsakten dieses Verfahrens, ferner des Leitverfahrens WWU Münster des SS [DATE] [REF] und des Leitverfahrens WWU aus dem WS [DATE] / [DATE] [REF] mit den dort von der Antragsgegnerin auf Anforderung des Gerichts vorgelegten Kapazitätsunterlagen für das Studienjahr [DATE] / [DATE] sowie den hierauf bezogenen Erläuterungen verwiesen.\nDer auf den Erlass einer einstweiligen Anordnung gerichtete Antrag des Antragstellers/der Antragstellerin hat jedenfalls mangels glaubhaft gemachten Anordnungsanspruchs keinen Erfolg.\nDer Antragsteller/Die Antragstellerin hat nicht glaubhaft gemacht, dass der Antragsgegnerin im Studiengang Medizin zum SS [DATE] über die tatsächlich vergebenen Studienplätze hinaus ein freier Studienplatz für Studienanfänger/innen zur Verfügung steht, der ggf. nach Maßgabe eines gerichtlich anzuordnenden Losverfahrens vergeben werden könnte, § 0 Abs. 0 VwGO, [REF] .\nDas Gericht hat keinen Anlass daran zu zweifeln, dass die Studienplätze für das erste vorklinische Fachsemester des Studiengangs Medizin entsprechend den Angaben der Antragsgegnerin vom [DATE] aufgrund der entsprechenden Zulassungen durch die Stiftung für Hochschulzulassung in den verschiedenen Vergabequoten vergeben sind. Durch diese Besetzungszahl von 0 ist die festgesetzte Aufnahmekapazität der WWU für Studienanfänger/innen im Studiengang Medizin von 0 kapazitätsdeckend ausgeschöpft und sogar offenbar wegen Überbuchung, § 0 Abs. 0, letzter Satz VergabeVO NRW um achtzehn Zulassungen/Einschreibungen überschritten worden.\nDie festgesetzte Aufnahmekapazität von 0 Studienplätzen im streitbetroffenen Studiengang und Studiensemester entspricht dem Ergebnis der Überprüfung, die das Gericht in den auf das Wintersemester [DATE] / [DATE] bezogenen Verfahren des vorläufigen Rechtsschutzes mit den Az.: [REF] u.a. vorgenommen hat. Der gerichtlichen Überprüfung lag der Berechnungszeitraum des Studienjahres [DATE] / [DATE] zugrunde, der auch für das hier verfahrensbetroffene SS [DATE] maßgeblich ist, [REF] .\nAn den dort erfolgten Beurteilungen wird auch in den nunmehr zur Entscheidung stehenden Eilverfahren festgehalten. Das Oberverwaltungsgericht für das Land Nordrhein-Westfalen hat die Beschwerden einzelner Antragsteller gegen die vorgenannten auf das WS [DATE] / [DATE] bezogenen Beschlüsse des Gerichts mit Beschluss vom [DATE] [REF] u.a. zurückgewiesen. Das Vorbringen des Antragstellers/der Antragstellerin in den vorliegenden Verfahren zeigt auch unter Einschluss der zwischenzeitlich ergangenen sonstigen Rechtsprechung des OVG NRW in kapazitätsrechtlichen Verfahren der vorliegenden Art keine Umstände auf, die gerade auch bei der hier gegebenen deutlichen Überschreitung der zum SS [DATE] bestimmten Zulassungszahl durch die tatsächlich erfolgten Einschreibungen eine abweichende Beurteilung rechtfertigen oder gebieten könnten.\nDamit ist auch, soweit dies begehrt worden ist, ein durch einstweilige Anordnung zu sichernder Zulassungsanspruch, der sich auf Studienplätze innerhalb der festgesetzten Kapazität bezieht, nicht gegeben.\nDarauf, ob der Antragsteller/die Antragstellerin den auf den Anordnungsgrund bzw. den Anordnungsanspruch im Übrigen bezogenen und in der Eingangsbestätigung des Gerichts mitgeteilten Anforderungen hinreichend Rechnung getragen hat, kommt es damit nicht an.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Kapazitäts- und Zulassungsrecht (Studienplätze Medizin), nicht die Änderung von Prüfungsordnungen oder Vertrauensschutz für Prüflinge."
+  }
+}

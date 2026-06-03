@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Beklagte ging auf die Einwände der Erinnerungsführer u.a. in der Klageerwiderung vom [DATE] ein und legte eine ergänzende fachliche Stellungnahme der Firma Modus Consult Ulm GmbH vom [DATE] vor, die sich mit der von Herrn Dipl. Ing. K gegen die Richtigkeit der Verkehrsuntersuchungen vom Modus Consult vorgebrachte Kritik auseinandersetzte. In diesem Zusammenhang wies der Beklagte darauf hin, dass der Verkehrssachverständige der Firma Modus Consult Ulm GmbH seine Verkehrsuntersuchungen sowie seine sich hierauf beziehende Stellungnahme vom [DATE] in der mündlichen Verhandlung vor der erkennenden Kammer nochmals detailliert erläutern werde. Im Hinblick darauf sah die Kammer in der Folgezeit auch von einer förmlichen Ladung eines verantwortlichen Ingenieurs der Firma Modus Consult Ulm GmbH ab, zumal der Beklagte vor dem Termin die Teilnahme der Sachverständigen Dipl.-Ing. S und Dipl.-Ing. L an der mündlichen Verhandlung am [DATE] ausdrücklich ankündigte. In Anbetracht der erhobenen Einwände der Erinnerungsführer gegen die Verkehrsuntersuchung der Firma Modus Consult Ulm GmbH durfte der Erinnerungsgegner es auch nach dem Standpunkt einer kostenbewussten Partei als erforderlich ansehen, sich des Beistands des Herrn Dipl.-Ing. S in der mündlichen Verhandlung zu bedienen, um eine substantiierte Auseinandersetzung über die Ergebnisse der Verkehrsuntersuchung zu ermöglichen. Die Anwesenheit von Herrn Dipl.-Ing. S für den ebenfalls präsenten Herrn Dipl. Ing. L wurden keine gesonderten Kosten geltend gemacht in der mündlichen Verhandlung war prozessökonomisch sinnvoll, weil er dazu beitragen konnte, dem Gericht in den entscheidungserheblichen Rechtsfragen die erforderlichen Tatsachenkenntnisse zu verschaffen und einen zügigen Verfahrensablauf zu ermöglichen. Den Erinnerungsführern musste im Übrigen bewusst sein, dass in der mündlichen Verhandlung die entscheidungserheblichen Rechtsfragen erörtert würden und die Teilnahme eines verantwortlichen Ingenieurs der Firma Modus Consult Ulm GmbH an der Vorbereitung und Durchführung der mündlichen Verhandlung zur zweckentsprechenden Rechtsverfolgung des Erinnerungsgegners erforderlich sein würde .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Rolle von Sachverständigen und deren Einbindung in ein Verfahren.",
+    "bm25_query": "Sachverständiger Verkehrsuntersuchung Klageerwiderung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Sachverständigenbeweis",
+      "Verkehrsuntersuchung",
+      "Klageerwiderung",
+      "mündliche Verhandlung",
+      "Beweisaufnahme"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zivilprozessrecht und Beweisführung",
+      "Verkehrsrecht und Sachverständigenwesen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 0.5
+    }
+  }
+}

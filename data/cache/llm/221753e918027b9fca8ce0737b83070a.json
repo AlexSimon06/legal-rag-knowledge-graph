@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nFür das Vorliegen einer Maßnahme im personalvertretungsrechtlichen Sinne können sich die Antragsteller nicht mit Erfolg darauf berufen, der Erlass enthalte insbesondere unter II.0 Abs. 0 Satz 0 eine strikte Bindung für die nachgeordneten Dienststellen. Auch wenn dort vorgeschrieben ist, dass eine Pflicht zum Tragen einer Mund-Nase-Bedeckung nicht angeordnet werden darf, ändert dies nichts daran, dass der Erlass nicht unmittelbar den Rechtsstand der Beschäftigten berührt, sondern sich allein an die nachgeordneten Dienststellen richtet und sich darauf beschränkt, diesen im Einzelnen noch umzusetzende Vorgaben zu Regelungen über den Zutritt zu den Dienstgebäuden zu geben. Auch wenn die unter II.0 Abs. 0 Satz 0 getroffene Regelung das Handeln der nachgeordneten Dienststellen hinsichtlich einer zu unterbleibenden Anordnung einer Pflicht zum Tragen einer Mund-Nase-Bedeckung ohne Eröffnung eines Entscheidungsspielraums bestimmt, ist die Entscheidung nach außen eigenverantwortlich von den nachgeordneten Dienststellen zu treffen. Ein deshalb im Fall des Vorliegens eines Mitbestimmungsrechts dort durchzuführendes Mitbestimmungsverfahren verliert durch die strikte Bindung an die Weisung nicht seinen Sinn, da sich die Bindung nicht auf den bei der nachgeordneten Dienststelle gebildeten Personal oder Richterrat erstreckt; dieser muss sich was sich von selbst versteht nicht der Auffassung der ihm gegenüberstehenden Dienststelle von der Recht und Zweckmäßigkeit der Maßnahme anschließen.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Zulassung der Berufung wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird für das Zulassungsverfahren auf 0 Euro festgesetzt.\nDas Zulassungsvorbringen, auf das die Prüfung durch den Senat beschränkt ist, führt nicht zu ernstlichen Zweifeln an der Richtigkeit des erstinstanzlichen Urteils i. S. v. § 0 Abs. 0 Nr. 0 VwGO. Es vermag nicht die entscheidungstragende Annahme des Verwaltungsgerichts in Frage zu stellen, die Klage auf Vornahme dienstrechtlicher Maßnahmen gegenüber dem Mitarbeiter des Jugendamtes der Stadt N. , Herrn T. T0. , sei wegen fehlenden Rechtsschutzinteresses unzulässig. Weder die nach dem materiellen Recht unter Berücksichtigung auch der Rechtsprechung des EuGH zu beurteilende Frage, inwieweit auch Väter von nichtehelichen Kindern ein Umgangsrecht beanspruchen können, noch der Umgang des besagten Mitarbeiters der Beklagten mit dieser Frage in Anbetracht des Vorliegens einer bloßen Unterbrin-gung der Tochter des Klägers zur Pflege vermögen dem Kläger einen Rechtsanspruch gegen die Beklagte auf ein dienstrechtliches Einschreiten gegen Herrn T0. und sei es auch nur im Wege der \"Abmahnung\" zu verschaffen. Rechte und Pflichten in dem öffentlichen Beschäftigungsverhältnis bestehen nur zwischen dem Mitarbeiter auf der einen und seinem Dienstherrn auf der anderen Seite. Außen-stehenden Dritten, und dazu gehört der Kläger als Privatperson, steht kein Recht zu, die aus diesem Dienst und Treueverhältnis resultierenden Rechte und Pflichten einzufordern und wie hier gewollt den Dienstherrn zu verpflichten, bestimmte Maßnahmen zu ergreifen. Eine außerhalb des öffentlichen Dienstverhältnisses bestehende Person hat keinen Rechtsanspruch darauf, dass der Dienstherr in einer bestimmten Art und Weise seine Dienstherrenfunktion wahrnimmt.\nFür die Einräumung eines Umgangsrechts an sich sind die Familiengerichte zuständig und nicht die Jugendämter und die deren Vorgehen kontrollierenden Verwaltungsgerichte. Wenn sich das Verwaltungsgericht hier nicht mit der Frage eines Umgangsrechts des Klägers mit seiner Tochter und mit der Handhabung dieser Problematik durch den Mitarbeiter der Beklagten auseinandergesetzt hat, ist das deshalb nicht zu beanstanden.\nVor dem Hintergrund der vorstehenden Ausführungen kommt auch eine Berufungszulassung nach [REF] wegen grundsätzlicher Bedeutung der Rechtssache nicht in Betracht, denn das vom Kläger angeschnittene und ohnehin nicht in konkrete Fragen gekleidete Problem der Erteilung einer Umgangsgenehmigung stellt sich im vorliegenden Verfahren nicht.\nDieser Beschluss ist gem. [REF] und hinsichtlich der Streitwertfestsetzung nach [REF] unanfechtbar. Das Urteil des Verwaltungsgerichts ist nunmehr rechtskräftig .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Drittklage auf dienstrechtliches Einschreiten gegen Jugendamtsmitarbeiter; keine personalvertretungsrechtliche Maßnahme/Mitbestimmung oder Maskenregelung."
+  }
+}

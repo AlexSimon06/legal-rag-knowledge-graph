@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Mitbewohner möchte ausziehen, aber wir haben keinen schriftlichen Vertrag. Was passiert jetzt mit der Miete?\n\nFall-Text (gekürzt):\nTenor Die Beschwerden der Antragstellerin gegen den Beschluss des Sozialgerichts Düsseldorf vom [DATE] werden zurückgewiesen. Außergerichtliche Kosten sind auch im Beschwerdeverfahren nicht zu erstatten. Der Antrag auf Bewilligung von Prozesskostenhilfe für das Beschwerdeverfahren unter Beiordnung von Rechtsanwalt Dr. D wird abgelehnt.\nZu Recht hat das Sozialgericht es abgelehnt, die Antragsgegnerin im Wege der einstweiligen Anordnung zu verpflichten, rückständige Energiekosten zu übernehmen und die über den monatlichen Anteil hinausgehenden Energiekosten in tatsächlicher Höhe zu bewilligen. Hierzu verweist der Senat in Anwendung von [REF] es auf die zutreffenden Gründe der angefochtenen Entscheidung, der er sich nach Prüfung der Sach und Rechtslage zu eigen macht.\nAuch das Vorbringen der Antragstellerin zur Begründung ihrer Beschwerden führt zu keiner abweichenden Beurteilung, denn ungeachtet der umfangreichen Ausführungen zum Anordnungsanspruch hat die Antragstellerin nach wie vor das Vorliegen der Voraussetzungen eines Anordnungsgrundes nicht geltend gemacht. Das Darlegen der Voraussetzungen eines Anordnungsgrundes ist aber unabdingbare Voraussetzung für den Erlass einer einstweiligen Anordnung, denn hiermit wird deutlich gemacht, aus welchem Grunde eine Eilbedürftigkeit besteht, die es rechtfertigt, dem Ausgang des Hauptsacheverfahrens vorzugreifen.\nDie Antragstellerin hat in ihrer Beschwerdebegründung expressis verbis ausgeführt, eine Kündigung ihrer Wohnung und eine Stromsperre seien noch nicht eingetreten. Damit ist kein Grund erkennbar, der es rechtfertigen würde, durch eine positive Entscheidung im Eilverfahren dem durchzuführenden Hauptsacheverfahren vorzugreifen. Allein die Tatsache, dass eine Kündigung und eine Stromsperre möglich sind, reichen hierfür nicht aus.\nAus diesem Grunde hat das Sozialgericht es auch zu Recht abgelehnt, der Antragstellerin für das erstinstanzliche Verfahren Prozesskostenhilfe unter Beiordnung eines Rechtsanwalts zu bewilligen.\nAus den vorstehenden Gründen ist auch eine hinreichende Erfolgsaussicht für das Beschwerdeverfahren nicht gegeben, so dass der Antragstellerin auch insoweit keine Prozesskostenhilfe unter Beiordnung eines Rechtsanwalts zu bewilligen war.\nSoweit die Antragstellerin mit der Beschwerde die Ablehnung des Antrags auf Erlass einer einstweiligen Anordnung angegriffen hat, folgt die Kostenentscheidung aus einer entsprechenden Anwendung des [REF] .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Sozialrechtliche Entscheidung zu einstweiliger Anordnung (Energiekosten) und PKH; keine Aussage zu Mietrecht, Auszug von Mitbewohnern oder mündlichen Mietverträgen."
+  }
+}

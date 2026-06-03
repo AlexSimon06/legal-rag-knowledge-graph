@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie in Betracht kommenden einschlägigen materiell-rechtlichen Vorschriften des Krankenversicherungsleistungsrechts sind die [REF] . Nach [REF] haben Versicherte Anspruch auf Versorgung mit Hörhilfen, Körperersatzstücken, orthopädischen und anderen Hilfsmitteln, die im Einzelfall erforderlich sind, um den Erfolg der Krankenbehandlung zu sichern, einer drohenden Behinderung vorzubeugen oder eine Behinderung auszugleichen, soweit die Hilfsmittel nicht als allgemeine Gebrauchsgegenstände des täglichen Lebens anzusehen oder nach § 0 Abs. 0 ausgeschlossen sind. Wie in allen anderen Bereichen der Leistungsgewährung im Bereich der gesetzlichen Krankenversicherung müssen auch Hilfsmittel ausreichend, zweckmäßig und wirtschaftlich sein; sie dürfen das Maß des Notwendigen nicht überschreiten. Leistungen die nicht notwendig oder unwirtschaftlich sind, können Versicherte nach [REF] nicht beanspruchen, dürfen die Leistungserbringer nicht bewirken und die Krankenkassen nicht bewilligen. Bei der streitgegenständlichen Kommunikationshilfe \"MOMObil 0\" handelt es sich um ein Hilfsmittel im Sinne des GKV-Rechts. Denn dieses Gerät wird für die Zwecke Behinderter hergestellt und dient zu deren Nutzung. Es handelt sich nicht um einen Gebrauchsgegenstand des täglichen Lebens. Bei der Kommunikationshilfe handelt es sich nicht um ein Hilfsmittel, das die ausgefallene oder beeinträchtigte Körperfunktion selbst ersetzt ; vielmehr hat es den Zweck, die direkten oder indirekten Folgen der Behinderung, nämlich den Verlust der Kommunikationsfähigkeit, auszugleichen . In diesem Rahmen ist die GKV allerdings nur für den Basisausgleich der Folgen der Behinderung einsatzpflichtig. Es geht dabei nicht um einen Ausgleich im Sinne des vollständigen Gleichziehens mit den letztlich unbegrenzten Möglichkeiten eines gesunden Menschen. Denn Aufgabe der GKV ist in allen Fällen allein die medizinische Rehabilitation, also die möglichst weitgehende Wiederherstellung der Gesundheit und der Organfunktion einschließlich der Sicherung des Behandlungserfolges, um ein selbstständiges Leben führen und die Anforderungen des Alltags meistern zu können. Eine darüber hinaus gehende berufliche oder soziale Rehabilitation ist hingegen Aufgabe anderer Leistungssysteme. Ein Hilfsmittel zum mittelbaren Behinderungsausgleich ist von der GKV daher nur zu gewähren, wenn es die Auswirkungen der Behinderungen im gesamten täglichen Leben beseitigt oder mildert und damit ein allgemeines Grundbedürfnis des täglichen Lebens betrifft. Nach ständiger Rechtsprechung gehören zu den allgemeinen Grundbedürfnissen des täglichen Lebens das Gehen, Stehen, Sitzen, Liegen, Greifen, Sehen, Hören, Nahrungsaufnahmen, Ausscheiden, die elementare Körperpflege, das selbstständige Wohnen sowie das Erschließen eines gewissen körperlichen und geistigen Freiraums. Zum Grundbedürfnis der Erschließung eines geistigen Freiraums gehört u.a. die Aufnahme von Informationen, die Kommunikation mit anderen Menschen sowie das Erlernen eines lebensnotwendigen Grundwissens bzw. eines Schulwissens . Das Kommunikationsgerät MOMObil 0, mit dem die Beigeladene auf Kosten des Klägers im [DATE] ausgestattet wurde, ist geeignet, ein solches Grundbedürfnis das Kommunizieren mit anderen Menschen zu verwirklichen. Dieses Hilfsmittel war jedoch zum damaligen Zeitpunkt noch nicht \"notwendig\" und \"erforderlich\" im Sinne der [REF] .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Ansprüche auf Hilfsmittel im GKV-Recht, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Hilfsmittel Anspruch GKV Krankenversicherung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Hilfsmittel",
+      "Krankenversicherungsrecht",
+      "Leistungsanspruch",
+      "medizinische Rehabilitation",
+      "Behinderungsausgleich"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Krankenversicherungsrecht und Hilfsmittel",
+      "Leistungsansprüche in der GKV",
+      "Rehabilitation und Hilfsmittelversorgung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

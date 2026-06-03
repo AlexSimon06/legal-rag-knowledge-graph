@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Höhe der Strafe wird durch den Strafrahmen begrenzt. Der ausländische Gesetzgeber hat bei Strafzumessung dabei einen weiten Gestaltungsspielraum. Denn auch dem deutschen Gesetzgeber wird vom Bundesverfassungsgericht bei der Bemessung des Strafrahmens ein entsprechender Gestaltungsspielraum zugebilligt. Der Gesetzgeber darf und muss bei der Bemessung des Strafrahmens für einen Straftatbestand von der Typik des von ihm missbilligten Verhaltens ausgehen. Die Festlegung des Strafrahmens beruht auf einem nur in Grenzen rational begründbaren Akt gesetzgeberischer Wertung. Welche Sanktion für eine Straftat abstrakt oder konkret angemessen ist und wo die Grenzen einer an der Verfassung orientierten Strafandrohung zu ziehen sind, hängt von einer Fülle von Wertungen ab. Das Grundgesetz gesteht dem Gesetzgeber bei der Normierung von Strafandrohungen deshalb einen weiten Gestaltungsspielraum zu. Dem trägt das Bundesverfassungsgericht bei der inhaltlichen Überprüfung gesetzlicher Strafandrohungen Rechnung. Es kann in solchen Fällen einen Verstoß gegen den Schuldgrund oder das Übermaßverbot nur dann feststellen, wenn die gesetzliche Regelung gemessen an der Idee der Gerechtigkeit zu schlechthin untragbaren Ergebnissen führt. Dies wäre der Fall, wenn sich die angedrohte Strafe nach Art und Maß der strafbewehrten Handlung als schlechthin unangemessen oder gar grausam, unmenschlich oder erniedrigend darstellt. Zur Vermeidung unverhältnismäßiger Sanktionen genügt in der Regel, dass der Gesetzgeber dem Richter die Verhängung schuldangemessener Strafen innerhalb eines entsprechenden Strafrahmens bei der Strafzumessung ermöglicht. Davon kann namentlich dort ausgegangen werden, wo der Deliktstatbestand präzise unzweifelhaft strafwürdiges Unrecht umschreibt und die Strafe nur noch vom Maß der individuellen Schuld im Einzelfall abhängt . [DATE]\n\nFall-Text (gekürzt):\nTenor Auf den Anfragebeschluss des 0. Strafsenats vom [DATE] [REF] erklärt der Senat, dass er an seiner Rechtsprechung zur ungleichartigen Wahlfeststellung festhält. Gründe\nDie vom Gesetzgeber bewusst der Rechtsprechung und dem Schrifttum überlassene höchstrichterlich entwickelte Rechtsfigur der ungleichartigen Wahlfeststellung verstößt nach Ansicht des Senats nicht gegen [REF] ; er sieht im Anfrageverfahren nach [REF] daher keinen Grund zur Änderung seiner Rechtsprechung .\nDer Grundsatz nulla poena sine lege wird nicht berührt oder gar verletzt. Durch die ungleichartige Wahlfeststellung werden weder gesetzliche Tatbestandsvoraussetzungen abgeschwächt, noch wird ein neuer Tatbestand konstruiert. Auch auf wahldeutiger Grundlage erfolgt die Verurteilung nur nach den bei der Begehung der Tat bestehenden Straftatbeständen, den in ihnen enthaltenen Merkmalen und Strafandrohungen .\nDie ungleichartige Wahlfeststellung ist eine prozessuale Entscheidungsregel . Sie wurde ursprünglich von den Vereinigten Strafsenaten des Reichsgerichts für die Verurteilung von Diebstahl oder Hehlerei entwickelt, wobei diese nach zutreffender eigener Einschätzung ausschließlich in das Verfahrensrecht rechtsschöpferisch eingegriffen haben .\nSie stellt ihrerseits eine Ausnahme von der Entscheidungsregel \"in dubio pro reo\" dar und gelangt erst dann zur Anwendung, wenn nach dieser keine eindeutige Tatsachengrundlage zustande kommt, insbesondere keine eindeutige Verurteilung nach einem sachlogischen oder aber einem normativ-ethischen Stufenverhältnis der Geschehensabläufe erfolgen kann. Ein Freispruch aufgrund doppelter Anwendung des Zweifelssatzes nach je unterschiedlicher Blickrichtung wäre in Fällen, in denen ein strafloses Verhalten des Angeklagten sicher ausscheidet , schlechthin unvereinbar mit unverzichtbaren Geboten der Gerechtigkeit, wonach eine am Gleichheitssatz orientierte, dem Rechtsgüterschutz verpflichtete Ausgestaltung eines effektiven Strafverfahrens zu gewährleisten ist.\nDer Senat gibt bei dieser Gelegenheit zu erwägen, ob in Fällen der Gesetzesalternativität nicht schon allein die Anwendung des Zweifelssatzes eine eindeutige Verurteilung nach dem im Einzelfall mildesten Gesetz hier Verurteilung wegen Diebstahls, nicht aber wegen Diebstahls oder gewerbsmäßiger Hehlerei ermöglichen und so eine Belastung des Angeklagten mit einem alternativen Schuldspruch vermeiden würde . Hier wäre naheliegend auch die Konkurrenzfrage mit zu bedenken, die sich gerade im Vorlagefall stellen kann.\nDie ungleichartige Wahlfeststellung zieht keine Ungenauigkeiten bei der Strafzumessung nach sich. Dass die Strafe dem mildesten Gesetz zu entnehmen ist, führt nicht nur zu einem \"quantitativen Strafrahmenvergleich\". Denn welches Gesetz das mildeste ist, wird nicht abstrakt nach der gesetzlichen Strafandrohung entschieden. Anzuwenden ist vielmehr das Gesetz, das nach der Lage des konkreten Falls die mildeste Bestrafung zulässt, wobei zu prüfen ist, auf welche Strafe zu erkennen wäre, wenn die eine oder andere strafbare Handlung eindeutig feststünde . Dazu gehört es auch, die alternativen Tatbilder im Hinblick auf die Person des Angeklagten zu beurteilen . Unmögliches oder Unzumutbares wird hierbei vom Tatgericht nicht verlangt. Basdorf Sander Schneider Dölp König\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft ungleichartige Wahlfeststellung (prozessuale Entscheidungsregel) und nicht die verfassungsrechtliche Kontrolle gesetzlicher Strafrahmen oder den gesetzgeberischen Gestaltungsspielraum."
+  }
+}

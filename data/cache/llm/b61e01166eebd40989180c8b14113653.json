@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Rüge einer Verletzung der gerichtlichen Aufklärungspflicht aus [REF] erfordert die substantiierte Darlegung, welche Tatsachen auf der Grundlage der insoweit allein maßgeblichen materiell-rechtlichen Auffassung des Verwaltungsgerichts aufklärungsbedürftig waren, welche für erforderlich oder geeignet gehaltenen Aufklärungsmaßnahmen hierfür in Betracht kamen, welche tatsächlichen Feststellungen dabei voraussichtlich getroffen worden wären und inwiefern diese unter Zugrundelegung der materiell-rechtlichen Auffassung des Erstgerichts zu einer für den Rechtsmittelführer günstigeren Entscheidung hätten führen können. Weiterhin muss entweder dargelegt werden, dass bereits im Verfahren vor dem Verwaltungsgericht, insbesondere in der mündlichen Verhandlung, auf die Vornahme der Sachverhaltsaufklärung, deren Unterbleiben nunmehr gerügt wird, hingewirkt worden ist oder aufgrund welcher Anhaltspunkte sich dem Gericht die bezeichneten Ermittlungen auch ohne ein solches Hinwirken hätten aufdrängen müssen .\n\nFall-Text (gekürzt):\nDie Beschwerde gegen die Nichtzulassung der Revision hat keinen Erfolg. Ein Grund, aus dem gemäß [REF] die Revision zugelassen werden kann, ist nicht dargelegt worden, obwohl dies erforderlich gewesen wäre .\nDer Kläger macht zur Begründung seiner Beschwerde geltend, die Rechtswidrigkeit des im angefochtenen Bescheid geforderten Säumniszuschlags folge aus der Rechtswidrigkeit des anderweitig angegriffenen Bescheides über die Rückforderung von Ausgleichsleistungen nach dem Lastenausgleichsgesetz . Das Verwaltungsgericht habe übersehen, dass die Ausgleichsleistungen nicht an ihn, sondern an einen Dritten geflossen seien, und entsprechende Beweiserhebungen unterlassen. Damit dürfte zwar sinngemäß der Verfahrensmangel einer Verletzung der gerichtlichen Aufklärungspflicht geltend gemacht sein . Es ist aber nicht in der gebotenen Weise dargelegt, dass ein solcher Mangel vorliegt und die Entscheidung des Verwaltungsgerichts auf ihm beruhen kann. Dazu hätte in Auseinandersetzung mit dem angefochtenen Urteil aufgezeigt werden müssen, dass sich dem Verwaltungsgericht die vermisste Beweiserhebung hätte aufdrängen müssen. Die Frage, ob eine gebotene Sachaufklärung unterblieben ist, ist vom materiellrechtlichen Standpunkt der Vorinstanz aus zu beurteilen, auch wenn dieser Standpunkt verfehlt sein sollte . Kommt es nach der Rechtsauffassung der Vorinstanz auf das Vorliegen bestimmter, vom Kläger behaupteter Tatsachen nicht an, so bedarf es hierzu keiner Beweiserhebung und keiner Aufklärung von Amts wegen.\nEs ist in der Beschwerde nicht dargelegt und im Übrigen auszuschließen, dass es auf der Grundlage der materiellen Rechtsauffassung des Verwaltungsgerichts auf die von der Beschwerde bezeichneten Tatsachen und damit auf deren Aufklärung ankam. Das Verwaltungsgericht hat für die Rechtmäßigkeit der Forderung von Säumniszuschlägen nicht die Rechtmäßigkeit des Leistungsbescheides vorausgesetzt, auf die der Kläger mit der Beschwerde abstellt; es hat vielmehr allein die Fälligkeit des Rückforderungsanspruchs und die Nichterfüllung der dadurch begründeten Zahlungspflicht für entscheidungserheblich gehalten. Waren mithin für das Verwaltungsgericht die vom Kläger genannten Umstände nicht entscheidungserheblich, so kann in ihrer Nichtberücksichtigung nur ein Rechtsanwendungsfehler liegen, der als solcher keinen Zulassungsgrund ausfüllt.\nDas Verwaltungsgericht kann seine Rechtsauffassung im Übrigen auf [REF] stützen, der nach [REF] bei der Rückforderung von Lastenausgleich entsprechend anzuwenden ist. Die Beschwerde übersieht, dass der Schuldner, wie insbesondere Satz 0 des [REF] verdeutlicht, bei Fälligkeit unbedingt und ungeachtet einer späteren Aufhebung oder Änderung des Rückforderungsbescheides zur Zahlung angehalten werden soll. Nach der [REF] zugrunde liegenden gesetzgeberischen Wertung sollen Säumniszuschläge als Druckmittel unabhängig von der Rechtmäßigkeit der Festsetzung zur Zahlung anhalten .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Behandelt direkt die Anforderungen an eine substantiierte Aufklärungsrüge: Darlegungspflichten, Hinwirken/aufdrängende Ermittlung und Beurteilung aus der materiell-rechtlichen Sicht der Vorinstanz."
+  }
+}

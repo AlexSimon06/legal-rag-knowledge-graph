@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\n„Es ist inzwischen bereits mehrfach mit überzeugender Begründung obergerichtlich entschieden worden, dass entgegen der mit der Rechtsbeschwerdebegründung angeführten und für den Senat nicht bindenden Entscheidung des Saarländischen Verfassungsgerichtshofs vom [DATE] die nicht erfolgende Speicherung von Rohmessdaten und die entsprechend unterbliebene Überlassung entsprechender Unterlagen für sich genommen weder eine Verletzung des rechtlichen Gehörs noch einen Verstoß gegen das faire Verfahren darstellen , Beschluss vom [DATE] 0 Ss 0/0 , juris), und es sich bei dem vorliegend eingesetzten Messgerät „PoliScan Speed“ nach wie vor um ein standardisiertes Messverfahren handelt, hinsichtlich dessen ungeachtet der Frage einer erfolgenden Speicherung sämtlicher Rohmessdaten eine Verwertung der erlangten Messergebnisse uneingeschränkt zulässig ist 0 Ss-OWi 0/0 , juris).\n\nFall-Text (gekürzt):\nDas Finanzgericht hat, indem es den Antrag des Klägers und Beschwerdeführers auf Verlegung des Termins der mündlichen Verhandlung abgelehnt hat, nicht dessen Anspruch auf rechtliches Gehör verletzt. Nach [REF] kann das Gericht aus erheblichen Gründen auf Antrag oder von Amts wegen u.a. einen Termin zur mündlichen Verhandlung aufheben oder verlegen. Ein solcher erheblicher Grund wurde in dem Terminsverlegungsantrag, der am [DATE] erst einen Tag vor der anberaumten mündlichen Verhandlung gestellt wurde, nicht in ausreichender Weise dargetan. Die angekündigte Nichtteilnahme der als Zeugin geladenen Mutter reicht dazu ersichtlich nicht aus. Deshalb musste der Kläger davon ausgehen, dass die mündliche Verhandlung wie geschehen stattfinden würde.\nAuch die überdies geltend gemachten Gehörsverletzungen und Verfahrensfehler, die sich im Wesentlichen mit dem Nichtberücksichtigen von Aktenbestandteilen beschäftigen, liegen nicht vor. Dies gilt schon deshalb, weil der Kläger nicht jede zumutbare Gelegenheit wahrgenommen hat, sich Gehör zu verschaffen.\nDer Anspruch auf rechtliches Gehör wird begrenzt durch die Mitverantwortung der Beteiligten . Danach haben diese alles in ihren Kräften Stehende und nach Lage der Dinge Erforderliche zu tun, um ihr Recht auf Gehör zu verwirklichen. Daran fehlt es, wenn der Beteiligte trotz rechtzeitiger und ordnungsgemäßer Ladung nicht zum Termin erscheint. So stehen auch die Hinweispflichten des Gerichts aus [REF] mit der prozessualen Mitwirkung der Beteiligten in einer gewissen Wechselwirkung. Wer zur mündlichen Verhandlung trotz ordnungsgemäßer Ladung unentschuldigt nicht erscheint, kann regelmäßig anschließend nicht deren Verletzung rügen .\nWenn der Kläger wie er jetzt rügt schon im Klageverfahren des zweiten Rechtszuges wiederholt vorgebracht hatte, die Akten seien unvollständig, so hätte er an der mündlichen Verhandlung teilnehmen müssen. Das Gleiche gilt für die beantragte und mit Verfügung vom [DATE] abgelehnte Akteneinsicht . Mit der anberaumten und durchgeführten mündlichen Verhandlung hat das FG dem Kläger ausreichend Gelegenheit gegeben, sich Gehör zu verschaffen. Diese Möglichkeit hat er nicht genutzt. Er ist seiner Prozessverantwortung nicht nachgekommen. Dies gilt für die unter II. 0., 0. und 0. der Beschwerdebegründung geltend gemachten Zulassungsgründe.\nSoweit der Kläger eine Überraschungsentscheidung in Bezug auf seine Einkünfteerzielungsabsicht moniert , steht dieser Zulassungsgrund im Zusammenhang mit der geltend gemachten mangelnden Sachaufklärung, für die die Ausführungen oben unter b) gelten. Überdies bringt der Kläger keinen Verfahrensfehler vor, sondern wendet sich gegen die seiner Auffassung nach unrichtige Tatsachenwürdigung des FG. Für einen entsprechenden Rechtsfehler legt er aber keine Zulassungsgründe dar.\nDas als Verletzung des rechtlichen Gehörs sowie des Anspruchs auf Mitteilung der Entscheidungsgründe gerügte Übergehen des Hilfsantrags liegt soweit der Senat die entsprechenden Ausführungen in der Beschwerdebegründung nachvollziehen kann ersichtlich nicht vor. Das FG beschäftigt sich ausdrücklich auf S. 0 des angefochtenen Urteils mit dieser Problematik. Der Senat verweist überdies auf seinen im ersten Rechtszug ergangenen Beschluss vom [DATE] [REF] der Gründe.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt rechtliches Gehör im Finanzgerichtsverfahren (Terminsverlegung/Nichtteilnahme), nicht Rohmessdaten/PoliScan oder OWi-Verfahren. Keine Relevanz für die spezifische Query."
+  }
+}

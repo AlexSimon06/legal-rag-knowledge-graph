@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Kostenentscheidung beruht auf § 0a Abs. 0 Satz 0, Abs. 0 SGG i.V.m. [REF] . Die Beteiligten sind im vorliegenden Erstattungsstreit nicht von den Gerichtskosten freigestellt . Der Beigeladene hat sich am Verfahren nicht durch eine Antragstellung beteiligt; deshalb bestand keine Veranlassung, diesem Kosten zuzusprechen oder aufzuerlegen . [DATE]\n\nFall-Text (gekürzt):\nDie Abtrennung der noch nicht erledigten Verfahren beruht auf [REF] . Danach kann das Gericht anordnen, dass mehrere in einem Verfahren erhobene Ansprüche in getrennten Verfahren verhandelt und entschieden werden. Über die Trennung ist nach pflichtgemäßem Ermessen zu entscheiden. Diese Entscheidung hat sich am Maßstab der Ordnung des Prozessstoffes im Interesse einer besseren Übersichtlichkeit auszurichten . Hiernach drängt es sich auf, bei subjektiver Klagehäufung diejenigen Beteiligten, deren Verfahren bereits in der Sache beendet ist, durch eine Verfahrenstrennung und die nachfolgenden abschließenden Entscheidungen endgültig aus dem Prozessrechtsverhältnis zu entlassen . Die so geschaffene Klarheit vermeidet auch Missverständnisse bei der Aktenführung. Im vorliegenden Fall ist des Weiteren zu beachten, dass die Erledigung der Verfahren nicht allein durch den Vergleichsabschluss eingetreten ist, sondern bei den Klägern zu 0 und 0 durch übereinstimmende Erledigungserklärungen sowie beim Kläger zu 0 durch die Klagerücknahme. In dieser Hinsicht bedarf es einer konstitutiven Kostenentscheidung. Diese kann wegen des Grundsatzes der Einheitlichkeit der Kostenentscheidung nicht nur für einen Teil verbundener Verfahren ergehen.\nDas Interesse der verbleibenden Kläger an einem möglichst geringen Kostenrisiko tritt demgegenüber zurück. Der auf die einzelnen Kläger entfallende Betrag, der in die Berechnung des Streitwerts einzustellen ist, ändert sich durch eine Verfahrensverbindung oder trennung nicht. Bei Verbindung der Verfahren kommt den Klägern zwar die degressive Gestaltung der Gebührentabellen zugute. Die Verfahrensbeteiligten können jedoch auch im Hinblick auf den durch [REF] gewährleisteten effektiven Rechtsschutz nicht verlangen, dass das Kostenrisiko möglichst gering gehalten wird . Die anteilige Kostenbelastung sinkt bei gemeinschaftlicher Prozessführung; endet diese, entfällt auch der hieraus resultierende Kostenvorteil.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Abtrennung/Verbindung und Einheitlichkeit der Kostenentscheidung. Keine Aussage zur Gerichtskostenpflicht im Erstattungsstreit oder zur Kostentragung des nicht antragstellenden Beigeladenen."
+  }
+}

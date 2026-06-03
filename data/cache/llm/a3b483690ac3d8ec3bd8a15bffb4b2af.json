@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDen Wert der durch den Gebrauch des Kraftfahrzeugs gezogenen Nutzungen schätzt der Senat nach der Methode des linearen Wertschwundes entsprechend [REF] auf insgesamt 0 €.\n\nFall-Text (gekürzt):\nTenor Die sofortige weitere Beschwerde des Schuldners wird auf seine Kosten als unzulässig verworfen. Der Beschwerdewert wird auf 0 EUR festgesetzt. Gründe I.\nDie weitere sofortige Beschwerde war als unzulässig zu verwerfen, da nach dem neuen Zivilprozessrecht, das gemäß [REF] auch Rechtsmittel im Zwangsversteigerungsverfahren betrifft, da vorliegend die [REF] nichts anderes vorsehen, die frühere weitere Beschwerde zum Oberlandesgericht gemäß [REF] a.F. abgeschafft worden ist. Dieses neue Recht, welches im vorliegenden Fall anwendbar ist, weil die Entscheidung des Landgerichts im Jahre [DATE] ergangen ist, hat an Stelle der früheren weiteren Beschwerde die sog. Rechtsbeschwerde gemäß [REF] eingeführt, die beim Bundesgerichtshof durch einen dort zugelassenen Rechtsanwalt eingelegt werden müsste und die aber auch nur in gesetzlich besonders zugelassenen Fällen oder bei ausdrücklicher Zulassung durch das Landgericht wegen grundsätzlicher Bedeutung der Sache zulässig wäre. Diese Voraussetzungen sind hier offensichtlich nicht gegeben. Daher kommt schon deshalb entgegen der Ansicht des Schuldners eine etwaige Statthaftigkeit der weiteren Beschwerde, auch nicht als sog. Zweitbeschwerde, nicht mehr in Betracht .\nDies gilt selbst unter dem Gesichtspunkt der sog. greifbaren Gesetzeswidrigkeit, die der Schuldner ggf. mit der geäußerten Ansicht in der sofortigen weiteren Beschwerde, das Landgericht habe grundgesetzwidrig eine gründliche Sachaufklärung zu der behaupteten lebensbedrohenden Verschlechterung des Gesundheitszustandes des Beschwerdeführers unterlassen, angesprochen hat. So hat der Bundesgerichtshof entschieden, dass die Prüfungskompetenz des Beschwerdegerichts nicht einmal mehr für die greifbare Gesetzeswidrigkeit gelten soll , weil der Zugang zum Bundesgerichtshof ausschließlich in den Fällen des [REF] statthaft sei. In einem Fall greifbarer Gesetzwidrigkeit habe das Gericht die Entscheidung, die es erlassen hat, auf Gegenvorstellung selbst zu korrigieren. II.\nIm Übrigen wäre aber auch nach früherem Recht das Rechtsmittel nicht zulässig gewesen, weil bei übereinstimmenden Entscheidungen von Amts und Landgericht die weitere Beschwerde nach [REF] a.F. ausgeschlossen wäre, weil die Entscheidung des Landgerichts keine selbstständige neue Beschwer gegenüber der Entscheidung des Amtsgerichtes enthält, da der Schuldner für eine greifbare Gesetzwidrigkeit bzw. einen Verfahrensfehler keine nachvollziehbaren Anhaltspunkte dargetan hat. Vielmehr hat sich die Einzelrichterin des Landgerichts entgegen der Annahme des Schuldners durchaus mit den behaupteten gesundheitlichen Schäden oder gar einer Suizidgefahr bei dem Schuldner in dem angefochtenen Beschluss auseinander gesetzt hat.\nSchließlich wird der Vollständigkeit halber darauf hingewiesen, dass auch in der Sache anders als in dem von dem Oberlandesgericht Hamm zu [REF] entschiedenen Fall nach dem Zuschlagsbeschluss und dem damit originär begründeten Eigentum der Meistbietenden die gemäß [REF] am [DATE] beantragte einstweilige Einstellung des Zwangsversteigerungsverfahren für 0 Monate ohnehin ins Leere ginge. III.\nDie Festsetzung des Beschwerdewertes wurde wie vom Landgericht ebenfalls bereits zutreffend mit 0 % des Verkehrswertes vorgenommen. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu Rechtsmitteln im Zwangsversteigerungsverfahren; keine Aussagen zu Nutzungsersatz bei Kfz oder linearem Wertschwund. Thematisch unpassend zur Query."
+  }
+}

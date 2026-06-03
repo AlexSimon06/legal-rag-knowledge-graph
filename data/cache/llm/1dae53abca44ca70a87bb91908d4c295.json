@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nBei einem Verkehrsunfall vor drei Wochen hat der andere Fahrer die Schuld auf mich geschoben, obwohl ich an einer grünen Ampel stand. Jetzt habe ich eine Forderung von seiner Versicherung bekommen, die für seine Schäden aufkommen will. Ich möchte wissen, ob ich rechtlich gegen diese Forderung vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Auf die Berufung der Beklagten wird unter Zurückweisung des weitergehenden Rechtsmittels das am [DATE] verkündete Urteil des Einzelrichters der 0. Zivilkammer des Landgerichts Verden teilweise abgeändert und insgesamt wie folgt neu gefasst: Die Beklagten werden verurteilt, als Gesamtschuldner an den Kläger 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Der Kläger und die Drittwiderbeklagten werden verurteilt, als Gesamtschuldner an den Beklagten zu 0 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Im Übrigen werden Klage und Widerklage abgewiesen. Die Kosten des ersten Rechtszugs werden wie folgt verteilt: Von den außergerichtlichen Auslagen des Klägers tragen dieser selbst 0 %, die Beklagten als Gesamtschuldner 0 % und der Beklagte zu 0 allein weitere 0 %. Von den außergerichtlichen Auslagen der Drittwiderbeklagten tragen diese selbst jeweils 0 % und der Beklagte zu 0 0 %. Von den außergerichtlichen Auslagen des Beklagten zu 0 tragen dieser selbst 0 %, der Kläger und die Drittwiderbeklagten als Gesamtschuldner 0 % sowie der Kläger allein weitere 0 %. Von den außergerichtlichen Auslagen der Beklagten zu 0 und 0 tragen diese selbst 0 % und der Kläger 0 %. Von den Gerichtskosten tragen der Kläger allein 0 %, der Kläger und die Drittwiderbeklagten als Gesamtschuldner weitere 0 %, der Beklagte zu 0 allein 0 % sowie die Beklagten zu 0 bis 0 als Gesamtschuldner weitere 0 %. Die Kosten des zweiten Rechtszuges werden wie folgt verteilt: Von den außergerichtlichen Auslagen des Klägers tragen dieser selbst 0 %, die Beklagten als Gesamtschuldner 0 % sowie der Beklagte zu 0 allein weitere 0 %. Von den außergerichtlichen Auslagen der Drittwiderbeklagten tragen diese selbst jeweils 0 % sowie der Beklagte zu 0 0 %. Von den außergerichtlichen Auslagen des Beklagten zu 0 tragen dieser selbst 0 %, der Kläger und die Drittwiderbeklagten als Gesamtschuldner 0 % sowie der Kläger allein weitere 0 %. Von den außergerichtlichen Auslagen der Beklagten zu 0 und 0 tragen diese selbst jeweils 0 % und der Kläger 0 %. Von den Gerichtskosten haben der Kläger allein 0 %, der Kläger und die Drittwiderbeklagten als Gesamtschuldner weitere 0 %, der Beklagte zu 0 allein 0 % sowie die Beklagten zu 0 bis 0 als Gesamtschuldner weitere 0 % zu tragen. Das Urteil ist vorläufig vollstreckbar. Die Revision wird nicht zugelassen. Der Wert der Beschwer übersteigt für keine der Parteien 0 €. Gründe\nDie Berufung der Beklagten, mit der sie die vom Landgericht angenommene Haftungsquote hinsichtlich der Verteilung der Schäden aus dem Verkehrsunfall vom [DATE] in K. angreifen, erweist sich nur teilweise als begründet. Der vom Landgericht festgestellte Sachverhalt rechtfertigt nach Auffassung des Senats keine mit 0 % gegenüber 0 % überwiegende Haftung der Beklagten, sondern vielmehr eine hälftige Haftungsteilung. Zur Begründung wird zur Vermeidung von Wiederholungen auf die Erwägungen verwiesen, die der Senat den Parteien in seinem Beschluss vom [DATE] mitgeteilt hat.\nDie Drittwiderbeklagte hat zwar den von ihr im Zuge eines Abbiegemanövers nach links befahrenen Kreuzungsbereich geschnitten. Dies geschah allerdings nicht, wie die Berufung der Beklagten Glauben machen will, in grob fahrlässiger, scharfer Form mit überhöhter Geschwindigkeit, sondern, wie der Sachverständige M. ausgeführt hat, „unter leichtem Schneiden des Abbiegebogens“ mit einer Geschwindigkeit von ca. 0 km/h. Der Beklagte zu 0 hat demgegenüber seiner Wartepflicht nicht genügt, sondern trotz Herannahens der Drittwiderbeklagten nur wenige Zentimeter vor der Begrenzungslinie der von dieser befahrenen, bevorrechtigten Straße ausweislich des Sachverständigengutachtens noch eine Fahrtgeschwindigkeit von immerhin 0 km/h aufgewiesen.\nBei dieser Sachlage erscheint dem Senat eine hälftige Schadensteilung angezeigt, ungeachtet dessen, ob das von den Beklagten zitierte Amtsgericht Verden in einem Fall etwas anderes vertreten hat.\nDa die Höhe der wechselseitigen Schäden nach Rücknahme der Anschlussberufung des Klägers und der Drittwiderbeklagten nicht mehr streitig ist, stehen dem Kläger sowie dem Beklagten zu 0 die jeweils ausgeurteilten Beträge zu.\nDie Kostenentscheidung folgt [REF] , wobei hinsichtlich der Bildung der Kostenquote für den zweiten Rechtszug die zwischenzeitlich eingelegte Anschlussberufung und deren Rücknahme eingangs der mündlichen Verhandlung berücksichtigt worden ist.\nGründe für die Zulassung der Revision liegen nicht vor, [REF] . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Regelt Haftungsverteilung nach Verkehrsunfall (Mitverschulden/Quote), jedoch keine spezifische Klärung zur Abwehr einer Versicherungsforderung oder zum Umstand „grüne Ampel“. Nur teilweise einschlägig."
+  }
+}

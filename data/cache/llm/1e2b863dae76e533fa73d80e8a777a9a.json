@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nWenn jemand stirbt und das Geld an die Kinder vererbt, müssen die Kinder dann Steuern zahlen? Wie funktioniert das?\n\nFall-Text (gekürzt):\nist gemäß § 0 Abs. 0 der Verwaltungsgerichtsordnung ‑ VwGO ‑ zulässig, aber unbegründet. Die im Rahmen des vorläufigen Rechtsschutzverfahrens vorzunehmende Interessenabwägung fällt zu Lasten des Antragstellers aus, weil die Ordnungsverfügung bei summarischer Prüfung mit großer Wahrscheinlichkeit rechtmäßig ist. Zur Begründung verweist die Kammer zur Vermeidung von Wiederholungen zunächst auf die Ausführungen in der angegriffenen Verfügung der Antragsgegnerin, denen sie folgt .\nErgänzend ist mit Rücksicht auf das Klage und Antragsvorbringen lediglich auszuführen, dass die Ungeeignetheit des Antragstellers zum Führen von Kraftfahrzeugen aufgrund der im Attest vom [DATE] dargelegten Feststellungen seines Hausarztes feststeht. Danach ist der Antragsteller aufgrund einer Fußteilamputation rechts, einer schweren diabetischen Polyneuropathie sowie einer Demenz nicht mehr in der Lage, ein Kraftfahrzeug sich zu führen. Dies wird bestätigt durch den Eindruck, die die Polizeibeamten am [DATE] von dem Antragsteller gewinnen konnten. Auf einer Fahrstrecke von 0 bis 0 m unterliefen dem Antragsteller mehrere Fahrfehler; am Fahrzeug des Antragstellers wurden von den Polizeibeamten offenbar frische Kratzer festgestellt.\nDa die fehlende Kraftfahreignung des Antragstellers demnach mit hinreichender Gewissheit feststeht, war der Antragsgegner dazu berechtigt, dem Antragsteller die Fahrerlaubnis zu entziehen.\nEin Ermessen steht dem Antragsgegner bei feststehender Ungeeignetheit nicht zu. Es bestehen auch keine Bedenken gegen die Anordnung der sofortigen Vollziehung der Entziehungsverfügung. Die vom Antragsteller ausgehende Gefahr für die Allgemeinheit erscheint zu groß, als dass sie bis zur Entscheidung der Hauptsache hingenommen werden könnte. Vielmehr besteht ein das Suspensivinteresse des Antragstellers überwiegendes öffentliches Interesse daran, ihn durch eine sofort wirksame Maßnahme vorläufig von der Teilnahme am motorisierten Straßenverkehr auszuschließen.\nDie Kostenentscheidung folgt aus § 0 Abs. 0 VwGO. Die Streitwertfestsetzung beruht auf § 0 Abs. 0 Nr. 0 i. V. m. § 0 Abs. 0 des Gerichtskostengesetzes und entspricht der Rechtsprechung des Oberverwaltungsgerichts für das Land Nordrhein-Westfalen bei Streitigkeiten um eine Fahrerlaubnis in einem vorläufigen Rechtsschutzverfahren, vgl. Beschluss vom 0. [DATE] ‑ 0 E 0/0 ‑.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Entziehung der Fahrerlaubnis und vorläufigen Rechtsschutz; keine Bezüge zu Erbschaftsteuer oder Besteuerung von Erbschaften an Kinder."
+  }
+}

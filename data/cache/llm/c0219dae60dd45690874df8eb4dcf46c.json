@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche erhielt ich einen Bescheid, dass mein Antrag auf Baugenehmigung für einen Anbau abgelehnt wurde, da die Stadtverwaltung meint, dass es das Ortsbild stört. Ich habe die Nachbarn gefragt, die alle mit meinem Bauvorhaben einverstanden sind. Zudem habe ich alle gesetzlichen Vorgaben beachtet und fühle mich benachteiligt.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragstellers gegen die Feststellung der Unzulässigkeit des Verwaltungsrechtswegs und die Verweisung des Rechtsstreits an das Amtsgericht Bielefeld durch den Beschluss des Verwaltungsgerichts Minden vom [DATE] wird verworfen. Der Antragsteller trägt die Kosten des Beschwerdeverfahrens. Die Beschwerde an das Bundesverwaltungsgericht wird nicht zugelassen.\nDie Beschwerde des Antragstellers gegen den Beschluss des Verwaltungsgerichts Minden vom [DATE] , mit dem der Verwaltungsrechtsweg für unzulässig erklärt und der Rechtsstreit an das Amtsgericht Bielefeld verwiesen wurde, ist unzulässig. Denn der Antragsteller ist entgegen [REF] nicht durch einen hierfür zugelassenen Prozessbevollmächtigten vertreten. Das Vertretungserfordernis gilt bereits für die Einlegung der Beschwerde . Darauf ist der Antragsteller in der Rechtsmittelbelehrung des angefochtenen Beschlusses hingewiesen worden. Die dagegen von ihm erhobenen Einwände greifen nicht durch. Der Vertretungszwang steht mit höherrangigem Recht in Einklang.\nVgl. BVerwG, Beschlüsse vom [DATE] [REF] , juris, Rn. 0, und vom [DATE] [REF] , juris, Rn. 0; OVG NRW, Beschluss vom [DATE] [REF] , juris, Rn. 0; Czybulka/Siegel, in: Sodan/Ziekow, VwGO, 0. Aufl. [DATE] , § 0 Rn. 0 f., jew. m. w. N.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft nur Vertretungszwang/Zulässigkeit und Verweisung des Rechtswegs. Keine materiell‑rechtliche Aussage zu Baugenehmigung, Ortsbild oder Gleichbehandlung."
+  }
+}

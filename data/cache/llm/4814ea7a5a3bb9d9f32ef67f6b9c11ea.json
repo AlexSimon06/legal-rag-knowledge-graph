@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird auch für das Zulassungsverfahren auf 0 Euro festgesetzt.\nEine Rechtssache hat grundsätzliche Bedeutung, wenn sie eine im Berufungsverfahren klärungsbedürftige und für die Entscheidung dieses Verfahrens erhebliche Rechts oder Tatsachenfrage aufwirft, deren Beantwortung über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Dabei ist zur Darlegung dieses Zulassungsgrundes die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n„welche Auswirkungen Ziffer 0 der „Richtlinie zur Durchführung der Rehabilitation und Teilhabe behinderter Menschen im öffentlichen Dienst im Lande Nordrhein-Westfalen\" auf den zur Rede stehenden Versetzungsantrag hat\",\nwird schon keine hinreichend konkrete Rechtsfrage herausgearbeitet. Es ist auch nicht dargelegt, warum die angesprochene Thematik für klärungsbedürftig gehalten wird und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus beigemessen wird. Sie ist einer Verallgemeinerung nicht zugänglich, da es sich bei der Ermessensentscheidung über den Versetzungsantrag des Klägers um eine Einzelfallentscheidung handelt.\nAuch der Zulassungsgrund der Divergenz gemäß [REF] ist nicht dargelegt. Hierzu muss ein die angefochtene Entscheidung tragender abstrakter, aber inhaltlich bestimmter Rechtssatz aufgezeigt werden, der zu einem ebensolchen Rechtssatz in einer Entscheidung eines der in der Vorschrift genannten Gerichte in Widerspruch steht.\nEin derartiger Rechtssatz ist mit dem pauschalen Zulassungsvorbringen, das angefochtene Urteil weiche insbesondere hinsichtlich der „Bedeutung des Gleichheitssatzes\" und der an die angefochtene Ermessensentscheidung zu stellenden Anforderungen von „Grundsätzen\" ab, die in den zitierten Entscheidungen des Bundesverwaltungsgerichts und des Bundesverfassungsgerichts aufgestellt worden seien, nicht dargetan. Auf die vom Kläger darüber hinaus angeführte Entscheidung des Verwaltungsgerichtshofs für das Land Baden-Württemberg lässt sich die Divergenzrüge schon deswegen nicht stützen, weil nur das dem Verwaltungsgericht im Rechtszug übergeordnete Oberverwaltungsgericht in [REF] aufgeführt wird.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidung definiert und konkretisiert die Zulassungsgründe „grundsätzliche Bedeutung“ und „Divergenz“ samt Darlegungslast – exakt die Fragestellung der Query."
+  }
+}

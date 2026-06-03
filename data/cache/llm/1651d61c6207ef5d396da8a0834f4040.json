@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDurch [REF] sollen die Entscheidungen des Gemeinderats von individuellen Sonderinteressen freigehalten und der böse Schein einer Interessenkollision vermieden werden. Ob eine Interessenkollision tatsächlich besteht, ist unerheblich . Für die Annahme eines individuellen Sonderinteresses ist nicht erforderlich, dass es sich um ein rechtlich geschütztes Interesse handelt. Ausreichend sind auch wirtschaftliche oder ideelle Vor oder Nachteile . Ein individuelles Sonderinteresse ist in jedem Fall jedoch nur anzunehmen, wenn die Entscheidung einen unmittelbar auf die Person des Gemeinderats bezogenen besonderen und über den allgemeinen Nutzen oder die allgemeinen Belastungen hinausgehenden Vor oder Nachteil bringt. Die Entscheidung muss so eng mit den persönlichen Belangen des Gemeinderats zusammenhängen, dass er in herausgehobener Weise betroffen wird . Nach der Rechtsprechung des Senat muss sich eine Entscheidung auf das Gemeinderatsmitglied „zuspitzen“ und er weil im Mittelpunkt oder jedenfalls im Vordergrund der Entscheidung stehend als deren „Adressat“ anzusehen sein . Dies bedeutet jedoch nicht, dass ein Gemeinderat nur dann befangen ist, wenn ausschließlich er von der Entscheidung betroffen wird. Ausreichend ist vielmehr auch, dass der betroffene Gemeinderat einer von wenigen anderen in gleicher Weise Betroffenen ist und sich sein Interesse dadurch von allgemeinen oder Gruppeninteressen deutlich abhebt . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse von Konzepten und Themen.",
+    "bm25_query": "Entscheidungen Gemeinderat Interessenkollision Sonderinteresse",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Interessenkollision",
+      "Sonderinteresse",
+      "Gemeinderatsentscheidungen",
+      "Befangenheit",
+      "Rechtsprechung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Öffentliches Recht und Gemeinderatsentscheidungen",
+      "Verwaltungsrecht und Interessenkonflikte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

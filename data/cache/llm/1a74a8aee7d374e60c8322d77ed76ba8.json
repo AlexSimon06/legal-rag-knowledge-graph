@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Antragsteller muss innerhalb der Antragsfrist von einem Monat diejenigen Umstände darlegen, aus denen sich ergibt, dass ihn hinsichtlich der Versäumung der gesetzlichen Frist ein Verschulden nicht trifft. Nach Ablauf der Frist des [REF] können Wiedereinsetzungsgründe nicht mehr nachgeschoben werden. Jedoch können unklare oder unvollständige Angaben auch nach Ablauf der Antragsfrist noch erläutert oder ergänzt werden, sofern innerhalb der Frist der Kern der Wiedereinsetzungsgründe in sich schlüssig vorgetragen ist. Das erfordert eine substantiierte, in sich schlüssige Darstellung aller entscheidungserheblichen Umstände innerhalb der Monatsfrist . Dies folgt zunächst aus dem Wortlaut des [REF] . Danach sind die \"Tatsachen zur Begründung des Antrags bei der Antragstellung oder im Verfahren über den Antrag glaubhaft zu machen\". Das Ergebnis folgt aber auch aus dem Sinn und dem systematischen Zusammenhang der Sätze 0 und 0 in [REF] . Zweck dieser Befristung ist die Sicherung einer zügigen und sachgemäßen Behandlung eines Wiedereinsetzungsbegehrens, um die Unsicherheit, ob es bei den Folgen einer Fristversäumnis bleibt, in engen Grenzen zu halten. Der Antragsteller soll nicht neue, möglicherweise wechselnde Gründe vortragen können, für deren Glaubhaftmachung er sich bessere Erfolgsaussichten verspricht. Das spätere Nachschieben von Wiedereinsetzungsgründen ist daher nicht zulässig . Sollen wesentliche Lücken in der Sachverhaltsdarstellung nachträglich nach Fristablauf geschlossen werden, stellt dies ein unzulässiges Nachschieben von Gründen dar .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Fristen und Wiedereinsetzung im Verwaltungsrecht, daher alle Tools aktivieren.",
+    "bm25_query": "Wiedereinsetzung Fristversäumnis Antrag",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Wiedereinsetzung",
+      "Fristversäumnis",
+      "Antragsfrist",
+      "Glaubhaftmachung",
+      "Verwaltungsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Fristen",
+      "Wiedereinsetzung im Recht",
+      "Fristversäumnis und Rechtsfolgen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

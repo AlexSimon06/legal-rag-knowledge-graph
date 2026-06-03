@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Kammer beanstandet darüber hinaus die Herausnahme von Wohnungen in Ein und Zweifamilienhäusern bei der Datenerhebung. Bereits aus den im Endbericht zugrunde gelegten Ausgangsdaten ergibt sich, dass es im Landkreis Wittenberg 0 Wohngebäude gibt, wovon 0 Einfamilienhäuser und 0 Zweifamilienhäuser sind . Von den insgesamt 0 Wohnungen befinden sich 0 Wohnungen in Ein und Zweifamilienhäusern. Insgesamt seien nach der Stellungnahme vom [DATE] ausgehend vom Zensus [DATE] rund 0 % aller Einfamilienhäuser und 0% aller Wohnungen in Zweifamilienhäusern vermietet. Im Bereich des Wohnungsmarkttyps 0 seien rund 0 % der Einfamilienhäuser sowie 0 % der Wohnungen in Zweifamilienhäusern zu Wohnzwecken vermietet. Insoweit ergibt sich für die Kammer, dass der Umfang der erhobenen und in das Verfahren eingeführten Daten nicht dazu geeignet ist, den Mietwohnungsmarkt im Landkreis zuverlässig abzubilden. Zwar muss die Datenerhebung nicht für alle im Vergleichsraum befindlichen Wohnungen erfolgen, insoweit genügt die Erhebung einer ausreichenden Anzahl von Stichproben. Jedoch soll die Struktur so beschaffen sein, dass darin in hinreichendem Umfang, Wohnungen aus dem gesamten Gebiet sowie von allen Eigentümergruppen vertreten sind . Ohne Angabe näherer Gründe hat der Konzeptersteller Wohnungen in Ein und Zweifamilienhäusern aus dem Gegenstand der Beobachtung ausgeschlossen, so dass insbesondere aufgrund der hohen Fallzahlen nicht die Mieten des gesamten Wohnungsmarktes untersucht worden sind. Zwar wollte der Konzeptersteller nach seinen eigenen Ausführungen den gesamten Wohnungsmarkt des einfachen bis gehobenen Standards zugrunde legen und anschließend mittels Extremwertkappung und Perzentil-Bildungen einen Durchschnittspreis ermitteln , es ist jedoch nicht per se davon auszugehen, dass gerade im ländlich geprägten Raum die Anmietung solcher Wohnungen dem Luxussegment zuzuordnen ist . Die Datenerhebung nur in Geschossbauten verzerrt zur Überzeugung der Kammer den gesamten abzubildenden Mietwohnungsmarkt.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Datenerhebung im Mietwohnungsmarkt und deren Relevanz. Daher sind alle Tools sinnvoll.",
+    "bm25_query": "Datenerhebung Mietwohnungsmarkt Einfamilienhäuser Zweifamilienhäuser",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Mietwohnungsmarkt",
+      "Datenerhebung",
+      "Stichprobenverfahren",
+      "Einfamilienhäuser",
+      "Zweifamilienhäuser"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Mietrecht und Datenerhebung",
+      "Wohnungsmarktanalyse",
+      "Statistik im Mietrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

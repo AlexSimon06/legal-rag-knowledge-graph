@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEntgegen der Auffassung des Beschwerdeführers umfasste der Gutachtenauftrag nicht die Frage, wie der Krankenhausaufenthalt zu kodieren und welche DRG anzusetzen war. Hiernach ist der Sachverständige in der Beweisanordnung eindeutig nicht gefragt worden. Dies geschah auch vollkommen zu Recht, denn bei der Anwendung und Auslegung der Kodierrichtlinien handelt es sich um Rechtfragen und nicht um Tatfragen, die allein nach [REF] dem Sachverständigenbeweis unterliegen. Der automatisierte Subsumtionsvorgang des Groupings und damit die Ermittlung der DRG ist einem medizinischen oder informationstechnischen Sachverständigengutachten ohnehin nicht zugänglich . Auf das vermeintliche \"besondere Spezialwissen\" des Sachverständigen zum DRG-System kam es daher nicht an. Der Senat kann dementsprechend auch dahinstehen lassen, ob abweichend von der bisherigen Rechtsprechung des Senats die Vergütungsgruppe M 0 anzusetzen ist, wenn ein medizinischer Sachverständiger fachfremd und unzulässigerweise ausdrücklich dazu befragt wird, ob die vom Krankenhaus angesetzte DRG korrekt ist.\n\nFall-Text (gekürzt):\nDas Amtsgericht hat die Eintragungsanträge im Hinblick auf die für beide Dienstbarkeiten als Rechtsinhalt vorgesehenen wechselseitigen Verzicht auf Unterhaltungs und Erhaltungsansprüche im Ergebnis zu Recht beanstandet. Dabei bedarf die Frage, ob und inwieweit neben den [REF] „dingliche“ Vereinbarungen über Instandsetzungspflichten im weitesten Sinne zulässig und eintragungsfähig sind , keiner Entscheidung. Denn die vorliegende Vereinbarung kann als dinglicher Rechtsinhalt schon deshalb nicht eingetragen werden, weil sie keinen greifbaren rechtlichen Inhalt hat.\nDie Vereinbarung, dass keine Unterhaltungspflicht nach [REF] besteht, ist inhaltsleer, da eine Verpflichtung nach [REF] nur bestehen kann, wenn eine solche positiv vereinbart wird. Von daher geht die Eintragungsbewilligung möglicherweise von einem falschen Verständnis des Verhältnisses zwischen [REF] einerseits und [REF] andererseits aus. Gesetzliche Leistungspflichten im Rahmen des sog. Begleitschuldverhältnisses einer Dienstbarkeit werden nur durch [REF] und grundsätzlich nur für den Dienstbarkeitsberechtigten begründet. Diese Verpflichtung beschränkt sich auf das Integritätsinteresse des Eigentümers hinsichtlich seines Grundeigentums und umfasst von daher lediglich Maßnahmen zur Vermeidung von Beeinträchtigungen, die Wahrung der Verkehrssicherungspflicht sowie ggf. die Erhaltung\neines optisch einwandfreien Zustands der Anlage . Den Eigentümer treffen in diesem Zusammenhang auch dann keine primären Unterhaltungspflichten i.w.S. gegenüber dem Berechtigten, wenn er zur Mitbenutzung der Anlage berechtigt ist. Vielmehr wird sein Anspruch aus [REF] in diesem Fall umfangs-, i.d.R. also kostenmäßig auf den Nutzungsanteil des Dienstbarkeitsberechtigten beschränkt .\nEine reine Vereinbarung über einen Ausschluss jeglicher Unterhaltungspflicht könnte danach im Ausgangspunkt nur im Anwendungsbereich des § 0 S. 0 BGB eintragungsfähig sein, also als Verzicht der Grundstückseigentümer auf eine ihrem Integritätsinteresse Rechnung tragende Unterhaltungspflicht. Nicht eintragungsfähig ist demgegenüber ein Verzicht der Dienstbarkeitsberechtigten auf eine Unterhaltungspflicht der Grundstückseigentümer, weil diese ohnehin nach § 0 S. 0 BGB nur besteht, wenn sie positiv gesondert vereinbart ist. Der Rechtsinhalt des gesetzlichen Schuldverhältnisses zur Dienstbarkeit, der sich ohnehin bereits aus der gesetzlichen Vorschrift ergibt, kann nicht Gegenstand einer Vereinbarung der Beteiligten sein, die im Wege der Bezugnahme erneut als Inhalt des dinglichen Rechts im Grundbuch eingetragen wird. Die Beteiligten werden zu erwägen haben, ob eine solche notwendig einseitige Verzichtsvereinbarung überhaupt ihren Vorstellungen entspricht. Dabei wird zu berücksichtigen sein, dass die dem Integritätsinteresse der Grundstückseigentümer Rechnung tragende Unterhaltungspflicht wie bereits ausgeführt auch die Verkehrssicherungspflicht in Ansehung des Luftschutzstollens umfasst. Bei einer Mitbenutzung durch die Grundstückseigentümer trifft diese Pflicht im Außenverhältnis gegenüber Dritten sowohl diese als auch die Dienstbarkeitsberechtigten. Nach dem gegenwärtigen Sachstand erscheint dem Senat zweifelhaft, ob die Grundstückseigentümer in ihrem Innenverhältnis zu den Dienstbarkeitsberechtigten durch einen Erlass der Rechte nach § 0 S. 0 BGB auch auf deren Beteiligung an erforderlichen Maßnahmen zur Wahrung der Verkehrssicherungspflicht verzichten, die Grundstückseigentümer diese als im wirtschaftlichen Ergebnis allein übernehmen wollen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Grundbuch-/Sachenrecht (Dienstbarkeiten, Unterhaltspflichten), nicht DRG-Kodierung, Beweisrecht oder Rolle des Sachverständigen. Daher für die Query thematisch unpassend."
+  }
+}

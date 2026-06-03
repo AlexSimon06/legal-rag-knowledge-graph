@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Freund, der in einer schwierigen Situation steckt. Er hat einen Strafbefehl erhalten, weil er bei einer Schlägerei mitgemacht hat, aber er war nur zur falschen Zeit am falschen Ort. Er weiß nicht, wie er sich gegen die falsche Beschuldigung wehren kann.\n\nFall-Text (gekürzt):\nDie 0-jährige Angeklagte ist kinderlos verheiratet. Die Angeklagte hat die Höhere Handelsschule besucht und war lange Zeit Mediensachbearbeiterin. Seit der Insolvenz einer Gesellschaft ihres Ehemannes wurde die Angeklagte von ihren Eltern unterstützt, bis dies wegen der anfallenden Heimkosten für ihren Vater nicht mehr möglich war. Die Angeklagte hat Sozialhilfe beantragt.\nL. Malerwerkstätten GmbH, in C.. In dieser Funktion ergänzte sie eine Freistellungsbescheinigung des Finanzamtes C. vom [DATE] , indem sie bei der Rubrik Ort und Gewerk „Spanischer Bau, Rathaus Köln\" bei der Firmenbezeichnung J X. GmbH, I,straße , Köln und ein Kreuzchen bei der Rubrik „bis zum Abschluss der Arbeiten\" einfügte. Das auf diese Weise ergänzte amtliche Dokument reichte sie bei der Firma X. ein. Dies tat die Angeklagte, um für ihre Firma einen Steuerabzug bei Bauleistungen nach [REF] zu erwirken. Für das Jahr [DATE] wurde zu Unrecht ein Bauabzugssteuerbetrag in Höhe von 0 EUR angesetzt, da aufgrund der Verfälschung eine ordnungsgemäße Anmeldung, die Voraussetzung eines Bauabzugssteuerbetrages ist, nicht erfolgt war.\nDie Einlassung der Angeklagten, sie hätte gedacht, sie müsse das Schriftstück an den angegebenen Stellen ergänzen, vermag sie nicht.zu entlasten. Schon an dem Umstand, dass auch dem Formular keine Unterschriftszeile für sie vorgesehen war, konnte sie erkennen, dass keine Erklärungen von ihr erwartet\nFormulare, die vom Bürger ergänzt werden müssen, gibt es auch nur in den Fällen, in denen das Formular dann unmittelbar vom Bürger wieder an die Behörde zurückgelangen muss.\nDie Angeklagte konnte aufgrund ihrer intellektuellen Möglichkeiten ohne weiteres erkennen, dass sie nicht befugt war, die betreffenden Stellen selbst zu ergänzen.\nZumindest aus der Parallelwertung aus der Laiensphäre heraus wusste die Angeklagte, dass sie eine Urkunde verfälschte. Indem sie das ergänzte Formular an die Firma X weitergab, machte sie von der verfälschten Urkunde auch Gebrauch. Die Angeklagte hat sich gemäß [REF] schuldig gemacht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Urkundenfälschung/Bauabzugssteuer, nicht Körperverletzung/Schlägerei oder Anfechtung eines Strafbefehls. Daher für die konkrete Anfrage nicht einschlägig."
+  }
+}

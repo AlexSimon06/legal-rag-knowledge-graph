@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nDie Beschwerde hat keinen Erfolg. Abgesehen davon, dass ihre Begründung nicht den Darlegungsanforderungen des [REF] im Einzelnen entspricht, sind die geltend gemachten Zulassungsgründe auch nicht gegeben.\nDie Kläger und Beschwerdeführer haben die grundsätzliche Bedeutung der Rechtssache nicht hinreichend gemäß [REF] dargelegt. Denn es fehlt an Ausführungen, inwieweit eine aufgeworfene Rechtsfrage in Rechtsprechung und/oder Literatur umstritten ist und deshalb eine höchstrichterliche Klärung dieser Rechtsfrage über die Beurteilung des Streitfalls hinaus für die Allgemeinheit Bedeutung hat ; auch ist nicht dargetan, weshalb trotz der vorhandenen Rechtsprechung des BFH gleichwohl eine erneute Entscheidung erforderlich sein soll.\nDie grundsätzliche Bedeutung der Rechtssache ist auch nicht gegeben. Sie ist vielmehr anhand der o.a. BFH-Rechtsprechung geklärt. Im Übrigen orientiert sich die Abgrenzungsfrage jeweils an den Umständen des Einzelfalls, die generell nicht grundsätzlich bedeutsam sind. Die Rechtssache konnte daher so entschieden werden, wie das Finanzgericht es getan hat, auch wenn der neue Gebäudeteil lediglich eine schon bisher vorhandene Funktion ersetzt . Entsprechend ist auch eine Entscheidung des BFH zur Fortbildung des Rechts i.S. von [REF] nicht erforderlich.\nSoweit die Kläger pauschal auch Auslegungsfehler von erheblichem Gewicht, willkürliche Ungleichbehandlung und eine Verletzung des Grundsatzes der Besteuerung nach der Leistungsfähigkeit rügen, ist einerseits nicht substantiiert dargelegt, dass ein qualifizierter, zur Zulassung der Revision nach [REF] führender Rechtsanwendungsfehler vorliegt , andererseits fehlt es an einer an den Vorgaben des Grundgesetzes und der dazu ergangenen Rechtsprechung des Bundesverfassungsgerichts orientierten rechtlichen Auseinandersetzung.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt die Darlegung der grundsätzlichen Bedeutung und anderer Zulassungsgründe, jedoch im FGO/BFH-Kontext (Revision), nicht im VwGO-Berufungsverfahren. Daher nur teilrelevant."
+  }
+}

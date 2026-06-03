@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Antragsgegner ist der zutreffenden Auffassung, dass er für den Antragsteller zumindest ab [DATE] nicht mehr gemäß [REF] örtlich zuständig ist, weil dieser seit Sommer [DATE] seinen gewöhnlichen Aufenthalt in C-Stadt hat. Örtlich zuständiger Leistungsträger ist nach [REF] derjenige, in dessen Bezirk die erwerbsfähige leistungsberechtigte Person ihren gewöhnlichen Aufenthalt hat. Gemäß [REF] hat jemand den gewöhnlichen Aufenthalt dort, wo er sich unter Umständen aufhält, die erkennen lassen, dass er an diesem Ort oder in diesem Gebiet nicht nur vorübergehend verweilt. Maßgebend für die Beurteilung eines gewöhnlichen Aufenthaltes sind ein zeitliches Element , der Wille der Person als subjektives Element und die objektiven Gegebenheiten mit einer vorausschauenden Betrachtung künftiger Entwicklungen, die eine gewisse Stetigkeit und Regelmäßigkeit des Aufenthaltes erfordern, nicht jedoch eine Lückenlosigkeit . Maßgeblich sind dabei die näheren Umstände des Einzelfalles im Hinblick auf Unterkunft und Aufenthalt sowie die Qualität und Quantität der am Aufenthaltsort entstandenen persönlichen Bindungen. Ein zeitlich unbedeutender Aufenthalt von Stunden oder Tagen reicht für die Begründung eines gewöhnlichen Aufenthalts daher regelmäßig nicht aus. Unerheblich ist auch, ob die Person über einen Wohnsitz verfügt oder in einer Gemeinde ordnungsbehördlich angemeldet ist . Nach diesen Vorgaben hat der Senat keine Zweifel, dass der Antragsteller seinen gewöhnlichen Aufenthalt in C-Stadt am Wohnsitz seiner Mutter hat. Seit Mitte [DATE] pflegt er sie dort ganztägig und wohnt bei ihr. Dies will er auch auf unbestimmte Dauer fortsetzen, nämlich solange, wie es die Pflege seiner Mutter erfordert. Damit hat er seinen dauerhaften Lebensmittelpunkt in C-Stadt begründet. Dass der Antragsteller geltend macht, er habe weiterhin seine Mietwohnung in A-Stadt, halte sich dort an wenigen Tagen im Jahr auf und beabsichtige nach Beendigung der Pflege seiner Mutter wieder dorthin zurückzukehren, führt zu keinem anderen Ergebnis. Es belegt lediglich, dass sich der Antragsteller neben seinem gewöhnlichen Aufenthalt in C-Stadt auch besuchsweise in A-Stadt aufhält und die Absicht hat, möglicherweise seinen Lebensmittelpunkt zukünftig von C-Stadt nach A-Stadt zurück zu verlagern.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Bestimmung des gewöhnlichen Aufenthalts und die örtliche Zuständigkeit. Daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "gewöhnlicher Aufenthalt örtliche Zuständigkeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "gewöhnlicher Aufenthalt",
+      "örtliche Zuständigkeit",
+      "Leistungsträger"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Leistungsansprüche",
+      "Aufenthaltsrecht und Zuständigkeit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

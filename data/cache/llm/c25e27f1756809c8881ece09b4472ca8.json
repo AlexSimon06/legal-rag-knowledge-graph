@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEin Freund hat Bilder von mir auf Social Media gepostet, ohne mich zu fragen. Kann ich ihn darum bitten, das zu löschen?\n\nFall-Text (gekürzt):\nTenor Der Beklagte wird verurteilt, es unter Androhung eines vom Gericht für jeden Fall der Zuwiderhandlung festzusetzenden Ordnungsgeldes von bis zu 0 €, ersatzweise Ordnungshaft, oder einer Ordnungshaft bis zu 0 Monaten zu unterlassen, die Lichtbilder \"Gewürze\" mit der Pixelio Image-ID ####, „Chinesischer Löwe“ mit der Image-ID ####, „Reklame für Schinken“ mit der Image-ID #### und „Plattensee“ mit der Image-ID ####, welche auf den im Klageantrag zu Ziffer 0 vom [DATE] wiedergegebenen Screenshots mit Pfeilen kenntlich gemacht sind, zu Werbezwecken öffentlich im Internet zugänglich zu machen und/oder öffentlich im Internet zugänglich machen zu lassen und/oder zu verbreiten und/oder verbreiten zu lassen. Das Urteil ist vorläufig vollstreckbar.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Unterlassung der Nutzung von Stockfotos zu Werbezwecken (Urheber-/Lizenzrecht), nicht das Recht am eigenen Bild bei Social-Media-Posts durch Privatpersonen."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach unserer Trennung hat meine Ex-Frau entschieden, dass sie mehr Unterhalt für die Kinder möchte, obwohl ich gerade einen Jobwechsel hinter mir habe und weniger verdiene. Sie argumentiert, dass ich mich nicht genug um meine berufliche Situation kümmere, was aber nicht stimmt. Wie gehe ich mit dieser Forderung um?\n\nFall-Text (gekürzt):\nTenor Die sofortige Beschwerde der Antragstellerin gegen den Beschluss des Amtsgerichts Familiengericht Heidelberg vom [DATE] wird zurückgewiesen. Gründe I. 0\nDie Parteien streiten um Kindesunterhalt ab [DATE] . Sie haben am [DATE] die Ehe geschlossen. Am … [DATE] wurde das gemeinsame Kind … geboren. Seit [DATE] leben die Parteien getrennt. Wo … seinen Lebensmittelpunkt hat, ist streitig. Der Antragsgegner zahlt die Hortkosten für ... . 0\nIm [DATE] forderte der vormalige Prozessbevollmächtigte der Antragstellerin den Antragsgegner zur Zahlung von Kindesunterhalt auf. Der Anspruch wurde, nachdem der Antragsgegnervertreter einen Kindesunterhalt in Höhe von 0 EUR errechnete, nicht mehr weiter verfolgt. Der Antragsgegner zahlte im [DATE] 0 EUR Gesamtunterhalt an die Antragstellerin, im Übrigen hat er keinen Unterhalt gezahlt. 0\nMit Schreiben vom [DATE] ihres jetzigen Prozessbevollmächtigten hat die Antragstellerin den Antragsgegner zur Zahlung von Kindesunterhalt in Höhe von 0 EUR monatlich aufgefordert. 0\nUnter Zugrundelegung seines Einkommens sei der Antragsgegner zur Zahlung des begehrten Kindesunterhalts leistungsfähig. … habe seinen Lebensmittelpunkt bei ihr. 0\nDie Betreuung von … sei von beiden Elternteilen in gleichem Umfang geleistet worden. Der Antragsgegner sei nicht zur Zahlung von Barunterhalt verpflichtet. … sei seit [DATE] beim Antragsgegner gemeldet. Im Übrigen sei er zur Zahlung des beantragten Kindesunterhalts nur teilweise leistungsfähig. 0\nMit Beschluss vom [DATE] hat das Amtsgericht Familiengericht Heidelberg den Antrag auf Bewilligung von Prozesskostenhilfe zurückgewiesen. Zur Begründung hat das Familiengericht im wesentlichen ausgeführt, die Antragstellerin habe ihre Prozessführungsbefugnis nicht ausreichend dargetan. 0\nGegen den dem Antragstellervertreter am [DATE] zugestellten Beschluss richtet sich die Beschwerde der Antragstellerin vom [DATE] , beim Amtsgericht eingegangen am gleichen Tag. 0\nDer Antragsgegnervertreter habe selbst mit Schreiben vom [DATE] bestätigt, dass ... seinen Lebensmittelpunkt bei der Antragstellerin haben solle. Diese betreue den Sohn auch überwiegend, ein Wechselmodell liege nicht vor. 0\nMit Beschluss vom [DATE] hat das Amtsgericht der Beschwerde unter Hinweis auf die fehlende Klagebefugnis nicht abgeholfen und das Verfahren dem Senat vorgelegt II. 0\nDie Antragstellerin hat ihre Befugnis gemäß [REF] die Unterhaltsansprüche für ... in eigenem Namen geltend zu machen, nicht ausreichend dargetan. Gemäß [REF] können Kindesunterhaltsansprüche gegen den anderen Elternteil vom betreuenden Elternteil nur im eigenen Namen geltend gemacht werden. Dies setzt jedoch voraus, dass der klagende Elternteil die Obhut über das Kind hat. Obhut bedeutet die tatsächliche Fürsorge für das Kind. Betreuen beide Elternteile nach der Trennung der Parteien das Kind gemeinsam weiter, ist darauf abzustellen, bei welchem Elternteil der Schwerpunkt der tatsächlichen Fürsorge und Erziehung liegt. Streitig ist, ob ein geringfügig höherer Betreuungsanteil eines Elternteils für eine Prozessführungsbefugnis genügt . 0\nDie Beweislast für die eigene überwiegende tatsächliche Fürsorge liegt bei dem Elternteil, der Unterhalt für das Kind verlangt . Lässt sich der Schwerpunkt der Betreuung nicht feststellen, fällt keinem Elternteil die Alleinvertretungsbefugnis zu. Ein Elternteil, der den anderen Elternteil für barunterhaltspflichtig hält, muss dann beim Familiengericht beantragen, einen Unterhaltspfleger für das Kind zu bestellen . 0\nDie Antragstellerin hat nicht dargetan, dass sie ... überwiegend allein betreut. Auch eine geringfügig überschießende Versorgung ist nicht substantiiert vorgetragen, so dass nicht entschieden werden muss, ob diese überhaupt zur Annahme der Prozessführungsbefugnis ausreichen würde. 0\nMit Schriftsatz vom [DATE] hat der Antragsgegner die Betreuungszeiten im streitgegenständlichen Zeitraum dargelegt. Danach war ... im [DATE] mehr als die Hälfte des Monats beim Antragsgegner, ebenso im November und im [DATE] . Die Antragstellerin hat ausgeführt, die Ausweitung der Betreuung durch den Antragsgegner sei von diesem im Hinblick auf den Unterhaltsprozess erfolgt und durch ihre Berufstätigkeit bedingt. Die Betreuung während der Weihnachtsferien sei hälftig erfolgt. Dies ändert jedoch nichts am Umfang der Betreuung durch den Antragsgegner. Auch in der Beschwerdeschrift ist keine substantiierte anderweitige Darstellung enthalten. 0\nUnstreitig befindet sich ... auch seit [DATE] jedes Wochenende von Freitag bis Sonntag/Montag und an mindestens zwei Nächten unter der Woche beim Antragsgegner, wird damit also mindestens im gleichen Umfang vom Antragsgegner wie von der Antragstellerin betreut. 0\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Prozessführungsbefugnis bei gemeinsamer Betreuung (Wechselmodell), nicht die Unterhaltsbemessung bei Jobwechsel/Einkommensminderung oder fiktivem Einkommen. Daher nur randständig relevant."
+  }
+}

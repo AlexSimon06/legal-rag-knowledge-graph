@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Bescheid über meine Hartz-IV-Leistungen erhalten, in dem mir bis April nur die Hälfte des mir zustehenden Betrags genehmigt wurde. Das Amt sagt, ich hätte einen Vermögensfreibetrag überschritten, aber ich habe nur ein kleines Erbe von 5.000 Euro. Ich verstehe nicht, warum das mein Geld beeinflussen soll und habe Widerspruch eingelegt.\n\nFall-Text (gekürzt):\nTenor 0. Die sofortige Beschwerde des Klägers gegen den Beschluss des Arbeitsgerichts Koblenz vom [DATE] [REF] wird kostenpflichtig zurückgewiesen. 0. Die Rechtsbeschwerde wird nicht zugelassen. Gründe I.\nDas Arbeitsgericht Koblenz hatte dem Kläger mit Beschluss vom [DATE] für eine Kündigungsschutzklage Prozesskostenhilfe ohne Ratenzahlungsverpflichtung bewilligt. In dem Rechtsstreit fielen € 0 Gerichts und € 0 Rechtsanwaltskosten an.\nIm [DATE] überprüfte das Arbeitsgericht gemäß [REF] , ob sich die Vermögensverhältnisse des Klägers wesentlich geändert haben. Der Kläger legte deshalb am [DATE] eine neue Erklärung über seine persönlichen und wirtschaftlichen Verhältnisse nebst verschiedener Belege vor.\nDanach verfügte der Kläger über ein monatliches Nettoeinkommen in Höhe von € 0 . Hiervon hat der Rechtspfleger neben dem Freibetrag von damals € 0, die Kosten für Unterkunft und Heizung in Höhe von € 0 sowie Tilgungsraten von € 0 für einen Ratenkredit abgesetzt. Der Kläger ist mit fünf Schreiben vom [DATE] , [DATE] [DATE] , [DATE] und [DATE] vergeblich aufgefordert worden, Belege über die monatlichen Versicherungsbeiträge und die monatlichen Unterhaltszahlungen an seine Tochter vorzulegen.\nDas Arbeitsgericht Koblenz hat daraufhin mit Beschluss vom [DATE] die im ursprünglichen Beschluss getroffene Zahlungsbestimmung dahingehend abgeändert, dass der Kläger ab dem [DATE] monatliche Raten in Höhe von € 0 an die Landeskasse zu zahlen hat.\nDer Kläger hat gegen diesen Beschluss, der ihm am [DATE] zugestellt worden ist, mit am [DATE] beim Arbeitsgericht Koblenz eingegangenem Schriftsatz sofortige Beschwerde eingelegt.\nEr trägt vor, er sei inzwischen umgezogen und habe Hartz IV-Leistungen beantragt, weil der Anspruch auf Arbeitslosengeld I ausgelaufen sei. Belege über die Kosten der neuen Wohnung und den ALG II-Bescheid werde er unverzüglich nachreichen. Mit den Kindesunterhaltzahlungen in Höhe von € 0 monatlich sei er wegen der Umzugskosten in Rückstand geraten. Am [DATE] teilte er korrigierend mit, er sei mittlerweile teilzeitbeschäftigt und werde Anfang [DATE] die erste Lohnabrechnung nachreichen.\nDas Arbeitsgericht hat der sofortigen Beschwerde mit Beschluss vom [DATE] nicht abgeholfen und die Sache dem Landesarbeitsgericht Rheinland-Pfalz zur Entscheidung vorgelegt. Es hatte den Kläger zuvor, mit Schreiben vom [DATE] und [DATE] vergeblich an die Vorlage der angekündigten Belege erinnert.\nDie Beschwerdekammer hat dem Kläger mit Schreiben vom [DATE] nochmals Gelegenheit gegeben, den angekündigten Hartz IV-Bescheid, die Gehaltsabrechnungen seit [DATE] , den Mietvertrag der neuen Wohnung und Belege über die tatsächliche Zahlung von Kindesunterhalt vorzulegen. Hierauf reagierte der Kläger nicht.\nIn der Sache hat das Rechtsmittel jedoch keinen Erfolg. Zutreffend hat das Arbeitsgericht festgestellt, dass sich die Vermögensverhältnisse des Klägers verbessert haben, so dass es ihm nunmehr zuzumuten ist, sich an den Kosten des von ihm im Jahr [DATE] geführten Prozesses zu beteiligen. Insofern war eine Ratenzahlung, wie geschehen, anzuordnen. 0 Ob sich die persönlichen und wirtschaftlichen Verhältnisse des Klägers nach Auslaufen der ALG I-Zahlungen wie von ihm behauptet geändert haben, lässt sich nicht feststellen. Der Kläger hat trotz wiederholter Aufforderungen die von ihm selbst angekündigten Belege über eine Veränderung seiner wirtschaftlichen Verhältnisse bzw. weitere finanzielle Belastungen, die der Rechtspfleger mangels Nachweis zu Recht nicht berücksichtigt hat, ohne ersichtlichen Grund nicht vorgelegt. Ihm wurde im Rahmen des Beschwerdeverfahrens nochmals Gelegenheit gegeben, die von ihm selbst angekündigten Belege nachzureichen. Auch auf das Schreiben Beschwerdegerichts vom [DATE] reagierte der Kläger nicht.\nDa entsprechende Unterlagen nicht vorgelegt wurden, ist das Arbeitsgericht bei seiner Entscheidung zu Recht davon ausgegangen, dass der Kläger in der Lage ist, monatliche Raten von € 0 an die Landeskasse zu zahlen.\nFür die Zulassung der Rechtsbeschwerde fehlt es unter Berücksichtigung von [REF] an einem gesetzlich begründeten Anlass. Dieser Beschluss ist daher nicht anfechtbar.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft nur Prozesskostenhilfe und Ratenzahlung wegen geänderter Vermögensverhältnisse; keine Entscheidung zu ALG II/Hartz IV oder Vermögensfreibetrag. Nur beiläufige Erwähnung."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAnderes ergibt sich auch nicht aus [REF] . Danach steht dem Beteiligten sein Vertreter oder Bevollmächtigter gleich. Dabei handelt es sich um eine reine Zurechnungsvorschrift, die zum Ausdruck bringt, das ein Beteiligter im Rahmen der tatbestandlichen Voraussetzungen des Verschuldens und der Missbräuchlichkeit das Verhalten seines Bevollmächtigten gegen sich gelten lassen muss. Gegen eine Gleichstellung des Bevollmächtigten mit dem Beteiligten spricht bereits die oben dargelegte Systematik. Das Urteil, in dem die Kosten nach [REF] auferlegt werden, ergeht nur gegenüber den Beteiligten, nicht dem Prozessbevollmächtigten eines Beteiligten. Des Weiteren obliegt die Mitwirkungspflicht, deren Verletzung nach [REF] sanktioniert werden soll, dem Beteiligten und nicht seinem Bevollmächtigten . Die amtliche Begründung des Gesetzentwurfes enthält keinen Anhaltspunkt dafür, dass eine Kostenauferlegung auf Bevollmächtigte möglich ist. Danach lehne sich die Neufassung des [REF] an [REF] jetzt [REF] an. Nach dessen Satz 0 kann das Gericht dem Kläger oder dem Beklagten von Amts wegen eine besondere Gebühr auferlegen, wenn durch Verschulden des Klägers, des Beklagten oder eines Vertreters die Vertagung einer mündlichen Verhandlung oder die Anberaumung eines neuen Termins zur mündlichen Verhandlung nötig wird. Adressat der Kostenentscheidung bleibt hier auch bei Verschulden des Bevollmächtigten immer der Beteiligte, der durch diesen vertreten wird. In der amtlichen Begründung wird weiter ausgeführt, dem Gericht werde in Missbrauchsfällen „entsprechend [REF] es“ [BVerfGG] die Möglichkeit eröffnet, „einem Beteiligten die Kosten aufzuerlegen“. Zwar entspricht es der Praxis des Bundesverfassungsgerichts , bei missbräuchlicher Erhebung von Verfassungsbeschwerden die Gebühr nach [REF] dem Bevollmächtigten des Beschwerdeführers aufzuerlegen. Diese Norm trifft aber, anders als [REF] gerade keine ausdrückliche Bestimmung, wem die Gebühr auferlegt werden kann. Im gesetzlichen Wortlaut des [REF] wird dies jedoch in Übereinstimmung mit amtlichen Begründung zu [REF] ausdrücklich bestimmt . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Bevollmächtigter Zurechnungsvorschrift Kostenentscheidung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bevollmächtigter",
+      "Zurechnungsvorschrift",
+      "Kostenentscheidung",
+      "Verschulden",
+      "Missbrauchsfälle"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Prozessrecht und Bevollmächtigte",
+      "Kostenrecht und Gebühren",
+      "Vertretungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

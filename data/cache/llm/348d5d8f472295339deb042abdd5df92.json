@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nHinsichtlich der Schwere des Verstoßes ist festzustellen, dass den Anforderungen, die die Unterlassungserklärung an das zukünftig zu erbringende Verhalten der Beklagten stellt, nicht nur teilweise, sondern vollumfänglich nicht entsprochen wurde. Beide hier streitgegenständlichen Angebote enthalten nämlich überhaupt nicht, auch nicht räumlich entfernt zur Angabe des Gesamtpreises, die Angabe des Grundpreises. Erschwerend fällt ins Gewicht, dass die Angabe des Grundpreises nach der konkreten Ausgestaltung der Angebote bei ebay ohne weiteres in die Artikelüberschrift oder in das Angebotsbild hätte aufgenommen werden können. Schwer nachvollziehbar ist daher, wie sich die Beklagte auf das Argument der technischen Nichtumsetzbarkeit einer unmittelbar nebeneinander erfolgenden Ausgabe von Grund und Gesamtpreis bei ebay hat zurückziehen können, wenn sie bei nur flüchtiger Beobachtung ihrer Mitbewerber hätte erkennen können, dass durchaus Möglichkeiten zur Angabe des Grundpreises in unmittelbarer Nähe zum Gesamtpreis bestehen. Zulasten der Beklagten fällt auch ins Gewicht, dass sie wiederholt gegen ihre Unterlassungspflicht verstoßen hat, und die Parteien ausweislich der Unterlassungserklärung jeden Fall der Zuwiderhandlung einer eigenständigen Sanktionierung unterwerfen wollten. Die beiden streitgegenständlichen Angebote beziehen sich auf Paketband, einmal 0 Rollen je 0 m zu 0 Euro, einmal 0 Rollen je 0 m zu 0 Euro. Ohne Angabe des Grundpreises ist es dem durchschnittlichen Verbraucher nicht möglich, die beiden hier streitgegenständlichen Angebote in einem dem Anlass entsprechenden Zeitraum sinnvoll miteinander zu vergleichen, weil sich Stückzahl, Länge der Klebebänder und Preis je Angebot unterscheiden. Entgegen der Ansicht der Beklagten lässt sich eine Vergleichbarkeit dabei nicht durch einfache Rechenschritte herstellen. Auf der anderen Seite steht die Grösse des Unternehmens der Beklagten und der erwirtschafteten Gewinn. Dabei sind die Angaben der Beklagten als zugestanden zu behandeln . Die Beklagte hat substantiiert zu ihrem auf ebay erzielten Gesamtgewinn vorgetragen. Sie hat den auf die streitgegenständlichen Angebote entfallenden Gewinn bezogen auf die Monaten im Zeitraum der Abgabe der Unterlassungserklärung und der Veröffentlichung der dagegen verstoßenden Angebote mit 0 Euro aufgeschlüsselt . Weiter sind die von der Beklagten weiter angeführten Kennzahlen Durchschnittsgewinn von Juni bis [DATE] ca. 0 Euro bei Verkäufen über ebay zu berücksichtigen. Diesen Angaben ist der darlegungsbelastete Kläger nicht mehr substantiiert entgegengetreten. Auf die Anzahl der Bewertungen auf Ebay kommt es entgegen seiner Ansicht nicht an ), denn die Bewertungen sagen nichts über die wirtschaftliche Stärke eines Unternehmens auf. Auch lässt sich entgegen der Ansicht des Klägers aus der Anzahl der Angebote der Beklagten gemäss der Artikelaufstellung der Beklagten für das Jahr [DATE] Bl. 0 ff nicht auf den tatsächlich in diesem Jahr erzielten Umsatz und dementsprechend auch nicht auf den erwirtschafteten Gewinn schliessen. Nach den von der Beklagten genannten Zahlen handelt es sich bei ihr aber um ein nach Art und Umfang sehr kleines Unternehmen, das mit geringen Gewinnmargen kalkuliert, die zur Lebenshaltung einer Person knapp auskömmlich sind. Zwar meint das OLG Oldenburg in einer jüngeren Entscheidung, dass „im Geschäftsbereich normaler wirtschaftlicher Bedeutung die Spanne einer ausreichenden Vertragsstrafe zwischen 0 Euro bis 0 Euro zu bemessen ist; Beträge bis 0 € reichen insoweit nicht aus“ ; eine solche Pauschalierung steht aber nicht nur in Widerspruch zu der vom BGH vorgegeben Einzelfallbetrachtung , sondern würde vorliegend auch zur wirtschaftlichen Vernichtung der Beklagten führen, denn der von dem Kläger eingeforderte und unter Ansehung der zitierten Rechtsprechung des OLG Oldenburg niedrige Betrag von 0 Euro entspricht in etwa demjenigen, was die Beklagte in 0 Monaten an Gewinn erwirtschaftet. Im Übrigen kann die zitierte Rechtsprechung keinesfalls allgemeine Anerkennung für sich beanspruchen. Das OLG Karlsruhe erachtete in einem Fall von 0 Verstößen der hier in Rede stehenden Art bei einem Unternehmen, das 0 Millionen Euro Jahresumsatz erwirtschaftete, eine Vertragsstrafe von insgesamt 0 Euro für noch billig, nachdem die Vorinstanz für 0 Verstöße 0 Euro gewährt hatte . Stellt man aber bei der Bemessung der Vertragsstrafe darauf ab, dass die Höhe einerseits eine abschreckende spürbare Wirkung entfalten muss andererseits aber nicht zu einer Gefährdung der wirtschaftlichen Existenz führen soll, erachtet das Gericht im vorliegenden Fall eine am Monatsgewinn orientierte Strafe in Höhe von 0 Euro als noch billig.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage ist komplex und erfordert eine umfassende Analyse von rechtlichen Aspekten und Konzepten.",
+    "bm25_query": "Verstoß Unterlassungserklärung Grundpreis eBay",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Unterlassungserklärung",
+      "Verstoß",
+      "Grundpreis",
+      "eBay-Angebote",
+      "Verbraucherschutz"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Wettbewerbsrecht und Unterlassung",
+      "E-Commerce-Recht und Preisangaben",
+      "Verbraucherschutzrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

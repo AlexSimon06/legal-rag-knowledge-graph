@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas Verwaltungsgericht hat der Klage mit Urteil vom [DATE] , berichtigt durch Beschluss vom [DATE] , stattgegeben und den Bescheid vom [DATE] in Gestalt des Widerspruchsbescheides vom [DATE] aufgehoben. Zur Begründung hat es im Wesentlichen ausgeführt, im Hinblick auf die für den Zeitraum bis zum [DATE] festgesetzten Kosten in Höhe von insgesamt 0 € sei keine Rechtsgrundlage vorhanden, weil eine kostenauslösende Sicherstellung und Verwahrung der Tiere während dieses Zeitraums durch die Beklagten nicht erfolgt seien. Aber auch für die übrige Zeit lägen die Voraussetzungen des § 0 Abs. 0 i.V.m. §§ 0 Nr. 0, 0 Abs. 0 POG nicht vor. Denn insoweit sei von den Tieren weder eine konkrete, noch eine abstrakte und erst recht keine gegenwärtige Gefahr ausgegangen. Die in [REF] LHundG erfassten Rassehunde und deren Abkömmlinge hätten selbst keinen Gefahrentatbestand verwirklicht. Insoweit fehle es nach Auffassung des Bundesverwaltungsgerichts schon an ausreichenden Belegen für einen kausalen Zusammenhang zwischen Rassezugehörigkeit und Schadenseintritt. Ein andauernder Verstoß gegen eine öffentlich-rechtliche Rechtsnorm sei ebenfalls nicht festzustellen. Zwar habe der Kläger die Tiere vor der Sicherstellung bzw. Beschlagnahme durch die Polizei ohne Erlaubnis nach § 0 LHundG gehalten. Eine fortgesetzte Verletzung dieser Bestimmung habe indes nach diesem Zeitpunkt nicht mehr eintreten können, weil der Kläger wegen der Besitzentziehung und der Begründung amtlichen Gewahrsams an den Tieren die Hundehaltung tatsächlich nicht mehr habe ausüben können. Daher habe die Beklagte vor Erlass der Sicherstellungsanordnung prüfen müssen, ob die Tierhaltung auch zukünftig unerlaubt erfolgen werde. Indes habe sie diese Frage unter Hinweis auf eine noch zu erfolgende Klärung einer Erlaubniserteilung an den Kläger ausdrücklich offengehalten. Daraus erschließe sich zugleich, dass die Sicherstellung seitens der Beklagten hier nicht deshalb angeordnet worden sei, weil der Kläger keine Halteerlaubnis für seine Hunde besessen und ein Verstoß gegen Vorschriften des Landeshundegesetzes gedroht habe. Darüber widerspreche die nachträgliche Anordnung der Sicherstellung dem Grundsatz der Verhältnismäßigkeit. Die Beklagte hätte nämlich befürchteten zukünftigen Verstößen des Klägers gegen das Landeshundegesetz ebenso effektiv durch Anordnungen nach § 0 LHundG, etwa durch die Untersagung der Haltung gefährlicher Hunde, begegnen können. Das Verhalten der Beklagten, eine Untersuchung der Hunde durch einen privaten Sachverständigen nicht zuzulassen und die fehlende Mitteilung des Ortes der Verwahrung nach Aufhebung des Beschlagnahme mache deutlich, dass es ihr mit der angeordneten Sicherstellung vor allem darum gegangen sei, eine Besitzerlangung des Klägers an den Tieren zu verhindern.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt eine verwaltungsrechtliche Klage zu Tierschutz und Hundehaltung. Komplexe Sachverhalte erfordern umfassende Recherche.",
+    "bm25_query": "Verwaltungsgericht Urteil Tierschutz Hundehaltung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Verwaltungsrecht",
+      "Tierschutzrecht",
+      "Hundehaltung",
+      "Sicherstellung von Tieren",
+      "Verhältnismäßigkeitsgrundsatz"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Tierschutz",
+      "Hundehaltung und Rechtsnormen",
+      "Verwaltungsgerichtsbarkeit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuf die weiteren zwischen den Beteiligten umstrittenen Fragen kommt es im Rahmen dieses Eilverfahrens nicht mehr an. Es sei allerdings darauf hingewiesen, dass die Vorgehensweise des Antragsgegners hinsichtlich der Zustellung neuer Beitragsbescheide Bedenken unterliegt. Nach dem eigenen Vortrag des Antragsgegners werden neue Bescheide nur den Eigentümern zugestellt, die ihren zum ersten Bescheid eingelegten Widerspruch aufrecht erhalten oder den Beitrag noch nicht bezahlt haben. Bei den Beitragspflichtigen, die den ursprünglichen Straßenbaubeitragsbescheid haben bestandskräftig werden lassen und den Beitrag auch bezahlt haben, wird der Vorgang dagegen als abgeschlossen betrachtet, d.h. es erfolgt keine Heranziehung nach den neu errechneten Beiträgen. Sachliche Gründe für diese Ungleichbehandlung bei der Heranziehung sind derzeit nicht ersichtlich und auch nicht vorgetragen. Darüber hinaus steht die Entscheidung, wer nach der Neuberechnung des Straßenbaubeitrages heranzuziehen ist, nicht im Ermessen der Behörde. Nach der ständigen Rechtsprechung der Kammer handelt es sich bei der Neuberechnung des Straßenbaubeitrages und der anschließenden Festsetzung des Beitrages um einen Fall der Nacherhebung, dem der Grundsatz der Einmaligkeit der Beitragserhebung nicht entgegensteht . Insbesondere stehen der Nacherhebung die Vorschrift der §§ 0 ff. Abgabenordnung die über die Verweisung des [REF] M-V Anwendung finden, nicht entgegen, weil durch die Nacherhebung der frühere Heranziehungsbescheid nicht im Sinne der genannten Vorschriften aufgehoben bzw. abgeändert, sondern lediglich der Beitragsanspruch voll ausgeschöpft wird . Fraglich ist jedoch, welche Folgen sich daraus für das vorliegende Verfahren ergeben. Grundsätzlich wird im Rahmen des Widerspruchsverfahrens eine Verböserung als zulässig angesehen. Der Behörde soll damit die Herstellung eines rechtmäßigen Zustandes ermöglicht werden. Macht die Behörde jedoch durch ihr Handeln wie vorliegend der Fall deutlich, dass die Herstellung eines rechtmäßigen Zustandes offensichtlich nicht im Vordergrund steht, ist fraglich, ob nicht in diesem Einzelfall ausnahmsweise auch eine Verböserung im Widerspruchsverfahren als unzulässig angesehen werden muss. Letztlich bleibt die Klärung dieser Frage dem Hauptsacheverfahren vorbehalten.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Neuberechnung von Straßenbaubeiträgen und deren rechtliche Implikationen.",
+    "bm25_query": "Neuberechnung Straßenbaubeiträge Widerspruchsverfahren",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Straßenbaubeiträge",
+      "Nacherhebung",
+      "Widerspruchsverfahren"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Öffentliches Recht und Abgabenordnung",
+      "Beitragsrecht und Widerspruchsverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAllein der Umstand, dass durch die Entscheidung über die Mittelzuteilung bzw. die Einräumung der Verfügungsbefugnis oder umgekehrt deren Entziehung die Wissenschaftsfreiheit des Hochschullehrers aus [REF] , Art. 0 Abs. 0 LV berührt ist, führt nicht dazu, dass diese Entscheidung Außenwirkung i.S. des [REF] VwVfG entfalten würde, sondern es handelt sich um eine bloße Organisationsmaßnahme .\n\nFall-Text (gekürzt):\nDiese liegt vor, wenn ein Beitreibungsversuch erfolglos war oder wegen offenkundiger Zahlungsunfähigkeit, z.B. wegen Bezugs von Sozialhilfe, unterbleiben musste.\nVgl. jeweils zu [REF] es: Engelhardt/App, Verwaltungsvollstreckungsgesetz Verwaltungszustellungsgesetz, Kommentar, 0. Aufl. [DATE] , Rn. 0; Sadler, Verwaltungsvollstreckungsgesetz Verwaltungszustellungsgesetz, Kommentar, 0. Aufl. [DATE] , Rn. 0.\nWas die Erfolglosigkeit eines Beitreibungsversuches anbetrifft, gibt der Akteninhalt nicht her, dass die sich insbesondere aus [REF] ergebenden Befugnisse ausgeschöpft worden sind.\nEs kann dahinstehen, ob hierfür bereits ein einmaliger angekündigter Vollstreckungsversuch, anlässlich dessen der jeweilige Vollstreckungsschuldner nicht angetroffen wird, ausreichen kann. Denn im vorliegenden Verfahren lässt sich dem Bericht des Vollziehungsbeamten nicht entnehmen, warum von der Beantragung einer richterlichen Durchsuchungsanordnung abgesehen worden ist.\nAußerdem ist die Zahlungsunfähigkeit der Vollstreckungsschuldnerin nicht offenkundig. Sie gehört nämlich zum einen ausweislich der im Verfahren des Ehemannes [REF] vorgelegten Berechnungsbögen für den Bedarf an Hilfe zum Lebensunterhalt nicht zur familiären Bedarfsgemeinschaft, was den Empfang eigener Sozialleistungen und/oder eigenen Einkommens bedeuten kann. Zum anderen hatte die Vollstreckungsschuldnerin ausweislich des Amtshilfeersuchens vom [DATE] das darin zugrundegelegte Zwangsgeld i.H.v. 0, € zumindest teilweise ausgeglichen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Verwaltungsvollstreckung (Beitreibung, Zahlungsunfähigkeit), nicht Außenwirkung von hochschulinternen Organisationsmaßnahmen oder Wissenschaftsfreiheit."
+  }
+}

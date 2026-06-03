@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nTenor Die Rechtsbeschwerde gegen den Beschluss der 0. Zivilkammer des Landgerichts Bochum vom [DATE] wird auf Kosten des Beteiligten zu 0 zurückgewiesen. Der Gegenstandswert des Rechtsbeschwerdeverfahrens beträgt 0 €. Gründe I.\nDas Amtsgericht ordnete gegen den Betroffenen, einen mazedonischen Staatsangehörigen, mit Beschluss vom [DATE] Haft zur Sicherung der Abschiebung an. Hiergegen legte er Beschwerde ein. Am [DATE] hat die von ihm benannte Vertrauensperson beantragt, die Haft aufzuheben und festzustellen, dass die Inhaftierung ab dem Eingang des Haftaufhebungsantrags rechtswidrig sei. Mit Beschluss vom [DATE] hob das Amtsgericht die Haftanordnung auf. Der Betroffene wurde am [DATE] aus der Haft entlassen. Über den Feststellungsantrag der Vertrauensperson hat das Amtsgericht nicht entschieden, sondern die Akten dem Landgericht zur Entscheidung vorgelegt. Dieses hat, nachdem der Verfahrensbevollmächtigte des Betroffenen mitgeteilt hatte, dass er keinen Antrag gemäß [REF] auf Feststellung der Rechtswidrigkeit der mit der Beschwerde angefochtenen Haftanordnung stelle, den Feststellungsantrag der Vertrauensperson als unzulässig zurückgewiesen. Mit der Rechtsbeschwerde verfolgt die Vertrauensperson den Antrag weiter. II.\nNach Ansicht des Landgerichts ist der Feststellungsantrag zwar gemäß [REF] statthaft. Die Vertrauensperson sei jedoch nicht antragsberechtigt. Sie habe gegen den Haftanordnungsbeschluss des Amtsgerichts vom [DATE] keine „sofortige Beschwerde“ eingelegt und sei daher nicht Beschwerdeführerin. Außerdem könne nur der Betroffene, der durch den Haftanordnungsbeschluss beeinträchtigt worden sei, das erforderliche Feststellungsinteresse für einen Antrag nach [REF] haben, nicht dagegen die Vertrauensperson. Ein solches Interesse folge auch nicht aus [REF] . Denn die Vertrauensperson sei im ersten Rechtszug nicht beteiligt gewesen. Die Haftanordnung sei zu einem Zeitpunkt ergangen, zu dem die Vertrauensperson noch gar nicht in Erscheinung getreten sei. III.\nDie Rechtsbeschwerde ist nach § 0 Abs. 0 Satz 0 Nr. 0, Satz 0 FamFG statthaft und auch im Übrigen zulässig. Insbesondere ist die von dem Betroffenen benannte Vertrauensperson gemäß [REF] beschwerdebefugt. Sie war bereits im ersten Rechtszug beteiligt. Da es hier um ein von dem Haftanordnungsverfahren zu unterscheidendes Haftaufhebungsverfahren nach [REF] geht, folgt dies bereits daraus, dass die Vertrauensperson den Haftaufhebungsantrag vor dem Amtsgericht gestellt hatte .\nDie Rechtsbeschwerde ist jedoch unbegründet. Das Landgericht hat den Feststellungsantrag der Vertrauensperson im Ergebnis zu Recht als unzulässig zurückgewiesen.\nAllerdings hat es ebenso wie das Amtsgericht verkannt, dass der Antrag der Vertrauensperson vom [DATE] nicht auf eine Feststellungsentscheidung nach [REF] in dem von dem Betroffenen gegen die Haftanordnung betriebenen, nach der Haftaufhebung aber nicht mehr weiter verfolgten Beschwerdeverfahren gerichtet ist. Vielmehr handelte es sich um einen zulässigerweise mit dem Haftaufhebungsantrag nach [REF] verbundenen Antrag auf Feststellung der Rechtswidrigkeit der Haft, über den zunächst das Amtsgericht hätte entscheiden müssen.\nDieser Feststellungsantrag war zwar zunächst zulässig. Entgegen der Auffassung des Landgerichts ist nicht nur der Betroffene selbst, sondern auch die von ihm benannte, im ersten Rechtszug beteiligte Vertrauensperson berechtigt, im Interesse des Betroffenen nach Erledigung des Haftaufhebungsantrags einen Feststellungsantrag zu stellen. Dies ergibt sich schon aus [REF] und dem damit gesetzlich anerkannten Recht der erstinstanzlich beteiligten Vertrauensperson, für den Betroffenen dessen Rehabilitierungsinteresse wahrzunehmen .\nMit der Erklärung des Verfahrensbevollmächtigten des Betroffenen, dass er keinen Antrag gemäß [REF] auf Feststellung der Rechtswidrigkeit der Haftanordnung stelle, ist der Feststellungsantrag der Vertrauensperson aber unzulässig geworden. Aus den Regelungen in [REF] und [REF] ergibt sich, dass die von dem Betroffenen benannte selbst in ihren Rechten nicht betroffene Vertrauensperson nur in dessen Interesse tätig werden darf. Das Interesse des Betroffenen ist aus seiner Sicht zu beurteilen . Die von ihm benannte Vertrauensperson ist daher nicht berechtigt, unter Hinwegsetzung über den von dem Betroffenen oder seinem Verfahrensbevollmächtigten geäußerten Willen die Feststellung der Rechtswidrigkeit von Abschiebungshaft zu beantragen. Ein solcher Antrag ist unzulässig. IV.\nDie Kostenentscheidung beruht auf [REF] . Der Gegenstandswert bestimmt sich nach § 0 Abs. 0 GNotKG. Stresemann RiBGH Dr. Roth ist infolge Krankheit an der Unterschriftgehindert. Brückner Karlsruhe, den [DATE] Weinland Die VorsitzendeStresemann Kazele\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Feststellungsantrag im Haftaufhebungsverfahren (FamFG) und Antragsbefugnis der Vertrauensperson; keine Aussage zur Statthaftigkeit eines losgelösten Globalantrags."
+  }
+}

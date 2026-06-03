@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\n„Es ist inzwischen bereits mehrfach mit überzeugender Begründung obergerichtlich entschieden worden, dass entgegen der mit der Rechtsbeschwerdebegründung angeführten und für den Senat nicht bindenden Entscheidung des Saarländischen Verfassungsgerichtshofs vom [DATE] die nicht erfolgende Speicherung von Rohmessdaten und die entsprechend unterbliebene Überlassung entsprechender Unterlagen für sich genommen weder eine Verletzung des rechtlichen Gehörs noch einen Verstoß gegen das faire Verfahren darstellen , Beschluss vom [DATE] 0 Ss 0/0 , juris), und es sich bei dem vorliegend eingesetzten Messgerät „PoliScan Speed“ nach wie vor um ein standardisiertes Messverfahren handelt, hinsichtlich dessen ungeachtet der Frage einer erfolgenden Speicherung sämtlicher Rohmessdaten eine Verwertung der erlangten Messergebnisse uneingeschränkt zulässig ist 0 Ss-OWi 0/0 , juris).\n\nFall-Text (gekürzt):\nDer Anmelder meldete am [DATE] per Telefax ein Gebrauchsmuster beim Deutschen Patent und Markenamt an, das ein Überraschung sei betrifft. Das papierene Original seiner Anmeldung reichte er am [DATE] beim Patentamt ein.\nMit Einzugsermächtigung vom [DATE] entrichtete er die Anmeldegebühr in Höhe von 0 €. Am gleichen Tage beantragte er, ihm 0 € von der Anmeldegebühr zu erstatten. Zur Begründung führte er aus, bei einer elektronischen Einreichung seiner Anmeldung wären gemäß dem Gebührenverzeichnis zum Patentkostengesetz nur 0 € zu entrichten gewesen, die hierfür vom Patentamt unentgeltlich zur Verfügung gestellte Software unterstütze aber nur das kommerziell vertriebene Betriebssystem Windows.\nDie Gebrauchsmusterstelle beim Patentamt wies den Erstattungsantrag des Anmelders mit Beschluss vom [DATE] zurück. Gegen diesen Beschluss hat der Anmelder Beschwerde eingelegt. Das Bundespatentgericht hat die Beschwerde mit Beschluss vom [DATE] zurückgewiesen. Hiergegen richtet sich die vom Bundespatentgericht zugelassene Rechtsbeschwerde.\nDie Statthaftigkeit ergibt sich nicht bereits aus der Zulassung der Rechtsbeschwerde durch das Bundespatentgericht . Vielmehr findet auch in diesem Fall gemäß [REF] es eine Rechtsbeschwerde ebenso wie eine Beschwerde gegen Entscheidungen des Bundespatentgerichts nicht statt, wenn sie den Kostenansatz betrifft.\nEine Beschwerde wäre nur dann zulässig, wenn der Rechtsmittelführer in Frage stellt, ob überhaupt eine Grundlage für die Erhebung der in Rede stehenden Gebühr besteht, und sich nicht nur gegen den Ansatz von Kosten wendet, deren Grundlage sich aus dem Gesetz ergibt .\nIm Streitfall wendet sich der Anmelder indessen allein gegen den Kostenansatz. Er hat ein Gebrauchsmuster in Papierform angemeldet; hierfür ist gemäß [REF] in Verbindung mit Nr. 0 0 des Gebührenverzeichnisses eine Gebühr in Höhe von 0 € entstanden.\nDie Frage, ob statt dessen eine Gebühr gemäß Nr. 0 0 des Gebührenverzeichnisses in Höhe von 0 € für eine Anmeldung in elektronischer Form abzurechnen gewesen wäre oder, worauf sich die Rechtsbeschwerde bezieht, die Gebühr gemäß Nr. 0 0 für eine Einreichung in Papierform in Höhe von 0 € gemäß [REF] wegen des Fehlens einer auf Linux-Systemen verwendbaren Software zur elektronischen Anmeldung zum Teil hätte niedergeschlagen werden müssen, gehört jeweils zum Kostenansatz. [REF] bringt ebenso wie die für die ordentliche Gerichtsbarkeit inhaltsgleiche Vorschrift des [REF] und dessen Einordnung unter dem mit Kostenansatz überschriebenen 0. Abschnitt des Gerichtskostengesetzes deutlich zum Ausdruck, dass die Frage einer Niederschlagung der Kosten wegen unrichtiger Sachbehandlung zum Kostenansatz zählt. Eine Rechts oder weitere Beschwerde zu diesen Fragen ist damit nicht statthaft. Meier-Beck Gröning Grabinski Hoffmann Kober-Dehm\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Gebrauchs­muster-/Gebührenrecht (Kostenansatz, Rechtsbeschwerde) und nicht Rohmessdaten/„PoliScan Speed“ oder OWi-Verfahren. Thematisch anderes Rechtsgebiet."
+  }
+}

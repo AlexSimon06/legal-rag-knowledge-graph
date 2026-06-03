@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSoweit sie der Auffassung ist, eine Unzuverlässigkeit scheide schon deshalb aus, weil es an dem hierfür erforderlichen Verstoß gegen gesetzliche Vorschriften fehle, entspricht das nicht dem ganz herrschenden Verständnis dieses nicht legal definierten Begriffs, dem der Senat folgt. Danach ist ein Gewerbetreibender unzuverlässig, wenn er nach dem Gesamteindruck seines Verhaltens nicht die Gewähr dafür bietet, dass er sein Gewerbe künftig ordnungsgemäß betreiben werde . Auf einen Verstoß gegen ein formelles Gesetz kommt es in diesem Zusammenhang nicht an . 0\n\nFall-Text (gekürzt):\nTenor Die Beklagten werden als Gesamtschuldner verurteilt, an den Kläger 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Im Übrigen wird die Klage abgewiesen. Die Kosten des Rechtsstreits tragen die Beklagten zu 0 %, den Rest trägt der Kläger. Das Urteil ist vorläufig vollstreckbar. Die jeweils von der Vollstreckung betroffene Partei darf die Vollstreckung jedoch durch Sicherheitsleistung, auch Bankbürgschaft oder Hinterlegung, in Höhe von jeweils 0 % des vollstreckten Betrages abwenden, wenn nicht die jeweils andere Partei vor der Vollstreckung Sicherheit in derselben Höhe leistet.\nAm [DATE] gegen 0:0 Uhr kam es in X im Kreuzungsbereich T0/T0 zu einem Verkehrsunfall zwischen dem Pkw des Klägers, von diesem gefahren, und dem vom Beklagten zu 0. gefahrenen, von der Beklagten zu 0. gehaltenen, bei der Beklagten zu 0. haftpflichtversicherten Pkw dergestalt, dass beide Fahrzeuge hintereinander, das klägerische Fahrzeug voraus, die T0 im linken Fahrstreifen Richtung Osten in Richtung der genannten Kreuzung befuhren. Aus Annäherungsrichtung der Unfallbeteiligten befindet sich vor dem Kreuzungsbereich fahrbahnmittig eine Querungshilfe, ebenso hinter dem Kreuzungsbereich. Beide Querungshilfen auf der Fahrbahnmitte sind mit unterbrochenen Markierungen miteinander optisch verbunden. Aus Annäherungsrichtung der Unfallbeteiligten ist entsprechend Zeichen 0 zu [REF] , ein weißer Pfeil auf blauem Grund, rundes Verkehrszeichen, angebracht. Der Kläger näherte sich mit mäßiger Geschwindigkeit dem Kreuzungsbereich, setzte den linken Fahrtrichtungsanzeiger, bremste, nach Behauptung der Beklagten scharf, im Anhalten fuhr der von dem Beklagten zu 0. gesteuerte Pkw auf das klägerische Fahrzeug auf, der Beklagte zu 0. hatte sich kurz seitlich orientiert, um einen Fahrstreifenwechsel in den rechten Fahrstreifen vornehmen zu können.\nWegen des weiteren Vorbringens und des Ergebnisses der Beweisaufnahme, es sind die Zeugen O und W vernommen worden, wird auf die gewechselten Schriftsätze sowie die Sitzungsniederschriften verwiesen.\nDa sich beide Fahrzeuge zum unfallkritischen Zeitpunkt im Betriebsvorgang befanden, sich dieses Unfallereignis also beim Betrieb im Sinne des [REF] ereignete, ergibt sich die grundsätzliche Haftung der Beklagten dieses Rechtsstreits als Fahrer bzw. Halter bzw. Kraftfahrversicherer gemäß den [REF] , 0 Abs. 0 Ziffer 0 VVG.\nBei der im Rahmen des § 0 Abs. 0, Abs. 0 StVG vorzunehmenden Abwägung der wechselseitigen Verursachungsanteile, wonach die Verpflichtung zum Ersatz des Schadens und der Umfang des zu leistenden Ersatzes von den Umständen, insbesondere davon abhängt, inwieweit der Schaden vorwiegend von dem einen oder anderen Teil verursacht worden ist, sind alle unter den Parteien unstreitigen Tatsachen zu berücksichtigen, ferner die gefahrerhöhenden Umstände, die der Unfallgegner gesetzt hat, sowie die eigenen gefahrendmindernden Momente, soweit sie jeweils erwiesen sind.\nDem Beklagten zu 0. trifft neben der die Beklagten treffenden Betriebsgefahr ein unfallursächliches Fehlverhalten, indem er sich entgegen [REF] nicht so verhalten hat, dass Andere nicht geschädigt würden, ferner entgegen § 0 Abs. 0 Satz 0 seine Geschwindigkeit nicht den Verkehrsverhältnissen angepasst hat, indem er auf das vorausfahrende und praktisch bis zum Stillstand abbremsende Fahrzeug aufgefahren ist.\nEntgegen dem Verkehrszeichen entsprechend § 0, mit dem Gebot, dort nur geradeaus zu fahren, hat er an jener Kreuzung angehalten, um dort links abzubiegen. Dies war ihm aufgrund des Verkehrszeichens verboten, auch wenn zwischen beiden Querungshilfen keine durchgängige Fahrstreifenbegrenzung vorhanden war. Auch wenn er den Abbiegevorgang zwar eingeleitet, aber noch nicht begonnen hatte, hat er gegen [REF] verstoßen, wonach ohne triftigen Grund Fahrzeuge nicht so langsam fahren dürfen, dass sie den Verkehrsfluss behindern. Da dennoch der Beklagte zu 0. durch seine unaufmerksame Fahrweise die nachhaltigere Ursache für das Unfallereignis gesetzt hat, erscheint eine Haftung der Beklagten zu ¾ angemessen; dass der Kläger zum unfallkritischen Zeitpunkt besonders scharf abgebremst habe, ist hingegen nicht bewiesen, Derartiges haben auch die Zeugen nicht bestätigt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Zivilrechtlicher Verkehrsunfall (StVG/VVG) mit Haftungsverteilung; keine Aussage zur gewerberechtlichen Unzuverlässigkeit oder deren Definition."
+  }
+}

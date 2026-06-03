@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nGegen belastende Nebenbestimmungen eines Verwaltungsakts ist die Anfechtungsklage gegeben. Dies gilt insbesondere für einem begünstigenden Verwaltungsakt beigefügte Auflagen oder Auflagenvorbehalte. Ob diese Klage zur isolierten Aufhebung der Nebenbestimmung führen kann, hängt davon ab, ob der begünstigende Verwaltungsakt ohne die Nebenbestimmung sinnvoller und rechtmäßigerweise bestehen bleiben kann; dies ist eine Frage der Begründetheit und nicht der Zulässigkeit des Anfechtungsbegehrens, sofern nicht eine isolierte Aufhebbarkeit offenkundig von vornherein ausscheidet . Letzteres ist der Fall, wenn die fragliche Bestimmung den Regelungsgehalt des Hauptverwaltungsaktes in Form einer Inhaltsbestimmung definiert oder modifiziert . Die isolierte Aufhebung von Nebenbestimmungen ist nicht schon offensichtlich und von vornherein ausgeschlossen, wenn sie Voraussetzungen für den Erlass der begünstigenden Hauptregelung sichern sollen oder als Teil einer einheitlichen Ermessensentscheidung erlassen wurden . Ein Ausnahmefall liegt hier nicht vor. Die angefochtenen Auflagen sind nicht als Inhalts-, sondern als Nebenbestimmungen einzuordnen, weil sie von der Hauptregelung zu unterscheidende, zusätzliche Regelungen treffen. Eine isolierte Anfechtung von belastenden Nebenbestimmungen ist auch bei glücksspielrechtlichen Erlaubnissen grundsätzlich statthaft . [DATE]\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragsgegners ¬gegen den Beschluss des Verwaltungsgerichts Arnsberg vom [DATE] wird zurückgewiesen. Der Antragsgegner trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0, EUR festgesetzt. Der Beschluss soll den Beteiligten zunächst telefonisch und sodann per Telefax be¬kannt gegeben wer¬den.\nDie Beschwerde des Antragsgegners ist unbegründet. Das Verwaltungsgericht hat dem Antrag auf Gewährung vorläufigen Rechtsschutzes aus den im angegriffenen Beschluss genannten Gründen zu Recht stattgegeben. Auf diese Gründe nimmt der Senat gemäß [REF] zur Vermeidung von Wiederholungen Bezug. Das Beschwerdevorbringen des Antragsgegners, auf dessen Prüfung der Senat beschränkt ist , gibt keine Veranlassung, den angefochtenen Beschluss zu ändern.\nausgeht, rechtfertigen die vom Antragsgegner angeführten Umstände seine Gefahrenprognose nicht. Sie lassen bereits keinen hinreichend konkreten Bezug zu der von der Antragstellerin für den 0. [DATE] geplanten Veranstaltung erkennen. Im Übrigen sind der Begründung des angefochtenen Bescheids keine hinreichenden Anhaltspunkte dafür zu entnehmen, dass möglichen Gefahren für die öffentliche Sicherheit oder Ordnung bei Durchführung der Versammlung am 0. [DATE] nicht durch Auflagen und ein Vorgehen gegen etwaige gewalttätige Einzelpersonen hinreichend begegnet werden könnte. Ein Versammlungsverbot scheidet aus, solange das mildere Mittel der Erteilung von Auflagen nicht ausgeschöpft ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Versammlungsrecht (Verbot vs. Auflagen als milderes Mittel), nicht die isolierte Anfechtung belastender Nebenbestimmungen eines begünstigenden Verwaltungsakts."
+  }
+}

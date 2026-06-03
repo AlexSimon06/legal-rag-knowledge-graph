@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor einigen Monaten einen Antrag auf Vaterschaftsanerkennung für meinen Sohn gestellt, den ich mit meiner ehemaligen Freundin habe. Sie hat jedoch die Anerkennung abgelehnt, weil sie einen anderen Partner hat und nicht möchte, dass ich einen Einfluss auf den Jungen habe. Ich mache mir Sorgen, dass ich dadurch keinerlei rechtlichen Ansprüche auf meinen Sohn habe.\n\nFall-Text (gekürzt):\nDer Beschwerdeführer ist überzeugt, biologischer Vater einer Tochter zu sein, die in die Ehe der Kindesmutter mit einem anderen Mann hineingeboren wurde. Die außereheliche Beziehung der Kindesmutter zum Beschwerdeführer deren Intensität im fachgerichtlichen Verfahren streitig blieb endete, als das Kind vier Monate alt war. Seit das Kind elf Monate alt ist, lebt es mit der Kindesmutter, dem rechtlichen Vater und seinen minderjährigen Geschwistern in einem gemeinsamen Haushalt.\nEine Vaterschaftsanfechtungsklage des Beschwerdeführers blieb vor den Fachgerichten erfolglos. Die sozial-familiäre Beziehung zwischen dem Kind und seinem rechtlichen Vater stehe gemäß [REF] einer Anfechtung entgegen.\nDer Beschwerdeführer hält die Abweisung seiner Vaterschaftsanfechtungsklage für verfassungswidrig; sie verletze unter anderem [REF] in Verbindung mit [REF] ). Der Gesetzgeber sei verfassungsrechtlich verpflichtet, dem biologischen Vater die rechtliche Elternstellung einzuräumen, es sei denn, nach einer Interessenabwägung im Einzelfall stünden ausnahmsweise gleichrangige Interessen anderer Beteiligter entgegen. Gefährde eine Anfechtung im konkreten Einzelfall weder das Kindeswohl noch den Familienfrieden, müsse sich der biologische Vater durchsetzen.\nDas Bundesverfassungsgericht hat bereits festgestellt, dass es mit [REF] vereinbar ist, den mutmaßlichen biologischen Vater zum Schutz der rechtlich-sozialen Familie von der Vaterschaftsanfechtung auszuschließen, auch wenn der biologische Vater vorträgt, vor und in den Monaten nach der Geburt eine sozial-familiäre Beziehung zum Kind aufgebaut zu haben und hat für diesen Fall lediglich aus [REF] ein Umgangsrecht abgeleitet . Aus der Rechtsprechung des Europäischen Gerichtshofs für Menschenrechte folgt nichts anderes. Der Gerichtshof hat insbesondere klargestellt, dass die Entscheidung darüber, ob dem biologischen Vater in dem Fall, dass die rechtliche Vaterschaft mit der Rolle als sozialer Vater übereinstimmt, die Anfechtung der Vaterschaft gestattet werden soll, innerhalb des Beurteilungsspielraums des Staats liegt .\nVor diesem Hintergrund wirft die Verfassungsbeschwerde keine klärungsbedürftige verfassungsrechtliche Frage von grundsätzlicher Bedeutung auf. Auch hat der Beschwerdeführer nicht dargelegt, dass die angegriffenen fachgerichtlichen Entscheidungen unter Heranziehung der genannten verfassungsgerichtlichen Rechtsprechung seine Grundrechte verletzen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Vaterschaftsanfechtung bei Kind in bestehender Ehe/sozialer Familie; nicht die Anerkennung/Feststellung trotz Ablehnung der Mutter. Nur mittelbar relevant zu Grenzen leiblicher Väter."
+  }
+}

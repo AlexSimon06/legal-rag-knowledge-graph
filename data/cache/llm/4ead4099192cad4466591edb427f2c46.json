@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Rechtspflegerin ist zunächst zutreffend davon ausgegangen, dass bei Streitgenossen mit nur einem gemeinsamen Prozessbevollmächtigten als notwendige Kosten für den obsiegenden Streitgenossen grundsätzlich nur der seiner Beteiligung am Rechtsstreit entsprechende Bruchteil der Anwaltskosten festgesetzt werden kann, dessen Höhe sich nach dem Innenverhältnis der Streitgenossen und im Zweifel nach [REF] bestimmt . Allerdings hat der Bundesgerichtshof anerkannt, dass sich aus der gesetzlichen Verpflichtung eines Streitgenossen, die gesamten Prozesskosten endgültig zu tragen, eine auch für die Kostenfestsetzung maßgebliche anderweitige Bestimmung ergeben kann. Hat nämlich aufgrund der Regelungen für das Innenverhältnis der Streitgenossen einer von ihnen die gesamten Kosten des gemeinsamen Prozessbevollmächtigten zu tragen, sind dies die vom Gegner zu erstattenden Kosten . Die Erstattungspflicht umfasst auch die Erhöhungsgebühr für die gemeinsame Prozessführung nach Nr. 0 VV RVG, wie der Bundesgerichtshof für den Verkehrshaftpflichtprozess entschieden hat . Es ist nicht ersichtlich, weshalb für den Arzthaftungsprozess und den dort beteiligten Haftpflichtversicherer etwas anderes gelten soll. [REF] gilt hier in gleicher Weise . Soweit in der Literatur eine abweichende Auffassung vertreten wird , folgt der Senat dieser nicht. III.\n\nFall-Text (gekürzt):\nTenor Auf die sofortige Beschwerde der Beklagten wird der Kostenfestsetzungs-beschluss des Landgerichts Düsseldorf Rechtspflegerin vom [DATE] teilweise abgeändert und insgesamt wie folgt neu gefasst: Aufgrund des Urteils des Landgerichts Düsseldorf vom [DATE] sind von der Beklagten an Kosten EUR 0 an die Kläger sowie EUR 0 an den Kläger zu 0) und EUR 0 an den Kläger zu 0), jeweils nebst Zinsen in Höhe von fünf Prozentpunkten über dem Basiszinssatz nach [REF] seit dem [DATE] zu erstatten. Die Kosten der sofortigen Beschwerde tragen die Kläger.\nDie am [DATE] eingelegte \"Erinnerung\" der Beklagten ist als sofortige Beschwerde gegen den ihr am [DATE] zugestellten Kostenfestsetzungsbeschluss des Landgerichts Düsseldorf Rechtspflegerin vom [DATE] auszulegen und als solche nach [REF] in Verbindung mit [REF] zulässig. Sie hat Erfolg und führt in dem aus dem Tenor ersichtlichen Umfang zur Abänderung des angefochtenen Beschlusses.\nDie hier maßgebliche Frage, wie die Konfliktlage zwischen dem Anspruch des obsiegenden Streitgenossen auf völlige Freistellung von seiner Kostenschuld einerseits und der Beteiligungspflicht des unterlegenen Streitgenossen an den Kosten andererseits zu lösen ist, hat der Bundesgerichtshof nunmehr in seinem Beschluss vom [DATE] [REF] zugunsten des Prozessgegners gelöst. Seiner Auffassung nach ist das Prozess und Beitreibungsrisiko hinsichtlich des auf den unterlegenen Streitgenossen entfallenden Anteils an den Kosten für den gemeinsamen Rechtsanwalt von dem obsiegenden Streitgenossen und nicht von dem ihm gegenüber unterlegenen Prozessgegner zu tragen. Der obsiegende Streitgenosse kann grundsätzlich nur den seiner Beteiligung am Rechtsstreit entsprechenden Bruchteil der Anwaltskosten von dem Prozessgegner erstattet verlangen. Eine Ausnahme gilt dann, wenn der obsiegende Streitgenosse die Zahlungsunfähigkeit des ausgleichspflichtigen Streitgenossen glaubhaft macht, was hier nicht gegeben ist. Die förmliche Ausgestaltung des Kostenfestsetzungsverfahrens steht nach Auffassung des Bundesgerichtshofes einer Prüfung der Frage, wie die materiell-rechtliche Regelung des [REF] auf die prozessuale Beteiligung der Streitgenossen zu übertragen ist, nicht entgegen.\nVor diesem Hintergrund hält der Senat nicht mehr an seiner zuletzt im Beschluss vom [DATE] Az.: [REF] bestätigten Rechtssprechung fest, wonach der gemäß der Kostengrundentscheidung erstattungsberechtigte Streitgenosse unabhängig von einer tatsächlichen Zahlung der Kostenschuld Erstattung der vollen Anwaltskosten verlangen kann. Diese Rechtssprechung löste die erwähnte Konfliktlage zu Lasten des Prozessgegners, weil es nach Auffassung des Senats unbillig erschien, gegebenenfalls dem obsiegenden Streitgenossen das Risiko aufzubürden, den auf den anderen Streitgenossenen entfallenden Kostenanteil von diesem beizutreiben, während der ihm gegenüber unterlegene Prozessgegner letztlich besser gestellt wird als er stünde, wenn die Streitgenossen jeweils einen eigenen Anwalt beauftragt hätten.\nEntsprechend ist die Beklagte im Hinblick auf die von dem gemeinsamen Rechtsanwalt der Kläger zur Festsetzung angemeldeten Rechtsanwaltskosten nur zur anteiligen Kostenerstattung verpflichtet. Zu berücksichtigen ist insoweit, dass die Kläger lediglich bezogen auf einen Geschäftswert von [REF] , als Gesamtschuldner für die Anwaltsvergütung haften; für die Gebühren, die auf den darüber hinausgehenden Streitwert entfallen, haftet der Kläger zu 0) allein.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Behandelt direkt die Kostenerstattung bei Streitgenossen mit gemeinsamem Anwalt; bejaht grundsätzlich nur anteilige Erstattung (Ausnahme: glaubhafte Zahlungsunfähigkeit). Daher einschlägig."
+  }
+}

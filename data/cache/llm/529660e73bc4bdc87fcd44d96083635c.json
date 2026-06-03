@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine entsprechende Fragestellung kann nicht in den allgemeinen Ausführungen der Beklagten zur Zielsetzung der Begutachtung erblickt werden. Insoweit hat die Beklagte im Ergebnis lediglich unter Verwendung und Wiederholung der allgemeinen Gesetzesformulierungen ausgeführt, dass die Aufforderung die Entscheidung darüber ermöglichen solle, ob der Kläger „trotz der erfolgten Feststellungen“ in der Lage sei, den Anforderungen zum Führen von Kraftfahrzeugen gerecht zu werden. Hierbei erfolgt aber bereits keine an die vorliegend einschlägige Rechtsgrundlage des [REF] wenigstens ansatzweise angelehnte Eingrenzung einer möglichen Begutachtung. Vielmehr wird insoweit lediglich ganz allgemein ein abstraktes Ziel der Begutachtung angegeben. Es wird nicht einmal angedeutet, welche Feststellungen seitens des Gutachters in diesem Zusammenhang getroffen werden sollen. Diese bloße Angabe des rein abstrakten Ziels der angeordneten Begutachtung genügt im Ergebnis jedenfalls nicht den gesetzlichen Anforderungen für eine Eingrenzung des Untersuchungsthemas. 0 Man wird auch nicht annehmen können, dass die Benennung einer konkreten Fragestellung aufgrund der Überschaubarkeit des Sachverhalts ausnahmsweise entbehrlich war. So kann es nach den Umständen des jeweiligen Einzelfalls zwar ausreichen, lediglich die Anlasstatsachen für die Eignungszweifel hinreichend deutlich darzulegen, was insbesondere dann denkbar ist, wenn sich aus dem die Eignungszweifel begründenden Anlass sowohl die in Betracht kommenden Krankheiten und Mängel im Sinne der Anlagen 0 und 0 als auch das Untersuchungsprogramm ohne Weiteres ergeben . Als derart denkbare Ausnahme hat das OVG Rheinland-Pfalz in vorgenannter Entscheidung beispielsweise die einfache Feststellung eines Betäubungsmittelkonsums angeführt. Auch das BVerwG hat in seinem Beschluss vom [DATE] [REF] zu der Konkretisierungspflicht ausgeführt, dass sich nicht von vornherein ausschließen lasse, dass sich die vom Gutachter zu klärende Frage, selbst wenn sie nicht konkret ausformuliert ist, dennoch mit hinreichender Deutlichkeit den Gründen entnehmen lassen kann, mit denen die Behörde ihre Eignungsbedenken dargelegt hat .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anforderungen an Gutachten und Eignungsprüfungen im Verwaltungsrecht.",
+    "bm25_query": "Begutachtung Eignungsprüfung Kraftfahrzeuge",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Begutachtungsverfahren",
+      "Eignungsprüfung",
+      "Kraftfahrzeugrecht",
+      "Verwaltungsverfahren",
+      "Gutachterliche Stellungnahme"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Eignungsprüfungen",
+      "Kraftfahrzeugrecht und Begutachtungen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

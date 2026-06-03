@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nUnter Gesamtwürdigung der Vorfälle und Auslegung der Lebenssachverhalte, geht das Disziplinargericht dementsprechend unter Anwendung seiner eigenen Ermessensausübung davon aus, dass die Vorfälle keinen disziplinarrechtlich zu ahnenden Pflichtenverstoß darstellen. Jedenfalls wäre der Disziplinargehalt auch bei Unterstellung eines Dienstvergehens wegen der dargestellten Besonderheiten derart gering, dass eine Disziplinarmaßnahme und schon gar nicht die gewählte Disziplinarmaßnahme der Geldbuße als angezeigt gilt. Insoweit wäre hier die zunächst vorgesehene sog. missbilligende Äußerung des Dienstherrn als bloßer Hinweis auf den Pflichtenverstoß ausreichend gewesen . Dies hatte man mit dem zwischen den Beteiligten geführten Mitarbeitergespräch wohl auch vor. Das Disziplinargericht muss in seinen Entscheidungen stets darauf hinweisen, dass das Disziplinarrecht kein Strafrecht darstellt und die Disziplinarmaßnahmen in einem Stufenverhältnis stehen und je nach Schwere und Eigenart des Dienstvergehens sorgfältig und ausgewogen geprüft werden müssen . Nicht jeder Verstoß gegen Dienstpflichten stellt zugleich auch ein Dienstvergehen im Sinne des Disziplinarrechts dar . Denn dem menschlichen Verhalten sind Fehler und Schwächen immanent. Disziplinarrechtliche Relevanz erhält ein Fehlverhalten eines Beamten erst dann, wenn eine gewisse Schwelle überschritten ist. Diese disziplinarrechtlich relevante Schwelle ist aufgrund des Fehlverhaltens des Klägers nicht erreicht. Das Disziplinargericht weist darauf hin, dass es sich hier um die Entscheidung im Einzelfall des Klägers handelt. Das Disziplinarrecht dient vordringlich der Pflichtenmahnung des Beamten für die Zukunft. Das Disziplinargericht lässt sich auch aufgrund des in der mündlichen Verhandlung vom Kläger auf das Gericht hinterlassenen Eindrucks davon leiten, dass die Durchführung des gesamten Disziplinarverfahrens, die ausführlichen behördlichen Ermittlungen und Vernehmungen sowie letztendlich die mündliche Verhandlung vor dem Disziplinargericht bei dem Beamten einen nachhaltigen Eindruck hinterlassen haben. Zudem ist der Beamte einsichtig und die zeitlich nachfolgende Zusammenarbeit mit dem Kollegen K... war beanstandungsfrei.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt ein Disziplinarverfahren und die Abwägung von Pflichtenverstößen. Daher sind alle Tools relevant.",
+    "bm25_query": "Disziplinarverfahren Pflichtenverstoß Ermessensausübung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Disziplinarrecht",
+      "Dienstvergehen",
+      "Beamtenrecht",
+      "Pflichtenverstoß",
+      "Ermessensausübung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Disziplinarrecht und Beamtenrecht",
+      "Pflichten und Dienstvergehen",
+      "Ermessensspielraum im Disziplinarrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

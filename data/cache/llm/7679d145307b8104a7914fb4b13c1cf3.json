@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nTenor Auf die Revision des Klägers wird das Urteil des Landesarbeitsgerichts Niedersachsen vom [DATE] [REF] aufgehoben. Auf die Berufung des Klägers wird das Urteil des Arbeitsgerichts Nienburg vom [DATE] [REF] abgeändert. Die Beklagte wird verurteilt, an den Kläger 0 Euro brutto nebst Zinsen in Höhe von fünf Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Die Beklagte hat die Kosten des Rechtsstreits zu tragen. Sonstige Literatur\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsrechtliche Zahlungsentscheidung; keine Ausführungen zu Kriterien der Zulassung wegen grundsätzlicher Bedeutung/Darlegungslast. Query zielt auf verwaltungsprozessuale Zulassung. Nicht einschlägig."
+  }
+}

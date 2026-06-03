@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche hatte ich mit meinem Nachbarn einen Streit, bei dem ich ihn versehentlich ins Gesicht geschubst habe. Jetzt hat er mich angezeigt wegen Körperverletzung und verlangt Schmerzensgeld. Ich habe nie gewollt, dass es so weit kommt, und mache mir Sorgen, was jetzt auf mich zukommt.\n\nFall-Text (gekürzt):\nTenor Die Berufung der Beklagten gegen das Urteil der 0. Zivilkammer des Landgerichts Dortmund vom [DATE] wird auf ihre Kosten zurückgewiesen. Das Urteil ist vorläufig vollstreckbar. Die Beschwer der Beklagten liegt unter 0 DM.\nDer Kläger kann von der Beklagten wegen des Verkehrsunfalls am [DATE] in ... Zahlung des materiellen Schadens von 0 DM und eines weiteren Schmerzensgeldes von 0 DM aus den §§0 StVG, 0, 0 BGB, 0 PflVG verlangen. Die Beklagte ist verpflichtet, zukünftigen materiellen und immateriellen Schaden in vollem Umfang zu ersetzen. Die Abwägung nach §§0, 0 StVG 0 BGB ergibt, daß ihre Versicherungsnehmerin und damit die Beklagte für den Schaden allein haftet.\nDer Kläger befuhr mit seinem Rennrad den Radweg der .... Es handelt sich um einen kombinierten jeweils durch unterschiedliche Pflasterung gekennzeichneten insgesamt 0 m breiten Fußgänger und Radweg. Er verläuft zwischen zwei Grünstreifen, von denen der eine in einer Breite von 0 Metern an den Grundstücksgrenzen der Wohnhäuser entlangführt und der andere 0 m breite Streifen zwischen Radweg und Fahrbahn verläuft. Die Versicherungsnehmerin der Beklagten fuhr mit ihrem Pkw aus der Grundstücksausfahrt des Hauses ... 0. Der Kläger kam mit dem Rennrad für sie von links auf dem Radweg angefahren. Er fuhr gegen die linke Seite des Vorderwagens, flog über die Haube und lag anschließend auf der anderen Fahrzeugseite. Er erlitt Verletzungen an 0 Zähnen, eine Prellung der Lendenwirbelsäule und des Beckenkammes, einen Bluterguß an der Nasenwurzel und eine Prellung am rechten Ellenbogen.\nDaß die Pkw-Fahrerin §0 StVO nicht hinreichend beachtet und dadurch den Unfall verursacht und verschuldet hat, ist zwischen den Parteien nicht umstritten. Nach §0 trifft den aus einem Grundstück ausfahrenden Verkehrsteilnehmer die Verantwortung für diesen Fahrvorgang. Er hat sich dabei so zu verhalten, daß eine Gefährdung anderer Verkehrsteilnehmer ausgeschlossen ist.\nDas schließt zwar ein den Unfall mitverursachendes Verschulden des anderen Unfallbeteiligten nicht aus. Daß der Kläger gegen eine Verkehrsvorschrift verstoßen und dadurch den Unfall mitverschuldet hat, läßt sich jedoch nicht feststellen. Es ist weder feststellbar, daß er zu schnell gefahren ist, noch daß er unaufmerksam war. Für ein Unfallrekonstruktionsgutachten fehlen ausreichende Unfallspuren, die als objektive Anknüpfungspunkte der Auswertung durch einen Sachverständigen zur Klärung der Annäherungs und Kollisionsgeschwindigkeiten des Rennrades und des Pkws und der Sicht und Reaktionsmöglichkeit des Klägers sowie einer Verknüpfung in einem Zeitwegdiagramm zugrundegelegt werden können. Unterstellt die Pkw-Fahrerin wäre mit einer Geschwindigkeit von 0 km/h ausgefahren, hätte sie 0 Meter in einer Sekunde zurückgelegt. Wenn der Kläger sich, wie er bei der Polizei angegeben hat, mit etwa 0 km/h genähert hat, konnte er auf den Pkw möglicherweise nicht mehr reagieren.\nDie mit 0 DM vom Landgericht zuerkannten materiellen Schäden sind unstreitig. Das Schmerzensgeld soll die Verletzung und deren Folgen angemessen ausgleichen und dafür eine billige Entschädigung in Geld darstellen. Der Geschädigte soll in die Lage versetzt werden, sich Erleichterungen und Annehmlichkeiten anstelle derer zu verschaffen, deren Genuß ihm durch die Verletzung unmöglich gemacht wurde. Die Höhe des Schmerzensgeldes bemißt sich daher u.a. nach Art und Dauer der Schmerzen, Art und Schwere etwaiger Eingriffe, Dauer der Behandlung, beruflichen und persönlichen Nachteilen sowie auch Art und Schwere etwaiger Dauerfolgen . Die schwerwiegendste Verletzung des Klägers war die Beschädigung der Zähne 0 bis 0 im Frontbereich. Ein Zahn , bei dem eine Totalluxation mit Wurzelfraktur vorlag, mußte sofort gezogen werden. Die anderen Zähne wurden mit einer Schiene fixiert und ruhiggestellt, um wieder einzuheilen. Die Schiene mußte der Kläger drei Monate lang tragen. Zwei Zähne wuchsen nicht fest an, sie mußten ebenfalls entfernt, die Lücken müssen prothetisch ausgeglichen werden. Der Kläger war gut drei Wochen arbeitsunfähig. Wie aus der Bescheinigung des Zahnarztes ... vom [DATE] hervorgeht, waren Sprache, Kauvermögen und Ästhetik beeinträchtigt. In Anbetracht der schwerwiegenden Zahnverletzungen und der Prellungen, die bis zum [DATE] ambulant behandelt wurden, und unter Berücksichtigung vergleichbarer Fälle in der Rechtsprechung hält der Senat ein Schmerzensgeld von insgesamt 0 DM für angemessen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Zivilurteil zum Verkehrsunfall; enthält allgemeine Grundsätze zur Schmerzensgeldbemessung, aber keine Aussagen zur (strafrechtlichen) Körperverletzung im Nachbarschaftsstreit. Nur teilweise relevant."
+  }
+}

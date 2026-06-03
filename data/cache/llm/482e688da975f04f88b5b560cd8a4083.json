@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Nachbar hat einen riesigen Schimmelbefall in seiner Wohnung, der auch zu mir rüberzieht. Er sagt, der Vermieter reagiert nicht auf seine Beschwerden und unternimmt nichts dagegen. Ich mache mir Sorgen um meine Gesundheit und möchte wissen, ob ich rechtliche Schritte gegen den Vermieter einleiten kann, auch wenn ich kein direkter Mieter bin.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Kläger wegen Nichtzulassung der Revision gegen das Urteil des Finanzgerichts München vom [DATE] [REF] wird als unbegründet zurückgewiesen. Die Kosten des Beschwerdeverfahrens haben die Kläger zu tragen. Gründe\nEine Rechtssache hat grundsätzliche Bedeutung i.S. des [REF] , wenn die für die Beurteilung des Streitfalls maßgebliche Rechtsfrage das Interesse der Allgemeinheit an der einheitlichen Entwicklung und Handhabung des Rechts berührt. Dabei muss die Rechtsfrage klärungsbedürftig und in dem angestrebten Revisionsverfahren klärungsfähig sein .\nDie Kläger werfen die Rechtsfrage auf, ob Aufwendungen zur Beseitigung von Baumängeln als außergewöhnliche Belastungen i.S. des [REF] es abziehbar sind, wenn sie sich auf den existenznotwendigen Grundbedarf wie beispielsweise die selbstgenutzte Wohnung beziehen und Ersatzansprüche gegenüber Dritten aufgrund Verjährungseintritts im Zeitpunkt des Schadenseintritts nicht mehr realisierbar sind.\nNach der Rechtsprechung des BFH können auch Kosten zur Wiederherstellung der Bewohnbarkeit eines selbstgenutzten Gebäudes, das durch ein von dem Steuerpflichtigen nicht beeinflussbares außergewöhnliches Ereignis beschädigt wurde, Aufwendungen i.S. von [REF] sein. Voraussetzung hierfür ist, dass der Vermögensgegenstand für den Steuerpflichtigen eine existentiell wichtige Bedeutung hat, keine Anhaltspunkte für ein Verschulden des Steuerpflichtigen erkennbar, realisierbare Ersatzansprüche gegen Dritte nicht gegeben sind und die zerstörten oder beschädigten Vermögensgegenstände in Größe und Ausstattung nicht erheblich über das Notwendige und Übliche hinausgehen .\nHiervon abzugrenzen sind solche Fälle, bei denen die Sanierungsaufwendungen infolge von Baumängeln notwendig werden. Da Schadensbeseitigungskosten, die durch Baumängel verursacht wurden, nicht unüblich sind, kann es an der Außergewöhnlichkeit fehlen . Dies gilt selbst dann, wenn die Baumängel gesundheitsgefährdender Natur sind .\nDer Umstand, dass Gewährleistungsansprüche wegen Verjährung ausscheiden, vermag daran offensichtlich nichts zu ändern. Das Fehlen von Ersatzansprüchen gegenüber Dritten ist allgemein Voraussetzung dafür, dass ein Abzug als außergewöhnliche Belastung in Betracht kommt, da der Steuerpflichtige endgültig belastet sein muss .\nGeklärt ist zudem, dass Aufwendungen zur Beseitigung von konkreten Gesundheitsgefährdungen, die von einem Gegenstand des existenznotwendigen Bedarfs ausgehen, dem Steuerpflichtigen aus tatsächlichen Gründen zwangsläufig entstehen und deshalb grundsätzlich als außergewöhnliche Belastung abziehbar sind . Auch solche Aufwendungen dürfen aus den bereits genannten Gründen aber nicht der Beseitigung von Baumängeln dienen .\nSchließlich ist geklärt, dass eine schwerwiegende Beeinträchtigung des lebensnotwendigen privaten Wohnens und eine damit einhergehende existenzielle Betroffenheit nicht schon mit jedem beliebigen Schaden an dem zu eigenen Wohnzwecken genutzten Haus des Steuerpflichtigen gegeben ist, sondern vielmehr nur dann vorliegt, wenn die Nutzung des Wohnhauses zu eigenen Wohnzwecken ernsthaft in Frage gestellt ist . Insoweit hat das Finanzgericht festgestellt, dass im Streitfall keine schwerwiegende Beeinträchtigung des lebensnotwendigen privaten Wohnens und damit einhergehende existenzielle Betroffenheit vorliegt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Steuerrechtliche Entscheidung zu außergewöhnlichen Belastungen bei Baumängeln; keine Aussage zum Miet-/Nachbarrecht oder zu Ansprüchen eines Nichtmieters gegen den Vermieter."
+  }
+}

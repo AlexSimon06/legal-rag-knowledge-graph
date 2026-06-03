@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Behörde darf jedoch nicht den gerichtlichen Aussetzungsbeschluss dadurch unterlaufen, dass sie einen vormaligen Verwaltungsakt durch einen inhaltsgleichen und im Wesentlichen identischen Verwaltungsakt ersetzt und diesen für sofort vollziehbar erklärt.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Klägers gegen die Nichtzulassung der Revision in dem Urteil des Flurbereinigungsgerichts beim Hessischen Verwaltungsgerichtshof vom [DATE] wird zurückgewiesen. Die Kosten des Beschwerdeverfahrens trägt der Kläger. Der Wert des Streitgegenstandes wird für das Beschwerdeverfahren auf 0 0 € festgesetzt. Gründe\nGrundsätzlich bedeutsam im Sinne von [REF] ist eine Rechtssache nur dann, wenn in dem angestrebten Revisionsverfahren die Klärung einer bisher höchstrichterlich ungeklärten, konkreten, jedoch in ihrer Bedeutung über den der Beschwerde zugrunde liegenden Einzelfall hinausgehenden, klärungsbedürftigen und entscheidungserheblichen Rechtsfrage des revisiblen Rechts zu erwarten ist. In der Beschwerdebegründung muss nach [REF] dargelegt, d.h. näher ausgeführt werden, dass und inwieweit eine bestimmte Rechtsfrage des Bundesrechts im allgemeinen Interesse klärungsbedürftig und warum ihre Klärung in dem beabsichtigten Revisionsverfahren zu erwarten ist . Der bloße Hinweis, die Rechtsfrage sei bisher noch nicht höchstrichterlich entschieden, reicht für den Vortrag der Klärungsbedürftigkeit allein nicht aus .\nDiesen Anforderungen an die Darlegung der grundsätzlichen Bedeutung wird die Beschwerdebegründung hinsichtlich der von ihr aufgeworfenen Frage, ob es sich bei der vorläufigen Anordnung der Besitzeinweisung im Rahmen der Unternehmensflurbereinigung um einen rechtsgestaltenden Einzelakt oder um einen Verwaltungsakt mit Dauerwirkung handelt, nicht gerecht. Denn in dieser Allgemeinheit lässt sich die Frage schon auf der Grundlage der bisherigen Rechtsprechung ohne Weiteres beantworten, ohne dass es dafür der Durchführung eines Revisionsverfahrens bedarf. Ein Dauerverwaltungsakt ist nach seinem Sinn und Zweck und dem einschlägigen materiellen Recht in seinen Wirkungen wesensgemäß auf Dauer angelegt. Er ist allgemein dadurch gekennzeichnet, dass er sich nicht in einem einmaligen Ge oder Verbot oder in einer einmaligen Gestaltung der Rechtslage erschöpft, sondern ein auf Dauer berechnetes oder in seinem Bestand vom Verwaltungsakt abhängiges Rechtsverhältnis begründet oder inhaltlich verändert. Die Behörde hat den Dauerverwaltungsakt auf fortbestehende Rechtmäßigkeit zu überwachen; für seine rechtliche Beurteilung ist grundsätzlich die jeweils aktuelle Sach-und Rechtslage maßgeblich . Eine derartige zeitlich begrenzte Dauerwirkung kommt der vorläufigen Anordnung nach [REF] ohne Weiteres zu; dass die Flurbereinigungsbehörde sie auch nach ihrem Erlass unter Kontrolle zu halten hat, bringt das Gesetz insbesondere dadurch zum Ausdruck, dass es die Behörde nicht nur ermächtigt, vorläufige Anordnungen zu erlassen, sondern auch, bereits erlassene Anordnungen aufzuheben oder zu ändern. Dies trägt dem Umstand Rechnung, dass dem Eigentümer mit der vorläufigen Anordnung nach [REF] der Besitz und die Nutzung des Grundstücks nicht endgültig entzogen und dem Begünstigten übertragen werden . Es soll nicht schon der mit dem Flurbereinigungsverfahren erstrebte tatsächliche Zustand vorzeitig herbeigeführt, sondern es sollen lediglich für einen begrenzten Zeitraum der Übergang in den neuen Zustand vorbereitet und gesichert sowie die Aufstellung des Plans und die Durchführung des Verfahrens erleichtert und beschleunigt werden . Demgemäß ist die Anordnung nach [REF] nicht nur einmalig für den Zeitpunkt der erstmaligen Besitzübertragung, sondern für deren gesamte Dauer konstitutiv und folglich nur rechtmäßig, wenn und solange die Anordnung erforderlich sowie darüber hinaus dringend ist .\nDie konkreten Schlussfolgerungen, die das Flurbereinigungsgericht aus diesem Rechtscharakter der vorläufigen Anordnung im vorliegenden Fall gezogen hat, sind nicht grundsätzlich bedeutsam. Der Streitfall zeichnet sich durch eine ganze Reihe außergewöhnlicher Umstände aus , die ihn vom Regelfall einer vorläufigen Anordnung unterscheiden. Ob die Annahme des Flurbereinigungsgerichts zutrifft, die hier angefochtene Anordnung sei unter Berücksichtigung dieser Besonderheiten ab dem Zeitpunkt ihrer individuellen Bekanntgabe dem Kläger gegenüber rechtmäßig geworden, betrifft nur den Einzelfall und hat keine darüber hinausgehende Bedeutung.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Entscheidung zur Rechtsnatur einer vorläufigen Besitzeinweisung (Dauerverwaltungsakt) im Flurbereinigungsrecht; keine Aussage zur Umgehung eines Aussetzungsbeschlusses durch identischen VA mit Sofortvollzug."
+  }
+}

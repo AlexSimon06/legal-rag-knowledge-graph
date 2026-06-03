@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nGegen belastende Nebenbestimmungen eines Verwaltungsakts ist die Anfechtungsklage gegeben. Dies gilt insbesondere für einem begünstigenden Verwaltungsakt beigefügte Auflagen oder Auflagenvorbehalte. Ob diese Klage zur isolierten Aufhebung der Nebenbestimmung führen kann, hängt davon ab, ob der begünstigende Verwaltungsakt ohne die Nebenbestimmung sinnvoller und rechtmäßigerweise bestehen bleiben kann; dies ist eine Frage der Begründetheit und nicht der Zulässigkeit des Anfechtungsbegehrens, sofern nicht eine isolierte Aufhebbarkeit offenkundig von vornherein ausscheidet . Letzteres ist der Fall, wenn die fragliche Bestimmung den Regelungsgehalt des Hauptverwaltungsaktes in Form einer Inhaltsbestimmung definiert oder modifiziert . Die isolierte Aufhebung von Nebenbestimmungen ist nicht schon offensichtlich und von vornherein ausgeschlossen, wenn sie Voraussetzungen für den Erlass der begünstigenden Hauptregelung sichern sollen oder als Teil einer einheitlichen Ermessensentscheidung erlassen wurden . Ein Ausnahmefall liegt hier nicht vor. Die angefochtenen Auflagen sind nicht als Inhalts-, sondern als Nebenbestimmungen einzuordnen, weil sie von der Hauptregelung zu unterscheidende, zusätzliche Regelungen treffen. Eine isolierte Anfechtung von belastenden Nebenbestimmungen ist auch bei glücksspielrechtlichen Erlaubnissen grundsätzlich statthaft . [DATE]\n\nFall-Text (gekürzt):\nDie Nebenklägerin wendet sich gegen den Senatsbeschluss vom [DATE] , mit dem ihr Antrag auf Bewilligung von Prozesskostenhilfe zur Hinzuziehung eines Rechtsanwalts für die Revisionsinstanz abgelehnt worden ist. Mit Beschluss vom gleichen Tag hat der Senat die Revision des Angeklagten gegen das Urteil des Landgerichts Amberg vom [DATE] nach [REF] verworfen. Die Nebenklägerin macht geltend, es sei nicht nachvollziehbar, warum der Antrag abgelehnt worden sei, ohne dass ihr Gelegenheit gegeben worden wäre, Nachfragen zu ihren aktuellen persönlichen und wirtschaftlichen Verhältnissen zu beantworten. Diesbezüglich nehme sie auf ihre Darlegungen in der ersten Instanz Bezug, es habe sich nichts geändert. Ihr sei deswegen nunmehr Prozesskostenhilfe zu bewilligen.\nDie Gegenvorstellung gibt dem Senat keine Veranlassung zur Änderung der Entscheidung, die im Einklang mit der ständigen Rechtsprechung des Bundesgerichtshofs steht.\nProzesskostenhilfe ist für jeden Rechtszug gesondert zu gewähren ; dies erfordert in jeder Instanz erneut die Prüfung und deshalb die Darlegung der wirtschaftlichen Verhältnisse des Antragstellers, der sich insoweit grundsätzlich des vorgeschriebenen Vordrucks, [REF] , zu bedienen hat. In besonderen Fällen kann zwar die Bezugnahme auf eine in der früheren Instanz abgegebene Erklärung ausreichen , aber auch eine solche Bezugnahme hat die Nebenklägerin unterlassen. Allein der Antrag auf Gewährung von Prozesskostenhilfe löst auch keine Verpflichtung des Senats aus, die wirtschaftlichen Verhältnisse zu ermitteln. Das Erfordernis der Darlegung ergibt sich aus dem Gesetz, eines Hinweises des Senats auf diese Sachlage und eines Zuwartens mit der abschließenden Entscheidung durch den Senat bedurfte es nicht. Prozesskostenhilfe kann nicht über den Zeitpunkt hinaus rückwirkend bewilligt werden, zu dem erstmals ein vollständiges genehmigungsfähiges Gesuch dem Gericht vorliegt .\nIm Übrigen kam schon allein deswegen keine Gewährung von Prozesskostenhilfe in Betracht, da eine anwaltliche Vertretung im Hinblick auf die nur vom Angeklagten eingelegte und nach [REF] unbegründete Revision nicht erforderlich ist. Nach [REF] darf Prozesskostenhilfe bei Vorliegen der wirtschaftlichen Voraussetzungen nur gewährt werden, wenn der Verletzte seine Interessen selbst nicht ausreichend wahrnehmen kann oder ihm dies nicht zuzumuten ist . Keine dieser Voraussetzungen liegt vor. Raum Rothfuß Jäger Cirener Mosbacher\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafprozessrechtliche Entscheidung zu Prozesskostenhilfe der Nebenklägerin; kein Bezug zu Verwaltungsakten oder Anfechtung belastender Nebenbestimmungen."
+  }
+}

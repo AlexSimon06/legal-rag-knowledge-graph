@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einem Monat hatte ich eine Polizeikontrolle, bei der meine Drogen gefunden wurden. Die Polizei hat alles beschlagnahmt und ich muss jetzt vor Gericht. Ich mache mir Sorgen, dass ich eine hohe Strafe oder sogar eine Haftstrafe bekomme.\n\nFall-Text (gekürzt):\nTenor Der Antrag des Klägers auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Köln vom [DATE] wird abgelehnt. Der Kläger trägt die Kosten des Antragsverfahrens, für das Gerichtskosten nicht erhoben werden.\nGrundsätzliche Bedeutung hat eine Rechtssache, wenn sie eine für die Entscheidung des Streitfalls im Rechtsmittelverfahren erhebliche klärungsbedürftige Rechts oder Tatsachenfrage von allgemeiner Bedeutung aufwirft. Die Darlegung dieses Zulassungsgrundes setzt die Formulierung einer bestimmten, noch nicht geklärten und für die Rechtsmittelentscheidung erheblichen Frage und außerdem die Angabe voraus, worin die allgemeine, über den Einzelfall hinausgehende Bedeutung bestehen soll.\n„ob einem türkischen Staatsangehörigen kurdischer Volkszugehörigkeit insbesondere auf dem Hintergrund der aktuellen Unruhen in der Türkei aufgrund der Asylantragstellung allein oder in Verbindung mit tatsächlichen oder auch nur von den Heimatbehörden vermuteten regierungsfeindlichen bzw. exilpolitischen Aktivitäten gegen die türkische Regierung, insbesondere bei vermuteter Zugehörigkeit zur kurdischen Exil-PKK bei freiwilliger oder unfreiwilliger Rückkehr, insbesondere Abschiebung, in sein Heimatland gemäß [REF] , § [REF] relevante Repressalien wegen tatsächlicher oder vermeintlicher Regimegegnerschaft mit beachtlicher Wahrscheinlichkeit drohen, und ob diesem bei Rückkehr insbesondere durch Befragung und Inhaftierung am Flughafen eine menschenunwürdige Behandlung im Sinne des §§ 0 Abs. 0-0 AufenthG droht,“\nwar in ihrem wesentlichen Kern für die angefochtene Entscheidung nicht entscheidungserheblich. Das Verwaltungsgericht hat den Angaben des Klägers zu einem politischen Engagement in der Türkei keinen Glauben geschenkt, weil dieser bei seiner Anhörung beim Bundesamt angegeben hatte, er sei nicht politisch tätig gewesen und habe auch keine Probleme mit den staatlichen Behörden in der Türkei gehabt.\nIm Übrigen ist in der Rechtsprechung geklärt, dass zwar vorverfolgt ausgereiste Asylbewerber und solche Personen, die durch Nachfluchtaktivitäten als exponierte Gegner des türkischen Staates in Erscheinung getreten sind und sich dabei nach türkischem Strafrecht strafbar gemacht haben, im Falle ihrer Rückkehr in die Türkei mit beachtlicher Wahrscheinlichkeit mit asylrelevanten Übergriffen rechnen müssen.\nHiervon sind jedoch türkische Staatsangehörige nicht allein wegen ihrer kurdischen Volkszugehörigkeit betroffen, auch wenn sie einen Asylantrag in Deutschland gestellt haben. In der Rechtsprechung des Senats ist geklärt, dass Kurden in keinem Landesteil der Türkei einer Gruppenverfolgung unterliegen und ihnen dessen ungeachtet in der West-Türkei trotz der auch dort problematischen Sicherheitslage und der schwierigen wirtschaftlichen Bedingungen eine inländische Fluchtalternative offen steht.\nVgl. OVG NRW, Urteile vom [DATE] ‐ [REF] .A , vom [DATE] [REF] .A und [REF] .A , vom [DATE] [REF] .A und vom [DATE] [REF] .A sowie Beschlüsse vom [DATE] [REF] .A ‐, vom [DATE] [REF] .A , vom [DATE] [REF] .A , vom [DATE] [REF] .A und vom [DATE] [REF] .A .\nEbenso wenig ist allein deshalb ein Abschiebungsverbot gegeben, weil ein in die Türkei zurückkehrender Asylbewerber kurdischer Volkszugehöriger ist. Dabei hat der Senat insbesondere die Foltergefahr und die Menschenrechtslage in der Türkei auch mit Blick auf das türkische Strafrecht sowie das zeitweilige Wiederaufflammen der bewaffneten Auseinandersetzungen zwischen der PKK bzw. ihren Nachfolgeorganisationen und den türkischen Sicherheitskräften in den letzten Jahren umfassend gewürdigt. Anhaltspunkte dafür, dass die Sicherheitslage sich seither in einer Weise verändert hat, dass von einer asylrechtlich erheblichen Gruppenverfolgung oder einem generellen Abschiebungsverbot auszugehen wäre, sind nicht ersichtlich.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Asyl-/Aufenthaltsrechtliche Entscheidung zur Lage kurdischer Staatsangehöriger; kein Bezug zu Strafrecht, Drogenfunden oder Strafzumessung."
+  }
+}

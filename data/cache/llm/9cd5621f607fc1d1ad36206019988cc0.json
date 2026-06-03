@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch arbeite seit 5 Jahren in einem Unternehmen und der Betriebsrat hat eine neue Regelung zur Arbeitszeit eingeführt, die mir nicht in den Kram passt. Ich habe nicht an der Abstimmung teilnehmen können, da ich krank war. Jetzt fühle ich mich benachteiligt und frage mich, ob ich etwas unternehmen kann, um meine Meinung zu äußern.\n\nFall-Text (gekürzt):\nDie Grundsatzrüge gemäß § 0 Abs. 0 Nr. 0, [REF] greift nicht durch. Die in der Beschwerdebegründung aufgeworfene Rechtsfrage hat keine grundsätzliche Bedeutung.\nDer Antragsteller wirft sinngemäß die Frage auf, ob durch eine Arbeitsanordnung der Dienststellenleiterin, welche sich ausschließlich an die Mitarbeiter der Personalstelle richtet, das Ordnungsverhalten der Beschäftigten im Sinne von [REF] geregelt werden kann. Diese Frage bedarf nicht der Klärung in einem Rechtsbeschwerdeverfahren, weil sie mit dem Oberverwaltungsgericht anhand vorliegender Senatsrechtsprechung eindeutig zu verneinen ist.\nNach [REF] hat der Personalrat in Ermangelung einer gesetzlichen oder tariflichen Regelung ein Mitbestimmungsrecht bei der Regelung der Ordnung in der Dienststelle und des Verhaltens der Beschäftigten. Es handelt sich dabei um einen einheitlichen Mitbestimmungstatbestand. Dieser erstreckt sich auf die Gesamtheit der allgemeinen Verhaltensmaßregeln, die das Miteinander der Beschäftigten und den Gebrauch der ihnen von der Dienststelle zur Verfügung gestellten Gegenstände ordnen. Ausgenommen sind Regelungen, mit denen die Erbringung der den Beschäftigten obliegenden Arbeitsleistungen konkretisiert wird. Diese betreffen das Arbeitsverhalten, nicht aber das Ordnungsverhalten der Beschäftigten .\nEine Arbeitsanordnung, die sich \"ausschließlich\" an die Mitarbeiter der Personalabteilung der Dienststelle richtet, regelt das Arbeitsverhalten dieser Mitarbeiter, nicht aber das Ordnungsverhalten der Beschäftigten der Dienststelle. Mit ihr wird die Arbeitspflicht konkretisiert, welche den Mitarbeitern der Personalabteilung bei der Bewältigung der ihnen übertragenen Personalangelegenheiten der Dienststelle obliegt.\nEine andere Frage ist, ob aus der Umsetzung einer derartigen Anordnung in Verbindung mit weiteren Tatsachen auf eine konkludente Regelung geschlossen werden kann, mit welcher das allgemeine Verhalten der Beschäftigten in der Dienststelle gestaltet wird. Eine solche Frage beurteilt sich anhand der Maßstäbe für die Auslegung von Willenserklärungen nach den Umständen des Einzelfalls und ist einer weitergehenden verallgemeinerungsfähigen Klärung durch das Rechtsbeschwerdegericht nicht zugänglich.\nDie Abweichungsrüge gemäß § 0 Abs. 0 Nr. 0, [REF] , zu deren Begründung sich der Antragsteller auf den Beschluss des Bundesarbeitsgerichts vom [DATE] [REF] stützt, bleibt gleichfalls ohne Erfolg.\nDiese Rüge ist unzulässig. Aufgrund der Regelung in [REF] ist [REF] im personalvertretungsrechtlichen Beschlussverfahren entsprechend anzuwenden. Dies bedeutet, dass unter den dort genannten Voraussetzungen nicht die Entscheidung des Bundesarbeitsgerichts und der Landesarbeitsgerichte, sondern diejenigen des Bundesverwaltungsgerichts und der Oberverwaltungsgerichte divergenzfähig sind .\nDiese Rüge kann nicht in eine Grundsatzrüge umgedeutet werden, welche durchgreift. Eine Rechtsfrage von grundsätzlicher Bedeutung mag sich unter Umständen daraus ergeben, dass das Oberverwaltungsgericht bei der Auslegung eines personalvertretungsrechtlichen Mitbestimmungstatbestandes zu einem anderen Ergebnis gelangt als das Bundesarbeitsgericht bei der Auslegung eines vergleichbaren Mitbestimmungstatbestandes nach dem Betriebsverfassungsgesetz. Ein solcher Fall liegt hier jedoch nicht vor. Das Oberverwaltungsgericht hat maßgeblich darauf abgestellt, dass die streitige Anordnung zur Überprüfung von Beschäftigten mit häufigen Krankmeldungen sich in einer Weisung an die Mitarbeiter der Personalstelle erschöpfte. Dagegen lag dem zitierten Beschluss des Bundesarbeitsgerichts ein Sachverhalt zugrunde, wonach die Anordnung der Arbeitgeber zu Verhaltenspflichten ihrer Arbeitnehmer im Krankheitsfall durch Aushang bekannt gegeben war, so dass nicht zweifelhaft war, dass durch die Anordnung die Arbeitnehmer des Betriebes verpflichtetet wurden. Beide Gerichte haben somit über eine unterschiedliche Fallkonstellation entschieden. Eine Divergenz, an welche eine Grundsatzrüge anknüpfen könnte, liegt somit nicht vor.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Personalvertretungsrecht (öffentl. Dienst) und Ordnungs- vs. Arbeitsverhalten; keine Aussage zu betriebsrätlicher Arbeitszeitregelung oder zur Arbeitnehmerabstimmung im Betrieb."
+  }
+}

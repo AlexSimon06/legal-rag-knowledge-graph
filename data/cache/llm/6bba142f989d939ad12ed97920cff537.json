@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe online ein paar gebrauchte Schuhe gekauft, die als kaum getragen beschrieben wurden. Bei der Ankunft war ich schockiert, wie abgenutzt sie tatsächlich waren. Der Verkäufer behauptet, ich hätte beim Kauf das Risiko akzeptiert und kann mir nicht entgegenkommen.\n\nFall-Text (gekürzt):\nTenor Auf die Berufung des Beklagten wird unter Abänderung des am [DATE] verkündeten Urteils der 0. Zivilkammer des Landgerichts Bochum die Klage abgewiesen, soweit Zahlung von 0 € nebst 0 % Zinsen über dem jeweils geltenden Basiszinssatz seit dem [DATE] verlangt worden ist. Im übrigen wird unter Zurückweisung der weitergehenden Berufung die Erledigung der Hauptsache festgestellt. Die Kosten des Rechtsstreits werden dem Beklagten auferlegt. Das Urteil ist vorläufig vollstreckbar. Die Revision wird nicht zugelassen.\nLediglich in Höhe von 0 € nebst Zinsen ist die Klage auf die Berufung des Beklagten hin abzuweisen. Im übrigen ist entsprechend dem Antrag der Klägerin die Erledigung der Hauptsache festzustellen.\nDie auf Feststellung der Hauptsacheerledigung gerichtete Klage ist dann begründet, wenn einer ursprünglich zulässigen und begründeten Klage durch ein nachträglich eingetretenes Ereignis die Grundlage entzogen ist.\nIm vorliegenden Fall sind mit der Rückabwicklung des Pferdekaufs die im vorliegenden Verfahren geltend gemachten Schäden der Klägerin entfallen. Die Klage war zum Erledigungszeitpunkt zulässig und ganz überwiegend auch begründet.\nDer Beklagte hatte dies ist zweitinstanzlich nicht mehr streitig die nach dem zwischen den Parteien geschlossenen Gutachtervertrag geschuldete tierärztliche Ankaufsuntersuchung fehlerhaft durchgeführt; sein Verschulden wird gemäß [REF] vermutet. Die fehlerhafte Ankaufsuntersuchung war Grundlage für die Entscheidung der Klägerin, das Pferd zu einem seinem Wert nicht entsprechenden Preis von 0 € zu kaufen.\nDie sich aus der mangelhaften Ankaufsuntersuchung ergebende Schadensersatzverpflichtung des Beklagten war darauf gerichtet, die Klägerin so zu stellen, wie sie bei einer fehlerfreien Ankaufsuntersuchung gestanden hätte. In dem Fall wäre die Klägerin einerseits zutreffend über den Gesundheitszustand des Tieres informiert gewesen und hätte dieses nicht gekauft, andererseits hätte das in dem Fall nicht mangelbehaftete Gutachten des Beklagten von ihr bezahlt werden müssen.\nDer bezifferbare Schaden belief sich danach auf den Kaufpreis von 0 € abzüglich 0 € Kosten der Ankaufsuntersuchung. Das tatsächliche erstattete Gutachten mußte zwar nicht vergütet werden, weil es wegen seiner Mängel für die Klägerin keinen Wert hatte; die für ein mangelfreies Gutachten angemessene Vergütung war aber bei der Schadensermittlung als ersparter Aufwand schadensmindernd zu berücksichtigen. Im Ergebnis konnten deshalb die bereits an den Beklagten gezahlten 0 € nicht zusätzlich neben den zu Recht verlangten 0 € als Schaden geltend gemacht werden, so dass wegen dieses geringem Teilbetrages die Klage abzuweisen ist.\nIm übrigen war die auf Zahlung Zug um Zug gegen Herausgabe des Pferdes gerichtete Klage vor dem erledigenden Ereignis begründet. Der Auffassung des Beklagten, seine Haftung sei gegenüber der Mängelhaftung des auf Rückabwicklung des Vertrages in Anspruch genommenen Verkäufers nachrangig, ist nicht zu folgen. Beide Rechtsverhältnisse stehen selbständig nebeneinander.\nDie hier vorliegende Konstellation ist vergleichbar derjenigen, in der ein Bauherr wegen eines mangelhaft erstellten Werkes Ansprüche sowohl gegen den für den Mangel verantwortlichen Bauunternehmer als auch gegen den mit der Bauaufsicht beauftragten Architekten hat. Trotz unterschiedlicher vertraglicher Pflichten also fehlender Leistungsidentität sind nach einhelliger Auffassung in einem solchen Fall Architekt und Bauunternehmer Gesamtschuldner . Entscheidend dafür ist, dass so liegt der Fall auch hier beide ihre vertraglichen Pflichten mangelhaft erfüllt haben und deshalb jeder auf seine Art für die Beseitigung desselben Schadens des Vertragspartners einzustehen hat.\nDarauf, daß in erster Linie der Bauunternehmer selbst für die Mangelfreiheit seiner Leistung verantwortlich ist, kann sich der Architekt im Außenverhältnis zum Auftraggeber nicht berufen. Der Auftraggeber kann sich aussuchen, gegen welchen der Gesamtschuldner er vorgeht und muß sich nicht unter Inkaufnahme der damit verbundenen Risiken darauf verweisen lassen, zunächst den Hersteller bzw. hier den Veräußerer der mangelhaften Sache in Anspruch zu nehmen.\nEin Feststellungsinteresse hinsichtlich dieser noch nicht abschließend bezifferbaren Aufwendungen war zu bejahen. Dem Grunde nach hat das Landgericht die Unterhaltskosten zu Recht als zu ersetzenden Schaden gewertet. Auf die zutreffenden Ausführungen im angefochtenen Urteil wird zur Vermeidung von Wiederholungen verwiesen.\nDie Revision war nicht zuzulassen, weil die Rechtssache weder grundsätzliche Bedeutung hat, noch die Fortbildung des Rechts oder die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des Revisionsgerichts erfordert.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft fehlerhafte Ankaufsuntersuchung und Rückabwicklung eines Pferdekaufs (Gutachter-/Gesamtschuldnerhaftung), nicht Gewährleistung/Mängelrechte bei Onlinekauf gebrauchter Schuhe."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch bin seit mehreren Jahren als Beamter bei der Stadtverwaltung tätig und habe nun einen Versetzungsbescheid erhalten. Mir wurde mitgeteilt, dass ich in eine andere Stadt versetzt werde, weil dort ein Personalengpass herrscht. Ich sehe jedoch keine rechtliche Grundlage für diese Versetzung und befürchte, dass es mir Nachteile in meiner Karriere bringt.\n\nFall-Text (gekürzt):\nTenor 0. Auf die Revision des Angeklagten wird das Urteil des Landgerichts Koblenz vom [DATE] im Maßregelausspruch mit den zugehörigen Feststellungen aufgehoben. Im Umfang der Aufhebung wird die Sache zu neuer Verhandlung und Entscheidung, auch über die Kosten des Rechtsmittels, an eine andere Strafkammer des Landgerichts zurückverwiesen. 0. Die weitergehende Revision wird verworfen. Gründe\nDas Landgericht hat den Angeklagten wegen schwerer Vergewaltigung in Tateinheit mit versuchter gefährlicher Körperverletzung sowie wegen Diebstahls in acht Fällen zu einer Gesamtfreiheitsstrafe von zwölf Jahren verurteilt, seine Unterbringung in der Sicherungsverwahrung angeordnet und eine Adhäsionsentscheidung getroffen. Die auf verfahrens und materiellrechtliche Beanstandungen gestützte Revision des Angeklagten hat mit der Sachrüge zum Maßregelausspruch Erfolg; im Übrigen zeigt sie aus den vom Generalbundesanwalt in seiner Antragsschrift ausgeführten Gründen keinen durchgreifenden Rechtsfehler zum Nachteil des Angeklagten auf .\nDer auf [REF] gestützte Maßregelausspruch hält dagegen rechtlicher Nachprüfung nicht stand. Zwar hat das Landgericht rechtsfehlerfrei die insoweit erforderlichen formellen Voraussetzungen für die Anordnung der Sicherungsverwahrung festgestellt und beachtet, dass sich hier nach der Rechtsprechung des Bundesverfassungsgerichts erhöhte Anforderungen für die Unterbringung ergeben. Indes lassen die Urteilsgründe nicht erkennen, dass die Strafkammer das ihr nach [REF] eingeräumte Ermessen pflichtgemäß ausgeübt hat. Ordnet das Tatgericht eine in sein Ermessen gestellte Unterbringung in der Sicherungsverwahrung an, muss aus den Urteilsgründen deutlich werden, dass es sich seiner Entscheidungsbefugnis bewusst war und welche Gründe für seine Ermessensausübung leitend waren . Hieran fehlt es. Die Urteilsgründe verhalten sich lediglich zu den Voraussetzungen der Maßregel sowie zur Frage der Unterbringung des Angeklagten in einem psychiatrischen Krankenhaus oder einer Entziehungsanstalt. Demgegenüber fehlen insbesondere Erwägungen dazu, ob die Anordnung der Sicherungsverwahrung angesichts der verhängten langjährigen Freiheitsstrafe unerlässlich ist .\nDie bisherigen, auf die Angaben des Sachverständigen gestützten Ausführungen der Strafkammer zu den materiellen Voraussetzungen der Sicherungsverwahrung, namentlich dem Hang des Angeklagten zu erheblichen Straftaten und der dadurch bedingten Gefährlichkeit für die Allgemeinheit, sind zumindest teilweise nicht völlig bedenkenfrei. So erscheint es etwa mit Blick auf das Vorleben des Angeklagten unter den zwar zahlreichen Vorstrafen des Angeklagten befindet sich nur eine wegen eines bereits im Jahre [DATE] begangenen erheblichen Sexualdelikts nicht selbstverständlich und im Wesentlichen mit seiner gegenüber dem Sachverständigen verbalisierten Selbsteinschätzung begründbar, dass von ihm die hohe Gefahr der Begehung weiterer erheblicher Straftaten ausgeht. Vor diesem Hintergrund könnte es sich anbieten, einen neuen Sachverständigen mit der Begutachtung des Angeklagten zu beauftragen. Becker Pfister Schäfer RiBGH Gericke befindet sichim Urlaub und ist dahergehindert zu unterschreiben. Mayer Becker\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafrechtlicher BGH-Fall zur Sicherungsverwahrung; keine beamtenrechtliche Versetzung oder Verwaltungsrechtsthematik."
+  }
+}

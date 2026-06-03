@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor einigen Monaten eine Nebenkostenabrechnung von meinem Vermieter erhalten, die fast doppelt so hoch war wie im Vorjahr. Viele Positionen sind mir unklar und ich habe das Gefühl, dass einige Kosten nicht rechtmäßig sind. Ich habe bereits Widerspruch eingelegt, aber keine Antwort erhalten. Was kann ich tun?\n\nFall-Text (gekürzt):\nTenor Die Berufung der Beklagten gegen das am [DATE] verkündete Urteil des Amtsgerichts Düsseldorf Az: 0 C #####/#### wird soweit die Klage nicht in Höhe von DM 0 zurückgenommen worden ist zurückgewiesen. Die Kosten der Berufung tragen die Beklagten.\nZu Recht hat das Amtsgericht die Beklagten gemäß [REF] zur Nachzahlung von Nebenkosten für die Jahre [DATE] und [DATE] verurteilt, die Aufrechnungserklärung der Beklagten hat die Klageforderung auch nicht teilweise untergehen lassen.\nKonkret haben die Beklagten die Nebenkostenabrechnungen nur insoweit angegriffen, als Verwalterkosten in Höhe von 0, DM monatlich berechnet worden waren sowie hinsichtlich 0 DM Portokosten. Zur letzteren Position hat die Klägerin die Klage zurückgenommen.\nDie Kosten für die Verwaltung in Höhe von 0, DM monatlich und 0, DM jährlich haben die Beklagten hingegen zu tragen, denn diese Position haben sie im Mietvertrag neben der Nettomiete vereinbart. Unter der laufenden Nr. 0 des Vertrages vom [DATE] haben die Parteien vereinbart, daß neben der Grundmiete, der Garagenmiete und einer Nebenkostenvorauszahlung und somit zuzüglich zur Miete von [REF] , ein weiterer Betrag für Verwaltungsposten in Höhe von DM 0, je Monat zu entrichten sind. Dieser Betrag ist weder in den Nebenkosten gem. [REF] aufgeführt noch erhöht dieser Betrag die Nettomiete über die\nortsübliche Vergleichsmiete hinaus. Eine solche feste Pauschale darf im Rahmen der Vertragsfreiheit vereinbart werden . Sind nämlich wie vorliegend die Verwaltungskosten als fester Betrag ausgewiesen und aufgrund ihrer Stellung im Vertragstext eindeutig der Grundmiete, und nicht etwa den Betriebskosten zuzuordnen. so ist diese Vereinbarung im Rahmen der bestehenden Vertragsfreiheit nicht zu beanstanden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt die Umlage/Abrechnung von Verwaltungskosten: als feste, vertraglich vereinbarte Pauschale zulässig (Mietbestandteil, keine Betriebskosten). Berührt Nebenkosteninhalte, nicht das Vorgehen."
+  }
+}

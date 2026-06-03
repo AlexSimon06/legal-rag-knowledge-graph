@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine E-Mail bekommen, in der steht, ich habe gewonnen, aber ich muss vorher Geld überweisen. Ist das seriös?\n\nFall-Text (gekürzt):\nMit Urteil des Amtsgerichts Delmenhorst vom [DATE] wurde gegen den Betroffenen wegen vorsätzlich begangenen Haltens eines Mobiltelefons während der Fahrt eine Geldbuße von 0, € ausgesprochen. Darüber hinaus wurden ihm die Kosten des Verfahrens auferlegt.\nDas Urteil wurde in Anwesenheit des Betroffenen verkündet. Mit einer am [DATE] gegen [DATE] Uhr an das Amtsgericht Delmenhorst gesandten E-Mail, welche am Folgetag ausgedruckt wurde, legte der Betroffene Rechtsbeschwerde gegen dieses Urteil ein.\nMit Beschluss vom [DATE] hat das Amtsgericht Delmenhorst diese Rechtsbeschwerde als unzulässig verworfen. In seiner Begründung hat es ausgeführt, dass die Rechtsbeschwerde nicht den gesetzlichen Anforderungen an die erforderliche Schriftform genüge. In der in diesen Beschluss aufgenommenen Rechtsmittelbelehrung wurde darauf hingewiesen, dass binnen einer Woche nach Zustellung beim Amtsgericht Delmenhorst wiederum schriftlich oder zu Protokoll der Geschäftsstelle die Entscheidung des Rechtsbeschwerdegerichts beantragt werden könne.\nDie Zustellung erfolgte am [DATE] . Mit am [DATE] gegen [DATE] Uhr an das Amtsgericht Delmenhorst gesandter E-Mail wandte sich der Betroffene gegen den amtsgerichtlichen Beschluss und führte aus, dass er seiner Auffassung nach darüber hätte aufgeklärt werden müssen, dass eine Einlegung der Rechtsbeschwerde nicht per E-Mail zulässig sei, zumal er auch den Einspruch gegen den Bußgeldbescheid auf diesem Wege eingelegt habe.\nDer Antrag auf Zulassung der Rechtsbeschwerde, welcher gem. [REF] , 0 StPO ebenso wie die Einlegung einer Rechtsbeschwerde der Schriftform unterliegt, wenn er nicht zu Protokoll der Geschäftsstelle eingelegt wird, ist durch das Amtsgericht zu Recht als unzulässig verworfen worden. 0 Die Übersendung einer E-Mail erfüllte die gesetzlichen Formerfordernisse nicht. Gemäß [REF] können Erklärungen, Anträge und Begründungen, welche nach den gesetzlichen Erfordernissen ausdrücklich schriftlich abzufassen oder zu unterzeichnen sind, als elektronisches Dokument eingereicht werden, wenn dieses mit einer qualifizierten elektronischen Signatur nach dem Signaturgesetz versehen und für die Bearbeitung durch das Gericht geeignet sind. Der Zeitpunkt, von welchem an elektronische Dokumente bei den Gerichten eingereicht werden können, ist durch Rechtsverordnung zu bestimmen. Die Nds. ERVVO-Justiz vom [DATE] sieht bislang noch für kein Gericht in Verfahren in Ordnungswidrigkeiten den elektronischen Rechtsverkehr vor. Ob während der Übergangszeit auch eine Einlegung per E-Mail als der Schriftform genügend anzusehen ist, weil die Erwägungen des Beschlusses des gemeinsamen Senats der obersten Gerichtshöfe des Bundes vom [DATE] zum sogenannten Computerfax auch auf den E-Mail-Verkehr Anwendung finden, hat der Gesetzgeber allerdings nicht entschieden und ausdrücklich der Rechtsprechung überlassen . Dies ist jedoch zu verneinen. E-Mails genügen den Schriftform nicht, da sie weder ein beim Absender erstelltes Originalschriftstück voraussetzen noch zwingend eine urkundliche Verkörperung am Empfangsort erfahren.\nLediglich das Vorliegen eines Originalschriftstücks hat der Gemeinsame Senat als entbehrlich erachtet. Dass die Einhaltung der Schriftform jedoch eine schriftliche Fixierung am Empfangsort voraussetzt, hat er nicht in Zweifel gezogen. Erklärungen, für welche eine Schriftform vorgesehen ist, können deshalb nur dann im Wege des E-Mail-Verkehrs eingereicht werden, wenn dies aufgrund entsprechender gesetzlicher Regelung zugelassen ist. Die Voraussetzungen, unter welchen dies erfolgen kann, sind in [REF] exakt definiert. Sind sie nicht erfüllt, können derartige Erklärungen auch während einer Übergangszeit nicht per E-Mail eingereicht werden . Diese Erwägungen finden Bestätigung in der Entscheidung des BGH vom [DATE] zur Wahrung der Schriftform durch E-Mails im zivilprozessualen Bereich . Dort hat der Bundesgerichtshof ausgeführt, dass sich aus dem Umstand, dass zur Regelung der Einlegung elektronischer Dokumente die Vorschrift des [REF] geschaffen worden sei, gerade ergebe, dass die in [REF] vorausgesetzte Schriftform durch E-Mails nicht gewahrt werde. Insoweit stellt sich die Rechtslage als vergleichbar dar. Auch im strafprozessualen Bereich sowie im Ordnungswidrigkeitenrecht bedurfte es keiner speziellen Vorschriften, welche bestimmen, dass schriftlich einzureichende Erklärungen unter weiteren Voraussetzungen durch E-Mails abgegeben werden können, wenn die Schriftform durch solche ohnedies als eingehalten angesehen werden könnte.\nOb sich der Antrag auf Entscheidung des Rechtsbeschwerdegerichts darüber hinaus bereits als unzulässig erweist, weil auch er den Formerfordernissen nicht gerecht wird, kann angesichts seiner mangelnden Begründetheit dahinstehen. Bei dem Antrag gemäß [REF] handelt es sich um einen Rechtsbehelf eigener Art, der keinen besonderen Formerfordernissen unterliegt\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt nur Formvorschriften zur Rechtsbeschwerde per E‑Mail im OWi-Verfahren; die Query fragt nach Seriosität einer Gewinn-E-Mail mit Vorkasse. Kein Zusammenhang."
+  }
+}

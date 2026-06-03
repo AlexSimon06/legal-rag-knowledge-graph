@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Klägerin verletzt ihre Pflicht zur Mitwirkung bei der Sachverhaltsermittlung in erheblicher Weise, wenn sie ihre finanzielle und wirtschaftliche Situation, obgleich sie dazu wiederholt aufgefordert wurde, nicht darlegt. Ihre Einkommens und Vermögensverhältnisse stellen tatsächliche Umstände dar, die allein in ihrer Wissens und Einflusssphäre liegen, so dass die Folgen der entsprechenden Kenntnislücken des beklagten Hauptzollamtes zu ihren Lasten gehen. Es ist nicht ermessensfehlerhaft, wenn das beklagte Hauptzollamt einen Billigkeitserlass wegen persönlicher Unbilligkeit ablehnt, weil der Steuerschuldner seine Einkommens und Vermögensverhältnisse so wie hier nicht hinreichend dargelegt hat .\n\nFall-Text (gekürzt):\nTenor 0. Die Beschwerde der Antragstellerin gegen den Beschluss des Amtsgerichts Familiengericht Brühl vom [DATE] [REF] wird auf Kosten der Antragstellerin zurückgewiesen. 0. Der Antrag der Antragstellerin, ihr für das Beschwerdeverfahren Verfahrenskostenhilfe zu bewilligen, wird mangels Erfolgsaussicht der Beschwerde zurückgewiesen.\nDie an sich statthafte insbesondere frist und formgerecht eingelegte Beschwerde der Antragstellerin hat in der Sache keinen Erfolg. Gemäß [REF] war die Beschwerde ohne mündliche Verhandlung als unbegründet zurückzuweisen, da von einer erneuten mündlichen Verhandlung im Beschwerdeverfahren keine zusätzlichen Erkenntnisse zu erwarten sind. Hierauf sind die Verfahrensbeteiligten gemäß Beschluss des Senates vom [DATE] [REF] gemäß [REF] hingewiesen worden. Die Antragstellerin ist den Hinweisen des Senats in der Stellungnahmefrist nicht mehr entgegengetreten, so dass vollinhaltlich auf die Ausführungen im Hinweisbeschluss vom [DATE] verwiesen werden kann.\nZu Recht hat das Familiengericht den Antragsgegner lediglich dahin verpflichtet, an die Antragstellerin ab [DATE] einen monatlichen Unterhalt in Höhe von 0 € und ab [DATE] einen solchen von monatlich 0 € abzüglich bereits geleisteter Beträge jeweils im Voraus zu zahlen. Einen weitergehenden Trennungsunterhaltsanspruch hat die Antragstellerin nicht schlüssig dargelegt. Mit ihrer Beschwerde werden Unterhaltsansprüche ab [DATE] geltend gemacht. Dies betrifft also den Zeitraum nach Ablauf des Trennungsjahres. Zutreffend ist das Familiengericht davon ausgegangen, dass die Antragstellerin nach Ablauf des Trennungsjahres verpflichtet ist, einer vollschichtigen Tätigkeit nachzugehen. Die Antragstellerin hat auch nicht darlegen können, dass sie nicht in der Lage war und ist, nach Ablauf des Trennungsjahres eine vollschichtige Tätigkeit zu erhalten, die es ihr ermöglichen würde, zumindest das ihr zugerechnete fiktive Nettoeinkommen von monatlich 0 € zu erzielen. Die jetzt 0jährige Antragstellerin hat eine Ausbildung in der Finanzverwaltung gemacht und kann daher nicht als beruflich völlig unqualifiziert betrachtet werden. Es können ihr insoweit durchaus ordentliche Vermittlungschancen eingeräumt werden. Dass sich die Antragstellerin in einem ihr zumutbaren Umfang um eine Arbeitsstelle bemüht hätte, kann nicht festgestellt werden. Sie kann im Hinblick auf die Vergangenheit nicht darauf verweisen, dass sie lediglich im Geringverdienerbereich tätig gewesen ist. Mit Ablauf des Trennungsjahres findet eine Neuorientierung statt, wobei das Trennungsjahr als Zeit zur Neuorientierung genutzt werden muss. In diesem Jahr sind solche Anstrengungen zu unternehmen, die es der Unterhaltsberechtigten ermöglichen, spätestens nach Ablauf des Trennungsjahres zu arbeiten. Solche Bemühungen können nicht festgestellt werden. Von einer Unvermittelbarkeit der Antragstellerin kann damit ebenfalls nicht ausgegangen werden. Insoweit ist die Antragstellerin, da es um die Deckung ihres Unterhaltsbedarfes geht, darlegungs und beweispflichtig. Sie ist darlegungsbelastet geblieben.\nDamit geht auch der Hinweis der Antragstellerin fehl, dass sie als Tagesmutter nicht arbeiten dürfe, da ihr hierzu die Ausbildung fehle. Die Antragstellerin ist darauf zu verweisen, dass sie gehalten ist, alle ihr zumutbare Arbeit anzunehmen. Bei der beruflichen Vorbildung der Antragstellerin wären ihr Tätigkeiten als Kassiererin in einem Supermarkt, die immer wieder gesucht werden, möglich. Dies sei nur beispielhaft angeführt, ohne dass die Antragstellerin sich darauf zurückziehen könnte, dass in ihrem Umfeld derzeit keine Stellen in diesem Bereich angeboten werden. Von der Qualifikation her kann jedenfalls durchaus von einem fiktiv zugerechneten erzielbaren Nettoeinkommen von 0 € monatlich ausgegangen werden.\nAus den vorgenannten Gründen war auch der Antrag auf Bewilligung von Verfahrenskostenhilfe wegen fehlender Erfolgsaussicht der Beschwerde zurückzuweisen ..\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Familienrechtlicher Unterhaltsbeschluss; betrifft Darlegungs- und Erwerbsobliegenheit, nicht Mitwirkungspflichten im Steuer-/Zollrecht oder Billigkeitserlass des HZA."
+  }
+}

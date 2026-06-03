@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIn einem Abstand von weniger als 0 m Luftlinie zu dem vorgenannten Spielhallenstandort wird eine weitere Spielhalle betrieben, deren Inhaberin Frau H. ist. Dieser Betreiberin erteilte der Antragsgegner im Rahmen des Auswahlverfahrens zur Auflösung der Abstandskollision nach § 0 Abs. 0 Nr. 0 SSpielhG mit Bescheid vom [DATE] die Erlaubnis zum Weiterbetrieb ihrer Spielhalle über den [DATE] hinaus. Der Bescheid ist Gegenstand der beim Verwaltungsgericht erhobenen Drittanfechtungsklage der Antragstellerin [REF] .\n\nFall-Text (gekürzt):\nDer Verurteilte wurde vom Landgericht Essen am [DATE] wegen sexuellen Missbrauchs von Schutzbefohlenen in drei Fällen, davon in zwei Fällen in Tateinheit mit Vergewaltigung zu einer Gesamtfreiheitsstrafe von 0 Jahren und 0 Monaten verurteilt. Mit dem angefochtenen Beschluss hat die Strafviollstreckungskammer die Aussetzung der Vollstreckung der Reststrafe zur Bewährung abgelehnt. Am [DATE] hatte der Verurteilte die Strafe vollständig verbüßt.\nDie Freiheitsstrafe war mit Ablauf des [DATE] vollständig vollstreckt, so daß der Beschwerdeführer sein Ziel, die Strafe nicht vollständig verbüßen zu müssen, nicht mehr erreichen kann. Sein Rechtsmittel ist damit prozessual überholt und gegenstandslos, weil die vollständige Verbüßung aus tatsächlichen Gründen nicht mehr ungeschehen gemacht werden kann. Die prozessuale Überholung ist auch erst nach der Einlegung des Rechtsmittels eingetreten, so daß keine Verwerfung der Beschwerde als unzulässig in Betracht kommt\nAuch die verfassungsgerichtliche Rechtsprechung zum Rechtsschutz nach Erledigung des ursprünglichen Rechtsschutzzieles zur Wahrung eines effektiven Rechtsschutzes gibt keinen Anlass zu einer anderen Entscheidung.\nEin Bedürfnis nach gerichtlicher Entscheidung kann nach Erledigung des ursprünglichen Rechtsschutzziels fortbestehen, wenn das Interesse des Betroffenen an der Feststellung der Rechtslage in besonderer Weise schutzwürdig ist. Insofern entfällt das Rechtsschutzinteresse nicht, wohl aber ändert sich der Prozessgegenstand. Dies ist der Fall, wenn das gerichtliche Verfahren dazu dienen kann, einer Wiederholungsgefahr zu begegnen oder eine fortwirkende Beeinträchtigung durch einen an sich beendeten Eingriff zu beseitigen.\nWeiterhin kommt ein trotz Erledigung fortbestehendes Rechtsschutzinteresse in Fällen tief greifender Grundrechtseingriffe in Betracht. Hierunter fallen vornehmlich solche Maßnahmen, die schon das Grundgesetz wie in den Fällen der [REF] unter Richtervorbehalt gestellt hat. Bei derart schwerwiegenden Grundrechtseingriffen hat das Bundesverfassungsgericht ein durch [REF] geschütztes Rechtsschutzinteresse in Fällen angenommen, in denen die direkte Belastung durch den angegriffenen Hoheitsakt sich nach dem typischen Verfahrensablauf auf eine Zeitspanne beschränkt, in welcher der Betroffene die gerichtliche Entscheidung in der von der Prozessordnung gegebenen Instanz kaum erlangen kann .\nNStZ-RR [DATE] , 0 LS ; OLG Hamm NStZ [DATE] , 0). Ein Rechtschutzinteresse wegen fortwirkender Beeinträchtigung oder wegen Wiederholungsgefahr ist nach vollständiger Erledigung der Strafvollstreckung nicht erkennbar. Auch beschränkt sich die direkte Belastung des Verurteilten durch den angegriffenen Hoheitsakt nicht nach dem typischen Verlauf auf eine Zeitspanne, in welcher der Verurteilte die gerichtliche Entscheidung in der von der Prozessordnung gegebenen Instanz kaum erlangen kann. Vielmehr ist hier in einem Einzelfall die prozessuale Überholung eingetreten, nachdem der Verurteilte recht knapp vor der Vollverbüßung, nämlich Ende [DATE] , ein Aussetzungsgesuch gestellt hat, über welches aber gem. [REF] erst nach Einholung eines Sachverständigengutachtens entschieden werden konnte, da die verhängte Gesamtfreiheitsstrafe zwei Einzelstrafen von mehr als zwei Jahren enthielt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafvollstreckungs-/Rechtsschutzinteresse-nach-Erledigung-Thematik; kein Bezug zum Spielhallenrecht, Abstandskollision, Auswahlverfahren oder Drittanfechtung einer Spielhallenerlaubnis."
+  }
+}

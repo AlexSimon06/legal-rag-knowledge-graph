@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Ansicht des Beklagten, dass die Steuervergünstigung zu versagen ist, weil die Klägerin selbst die für die Taxen notwendigen Genehmigungen nicht besitzt , ist abzulehnen . Der Wortlaut des [REF] enthält keinen Hinweis auf die Notwendigkeit eines personenbezogenen Merkmals derart, dass nur der Inhaber der Taxi-Genehmigung selbst in den Genuss der Steuervergünstigung kommen soll. Der Gesetzgeber knüpft die Steuerermäßigung für die Personenbeförderung an zwei Voraussetzungen: die Beförderungsart und die Beförderungsstrecke . Beides sind objektiv an die Leistung und nicht an den Leistungserbringer anknüpfende Merkmale. Soweit das Personenbeförderungsrecht die Beförderungsleistung und die Person des sie ausführenden Taxenunternehmers dahin verknüpft, dass nur fachlich geeignete Personen eine für die Personenbeförderung notwendige Genehmigung erhalten , liegen dem spezifisch polizeirechtliche, nicht aber steuerliche Gründe zugrunde. Eine Erstreckung der an den Unternehmer im Sinne des Personenbeförderungsrechts zu stellenden Anforderungen auf die Steuervergünstigung des [REF] ist nicht geboten. Aufgrund des allgemeinen Verbrauchsteuercharakters der Umsatzsteuer werden Steuervergünstigungen grundsätzlich nur im Interesse der Letztverbraucher gewährt . Bei der Auslegung der Steuervergünstigung des [REF] ist daher in erster Linie dem Gedanken Rechnung zu tragen, dass die Preise für den Personennahverkehr durch den ermäßigten Steuersatz verbilligt werden sollen. Aus der Sicht des Letztverbrauchers spielt es aber keine Rolle, ob die von ihm in Anspruch genommene Beförderungsleistung eines Taxenunternehmers auf einem Direktauftrag beruht oder die Beförderungsleistung eingekauft und weiterveräußert wurde .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der steuerlichen und personenbeförderungsrechtlichen Aspekte.",
+    "bm25_query": "Steuervergünstigung Personenbeförderung Genehmigungen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Steuervergünstigung",
+      "Personenbeförderungsrecht",
+      "Taxenunternehmer",
+      "Umsatzsteuer",
+      "Beförderungsart",
+      "Beförderungsstrecke"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Steuerrecht und Vergünstigungen",
+      "Personenbeförderungsrecht",
+      "Umsatzsteuer und Steuervergünstigungen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

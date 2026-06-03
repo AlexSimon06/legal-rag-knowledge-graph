@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDa das Persönlichkeitsrecht ein Rahmenrecht ist, dessen Reichweite nicht absolut feststeht, kann erst durch eine Abwägung der widerstreitenden grundrechtlich geschützten Belange, bei der die besonderen Umstände des Einzelfalls sowie die betroffenen Grundrechte und Gewährleistungen der Europäischen Menschenrechtskonvention interpretationsleitend zu berücksichtigen sind, bestimmt werden, ob der Eingriff in das Persönlichkeitsrecht rechtswidrig gewesen ist . Der Eingriff in das Persönlichkeitsrecht ist nur dann rechtswidrig, wenn das Schutzinteresse des Betroffenen die schutzwürdigen Belange der anderen Seite überwiegt . Demnach ist das durch [REF] und [REF] geschützte Interesse des Klägers an seiner sozialen Anerkennung mit der in [REF] und [REF] verankerten Meinungs und Medienfreiheit der Beklagten abzuwägen. Als Abwägungskriterium auf Seiten des Persönlichkeitsschutzes ist die abgestufte Schutzwürdigkeit bestimmter Sphären, in denen sich die Persönlichkeit verwirklicht, zu berücksichtigen . Es ist anerkannt, dass Äußerungen im Rahmen der Sozialsphäre nur in Fällen schwerwiegender Auswirkung auf das Persönlichkeitsrecht mit negativen Sanktionen verknüpft werden dürfen, so etwa dann, wenn eine Stigmatisierung, soziale Ausgrenzung oder eine Prangerwirkung zu besorgen ist . Die Sozialsphäre betrifft den Bereich, in dem sich die persönliche Entfaltung von vornherein im Kontakt mit der Umwelt vollzieht, so insbesondere das berufliche und politische Wirken des Individuums, während die Privatsphäre sowohl in räumlicher als auch in thematischer Hinsicht den Bereich umfasst, zu dem andere grundsätzlich nur Zugang haben, soweit er ihnen gestattet wird . In der beruflichen Sphäre des Betroffenen muss sich der Einzelne von vornherein auf die Beobachtung seines Verhaltens durch eine breitere Öffentlichkeit wegen der Wirkungen, die seine Tätigkeit hier für andere hat, einstellen . Im politischen Bereich reicht bereits die Übernahme einer Funktion in einer politischen Gruppierung aus, um diese Tätigkeit der Sozialsphäre zuzuordnen, selbst wenn der Betroffene dabei nicht öffentlichkeitswirksam aufgetreten ist, weil jede Funktion in einer politische Gruppierung, die darauf ausgerichtet ist, Anhänger für ihre Überzeugung zu gewinnen, notwendigerweise auf Außenwirkung angelegt ist . Gemessen daran betreffen die streitgegenständlichen Äußerungen in dem Online-Artikel der Beklagten vom [DATE] ausschließlich die Sozialsphäre des Beklagten. Maßgeblich für die Deutung einer Äußerung ist weder die subjektive Absicht des sich Äußernden noch das subjektive Verständnis des von der Äußerung Betroffenen, sondern der Sinn, den sie nach dem Verständnis eines unvoreingenommenen und verständigen Publikums hat . Auszugehen ist ferner stets vom Wortlaut der Äußerung, deren Sinn allerdings auch von dem sprachlichen Kontext, in dem die umstrittene Äußerung steht und von den erkennbaren Begleitumständen, unter denen sie fällt, bestimmt wird . Der Online-Artikel wie auch die darin befindlichen vier streitgegenständlichen Äußerungen thematisieren hinsichtlich des mit seinem ursprünglichen Namen genannten Klägers insbesondere, dass er jahrelang als Referent der B-Fraktion des Landtags von E tätig gewesen ist , bevor er Mitarbeiter im Abgeordnetenbüro des Vorsitzenden der Bundestagsfraktion der B, Herrn D, geworden ist und beides vor dem Hintergrund seiner ehemaligen Mitgliedschaft und Rolle als Leiter einer Abteilung der seit dem Jahr [DATE] verbotenen Organisation „Heimattreue Deutsche Jugend gesehen werden müsse, in der sein Vater, Bruder und Schwägerin Führungskräfte gewesen seien . Die Themen und betreffen auch nach der Ansicht des Klägers seine Sozialsphäre, weil sie seinen beruflichen Werdegang in den letzten Jahren nachzeichnen. Entgegen der Ansicht des Klägers berühren auch die Themen und , die seine Stellung innerhalb der A umreißen, nur seine Sozialsphäre. Dabei ist gemäß [REF] als unstreitig zu Grunde zu legen, dass der Kläger von [DATE] bis [DATE] Mitglied der A war und im Laufe des Jahre [DATE] bis zu seinem Ausscheiden aus der A im Jahr [DATE] die Leitung der neueingerichteten Abteilung für Ausrüstung und Lagertechnik übernommen hat. Letzteres hat der Kläger bereits erstinstanzlich nicht qualifiziert bestritten. Soweit der Kläger im erstinstanzlichen Schriftsatz vom [DATE] unter ausdrücklicher Bezugnahme auf seine eidesstattliche Versicherung vom [DATE] vortragen ließ, er habe in der A keine benennbare Funktion gehabt, steht dies im unauflösbaren Widerspruch zu seiner eidesstattlichen Versicherung, mit der er lediglich an Eides statt versichert hat, in der A keine „repräsentative Funktion ausgeübt“ gehabt zu haben. Damit hat er schon nicht qualifiziert bestritten, dass er nach dem erstinstanzlichen Vortrag der Beklagten ab [DATE] die Leitung derjenigen Abteilung übernommen hat, die den technischen Dienst auf Lagern koordinieren sollte, weil eine solche technische Koordination typischerweise gerade nicht mit repräsentativen Tätigkeiten einhergeht. Abgesehen davon hat der Kläger keinen Beweis für die Unrichtigkeit dieser Behauptung angetreten. Die Beklagte hat ihren diesbezüglichen Vortrag in zweiter Instanz durch Vorlage des organisationsinternen Berichts vom [DATE] über die Einrichtung der neuen, von dem Kläger geleiteten Abteilung sogar noch weiter untermauert, ohne dass sich der Kläger hierzu qualifiziert erklärt hat. Ferner kann der Kläger nicht damit gehört werden, dass er als Koordinator der technischen Dienste nicht nach außen in Erscheinung getreten sei, da diese organisationsinterne Funktion schon deshalb auf Außenwirkung angelegt gewesen ist, weil die A unstreitig darauf ausgerichtet gewesen ist, Jugendliche für eine nationalsozialistische Weltanschauung zu gewinnen . Auch wenn der Kläger diese Tätigkeit vornehmlich in die Zeit seiner Jugend ausgeübt hat, kann sich der heute erwachsene Kläger nicht darauf berufen, zu seinen Gunsten sei der Schutz der Jugend in die erforderliche Abwägung der geschützten Interessen einzustellen. Der Umstand, dass junge Leute eines besonderen Schutzes bedürfen, kommt nur zum Tragen, wenn der Betroffene noch Jugendlicher ist, weil dann in Rechnung gestellt werden muss, dass er sich zu einer eigenverantwortlichen Person erst noch entwickeln muss .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Abwägung von Persönlichkeitsrechten und Meinungsfreiheit, daher sind alle Tools relevant.",
+    "bm25_query": "Persönlichkeitsrecht Abwägung Meinungsfreiheit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Persönlichkeitsrecht",
+      "Meinungsfreiheit",
+      "Sozialsphäre",
+      "Abwägung von Rechten",
+      "Europäische Menschenrechtskonvention"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Persönlichkeitsrecht und Meinungsfreiheit",
+      "Recht auf informationelle Selbstbestimmung",
+      "Abwägung von Grundrechten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

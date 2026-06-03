@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Höhe der Strafe wird durch den Strafrahmen begrenzt. Der ausländische Gesetzgeber hat bei Strafzumessung dabei einen weiten Gestaltungsspielraum. Denn auch dem deutschen Gesetzgeber wird vom Bundesverfassungsgericht bei der Bemessung des Strafrahmens ein entsprechender Gestaltungsspielraum zugebilligt. Der Gesetzgeber darf und muss bei der Bemessung des Strafrahmens für einen Straftatbestand von der Typik des von ihm missbilligten Verhaltens ausgehen. Die Festlegung des Strafrahmens beruht auf einem nur in Grenzen rational begründbaren Akt gesetzgeberischer Wertung. Welche Sanktion für eine Straftat abstrakt oder konkret angemessen ist und wo die Grenzen einer an der Verfassung orientierten Strafandrohung zu ziehen sind, hängt von einer Fülle von Wertungen ab. Das Grundgesetz gesteht dem Gesetzgeber bei der Normierung von Strafandrohungen deshalb einen weiten Gestaltungsspielraum zu. Dem trägt das Bundesverfassungsgericht bei der inhaltlichen Überprüfung gesetzlicher Strafandrohungen Rechnung. Es kann in solchen Fällen einen Verstoß gegen den Schuldgrund oder das Übermaßverbot nur dann feststellen, wenn die gesetzliche Regelung gemessen an der Idee der Gerechtigkeit zu schlechthin untragbaren Ergebnissen führt. Dies wäre der Fall, wenn sich die angedrohte Strafe nach Art und Maß der strafbewehrten Handlung als schlechthin unangemessen oder gar grausam, unmenschlich oder erniedrigend darstellt. Zur Vermeidung unverhältnismäßiger Sanktionen genügt in der Regel, dass der Gesetzgeber dem Richter die Verhängung schuldangemessener Strafen innerhalb eines entsprechenden Strafrahmens bei der Strafzumessung ermöglicht. Davon kann namentlich dort ausgegangen werden, wo der Deliktstatbestand präzise unzweifelhaft strafwürdiges Unrecht umschreibt und die Strafe nur noch vom Maß der individuellen Schuld im Einzelfall abhängt . [DATE]\n\nFall-Text (gekürzt):\nTenor Die Revision der Staatsanwaltschaft gegen das Urteil des Landgerichts Oldenburg vom [DATE] wird verworfen. Die Kosten des Rechtsmittels und die der Angeklagten dadurch entstandenen Auslagen trägt die Staatskasse. Von Rechts wegen Gründe\nDas Landgericht hat die Angeklagte S. wegen schwerer räuberischer Erpressung und wegen Anstiftung zur gefährlichen Körperverletzung zu einer Gesamtfreiheitsstrafe von zwei Jahren verurteilt und deren Vollstreckung zur Bewährung ausgesetzt. Außerdem hat es eine Adhäsions und eine Einziehungsentscheidung getroffen. Mit ihrer zuungunsten der Angeklagten eingelegten, letztlich wirksam auf den Strafausspruch beschränkten und auf die Sachrüge gestützten Revision wendet sich die Staatsanwaltschaft gegen die Höhe der dem Urteil zugrunde liegenden beiden Einzelstrafen und der Gesamtstrafe; sie strebt eine Verurteilung der Angeklagten zu einer Gesamtfreiheitsstrafe von mindestens drei Jahren an. Das teilweise vom Generalbundesanwalt vertretene Rechtsmittel hat keinen Erfolg.\nZum Fall 0 der Urteilsgründe und zum Gesamtstrafenausspruch hat die auf die Revision der Staatsanwaltschaft gebotene Überprüfung des Strafausspruchs aus den in der Zuschrift des Generalbundesanwalts genannten Gründen keinen Rechtsfehler zum Vorteil oder zum Nachteil der Angeklagten S. ergeben.\nAuch die Einzelstrafe im Fall 0 der Urteilsgründe für die der Angeklagten in diesem Fall zur Last fallende Anstiftung zur gefährlichen Körperverletzung hat Bestand.\nDas Landgericht hat allerdings den der Strafzumessung zugrunde gelegten Strafrahmen des [REF] , wonach eine Freiheitsstrafe von sechs Monaten bis zu zehn Jahren zu verhängen ist, gemäß den [REF] \"sowie nochmals gemäß [REF] \" gemildert. Es ist infolgedessen davon ausgegangen, dass der gemilderte Strafrahmen von einem Monat \"bis zu 0 Jahren und 0 0⁄0 Monaten\" Freiheitsstrafe reiche.\nDies erweist sich als rechtsfehlerhaft. Die Strafkammer hat verkannt, dass nach [REF] ein Anstifter \"gleich einem Täter\" zu bestrafen ist. Die Möglichkeit einer Strafmilderung gemäß [REF] , die etwa [REF] für einen Gehilfen vorschreibt, eröffnet [REF] hingegen nicht. Richtigerweise hätte das Landgericht deshalb seiner Strafzumessung einen Strafrahmen von einem Monat bis zu sieben Jahren und sechs Monaten Freiheitsstrafe zugrunde legen müssen.\nAuf diesem Rechtsfehler beruht das Urteil jedoch nicht. Der Senat kann mit Blick darauf, dass die Strafrahmenuntergrenze auch bei einfacher Milderung die gleiche gewesen wäre und die Strafkammer die Freiheitsstrafe von einem Jahr und drei Monaten dem unteren Bereich des Strafrahmens entnommen hat, ausschließen, dass sie bei richtiger Rechtsanwendung auf eine höhere Strafe erkannt hätte, zumal sie im Fall 0 der Urteilsgründe ausgehend von dem zutreffend bestimmten Strafrahmen, der von sechs Monaten bis zu elf Jahren und drei Monaten Freiheitsstrafe reichte, ebenfalls auf die gleich hohe Einzelstrafe von einem Jahr und drei Monaten Freiheitsstrafe erkannt hat. Becker Gericke Berg Hoch Leplow\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft nur Strafrahmenbestimmung und Milderung bei Anstiftung (§ 26 StGB); keine verfassungsrechtliche Prüfung des Strafrahmens oder gesetzgeberischen Gestaltungsspielraums."
+  }
+}

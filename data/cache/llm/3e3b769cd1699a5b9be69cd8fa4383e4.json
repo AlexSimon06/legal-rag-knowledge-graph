@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDaran fehlt es hier. Die Klägerin benennt schon keinen in dem angefochtenen Urteil aufgestellten abstrakten Rechtssatz, der einem der abstrakten Rechtssätze in dem angesprochenen Beschluss des Oberverwaltungsgerichts vom [DATE] im Verfahren [REF] , bei dem es um die ermessensgerechte Auswahl des Adressaten einer Ordnungsverfügung zur Durchsetzung von Pflichten nach der Trinkwasserverordnung ging, widerspräche. Das Verwaltungsgericht hat nicht etwa angenommen, dass es unzulässig sei, eine Ordnungsverfügung zur Instandsetzung des Gemeinschaftseigentums an die Wohnungseigentümergemeinschaft zu richten. Soweit die Klägerin meint, die Wohnungseigentümergemeinschaft hätte vorrangig in Anspruch genommen werden müssen, enthält der besagte Beschluss des Oberverwaltungsgerichts eine solche Aussage nicht.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Beschwerdeerfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0, Euro festgesetzt.\nDie in der Beschwerdebegründung dargelegten Gründe, auf deren Prüfung der Senat gemäß [REF] beschränkt ist, führen nicht zu einer Änderung der angefochtenen Entscheidung.\ndie aufschiebende Wirkung der Klage der Antragstellerin gegen die Ordnungsverfügung der Antragsgegnerin vom 0. [DATE] wiederherzustellen bzw. anzuordnen,\nim Wesentlichen mit der Begründung abgelehnt, die gebotene Interessenabwägung gehe zum Nachteil der Antragstellerin aus. Die streitgegenständliche Nutzungsuntersagung sei rechtmäßig. So sei die derzeitige Nutzung des \"Café D. \" voraussichtlich formell illegal, da es sich gegenüber der genehmigten Nutzung eines Billard-Cafés um eine Nutzungsänderung handele. An der Einstufung als formell baurechtswidrig ändere es nichts, dass die Antragstellerin für die derzeitige Nutzung über eine gaststättenrechtliche Erlaubnis verfüge. Darüber hinaus sei die Nutzungsänderung in ihrer jetzt praktizierten Form auch materiell baurechtswidrig. Insbesondere verstoße sie gegen § 0 Abs. 0 BauO NRW. Die von der Antragsgegnerin vorgenommene Ermessensbetätigung sei ebenfalls nicht zu beanstanden.\nDer dagegen von der Beschwerde erhobene Einwand, aufgrund der erteilten gaststättenrechtlichen Erlaubnis sei die Antragsgegnerin am Erlass der angefochtenen Ordnungsverfügung gehindert gewesen, greift nicht durch.\nDer Umstand, dass die Antragstellerin für den Betrieb des \"Café D. \" über eine gaststättenrechtliche Erlaubnis der Antragsgegnerin vom 0. [DATE] verfügt hinderte die Antragsgegnerin nicht am Erlass einer auf § 0 Abs. 0 Satz 0 BauO NRW gestützten Untersagung einer formell bzw. materiell baurechtswidrigen Nutzung. Zwar hat die für die Erteilung einer Gaststättenerlaubnis zuständige Behörde ggfs. auch spezifisch baurechtliche Fragen zu prüfen, die sich etwa im Rahmen des § 0 Abs. 0 Nr. 0 GastG stellen, wenn sie über den Erlaubnisantrag zu einem Zeitpunkt entscheidet, zu dem eine baurechtliche Entscheidung noch nicht vorliegt.\nEine Gaststättenerlaubnis hat jedoch keine Konzentrationswirkung. Die bindende Klärung spezifisch baurechtlicher Klärung erfolgt vielmehr allein in dem darauf zugeschnittenen Baugenehmigungsverfahren.\nVgl. BVerwG, Urteil vom 0. [DATE] 0 C [DATE] , BRS 0, 0 = juris Rn. 0; Hess. VGH, Beschluss vom 0. [DATE] [REF] , NVwZ [DATE] , 0 = juris Rn. 0; Boeddinghaus/Hahn/Schulte, BauO NRW, Loseblatt, Band 0, Stand: [DATE] , § 0 Rn. 0.\nEine erteilte Gaststättengenehmigung stellt damit auch nicht im Verhältnis des Begünstigten zur zuständigen Bauaufsichtsbehörde bindend fest, dass die konzessionierte Gaststätte baurechtskonform betrieben wird. Sie vermittelt somit keinen baurechtlichen Bestandsschutz und steht einem Einschreiten der Bauaufsichtsbehörde aufgrund baurechtlicher Vorschriften insbesondere also nach § 0 Abs. 0 Satz 0 BauO NRW nicht entgegen.\nUnabhängig davon konnte die Antragstellerin auch nicht darauf vertrauen, ihre Gaststätte unabhängig von erforderlichen Baugenehmigungen bzw. Nutzungsänderungsgenehmigungen allein aufgrund der Gaststättenerlaubnis vom 0. [DATE] betreiben zu dürfen. In dieser heißt es nämlich bei den in der Anlage unter 0. abgedruckten Hinweisen, die von der Erlaubnis erfassten Räumlichkeiten müssten für den vorgesehenen Zweck baurechtlich genehmigt sein.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Query betrifft Adressatenauswahl einer Ordnungsverfügung (WEG/TrinkwasserV). Fall behandelt baurechtliche Nutzungsuntersagung und fehlende Bindungswirkung einer Gaststättenerlaubnis. Keine Überschneidung."
+  }
+}

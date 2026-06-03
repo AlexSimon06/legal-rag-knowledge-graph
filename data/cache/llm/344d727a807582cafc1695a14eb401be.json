@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Mutter ist gestorben und hat kein Testament hinterlassen. Was passiert jetzt mit ihrem Geld und Haus?\n\nFall-Text (gekürzt):\nTenor Der angefochtene Beschluss wird aufgehoben. Das Amtsgericht wird angewiesen, der Beteiligten einen Erbschein zu erteilen, der sie als alleinige Vollerbin des Erblassers ausweist. Beschwerdewert: 0 € Gründe\nDas Rechtsmittel ist begründet. I. 0 Die Entscheidung über den Antrag der Beteiligten vom [DATE] , den sie am [DATE] beim Amtsgericht eingereicht hat, ihr einen Erbschein zu erteilen, der sie als Vollerbin ausweist, ist nicht entsprechend [REF] hinfällig geworden. Die Beteiligte hat diesen Antrag nicht dahin geändert, dass sie nur noch einen Erbschein beantragt, der sie als befreite Vorerbin ausweist, sondern diesen Antrag nur hilfsweise nach jenem gestellt für den Fall, dass jener im Beschwerdeverfahren erfolglos bleibt, was zulässig war, weil das Amtsgericht, als der Hilfsantrag bei ihm einging, noch nicht entschieden hatte, ob es der Beschwerde abhilft. Die Möglichkeit der Abhilfe erstreckt sich auf Anträge, die nach Erlass des angefochtenen Beschlusses in erster Instanz gestellt werden. Der Sinn der Abhilfe, die Beschwerdegerichte zu entlasten , gebietet es, nicht zu unterscheiden, ob der Antragsteller den neuen Antrag im Rahmen des Beschwerdeverfahrens vor Erlass der Abhilfeentscheidung oder in einem neuen erstinstanzlichen Verfahren stellt.\nDer Wille der Beteiligten, den ursprünglichen Antrag als Hauptantrag aufrechtzuerhalten, ergibt sich bei verständiger objektiver Würdigung aus dem Schriftsatz vom [DATE] , mit welchem die Beteiligte den Erbscheinsantrag vom [DATE] beim Amtsgericht eingereicht hat. Die Bezeichnungen „im Nachgang zu meinem Antrag vom [DATE] “ und „Nachtragsurkunde“ ergeben nur Sinn, wenn die Beteiligte den Antrag vom [DATE] nicht als erledigt betrachtet wissen wollte. II.\nDie Beteiligte ist Vollerbin des Erblassers. Die von diesem zu ihren Gunsten verfügte befreite Vorerbschaft verbleibt ihr . Ihre und des Erblassers als Nacherben eingesetzten drei Kinder haben die Nacherbschaft ausgeschlagen. Dem Testament des Erblassers vom [DATE] ist gemäß [REF] dessen Wille zu entnehmen, seine und der Beteiligten drei Kinder als seine Nacherben einzusetzen. Die Erläuterung des Erblassers in dem Testament zu der Bestimmung der Beteiligten zu seiner befreiten Vorerbin, „damit meine , daß es keine Erbauseinandersetzung über das Grundstück mit Haus geben soll, solange meine Frau noch lebt“, zeigt, dass er die gemeinsamen Kinder zu Nacherben bestimmen wollte. Diese waren die einzigen Personen, mit denen die Beteiligte sich über den Nachlass des Erblassers, wenn dieser nicht testiert hätte, aus dessen Sicht, als er das Testament errichtete, hätte auseinandersetzen müssen .\nEine Kostenentscheidung war entbehrlich. Gerichtsgebühren sind nicht angefallen ; die Erstattung außergerichtlicher Kosten war nicht anzuordnen, weil niemand außer der Beteiligten sich am Beschwerdeverfahren beteiligt hat.\nDie Festsetzung des Beschwerdewerts beruht auf § 0 Abs. 0 Halbs. 0, § 0 Abs. 0 KostO aufgrund von Schätzung des Senats. Das für diese maßgebliche Interesse der Beteiligten, als Voll statt nur als befreite Vorerbin des Erblassers ausgewiesen zu sein, ist wirtschaftlich gering. Es besteht nur darin, auch schenkweise und von Todes wegen über Nachlassgegenstände wirksam verfügen zu können. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Erbschein und testamentarische Vorerbschaft/Nacherbschaft; die Query betrifft gesetzliche Erbfolge ohne Testament. Nicht einschlägig."
+  }
+}

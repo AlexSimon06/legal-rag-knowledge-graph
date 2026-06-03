@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZuzustimmen ist dem Verwaltungsgerichtshof Baden-Württemberg allerdings insoweit, als die Besitzstandswahrung nach § 0 TVÜ-VKA nicht etwa als eine „entsprechende Leistung\" im Sinne des [REF] angesehen werden kann. Insofern ist die Rechtslage mit Blick auf den e h e g a t t e n b e z o g e n e n Familienzuschlag in der Tat eine andere. Denn sowohl der seit dem [DATE] anzuwendende TVöD als auch die Vorschriften des TVÜ VKA, insbesondere § 0 TVÜ-VKA, enthalten keinen Anspruch mehr auf einen Verheiratetenzuschlag oder auf eine entsprechende Besitzstandszulage, die als „entsprechende Leistung\" im Sinne des [REF] angesehen werden könnte. Der nach § 0 BAT gewährte Verheiratetenzuschlag ist lediglich einmalig nach § 0 TVÜ-VKA im Rahmen der Bildung des Vergleichsentgelts für die Zuordnung zu den Stufen der Entgelttabelle des TVöD zu berücksichtigen gewesen. Der Verheiratetenzuschlag ist folglich in das Vergleichsentgelt und damit in das Gehalt nach der Stufe der Entgelttabelle des TVöD als bloßer Rechenfaktor eingeflossen und hierin aufgegangen. Dieser Rechenfaktor und damit die Einordnung in eine Entgeltgruppe bleiben unabhängig vom weiteren Bestand der Ehe und der Entwicklung der Familie erhalten. Bei der Berücksichtigung des Verheiratetenzuschlags im Rahmen des § 0 TVÜ-VKA handelt es sich insofern in der Tat um eine bloße den Besitzstand wahrende Maßnahme, die lediglich mittelbar ein Mindestgehalt auf etwa dem vorherigen Niveau sichert. Diese Maßnahme besitzt anders als die eigenständige kinderbezogene Besitzstandszulage nach § 0 TVÜ-VKA keinen selbstständigen Charakter mit eigenem Leistungszweck. Eine solche „Besitzstandswahrung\" weist daher auch keine Vergleichbarkeit mit dem Familienzuschlag der Stufe 0 auf.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Besitzstandswahrung und den Verheiratetenzuschlag im TVöD und TVÜ-VKA.",
+    "bm25_query": "Besitzstandswahrung Verheiratetenzuschlag TVöD TVÜ-VKA",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Besitzstandswahrung",
+      "Verheiratetenzuschlag",
+      "TVöD",
+      "TVÜ-VKA"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Öffentliches Dienstrecht",
+      "Entgeltordnung im öffentlichen Dienst"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

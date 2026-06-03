@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEs ist zu berücksichtigen, dass diese Möglichkeit nicht für Rückkehrer oder sonstige anerkannte Flüchtlinge gilt, die ihre Unterkunft nach Statuszuerkennung verlassen haben . Manchmal würden jedoch Ausnahmen gemacht . Für aus dem Ausland zurückkehrende, anerkannte Schutzberechtigte verbleibt jedenfalls die Inanspruchnahme von einem der landesweit zwölf „Zentren für temporäre Unterbringung“ , die auch soziale Beratung und Unterstützung anbieten. Die Unterbringung ist für maximal drei Monate innerhalb eines Jahres möglich. Daneben gibt es in Sofia zwei kommunale „Krisenzentren“ für die Unterbringung von Bedürftigen während der Wintermonate mit einer Gesamtkapazität von 0 Plätzen .\n\nFall-Text (gekürzt):\nTenor 0. Der Antragstellerin wird zur Durchführung des Verfahrens erster Instanz Prozesskostenhilfe bewilligt und zur vorläufig unentgeltlichen Wahrnehmung der Rechte in dieser Instanz Rechtsanwalt I. Q. . T. aus C. beigeordnet. 0. Die aufschiebende Wirkung der Klage im Verfahren [REF] .A wird hinsichtlich der im Bescheid des Bundesamts für Migration und Flüchtlinge vom [DATE] enthaltenen Abschiebungsanordnung nach Bulgarien angeordnet. Die Antragsgegnerin trägt die Kosten des Verfahrens, für das Gerichtskosten nicht erhoben werden.\nDer Antrag auf Bewilligung von Prozesskostenhilfe hat Erfolg, weil die Antragstellerin wirtschaftlich nicht in der Lage ist, die Prozesskosten selbst aufzubringen und der Antrag auf Gewährung einstweiligen Rechtsschutzes hinreichende Aussicht auf Erfolg hat.\nDer Abschiebung der Antragstellerin nach Bulgarien steht entgegen, dass das Asylverfahren in Bulgarien systemische Mängel aufweist. Zur Begründung wird auf die der Antragsgegnerin bekannten\nDaran ändern auch die neuesten der Kammer vorliegenden Auskünfte zum bulgarischen Asylverfahren nichts. Vielmehr verläuft danach entgegen den Ausführungen im angefochtenen Bescheid des Bundesamts das bulgarische Asylverfahren nicht reibungslos und ist auch hinsichtlich der Versorgung von Asylbewerbern teilweise defizitär. Laut Auskunft von\nwerden Dublin-Rückkehrer bei ihrer Ankunft in Bulgarien grundsätzlich nicht über ihre Rechte und die ihnen zustehenden Rechtsbehelfe belehrt. Sobald ihnen die in bulgarische Sprache verfasste Polizeianordnung, in der sie zum Erscheinen vor einer Abteilung der staatlichen Flüchtlingsbehörde aufgefordert werden, übergeben wurde, werden sie was ihre Rechte als Asylsuchende betrifft sich selbst überlassen. Eine schriftliche Belehrung über das Asylverfahren sowie die Rechte und Pflichten in einer Sprache, die die Asylsuchenden verstehen, erhalten diese in Bulgarien in der Praxis erst im Rahmen ihrer ersten Registrierungsbefragung bei der staatlichen Flüchtlingsbehörde. Es ist langjährige Praxis der staatlichen Flüchtlingsbehörde, Asylsuchende von einem Verbleib in Bulgarien abzuschrecken, indem ihre Registrierung und entsprechende Unterbringung unrechtmäßig verzögert werden. Der Asylsuchende, der nicht als gefährdete Person eingestuft und identifiziert ist für solche Personen gilt etwas anderes kommt in der Praxis unter Umständen nicht reibungslos in den Genuss der Aufnahmeleistungen einschließlich der Unterbringung. Dublin-Rückkehrer erhalten keine Unterstützung bei der Kontaktaufnahme mit der staatlichen Flüchtlingsbehörde. Gelingt es dem Dublin-Rückkehrer, mit der staatlichen Flüchtlingsbehörde in Kontakt zu treten, besteht dennoch keine Garantie, dass er reibungslos in einem ihrer Lager untergebracht wird. In einigen Fällen kann es vorkommen, dass Dublin-Rückkehrern Aufnahmeleistungen nicht in vollem Umfang zustehen, etwa wenn ihr ursprüngliches Asylverfahren ausgesetzt wurde. Sie haben dann keinen Anspruch auf Unterkunft, Lebensmittel, soziale Unterstützung, Krankenversicherung und kostenlose medizinische Versorgung. Das gilt umso mehr, wenn das ursprüngliche Asylverfahren nach einer dreimonatigen Aussetzung beendet worden ist. Zudem wurde zum [DATE] in Bulgarien die Inhaftnahme von Asylsuchenden eingeführt; allerdings verfügt die staatliche Flüchtlingsbehörde obwohl es bereits Pläne in dieser Richtung gibt noch nicht über geschlossene Bereiche innerhalb Ihrer Aufnahmelager und hat dementsprechend noch keine Inhaftnahme-Anordnungen ausgegeben. In der Praxis laufen Dublin-Rückkehrer jedoch Gefahr, in der Zeit von der Übergabe der Anordnung zum Erscheinen in einem Aufnahmelager der staatlichen Flüchtlingsbehörde durch die Grenzpolizei bis zum Erhalt einer Registrierungskarte als Asylsuchende in Vor-Abschiebehaft genommen zu werden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Bulgarien und Probleme für Dublin‑Rückkehrer bei Aufnahme/Unterbringung, aber nicht speziell die Unterbringung anerkannter Schutzberechtigter oder die genannten temporären Zentren."
+  }
+}

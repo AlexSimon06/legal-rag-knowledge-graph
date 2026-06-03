@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nUngeklärt ist in Rechtsprechung und Literatur, wann das Konsultationsverfahren abgeschlossen ist und ob die Konsultationen des Arbeitgebers mit dem Betriebsrat vor Anzeige der Massenentlassung nach Maßgabe der MERL abgeschlossen sein müssen . Auch die Rechtsprechung des EuGH liefert keine eindeutige Antwort. Das Urteil vom [DATE] besagt nur, dass der Arbeitgeber die Arbeitsverträge erst „nach Ende des Konsultationsverfahrens“ und „nach Anzeige der beabsichtigten Massenentlassung“ kündigen darf. Dabei sei das Konsultationsverfahren nach Art. 0 Abs. 0 MERL zu führen, “um zu einer Einigung zu gelangen.” Art. 0 MERL begründe “eine Verpflichtung zu Verhandlungen”. Die Kündigung dürfe erst ausgesprochen werden, nachdem der Arbeitgeber “die Verpflichtungen nach Artikel 0 der Richtlinie erfüllt“ habe, also die in Rn. 0 und 0 des Urteils näher beschriebenen Konsultationspflichten. In seiner Entscheidung vom [DATE] hat der EuGH seine Auffassung noch einmal bekräftigt und ergänzend ausgeführt, das Konsultationsverfahren müsse abgeschlossen sein, „bevor eine Entscheidung über die Kündigung der Arbeitsverträge getroffen“ werde. In den der Entscheidung vom [DATE] vorangegangenen Schlussanträgen vom [DATE] ist Generalanwalt Tizzano allerdings auch auf die zeitliche Abfolge der Konsultationen nach Art. 0 MERL und der Anzeige der beabsichtigten Massenentlassungen nach Art. 0 MERL eingegangen : Die zweite Phase des Massenentlassungsverfahrens, die in der Anzeige der beabsichtigten Massenentlassung bei der zuständigen Behörde bestehe, könne nur auf die erste Phase, die Konsultation der Arbeitnehmervertreter, folgen, da der Arbeitgeber die Konsultationen in der Anzeige erwähnen müsse. Nur diese Lösung entspreche dem Zweck der zweiten Phase, da in dieser Phase die Behörde nach Lösungen für die durch die beabsichtigten Massenentlassungen aufgeworfenen Probleme zu suchen habe , was hauptsächlich dann notwendig sei, wenn es nicht bereits \"zwischen den Parteien\" zu einer Einigung gekommen sei. Schon früher hatte Generalanwalt Cosmas die Konsultation der Arbeitnehmervertreter und die Anzeige der geplanten Massenentlassung an die zuständige Behörde als \"aufeinanderfolgende Phasen\" bezeichnet . Auch im Schrifttum wird vertreten, dass die Konsultation der Arbeitnehmervertreter und die Anzeige der geplanten Massenentlassung an die zuständige Behörde bei unionsrechtskonformer Auslegung als „aufeinanderfolgende Phasen“ anzusehen sind mit der Folge, dass der Arbeitgeber die Anzeige der Massenentlassung erst nach dem Ende der Beratungen wirksam erstatten kann . 0 Systematik sowie der Sinn und Zweck der Massenentlassungsrichtlinie sprechen für diese Sichtweise. Unterrichtung und Konsultation finden sich im Teil II, das Massenentlassungsverfahren im Teil III der Richtlinie wieder. Sinn und Zweck der Richtlinie ist es, Massenentlassungen zu vermeiden oder jedenfalls ihre Zahl zu beschränken bzw. ihre Folgen zu mildern. Dazu ist zum einen den Arbeitnehmern als Gemeinschaft mit Art. 0 der MERL ein kollektiv ausgestaltetes Recht auf Information und Konsultation eingeräumt worden . Zum anderen soll nach Art. 0 Abs. 0 MERL die zuständige Behörde, dh. die Agentur für Arbeit, in die Lage versetzt werden, nach Lösungen für die durch die beabsichtigten Massenentlassungen aufgeworfenen Probleme zu suchen. Dafür steht ihr die Frist des Art. 0 Abs. 0 der MERL, dh. nach dem nationalen Recht die in der Regel 0 Tage betragende Frist des § 0 Abs. 0 KSchG, zur Verfügung . Die Frist i.S.d. Art. 0 Abs. 0 kann nur dann von der Behörde nach Maßgabe des Art. 0 Abs. 0 dieser Richtlinie effektiv genutzt werden, wenn das Konsultationsverfahren abgeschlossen ist. Zudem muss die Anzeige gem. Art. 0 Abs. 0 MERL Angaben über die Konsultationen der Arbeitnehmer gem. Art. 0 enthalten. Und diese Konsultationen umfassen eben mehr als die reine Unterrichtung über beabsichtigte Massenentlassungen, nämlich die Vermeidung bzw. Beschränkung von Massenentlassungen sowie die Milderung ihrer Folgen. Diese Richtlinienvorgaben sind durch eine entsprechende Auslegung des § 0 Abs. 0 KSchG umzusetzen. Hierbei ist insbesondere eine systematische und teleologische Interpretation der Norm vorzunehmen. Die Regelung des § 0 Abs. 0 KSchG steht im systematischen Kontext zu § 0 Abs. 0 KSchG, der eine rechtzeitige Unterrichtung und Beratung verlangt. Der Arbeitgeber hat seine Beratungspflicht erfüllt, wenn er mit ernsthaftem Willen, zu einer Einigung zu gelangen , die Verhandlungsgegenstände gem. § 0 Abs. 0 Satz 0 KSchG mit dem Betriebsrat erörtert hat. Dass die Einigung selbst Voraussetzung für eine wirksame Massenentlassung wäre, lässt sich der Regelung hingegen nicht entnehmen. Mit der Konsultationspflicht ist eine Pflicht zur Verständigung über Umfang und Folgen der Massenentlassungen nicht verbunden . Eine Auslegung hingegen, die die Unterrichtung des Betriebsrats vor Erstattung der Massenentlassungsanzeige ohne Beratungspflicht ausreichen ließe, würde die nach der Richtlinie einzuhaltenden Anforderungen verringern. Eine solche Auslegung verbietet das Gebot der unionsrechtskonformen Anwendung des nationalen Rechts .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Konsultationsverfahren und Massenentlassungen.",
+    "bm25_query": "Konsultationsverfahren Massenentlassung MERL",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Konsultationsverfahren",
+      "Massenentlassung",
+      "Betriebsrat",
+      "EuGH",
+      "Richtlinie 98/59/EG"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Kollektives Arbeitsrecht",
+      "Massenentlassungsrecht",
+      "Betriebsverfassungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

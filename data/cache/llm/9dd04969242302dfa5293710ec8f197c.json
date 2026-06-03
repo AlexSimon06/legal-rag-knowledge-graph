@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Kostenentscheidung beruht auf § 0a Abs. 0 Satz 0, Abs. 0 SGG i.V.m. [REF] . Die Beteiligten sind im vorliegenden Erstattungsstreit nicht von den Gerichtskosten freigestellt . Der Beigeladene hat sich am Verfahren nicht durch eine Antragstellung beteiligt; deshalb bestand keine Veranlassung, diesem Kosten zuzusprechen oder aufzuerlegen . [DATE]\n\nFall-Text (gekürzt):\nTenor Die Antragsgegnerin wird, nachdem sie ihre Rechtsbeschwerde gegen den Beschluss des Kammergerichts vom [DATE] [REF] zurückgenommen hat, ihres Rechtsmittels für verlustig erklärt. Eine Kostenentscheidung ist nicht veranlasst. Der Streitwert für das Rechtsbeschwerdeverfahren beträgt 0 €. Gründe\nEine Kostenentscheidung ist nicht veranlasst. Die Antragsgegnerin wendet sich gegen die mit dem Bekanntmachungsbeschluss verbundene faktische Aussetzung des Ausgangsverfahrens . Die Kosten des Rechtsbeschwerdeverfahrens bilden einen Teil der Kosten des Ausgangsrechtsstreits, welche die in der Sache unterliegende Partei unabhängig vom Ausgang des Beschwerde und Rechtsbeschwerdeverfahrens nach [REF] zu tragen hat . Hieran ändert es nichts, wenn das Rechtsmittel zurückgenommen wird. [REF] findet insoweit keine analoge Anwendung. Auch im Falle der Rücknahme der Beschwerde gegen einen Aussetzungsbeschluss bildet das Beschwerdeverfahren einen Bestandteil des Hauptsacheverfahrens. Es wäre im Übrigen sachlich nicht zu rechtfertigen, wenn der Beschwerdeführer bei einer Rücknahme seiner Beschwerde stets die Kosten des Rechtsmittelverfahrens zu tragen hätte, bei einer Verwerfung oder Zurückweisung der Beschwerde durch das Rechtsmittelgericht jedoch nur dann, wenn er im Ausgangsrechtsstreit unterliegt.\nDen Streitwert für das Rechtsbeschwerdeverfahren hat der Senat mit einem Fünftel des Streitwerts des Ausgangsverfahrens bemessen . Herrmann Wöstmann Tombrink Remmert Reiter\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Kosten im Rechtsbeschwerde-/Aussetzungsbeschwerdeverfahren; Query betrifft SGG-Kosten im Erstattungsstreit und Beigeladene. Keine unmittelbare Überschneidung."
+  }
+}

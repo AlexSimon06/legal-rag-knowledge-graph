@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einem Monat hatte ich eine Polizeikontrolle, bei der meine Drogen gefunden wurden. Die Polizei hat alles beschlagnahmt und ich muss jetzt vor Gericht. Ich mache mir Sorgen, dass ich eine hohe Strafe oder sogar eine Haftstrafe bekomme.\n\nFall-Text (gekürzt):\nTenor Auf die sofortige Beschwerde der Klägerin wird der Beschluss der 0. Zivilkammer des Landgerichts Hagen vom [DATE] aufgehoben. Die Sache wird an das Landgericht zurückverwiesen.\nDie Klägerin nimmt den Beklagten auf Schadensersatz wegen Unterschlagung sicherungsübereigneter Waren und wegen Eingehungsbetruges in Anspruch. Wegen der Einzelheiten wird auf Ziff. I. des angefochtenen Beschlusses sowie auf die Klageschrift verwiesen.\nGegen den Beklagten hat die Klägerin wegen der auch hier verfahrensgegenständlichen Taten Strafanzeige erstattet. Bei der Staatsanwaltschaft Hagen ist insoweit ein Ermittlungsverfahren unter dem Aktenzeichen 0 [REF] anhängig. Im Rahmen dieses Verfahrens ist zu Durchsuchungen und Beschlagnahmen gekommen.\n\"Das hiesige Verfahren war auszusetzen, da die Kammer der Überzeugung ist, dass die Ermittlungen in dem vorbezeichneten Strafverfahren auf die hiesige Entscheidung von Einfluss ist. Nachdem die Staatsanwaltschaft bereits Durchsuchungen durchgeführt hat, steht zu erwarten, dass die von der Klägerin erhobenen Vorwürfe einer Klärung zugeführt werden können, unabhängig davon, ob diese Klärung zugunsten oder zu Lasten des Beklagten ausfällt.\nSoweit die Klägerin der Auffassung ist, dass ein Zivilverfahren nach [REF] nur ausgesetzt werden dürfe, wenn das Strafverfahren innerhalb eines Jahres abgeschlossen sei, findet dies im Gesetzeswortlaut keine Stütze. [REF] gibt den Parteien die Möglichkeit, die Fortsetzung des Rechtsstreits nach Ablauf eines Jahres seit der Aussetzung zu verlangen. Dies führt jedoch nur dann zu einer Fortsetzung, wenn nicht gewichtige Gründe für die Aufrechterhaltung der Aussetzung sprechen.\"\nGegen den Beschluss hat die Klägerin sofortige Beschwerde eingelegt. Wegen der Einzelheiten ihrer Begründung wird auf den Schriftsatz vom [DATE] verwiesen. Dem ist der Beklagte entgegengetreten. Wegen der Einzelheiten wird auf den Schriftsatz vom [DATE] verwiesen. Das Landgericht hat dem Rechtsmittel ohne weitere Begründung nicht abgeholfen.\nDie Entscheidung über den Aussetzungsantrag nach [REF] ist Ermessensentscheidung; ergibt sich der Verdacht einer Straftat, deren Ermittlung auf die Beurteilung des im Zivilrechtsstreit verfolgten Anspruches von Einfluss sein könnte, so kann das Gericht die Verhandlung bis zur Erledigung des Strafverfahrens aussetzen. Daraus folgt, dass das Beschwerdegericht nur nachzuprüfen hat, ob das erstinstanzlich tätige Gericht die Maßstäbe erkannt und seiner Ermessensentscheidung zugrundegelegt hat, die nach dem Zweck der Vorschrift \"einschlägig\" sind, welche die Ermessensentscheidung eröffnet . Die Begründung des Aussetzungsbeschlusses muss ausreichende Erwägungen zur Ermessensausübung erkennen lassen . Das Beschwerdegericht darf hingegen seine eigenen Ermessenserwägungen nicht an die Stelle des Ausgangsgerichts setzen .\nDie Aussetzungsentscheidung enthält lediglich knappe pauschale Erwägungen dazu, dass die Vorwürfe, die auch Gegenstand des Zivilverfahrens sind, im Strafverfahren einer Klärung zugeführt werden können. Das ist freilich in jedem parallel laufenden Strafverfahren möglich, ohne dass dies ohne Weiteres jeweils zur Aussetzung des Verfahrens berechtigen würde. Es fehlt aber an einer Abwägung der Tatsachen, die eine Aussicht auf bessere Erkenntnis im Strafverfahren eröffnen, mit den achtenswerten Interessen der Klägerin an einer alsbaldigen Entscheidung über sein Begehren, also ihrem Interesse an der Beachtung des Beschleunigungsgebots . Dabei wäre unter anderem auch der Stand des Strafverfahrens zu beachten gewesen. So ist bei einem schon weit fortgeschrittenen Strafverfahren eine Aussetzung eher vertretbar, als bei einem noch im Anfangsstadium befindlichen . Bei einer Verzögerung des Zivilverfahrens um mehr als ein Jahr so kann man der in [REF] enthaltenen Wertung entnehmen scheidet eine Aussetzung eher aus . Hierzu verhält sich der angefochtene Beschluss nicht. Es wird noch nicht einmal mitgeteilt, wie der gegenwärtige Stand des Strafverfahrens ist . Auch wird nicht mitgeteilt, wie lange das Strafverfahren voraussichtlich noch andauern wird.\nAngesichts der vorbenannten Umstände, war der angefochtene Beschluss aufzuheben. Ein Ausnahmefall, dass sich die relevanten Ermessenserwägungen zweifelsfrei aus der Akte erschließen lassen liegt schon angesichts der fehlenden Erkenntnisse zum gegenwärtigen Stand des Ermittlungsverfahrens nicht vor.\nEine Kostenentscheidung war nicht veranlasst, weil die entstandenen Kosten einen Teil der Kosten des Rechtsstreits darstellen, die unabhängig vom Ausgang des Beschwerdeverfahrens nach §§ 0 ff. ZPO von der in der Sache unterliegenden Partei zu tragen sind .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Zivilprozessrechtliche Aussetzung bei Parallel-Strafverfahren; keine Aussagen zum Drogenstrafrecht, Strafbarkeit oder Strafmaß."
+  }
+}

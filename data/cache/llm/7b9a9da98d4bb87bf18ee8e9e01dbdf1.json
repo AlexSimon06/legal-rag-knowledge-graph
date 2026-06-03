@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDabei hat der Verfügungskläger glaubhaft gemacht, dass er bei einer Vielzahl von Banken Anfragen gestellt hat, darunter auch S-Banken , andere T und mehrere privaten Banken. Räumlich hat sich der Verfügungskläger bei den Anfragen nicht auf ein bestimmtes Gebiet beschränkt, sondern bei Banken deutschlandweit Anträge auf Eröffnung eines Girokontos gestellt, die alle abgelehnt worden sind. Dabei wurden zum Teil auch Anträge mit der Begründung abgelehnt, dass die jeweilige Bank nur für Privatpersonen Girokonten eröffnet, sodass diese für die Anfrage des Verfügungsklägers als ungeeignet angesehen werden konnten. Da der Verfügungskläger sich bei den gestellten Anfragen aber nicht nur auf solche Banken beschränkte und damit nicht nur untaugliche Eröffnungsanträge gestellt hat, ist davon auszugehen, dass er der Darlegungslast hinsichtlich des Versuches der alternativen Kontoeröffnung bis zu einer rechtskräftigen Entscheidung in der Hauptsache ausreichend nachgekommen ist. Dem steht auch nicht die Entscheidung des Verwaltungsgerichts Arnsberg vom [DATE] entgegen , da hier insbesondere auf die räumliche Streubreite der Kontoeröffnungsanfragen abgestellt worden ist. Dem ist der Verfügungskläger, wie bereits dargestellt, hinreichend nachgekommen.\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt. Die Kosten des Verfahrens trägt die Antragstellerin. Der Wert des Streitgegenstandes wird auf 0 € festgesetzt. Gründe\nDer Antrag der Antragstellerin, die aufschiebende Wirkung ihrer Widersprüche gegen die Vorausleistungsbescheide des Antragsgegners vom [DATE] , vom [DATE] , vom [DATE] und vom [DATE] nach [REF] anzuordnen, ist bereits gemäß [REF] unzulässig.\nDie von der Klägerin angefochtenen Vorausleistungsbescheide haben die Anforderung von öffentlichen Abgaben im Sinne von [REF] zum Gegenstand. In einem solchen Fall ist gemäß [REF] ein Antrag nach [REF] nur zulässig, wenn die Behörde einen Antrag auf Aussetzung der Vollziehung ganz oder zum Teil abgelehnt hat. Das gilt nach Satz 0 nicht, wenn\nDiese Voraussetzungen müssen im Zeitpunkt der Stellung des Aussetzungsantrages bei Gericht erfüllt sein, denn sie stellen eine so genannte Zugangsvoraussetzung dar, ohne deren Vorliegen die Anrufung des Verwaltungsgerichts nicht zulässig ist .\nDiese Zugangsvoraussetzung war bei Eingang des Antrages der Antragstellerin bei Gericht am [DATE] nicht erfüllt. 0 Bis zum [DATE] hatte die Antragstellerin beim Antragsgegner keinen Antrag auf Aussetzung der Vollstreckung nach [REF] gestellt. Es drohte ihr zu diesem Zeitpunkt auch nicht die Vollstreckung im Sinne von [REF] . Dies wäre nur dann anzunehmen, wenn der Antragsgegner den Beginn von Vollstreckungsmaßnahmen für einen unmittelbar bevorstehenden Termin konkret angekündigt oder alsbaldige Vollstreckungsmaßnahmen konkret vorbereitet hätte . Umstände dieser Art sind nicht ersichtlich. Alleine die telefonische Ankündigung des Geschäftsführers des Antragsgegners vom [DATE] , „er werde das Vorgehen der Antragstellerin nicht akzeptieren und für den Fall, dass die Zahlungen nicht in voller Höhe geleistet werden, notgedrungen Maßnahmen einleiten, das heißt die Vollstreckung vorantreiben“, rechtfertigt nicht die Annahme einer am [DATE] , mithin vier Wochen nach dieser Ankündigung, konkret bevorstehenden Vollstreckung. Dies gilt umso mehr, als einer Verwaltungsvollstreckung im vorliegenden Fall [REF] entgegensteht, wonach gegen die Antragstellerin als juristische Person des öffentlichen Rechtes nur vollstreckt werden kann, wenn dies durch Gesetz oder aufgrund eines Gesetzes besonders zugelassen ist. Eine solche besondere Ermächtigung vermag die Kammer vorliegend nicht zu erkennen . [REF] , wonach der Gläubiger zur Einleitung der Zwangsvollstreckung gegen Gemeinden wegen einer Geldforderung zusätzlich einer Zulassungsverfügung der Aufsichtsbehörde bedarf, ist insoweit nicht einschlägig. Diese Vorschrift erfasst nämlich vergleichbar [REF] bei der Vollstreckung gegen den Bund oder ein Land nur Geldforderungen, denen ein auf dem ordentlichen Rechtsweg verfolgter Anspruch zugrunde liegt .\nDie Festsetzung des Wertes des Verfahrensgegenstandes folgt aus [REF] ; nach der ständigen Rechtsprechung sowohl der beschließenden Kammer als auch des Oberverwaltungsgerichts Rheinland-Pfalz ist in Verfahren nach [REF] als Streitwert ein Viertel der angeforderten Abgabe festzusetzen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Zulässigkeit eines § 80 VwGO-Antrags bei öffentlichen Abgaben. Die Query betrifft Girokonto-/Basiskonto-Eröffnung und Nachweis alternativer Versuche. Keine inhaltliche Überschneidung."
+  }
+}

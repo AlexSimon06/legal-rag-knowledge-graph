@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZwar hat die Klägerin in ihrem innerhalb der Einwendungsfrist vorgelegten und ausführlich begründeten Einwendungsschriftsatz vom [DATE] nicht ausdrücklich darauf verwiesen, dass und warum die FFH-Verträglichkeitsprüfung in Bezug gerade auf die genannten Schneckenarten unzureichend sei. Sie hat jedoch allgemein dargelegt, dass die Natura [DATE] Verträglichkeitsstudie zum einen in ihrer Bestands und Grundlagenerhebung unzureichend sei und zum anderen die dortige Abschätzung, ob eine FFH-Art von den geplanten Maßnahmen betroffen sei oder nicht, nicht nachvollzogen werden könne . Dies wurde dann beispielhaft an einzelnen geschützten Vogelarten und verschiedenen Säugetieren dargelegt. Hinsichtlich der Schnecken hatte die Klägerin allgemein gerügt, dass es an einer systematischen Erfassung der Bestände fehle und die Bestandsdaten von [DATE] veraltet seien . Hiermit hat die Klägerin in ausreichender Weise deutlich gemacht, dass sie die Behandlung der durch die FFH-Richtlinie geschützten Schneckenarten in der Natura [DATE] Studie des Vorhabensträgers als nicht hinreichend ansieht und eine methodisch vertiefte und nachvollziehbare Betrachtung auch der in der FFH-Verträglichkeitsuntersuchung behandelten Bauchigen und Schmalen Windelschnecke für notwendig hält. Damit hat sie die Grundlinie ihres späteren Vorbringens zu den konkreten methodischen Mängeln der Beurteilung der möglichen Beeinträchtigungen dieser Mollusken durch das Vorhaben hinreichend dargelegt und die Planfeststellungsbehörde in ausreichender Weise veranlasst, noch einmal vertieft in die Prüfung des Vorhabens auch in Bezug auf die beiden Schneckenarten einzutreten. Eine nähere Darlegung der Problematik, von welchen konkreten Überflutungshöhen im Bereich ihres Vorkommens im Vorhabengebiet auszugehen sei, konnte hingegen ebenso wenig erwartet werden wie der Hinweis auf die Notwendigkeit, dass die Schnecken dem Wasser entweichen können müssen. Denn die Natura [DATE] Verträglichkeitsstudie verweist hinsichtlich der zu erwartenden Beeinträchtigungen unbestimmt auf nur jeweils „flache Überflutungen“ und geht auch sonst von einer allgemeinen Unempfindlichkeit der Bauchigen und Schmalen Windelschnecke gegen „auetypische Überflutungen“ aus, sodass für insoweit substantiierte Gegeneinwendungen ein erhöhter wissenschaftlicher Kenntnisstand zur Lebensweise und Physiologie dieser Schneckenarten erforderlich gewesen wäre, der von der Klägerin nicht gefordert und von dieser auch trotz der Einschaltung eines Fachbüros im zeitlich beschränkten Einwendungsverfahren nicht abgerufen werden konnte. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die FFH-Verträglichkeitsprüfung und spezifische Arten, daher sind alle Tools relevant.",
+    "bm25_query": "FFH-Verträglichkeitsprüfung Schneckenarten",
+    "use_concept_lookup": true,
+    "concepts": [
+      "FFH-Richtlinie",
+      "Verträglichkeitsprüfung",
+      "Schutz von Arten",
+      "Umweltverträglichkeitsprüfung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Umweltrecht und Naturschutz",
+      "FFH-Richtlinie und Artenvielfalt"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

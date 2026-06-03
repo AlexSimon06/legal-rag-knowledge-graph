@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEin solcher Anspruch auf Wiederaufgreifen nach [REF] bestand hier nicht. Zwar hat die Klägerin mit ihrem Widerspruch vom [DATE] gegen die Allgemeinverfügung vorgebracht, sie habe erst an diesem Tag von der Allgemeinverfügung erfahren, so dass möglicherweise die Frist von drei Monaten des [REF] gewahrt ist. Jedoch liegen die Voraussetzungen des [REF] nicht vor. Danach hat die Behörde auf Antrag des Betroffenen über die Aufhebung oder Änderung eines unanfechtbaren Verwaltungsaktes zu entscheiden, wenn sich die dem Verwaltungsakt zugrunde liegende Sach oder Rechtslage nachträglich zugunsten des Betroffenen geändert hat . Eine nachträgliche Änderung der Sachlage i.S.d. [REF] liegt nur vor, wenn sich die Sachlage nach Erlass des Verwaltungsakts geändert hat. Insoweit reicht es nicht aus, wenn Tatsachen erst nachträglich bekannt werden, aber im Zeitpunkt des Erlasses des Verwaltungsakts bereits vorlagen . Hinzu kommen muss, dass sich die für die unanfechtbare Entscheidung maßgeblichen, ihr zugrunde liegenden und damit entscheidungserheblichen Tatsachen in einer Weise geändert haben, dass eine dem Betroffenen günstigere Entscheidung möglich wird . Ist ein Antrag nach [REF] gestellt, sind die Verwaltungsgerichte nicht befugt, andere als vom Antragsteller selbst geltend gemachte Gründe für ein Wiederaufgreifen des Verfahrens der Prüfung des Antrags zugrunde zu legen.Denn das Erfordernis der Antragstellung und deren Fristgebundenheit nach [REF] haben zur Folge, dass der Antragsteller die seiner Ansicht nach vorliegenden Voraussetzungen für einen Anspruch auf Wiederaufgreifen des Verfahrens selbst vortragen muss . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Anspruch auf Wiederaufgreifen Verwaltungsakt",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Wiederaufgreifen",
+      "Verwaltungsakt",
+      "Allgemeinverfügung",
+      "Frist",
+      "Änderung der Sachlage"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Wiederaufgreifen",
+      "Verwaltungsverfahren und Fristen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

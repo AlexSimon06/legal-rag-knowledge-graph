@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Kammer weist darauf hin, dass von einer Hilfebedürftigkeit der Antragsteller im Sinne des [REF] selbst dann nicht auszugehen wäre, wenn man mit dem Antragsteller zu 0. davon ausginge, die in seinem Eigentum stehenden Grundstücke hätten tatsächlich einen Verkehrswert von lediglich 0, €. Selbst dieser Betrag würde nicht zu einem Ausschluss der Verwertbarkeit nach den vorstehend skizzierten Grundsätzen führen und die Freibeträge der Antragsteller nach § 0 Abs. 0 Nr. 0, Nr. 0a und Nr. 0 SGB II deutlich übersteigen. Diese errechnet die Kammer mit 0, € nach [REF] und weiteren 0, € nach Nr. 0. Dass zusätzlich Altersvorsorgebeträge nach Nr. 0 oder Nr. 0 zu berücksichtigen wäre, ist für die Kammer nicht ersichtlich. 0 Auch ein Anspruch auf ein Gewährung eines Darlehens nach [REF] a.F. bzw. [REF] n.F. kommt nicht in Betracht. Diese Vorschriften bezwecken einen angemessenen Ausgleich in den Fällen, in denen Hilfebedürftigkeit nur deswegen besteht, weil das an sich vorhandene Vermögen aktuell nicht eingesetzt werden kann oder soll. Für eine Übergangszeit bis zu einer möglichen Verwertung des Vermögens soll so der Lebensunterhalt sichergestellt werden. Eine darlehensweise Leistungsgewährung kommt demgemäß im Regelfall erst in Betracht, wenn der Vermögensinhaber erste Schritte zur Verwertung seines Vermögens unternommen hat . Ist eine Vermögensverwertung nicht beabsichtigt, sondern wird jeder Schritt in Richtung einer Verwertung wie hier kategorisch verweigert, so besteht für die Anwendung der Überbrückungsregelung gemäß [REF] a.F. und [REF] n.F. kein Raum.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Hilfebedürftigkeit und Vermögensverwertung im Sozialrecht.",
+    "bm25_query": "Hilfebedürftigkeit Vermögensverwertung SGB II",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Hilfebedürftigkeit",
+      "Vermögensverwertung",
+      "Sozialgesetzbuch II",
+      "Freibeträge",
+      "Darlehensgewährung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Hilfebedürftigkeit",
+      "Vermögensrecht im Sozialrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Experte für verständliche Rechtssprache. Deine Aufgabe ist es,\njuristische Sachverhalte und Fragen so zu formulieren, wie ein normaler\nBürger ohne juristische Ausbildung sie stellen würde.\n\nRegeln:\n- Jede Query beschreibt eine realistische Situation oder Frage aus dem\n  deutschen Rechtsalltag.\n- KEINE juristischen Fachbegriffe (kein \"Anfechtung\", \"Verjährung\",\n  \"Schadensersatz\", \"Kündigungsschutz\", \"Unterlassungsanspruch\" etc.).\n  Stattdessen Alltagssprache verwenden.\n- Jede Query soll 1–3 Sätze lang sein.\n- Die Queries sollen thematisch breit gestreut sein: Miete, Arbeit,\n  Familie, Verkehr, Internet, Nachbarn, Erben, Polizei, Schule, Arzt,\n  Verträge, Geld, Behörden, Umwelt, Bau etc.\n- Keine Duplikate oder zu ähnliche Queries.\n- Antworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Generiere genau 10 juristische Laien-Queries auf Deutsch.\n\nBatch 8/10 — Themenblock: Polizei & Staat (Kontrolle, Bußgeld, Demonstration, Behördenärger, Ausweispflicht)\n\nDie Queries sollen klingen wie echte Fragen von normalen Bürgern, die\nein Rechtsproblem haben, aber keine Ahnung von Jura. Keine Paragraphen,\nkeine Fachbegriffe, nur Alltagsdeutsch.\n\nBeispiele für den gewünschten Stil:\n- \"Mein Vermieter will mich rauswerfen, obwohl ich immer pünktlich gezahlt habe. Kann der das einfach so?\"\n- \"Mein Chef hat mir von einem Tag auf den anderen gekündigt. Ich war seit 5 Jahren in der Firma.\"\n- \"Jemand ist mir hinten drauf gefahren und will jetzt nicht zahlen. Was kann ich tun?\"\n- \"Meine Nachbarin filmt mit einer Kamera in meinen Garten. Darf die das?\"\n",
+    "schema_name": "LaypersonQueries",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queries"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Die Laien-Query in Alltagsdeutsch (1–3 Sätze)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.9
+  },
+  "response": {
+    "queries": [
+      {
+        "text": "Ich wurde von der Polizei angehalten und musste meinen Ausweis zeigen. Was passiert, wenn ich ihn nicht dabei habe?"
+      },
+      {
+        "text": "Ich habe ein Bußgeld bekommen, weil ich zu schnell gefahren bin, aber ich war mir gar nicht sicher, ob ich die Geschwindigkeitsbegrenzung überschritten habe. Kann ich das anfechten?"
+      },
+      {
+        "text": "Ich möchte an einer Demonstration teilnehmen, aber ich habe gehört, dass ich dafür eine Genehmigung brauche. Stimmt das?"
+      },
+      {
+        "text": "Die Polizei hat bei mir zu Hause geklingelt und nach etwas gesucht, obwohl ich nichts falsch gemacht habe. Darf die das?"
+      },
+      {
+        "text": "Ich habe einen Brief von der Stadt bekommen, in dem mir ein Verstoß gegen die Parkordnung vorgeworfen wird, aber ich habe dort nie geparkt. Was kann ich tun?"
+      },
+      {
+        "text": "Ich habe bei einer Kontrolle meinen Führerschein nicht dabei gehabt. Was könnte mir dafür blühen?"
+      },
+      {
+        "text": "Ein Nachbar hat die Polizei gerufen, weil ich laut Musik gehört habe. Kann ich dafür bestraft werden?"
+      },
+      {
+        "text": "Ich habe ein Formular von einer Behörde ausgefüllt, aber ich habe keine Rückmeldung bekommen. Was soll ich jetzt tun?"
+      },
+      {
+        "text": "Ich habe ein Bußgeld bekommen, aber die Zahlungsfrist war sehr kurz. Kann ich mehr Zeit bekommen?"
+      },
+      {
+        "text": "Die Polizei hat mich ohne Grund angehalten und befragt. Was kann ich machen, wenn ich mich dabei unwohl gefühlt habe?"
+      }
+    ]
+  }
+}

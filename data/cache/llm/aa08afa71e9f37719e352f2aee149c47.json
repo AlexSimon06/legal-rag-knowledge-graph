@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nTenor 0.) Die Berufung des Beklagten gegen das am [DATE] verkündete Urteil der 0. Kammer für Handelssachen des Landgerichts Köln [REF] wird mit der Maßgabe zurückgewiesen, dass im Urteilstenor zu 0 in der ersten Zeile eingefügt wird: „für die Zeit ab dem [DATE] “, sodass der Text lautet: „der Klägerin für die Zeit ab dem [DATE] unter Vorlage von Belegen Auskunft darüber zu erteilen, …“ 0.) Von den Kosten des erstinstanzlichen Verfahrens haben die Klägerin 0/0 und der Beklagte 0/0 zu tragen. Die Kosten des Berufungsverfahrens hat der Beklagte zu tragen. 0.) Dieses und das angefochtene Urteil sind ohne Sicherheitsleistung vorläufig vollstreckbar. Der Beklagte kann jedoch die Vollstreckung des Unterlassungs des Löschungs und des Auskunftsanspruches durch Sicherheitsleistung abwenden, wenn nicht die Klägerin vor der Vollstreckung Sicherheit in gleicher Höhe leistet. Die Sicherheitsleistung beträgt hinsichtlich der Unterlassungsverpflichtung 0 €, hinsichtlich der Einwilligung zur Löschung 0 € und hinsichtlich der Auskunftsverpflichtung 0 €. Die Vollstreckung der Kostenerstattungsansprüche kann die vollstreckende Partei durch Sicherheitsleistung in Höhe von 0 % des aufgrund des Urteils vollstreckbaren Betrages abwenden, wenn nicht der Vollsteckungsschuldner vor der Vollstreckung Sicherheit in Höhe von 0 % des jeweils zu vollstreckenden Betrages leistet. 0.) Die Revision wird nicht zugelassen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage bezieht sich auf ein Berufungsverfahren und Kostenfragen, daher alle Tools aktivieren.",
+    "bm25_query": "Berufung Urteil Kosten Sicherheitsleistung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Berufung",
+      "Kostenentscheidung",
+      "Sicherheitsleistung",
+      "Vollstreckung",
+      "Auskunftsanspruch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zivilprozessrecht",
+      "Berufungsverfahren",
+      "Kostenrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

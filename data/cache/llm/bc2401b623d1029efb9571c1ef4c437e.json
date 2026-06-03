@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Monaten einen gebrauchten Laptop von einem Online-Händler gekauft. Nach drei Wochen funktionierte das Gerät nicht mehr richtig, und ich finde heraus, dass es einen Wasserschaden hatte, der nicht offengelegt wurde. Der Händler sagt, ich solle die Rücksendung vergessen, da ich den Laptop selbst beschädigt haben müsse.\n\nFall-Text (gekürzt):\nTenor 0. Der Streitwert für die Berufungsinstanz wird auf bis zu 0 EUR festgesetzt. 0. Es wird erwogen, die Berufung durch Beschluss nach [REF] zurückzuweisen. Dem Berufungskläger wird Gelegenheit zur Stellungnahme oder zur Berufungsrücknahme innerhalb einer Frist von 0 Wochen ab Zustellung dieses Beschlusses gegeben. Gründe\nDie Rechtssache dürfte keine grundsätzliche Bedeutung haben und eine Entscheidung des Berufungsgerichts zur Fortbildung des Rechts oder zur Sicherung einer einheitlichen Rechtsprechung nicht erforderlich sein. Die Berufung hat nach vorläufiger Beurteilung aus folgenden Gründen auch keine Aussicht auf Erfolg:\nBei dem vom Beklagten ins Internet gestellten Dokument Bl. 0 d. A. handelt es sich nicht um eine Internetanzeige, sondern um ein Angebot im Rahmen einer e.-Auktion. Danach ist mit Ablauf der Auktionszeit der Kaufvertrag mit dem Meistbietenden zustande gekommen. Sollte der Kläger der Meistbietende gewesen sein, war der Vertrag deshalb mit der Beschaffenheitsvereinbarung objektiver Unfallfreiheit zustande gekommen vor Unterzeichnung der schriftlichen Kaufverträge. Die schriftlichen Kaufverträge stellen sich dann als Änderungsverträge dar; andernfalls ist der Kaufvertrag erst mit Unterzeichnung der schriftlichen Verträge zu-stande gekommen.\nIn jedem Fall wirkt aber gemäß § 0 Abs. 0 Satz 0 der Inhalt des Internetangebotes als öffentliche, werbende Äußerung weiter, es sei denn dass die hier streitgegenständliche Eigenschaft der objektiven Unfallfreiheit im Zeitpunkt des Änderungsvertrages/schriftlichen Kaufvertrages „in gleichwertiger Weise berichtigt war“. Letzteres war aber vorliegend der Fall.\nDie gleichwertige Weise i. S. d. [REF] ist so zu verstehen, dass die Berichtigung mit demselben Wirkungsgrad zu erfolgen hat . Vorliegend erfolgte die Berichtigung, d. h. die Beschränkung der Unfallfreiheit auf die Kenntnis des Verkäufers, durch handschriftliches Ankreuzen auf demjenigen Vertragsformular, das unstreitig der Kläger selbst mitgebracht hat. Der Kläger hat damit selbst den Anlass für die Berichtigung der Werbeaussage herbeigeführt. Damit ist die Berichtigung als gleichwertig gegenüber der Internetanpreisung zu sehen.\nDas Landgericht hat deshalb richtig entschieden. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Kfz-Kauf über e-Auktion und die Berichtigung von Internet-Werbeaussagen (Unfallfreiheit). Keine Aussagen zu Gewährleistung/Beweislast bei verstecktem Defekt im Verbrauchsgüterkauf (Laptop)."
+  }
+}

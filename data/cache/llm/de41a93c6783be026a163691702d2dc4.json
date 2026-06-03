@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einem Jahr hatte ich eine Mietvertrag, in dem eine jährliche Indexmiete festgelegt wurde. Jetzt hat mein Vermieter die Miete ohne Vorlage der entsprechenden Indexdaten erhöht und sagt, das sei rechtens. Ich bin mir aber unsicher, ob er das so einfach machen kann.\n\nFall-Text (gekürzt):\nTenor hat das Amtsgericht Bochum im schriftlichen Verfahren am [DATE] durch den Richter am Amtsgericht für R e c h t erkannt: Die Klage wird abgewiesen. Die Kosten des Rechtsstreits trägt die Klägerin. Das Urteil ist vorläufig vollstreckbar. Von der Darstellung eines Tatbestandes wird gem. [REF] abgesehen. Entscheidungsgründe: Die Klage ist unbegründet. Die Klägerin hat keinen Anspruch auf Zustimmung zur Erhöhung der Miete von 0 Euro monatlich um 0 Euro monatlich auf 0 Euro monatlich ab dem [DATE] . Nach dem Mietspiegel der Stadt Bochum vom [DATE] [DATE] zahlt der Beklagte bereits eine über der Mietpreistabelle liegende Miete. Die Wohnung befindet sich in einem Haus, das [DATE] gebaut wurde. Die Wohnung ist mit Heizung, Bad, WC ausgestattet. Die Wohnungsgröße beläuft sich auf 0 qm, so dass sich ein Tabellenwert von 0 Euro pro qm ergibt. Unstreitig ist von diesem Wert wegen der unzureichenden Elektroinstallation ein Abschlag von 0 Euro zu machen und ein Zuschlag für die Wärmedämmung von 0 Euro, so dass sich der Tabellenwert auf 0 Euro/qm reduziert. Bei einer Wohnung von 0 qm ergibt sich eine Miete von 0 Euro. Auf die Wohnungsmiete ist ein Zuschlag für den Balkon in Höhe von 0 Euro vorzunehmen und ein Abschlag in Höhe von 0 Euro für das Durchgangszimmer bzw. den gefangenen Raum, so dass sich eine monatliche Miete von 0 Euro ergibt. Der Abzug für ein Durchgangszimmer oder gefangenen Raum ist erst ab einer 0-Raum Wohnung vorzunehmen. Bei der Wohnung des Klägers handelt es sich um eine 0-Raum Wohnung im Sinne des Mietspiegels. Nach der Auskunft des Amts für Bauverwaltung und Wohnungswesen der Stadt Bochum, gegen die die Parteien keine Einwände erhoben haben, besteht nach der einstimmigen Definition des Arbeitskreises Mietspiegel eine 0-Raum Wohnung im Sinne des Mietspiegels aus 0 Räumen, die für Wohnzwecke bestimmt sind und mindestens eine Wohnfläche von 0 qm haben und keine Zubehörräume sind. Dabei ist eine Küche immer dann ein Zubehörraum, wenn diese nicht mindestens eine Wohnfläche von 0 qm hat. Unstreitig hat die Küche des Beklagten eine Größe von über 0 qm, so dass sie nicht mehr als Zubehörraum im Sinne der Definition des Arbeitskreises gilt. Der Kläger zahlt bereits monatlich 0 Euro, so dass eine Mieterhöhung nicht begründet ist. Die Nebenentscheidungen beruhen auf den [REF] .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung zur Mieterhöhung nach Mietspiegel (§ 558 BGB), nicht zur Indexmiete (§ 557b BGB) und ohne Vorgaben zur Mitteilung von Indexdaten. Daher nur randständig für die Query."
+  }
+}

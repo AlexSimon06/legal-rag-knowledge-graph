@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer der Hochschule somit nach § 0 Abs. 0 HG NRW zukommende Beurteilungsspielraum ist indes nicht unbegrenzt. Sie ist vielmehr denjenigen Bindungen unterworfen, die sich aus dem Willkürverbot und dem Rechtsstaatsprinzip ergeben. Insbesondere muss sichergestellt sein, dass die Entscheidung mit dem notwendigen Maß an fachwissenschaftlichem Sachverstand getroffen wird, also auf einer hinreichend sachkundigen Bewertung der wissenschaftlichen Leistungen des Bewerbers beruht.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Zulassung der Berufung wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens, für das Gerichtsgebühren nicht erhoben werden.\nDer Antrag auf Zulassung der Berufung hat keinen Erfolg, denn er ist zwar zulässig, aber nicht begründet. Der Kläger dringt mit keinem der geltend gemachten Zulassungsgründe durch.\nDas Zulassungsvorbringen führt vornehmlich nicht zu ernstlichen Zweifeln an der Richtigkeit der erstinstanzlichen Entscheidung i. S. v. [REF] . Es vermag nicht die entscheidungstragende Annahme des Verwaltungsgerichts zu erschüttern, dass die streitbefangene Fortbildungsmaßnahme zur Fachkraft für Arbeitssicherheit schon nicht den Anforderungen an die Förderfähigkeit nach [REF] genügt, weil nämlich die vom Kläger durchgeführte Fortbildung nicht im Sinne der allein in Frage kommenden Alternative gemäß [REF] auf einen gleichwertigen Fortbildungsabschluss nach einer bundes oder landesrechtlichen Regelung vorbereitet.\nDer Ausbildung liegt hier mit der „Prüfungsordnung für bei T. GmbH, Stand [DATE] “ kein solches öffentlich-rechtliches Normenwerk zugrunde, sondern von vornherein lediglich eine intern dem privaten Bildungsträger zuzurechnende Regelung. Wenn dieser seine Prüfungsordnung nicht selbst entwickelt hat, sondern unter Hinweis auf die Entsprechung im letzten Abschnitt seiner „Vorbemerkung“ textlich wortgleich die „Prüfungsordnung für die Ausbildung der Fachkräfte für Arbeitssicherheit beim Bundesverband der Unfallkassen, Stand [DATE] “ übernommen hat, ändert das nichts an der eigenständigen Bedeutung, die der Prüfungsordnung durch die Projektgruppe des privaten Bildungsträgers als Grundlage der Ausbildung zukommt. Die T. GmbH hat eben nicht lediglich auf die Prüfungsordnung der Unfallkassen als Grundlage der Ausbildung verwiesen, sondern eine eigene Prüfungsordnung generiert. Dass deren Inhalt übernommen worden ist, erzeugt nur eine inhaltliche Identität, lässt hingegen den Charakter einer eigenständigen autonomen Regelung, die dementsprechend auch für sich genommen von der Projektgruppe der T. GmbH geändert werden könnte und nicht automatisch die Änderungen der Prüfungsordnung des Bundesverbandes der Unfallkassen nachvollziehen würde, unberührt.\nDanach kommt es nicht darauf an, ob es sich wenigstens bei der Prüfungsordnung des Bundesverbandes der Unfallkassen um eine berücksichtigungsfähige öffentlich-rechtliche Regelung handelt. Lediglich der Klarstellung halber weist der Senat jedoch darauf hin, dass er auch insoweit die dies verneinende Auffassung des Verwaltungsgerichts teilt. Es ist keine durch Bund oder die Länder ausgesprochene Ermächtigungsgrundlage für die einzelnen im Bundesverband bzw. nunmehr im Verband Deutsche Gesetzliche Unfallversicherung e. V. zusammengeschlossenen Unfallkassen und Berufsgenossenschaften zum Erlass von Prüfungsordnungen auf dem Gebiet der Ausbildung von Fachkräften für Arbeitssicherheit ersichtlich, deren koordinierende Wahrnehmung dem DGUV mittels seiner dem Privatrecht zugehörenden Satzung etwa über deren § 0 bzw. vormals dem BUK hätte vermittelt werden können. Anders als es für Unfallverhütungsvorschriften der [REF] vorsieht, gibt [REF] den Unfallversicherungsträgern nur vor, „für die erforderliche Aus und Fortbildung der Personen in den Unternehmen zu sorgen, die mit der Durchführung der Maßnahmen zur Verhütung von Arbeitsunfällen, Berufskrankheiten und arbeitsbedingten Gesundheitsgefahren sowie mit der Ersten Hilfe betraut sind“, verleiht indes nicht ein Recht, als öffentlich-rechtliche Körperschaften allgemein verbindliche Vorschriften zu erlassen, was die Lehrgangsteilnehmer wie in einer Prüfung nachzuweisen haben. Eine solche Befugnis kann sich nach Auffassung des Senates auch nicht allein aus der Organisationsgewalt der Unfallversicherungsträger ergeben.\nNach Maßgabe der vorstehenden Ausführungen kommt eine Berufungszulassung gleichermaßen nicht nach [REF] wegen besonderer rechtlicher Schwierigkeit sowie nach [REF] wegen einer grundsätzlichen Bedeutung der Rechtssache in Betracht. Der privatrechtliche Charakter der hier maßgeblichen Prüfungsordnung der T. GmbH liegt auf der Hand und auf die Rechtsnatur der Prüfungsordnung des Bundesverbandes der Unfallkassen kommt es für den Ausgang des Rechtsstreites letztlich nicht an.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Förderfähigkeit einer privaten Fortbildung und Rechtsnatur von Prüfungsordnungen (DGUV), nicht Hochschulrecht oder den Beurteilungsspielraum nach HG NRW bei wissenschaftlicher Leistungsbewertung."
+  }
+}

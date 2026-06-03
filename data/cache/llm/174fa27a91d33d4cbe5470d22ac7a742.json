@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie streitigen Zahlungen sind als Einnahme bei den Einkünften aus nichtselbständiger Arbeit zu berücksichtigen, da sie durch das Dienstverhältnis der Klägerin veranlasst waren und sich für sie als Frucht ihrer Arbeit darstellen . 0 Die streitigen Zahlungen können zwar grundsätzlich als außerordentlichen Einkünfte eingeordnet werden. Sie sind jedoch nicht ermäßigt nach [REF] zu besteuern, da sie der Klägerin nicht zusammengeballt zugeflossen sind. 0 0. Als außerordentliche Einkünfte kommen nach [REF] Entschädigungen im Sinne des [REF] in Betracht. Entschädigungen liegen vor, wenn die bisherige Grundlage für den Erfüllungsanspruch weggefallen ist und der an die Stelle der bisherigen Einnahmen getretene Ersatzanspruch auf einer neuen Rechts oder Billigkeitsgrundlage beruht . Dabei sind mehrere Zahlungen als Teil einer einheitlich zu beurteilenden Entschädigung anzusehen, wenn sie Ersatz für ein und dasselbe Schadensereignis darstellen . 0 Dies ist vorliegend der Fall. Die Firma B hat das Arbeitsverhältnis mit der Klägerin mit Schreiben vom [DATE] gekündigt. Die nach Maßgabe des Sozialplanes und damit auf einer neuen Rechtsgrundlage gezahlten Gelder dienten dem Ausgleich der mit der Beendigung des Arbeitsverhältnisses einhergehenden wirtschaftlichen Nachteile. Dies gilt für die Abfindung in Höhe von 0 Euro ebenso wie für die weitere Abfindung in Höhe von 0 Euro. Beide Zahlungen dienten als Ersatz für die Beendigung des Arbeitsverhältnisses, so dass beide Zahlungen als Teil einer einheitlich zu beurteilenden Entschädigung anzusehen sind. Der Grund für die weitere Abfindungszahlung bei Wechsel der Klägerin in die Transfergesellschaft dürfte im gleichzeitigen Verzicht auf eine Kündigungsschutz bzw. Bestandschutzklage liegen. Beide Zahlungen wurden auch wirtschaftlich vom früheren Arbeitgeber der Klägerin, der B GmbH, gezahlt, auch wenn die Auszahlung in Höhe von 0 Euro durch die Transfergesellschaft erfolgte. Entgegen der Ansicht der Klägerin ist sie nicht in eine Beschäftigungsgesellschaft, sondern eine Transfergesellschaft überführt worden. Die Transfergesellschaft ist ein arbeitsmarktpolitisches Instrument, mit dem Zweck, konkret von Arbeitslosigkeit bedrohte Mitarbeiter eines Betriebes ein neues Beschäftigungsverhältnis zu vermitteln . Zwar wurde zwischen der Klägerin und der Transfergesellschaft ein neues befristetes Arbeitsverhältnis begründet, allerdings Kurzarbeit Null vereinbart . Die Klägerin erlangte einen Anspruch auf Transferkurzarbeitergeld, mangels Arbeitsleistung aber keinen Anspruch auf laufenden Arbeitslohn. Die Finanzierung von Transfergesellschaften erfolgt über das entlassende Unternehmen und über die Agenturen für Arbeit, die den Transfergesellschaften Transferkurzarbeitergeld nach [REF] in der im Streitjahr geltenden Fassung zahlen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Einkünfte aus nichtselbständiger Arbeit, Entschädigungen, Abfindung, Transfergesellschaft",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Einkünfte aus nichtselbständiger Arbeit",
+      "Entschädigung",
+      "Abfindung",
+      "Transfergesellschaft",
+      "Kündigungsschutz",
+      "Sozialplan"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Einkommensteuerrecht",
+      "Arbeitsrecht und Abfindungen",
+      "Transfergesellschaften und Arbeitsmarktpolitik"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

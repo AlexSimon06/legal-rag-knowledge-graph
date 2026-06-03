@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEr trägt vor, entgegen der Rechtsprechung des erkennenden Senats bestehe kein Vorrang der Absenkungsregelung nach [REF] gegenüber der Versagung gemäß [REF] . Dies ergebe sich aus dem Urteil des Bundessozialgerichts vom [DATE] im Verfahren B [REF] . Überdies sei von einem schlichten Meldeversäumnis nicht mehr auszugehen, wenn der Betroffene sich generell weigere, sich untersuchen zu lassen. Dann könne auf [REF] zurückgegriffen werden. So liege der Fall hier. Soweit der Antragsteller formale Fehler im Verwaltungsverfahren behaupte, sei festzustellen, dass gerade der angefochtene Entziehungsbescheid eine hinreichende und notwendige Ermessensausübung erkennen lasse. Es liege auch eine einzelfallbezogene hinreichende Rechtsfolgenbelehrung vor. Er habe nicht nur den Gesetzestext wiedergegeben, sondern dem Antragsteller konkret und zutreffend aufgezeigt, welche Rechtsfolgen ein Verstoß nach sich ziehen könne.\n\nFall-Text (gekürzt):\nDer Kläger wendet sich gegen die Versagung von Prozesskostenhilfe für die Durchsetzung eines Anspruches auf Erstattung der nach eigenen Angaben in Höhe von 0 EUR monatlich aufgewendeten Stromkosten für Warmwasserbereitung als Zuschlag zu den im Übrigen erbrachten Regelleistungen nach [REF] und den Kosten der Unterkunft nach [REF] .\nDen diesbezüglich gestellten Antrag vom [DATE] hat die Beklagte mit Bescheid vom [DATE] in der Fassung des Widerspruchsbescheides vom [DATE] abgelehnt. Das Sozialgericht hat die Bewilligung von Prozesskostenhilfe für die hiergegen am [DATE] erhobene Klage mit Beschluss vom [DATE] , auf dessen ausführliche Begründung Bezug genommen wird, abgelehnt. Gegen den am [DATE] zugestellten Beschluss richtet sich die Beschwerde des Klägers vom [DATE] , mit der er seine bisherige Argumentation fortsetzt, der tatsächliche Warmwasserbedarf sei mit dem im Regelsatz enthaltenen Energiekostenanteil nicht zu decken, wie es das Sächsische Landessozialgericht vorgerechnet habe . Dem nicht gedeckten Bedarf sei durch Gewährung einer weiteren Leistung nach dem SGB II zu entsprechen.\nDie zulässige Beschwerde ist unbegründet. Prozesskostenhilfe steht dem Kläger nach [REF] , 0 ZPO nicht zu, weil die beabsichtigte Rechtsverfolgung keine hinreichende Aussicht auf Erfolg im Sinne von [REF] ausweist.\nDie vom Sozialgericht vertretene Rechtsauffassung entspricht auch der höchstrichterlichen Rechtsprechung, insbesondere ist das Bundessozialgericht der in der Beschwerdebegründung erneut angeführten Entscheidung des Sächsischen Landessozialgerichts nicht gefolgt.\nMit Urteil vom [DATE] B 0/0b AS 0/0 R hat das Bundessozialgericht den auch hier erhobenen Anspruch auf Erbringung von Zusatzleistungen zur Regelleistung zwecks Deckung des über den Betrieb von Kochfeuerung, Waschmaschine und Geschirrspüler hinausgehenden Warmwasserbedarfes abgelehnt. Mit ausführlicher Begründung hat das Bundessozialgericht dargelegt, dass der dem Regelsatz zuzuordnende Bedarf unter der Position \"Haushaltsenergie\" neben Stromverbrauch, Kochenergie, Beleuchtung usw. insbesondere auch die Aufwendung für Warmwasserbereitung umfasst. Mit dieser Entscheidung hat sich der 0. Senat des BSG bereits vorhandener Rechtsprechung des 0b-Senates angeschlossen . Diese Rechtsprechung ist auch in mehreren nachfolgenden Entscheidungen bestätigt worden .\nDie Auslegung des Bundessozialgerichts entspricht schließlich dem Willen des Gesetzgebers, der bei der Neufassung in [REF] eingefügt hat, dass die Regelleistung auch die \"Haushaltsenergie ohne die auf die Heizung entfallenden Anteile\" umfasst.\nZur Begründung der auch für den streitigen Zeitraum geltenden Fassung von [REF] heißt es , es handele sich bei der Neufassung um eine Klarstellung, nach der insbesondere die Kosten der Warmwasserbereitung aus der Regelleistung zu bestreiten seien und nicht als Bestandteil der Kosten der Unterkunft übernommen werden könnten. Ausdrücklich wird in der Gesetzesbegründung auch ausgeführt, dass anderenfalls systemwidrig \"doppelte\" Leistungen erbracht würden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft PKH und Warmwasserkosten (Haushaltsenergie) im SGB II; keine Entscheidung zur Priorität Absenkung vs. Versagung, Meldeversäumnis/Untersuchungsverweigerung oder Rechtsfolgenbelehrung."
+  }
+}

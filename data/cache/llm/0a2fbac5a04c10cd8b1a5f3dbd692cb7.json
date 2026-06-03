@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Antragstellerin ist antragsbefugt, [REF] . Sie hat ein Interesse an dem ausgeschriebenen Auftrag und eine Verletzung in Rechten nach § 0 Abs. 0 GWB durch Nichtbeachtung von Vergabevorschriften sowie einen drohenden Schaden vorgetragen. Die Antragsbefugnis entfällt nicht, soweit die Antragstellerin den Ausschluss des Angebots der Beigeladenen wegen Unauskömmlichkeit und eine Verletzung des § 0 Abs. 0 Nr. 0 und Nr. 0 VOB/A EG durch die Antragsgegnerin geltend macht. Anders als die Antragsgegnerin meint, kommt es im Rahmen der Antragsbefugnis nicht darauf an, ob der Antragstellerin die behaupteten Rechte tatsächlich zustehen und diese verletzt worden sind. Es reicht vielmehr aus, dass nach der Darstellung des das Nachprüfungsverfahren betreibenden Unternehmens eine Verletzung eigener Rechte möglich erscheint. Aus Gründen des effektiven Rechtsschutzes, der im Anwendungsbereich des [REF] durch das vergaberechtliche Nachprüfungsverfahren ermöglicht werden soll, kann die Antragsbefugnis nur einem Unternehmen fehlen, bei dem offensichtlich eine Rechtsbeeinträchtigung nicht vorliegt . Die Antragsbefugnis erfüllt nur die Funktion eines groben Filters, dem die Aufgabe zukommt, von vornherein eindeutige Fälle, in denen eine Auftragsvergabe für den Antragsteller aussichtslos ist, auszusondern . Mit ihrem das Nachprüfungsverfahren einleitenden Schriftsatz hat die Antragstellerin vorgetragen, die Beigeladene habe das Angebot äußerst knapp kalkuliert und habe durch die Antragsgegnerin zur Vorlage von Belegen für dessen Seriosität aufgefordert werden müssen. Es sei erforderlich gewesen, über die Kalkulation der Beigeladenen aufzuklären. Dies habe die Antragsgegnerin pflichtwidrig unterlassen. Das reichte aus, um eine Verletzung in Rechten und das Drohen eines Schadens darzulegen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Antragsbefugnis im Vergaberecht und mögliche Rechtsverletzungen.",
+    "bm25_query": "Antragsbefugnis Vergaberecht Rechtsverletzung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Antragsbefugnis",
+      "Vergaberecht",
+      "Nachprüfungsverfahren",
+      "Rechtsbeeinträchtigung",
+      "Vergabevorschriften"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Vergaberecht und Antragsbefugnis",
+      "Rechtsbehelfe im Vergaberecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

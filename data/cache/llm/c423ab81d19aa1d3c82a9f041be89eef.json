@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Polizei hat mich ohne Grund angehalten und befragt. Was kann ich machen, wenn ich mich dabei unwohl gefühlt habe?\n\nFall-Text (gekürzt):\nDie Beschwerde der Beklagten gegen die Nichtzulassung der Revision in dem Urteil des Oberverwaltungsgerichts ist unbegründet. Der geltend gemachte Grund für die Zulassung der Revision liegt nicht vor. Die Rechtssache hat keine grundsätzliche Bedeutung im Sinne des [REF] .\nDie Beklagte hält die Frage für grundsätzlich bedeutsam, ob eine seelische Belastung auch dann als wichtiger Grund für eine Namensänderung nach § 0 Abs. 0 NÄG anerkannt werden kann, wenn die seelische Belastung keinen Krankheitswert hat.\nDiese Frage rechtfertigt nicht die Zulassung der Revision, weil sie nicht klärungsbedürftig ist. Soweit auf sie überhaupt eine Antwort gegeben werden kann, die über den Einzelfall hinausweist, ergibt sich diese Antwort unmittelbar aus der gesetzlichen Vorschrift sowie der hierzu bereits ergangenen Rechtsprechung und muss deshalb nicht erst in dem angestrebten Revisionsverfahren gefunden werden.\nNach § 0 Abs. 0 des Gesetzes über die Änderung von Familiennamen und Vornamen darf ein Familienname nur geändert werden, wenn ein wichtiger Grund die Änderung rechtfertigt. In der Rechtsprechung des Bundesverwaltungsgerichts ist geklärt, dass ein wichtiger Grund für eine Änderung des Familiennamens gegeben ist, wenn das schutzwürdige Interesse des Namensträgers, seinen bisherigen Namen abzulegen und den neuen Namen zu führen, Vorrang hat einerseits vor dem schutzwürdigen Interesse der Träger des bisherigen und des neuen Namens, die durch eine Namensänderung betroffen sind, und andererseits vor den Grundsätzen der Namensführung, die in den gesetzlichen Bestimmungen zum Ausdruck gekommen sind und zu denen auch die Ordnungsfunktion des Namens sowie sicherheitspolizeiliche Interessen an der Beibehaltung des bisherigen Namens gehören . In der Rechtsprechung des Bundesverwaltungsgerichts ist ebenfalls geklärt, dass eine seelische Belastung als wichtiger Grund für eine Namensänderung angesehen werden kann, allerdings nur dann, wenn sie unter Berücksichtigung der gegebenen Umstände nach allgemeiner Verkehrsauffassung verständlich und begründet ist. Ist die seelische Belastung hingegen nur als übertriebene Empfindlichkeit zu werten, liegt kein wichtiger Grund für eine Namensänderung vor .\nDie Rechtssache bietet keine Grundlage, weitere allgemeinverbindliche Aussagen dazu zu treffen, unter welchen Voraussetzungen eine seelische Belastung als wichtiger Grund für eine Namensänderung anerkannt werden kann. Die Beschwerde führt vielmehr nur zu einer Fragestellung, deren Klärung von den besonderen Umständen des Einzelfalles abhängt und die sich deshalb einer allgemeinverbindlichen Klärung entzieht. Insbesondere lässt sich nicht generell sagen, dass eine seelische Belastung ohne Krankheitswert in keinem Falle einen wichtigen Grund für eine Namensänderung abgeben kann. Eine so eingeschränkte Aussage lässt sich auch nicht der Entscheidung des Verwaltungsgerichtshofs Mannheim entnehmen, die die Beklagte in diesem Zusammenhang anführt . Die Entscheidung bestätigt vielmehr ebenfalls, dass es auf die Umstände des einzelnen Falles ankommt, wenn eine seelische Belastung als Grund für den Wunsch nach einer Namensänderung geltend gemacht wird. Deshalb löst diese Entscheidung keinen Bedarf nach einer allgemeinen Klärung der von der Beklagten aufgeworfenen Frage aus. Wirkt sich die Führung des bisherigen Namens als eine seelische Belastung aus, die über eine übertriebene Empfindlichkeit hinausgeht und nach allgemeiner Verkehrsauffassung verständlich und begründet ist, muss mit der Anerkennung eines wichtigen Grundes für eine Namensänderung nicht zugewartet werden, bis die seelische Belastung den Grad einer behandlungsbedürftigen Krankheit oder Krise erreicht hat. Den Namensträger gerade vor diesen Folgen zu bewahren, kann die Änderung des Namens rechtfertigen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betreff Namensänderung wegen seelischer Belastung (NÄG), keine Aussage zu polizeilichem Anhalten/Befragen oder Rechtsbehelfen. Für die Query nicht einschlägig."
+  }
+}

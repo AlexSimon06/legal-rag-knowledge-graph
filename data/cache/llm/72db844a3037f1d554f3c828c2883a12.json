@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Wochen einen Bußgeldbescheid wegen Falschparkens bekommen, allerdings war ich zu der Zeit gar nicht in der Stadt, sondern auf Geschäftsreise. Ich habe nachgefragt, ob die Beamten einen Beweis für meine angebliche Tat haben, aber ich habe bisher keine Antwort erhalten. Nun möchte ich Widerspruch einlegen, weil ich mir sicher bin, dass es ein Fehler ist, weiß aber nicht genau, wie ich das machen soll.\n\nFall-Text (gekürzt):\nDas Amtsgericht Lüdinghausen hat den Betroffenen durch Urteil vom [DATE] wegen fahrlässiger Überschreitung der zulässigen Höchstgeschwindigkeit zu einer Geldbuße von 0 Euro verurteilt und gegen ihn ein Fahrverbot für die Dauer von einem Monat verhängt .\nGegen dieses in Anwesenheit des Betroffenen und seiner Verteidigerin Rechts-anwältin X verkündete und letzterer am [DATE] zugestellte Urteil hat der Betroffene mit am 0. [DATE] beim Amtsgericht Lüdinghausen eingegangenem Schriftsatz seiner Verteidigerin vom [DATE] Rechts-beschwerde eingelegt. Mit weiterem Schriftsatz seiner Verteidigerin vom 0. [DATE] , beim Amtsgericht Lüdinghausen per Telefax eingegangen am selben Tage, hat der Betroffene die Rechtsbeschwerde näher begründet. Gerügt wird die Verletzung formellen und materiellen Rechts, insbesondere eine vermeintliche Verletzung des [REF] wegen einer im Bußgeld-bescheid unterbliebenen Angabe der Fahrtrichtung des Fahrzeugs des Betroffenen im Zeitpunkt der Geschwindigkeitsmessung.\nDie zulässige Rechtsbeschwerde ist unbegründet, da die Nachprüfung des Urteils aufgrund der Beschwerderechtfertigung keinen Rechtsfehler zum Nachteil des Betroffenen ergeben hat .\n„Die gem. [REF] statthafte, rechtzeitig eingelegte und form und fristgerecht begründete Rechtsbeschwerde ist zulässig, in der Sache ist ihr jedoch der Erfolg zu versagen.\nDie pauschal erhobene Verfahrensrüge entspricht schon nicht den Voraussetzungen des [REF] und ist damit unzulässig erhoben. So mangelt dem Beschwerdevorbringen bereits der Vortrag, welcher Verfahrensfehler dem Amtsgericht Lüdinghausen unterlaufen sein soll.\nAuch die auf die Sachrüge gebotene Überprüfung des angefochtenen Urteils in materiell-rechtlicher Hinsicht deckt Rechtsfehler zum Nachteil des Betroffenen nicht auf. Insbesondere ist der gegen den Betroffenen ergangene Bußgeldbescheid nicht unwirksam.\nNicht jede Unrichtigkeit oder Ungenauigkeit der Sachverhaltsdarstellung führt zur Unwirksamkeit des Bußgeldbescheides im Sinne einer nicht hinreichenden Verfahrensgrundlage . Es müssen vielmehr besonders schwerwiegende Mängel gegeben sein. Diese liegen vor, wenn der Bußgeldbescheid seiner Abgrenzungs und Informationsfunktion nicht mehr gerecht werden kann, weil die Tatidentität nicht mehr feststeht und deshalb Verwechslungsgefahr mit anderen zur angegebenen Zeit am bezeichneten Ort verübten Ordnungswidrigkeiten besteht . Vorliegend wird die dem Betroffenen mit Bußgeldbescheid vom [DATE] zur Last gelegte Geschwindigkeitsüberschreitung mit der Angabe des Ortes und der genauen Uhrzeit hinreichend konkretisiert. Eine Verwechslungsgefahr mit anderen am bezeichneten Ort verübten Ordnungswidrigkeiten kann durch die genaue Angabe der Uhrzeit ausgeschlossen werden [REF] ), auch wenn der Betroffene die B ##, Höhe „L“ in Y innerhalb eines kurzen Zeitraums in beide Fahrtrichtungen befahren haben sollte. Die fehlende Angabe der Fahrtrichtung stellt insoweit keinen Mangel der Tatidentität, sondern allenfalls einen Mangel dar, der geeignet ist, die Vorbereitung der Verteidigung zu erschweren. Solche Mängel berühren die Wirksamkeit des Bußgeldbescheids jedoch nicht .\nIm Übrigen tragen die vom Amtsgericht Lüdinghausen getroffenen Feststellungen die Verurteilung wegen fahrlässiger Überschreitung der zulässigen Höchstgeschwindigkeit.\nDiesen zutreffenden Ausführungen schließt sich der Senat nach eigener Sach-prüfung vollumfänglich an und macht sie zum Gegenstand seiner Entscheidung.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "OWiG/Bußgeldbescheid-Thema, aber es geht um Geschwindigkeitsverstoß und Formmängel (Fahrtrichtung), nicht um Einspruchsverfahren oder Beweisfragen bei Falschparken."
+  }
+}

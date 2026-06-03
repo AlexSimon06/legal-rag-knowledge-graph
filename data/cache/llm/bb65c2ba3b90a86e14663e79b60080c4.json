@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMit Urteil vom [DATE] [REF] hat das Arbeitsgericht Freiburg Kammern Villingen-Schwenningen die Klage, soweit für die Berufung von Relevanz abgewiesen und ausgeführt, die Vertragsstrafenregelung in § 0 des Arbeitsvertrages sei unwirksam, da sie die Beklagte entgegen Treu und Glauben unangemessen benachteilige, [REF] . Es handle sich bei dem von der Klägerin vorformulierten schriftlichen Arbeitsvertrag um allgemeine Geschäftsbedingungen, weshalb §§ 0 ff. BGB anzuwenden seien. Unangemessen sei jede Beeinträchtigung eines rechtlich anerkannten Interesses des Arbeitnehmers, die nicht durch begründete und billigenswerte Interessen des Arbeitnehmers gerechtfertigt sei oder durch gleichwertige Vorteile ausgeglichen werde . Die streitgegenständliche Klausel sehe in Absatz 0 unabhängig von der Länge der Kündigungsfrist ein Bruttomonatsentgelt als Vertragsstrafe vor. Eine Vertragsstrafenklausel in einem Formulararbeitsvertrag benachteilige den Arbeitnehmer aber unangemessen und sei deshalb unwirksam, wenn sie für den Fall, dass der Arbeitnehmer sein mit zweiwöchiger Kündigungsfrist kündbares Probearbeitsverhältnis vorzeitig vertragswidrig beende, eine Vertragsstrafe in Höhe eines Bruttomonatsverdienstes vorsehe. Dies sei ein Fall der unzulässigen „Übersicherung\" des Arbeitgebers . Eine Reduzierung der Vertragsstrafe auf ihren zulässigen Anteil komme wegen ihres Charakters als allgemeine Geschäftsbedingung nicht in Betracht . Zwar habe die Beklagte nur eine anteilige Monatsvergütung als verwirkte Vertragsstrafe geltend gemacht. Dies entspreche jedoch nicht dem Wortlaut der Vertragsstrafenklausel. Diese regle in Absatz 0 Satz 0, dass als Vertragsstrafe für den Fall der verspäteten Arbeitsaufnahme sowie der vorübergehenden Arbeitsverweigerung ein Bruttotagesentgelt für jeden Tag der Zuwiderhandlung, insgesamt jedoch nicht mehr als das in der gesetzlichen Kündigungsfrist ansonsten erhaltene Arbeitsentgelt zu zahlen sei. Nach Satz 0 betrage die Vertragsstrafe „im Übrigen“ ein Bruttomonatsentgelt. Der Fall der Auflösung des Arbeitsverhältnisses ohne Einhaltung der maßgeblichen Kündigungsfrist sei nicht in Absatz 0 Satz 0 geregelt. Er falle auch nicht unter den dort genannten Fall der vorübergehenden Arbeitsverweigerung. Der gegenteiligen Auffassung der Klägerin, von einer vorübergehenden Arbeitsverweigerung nämlich bis zum Ablauf der eigentlich einzuhaltenden ordentlichen Kündigungsfrist sei auszugehen, könne nicht gefolgt werden. Die Klägerin habe in Absatz 0 der Vertragsstrafenregelung mehrere Fallgestaltungen aufgenommen und dabei den Fall der Auflösung des Arbeitsverhältnisses ohne Einhaltung der maßgeblichen Kündigungsfrist durch den Arbeitnehmer und den Fall der vorübergehenden Verweigerung der Arbeit explizit voneinander unterschieden. Damit habe sie zum Ausdruck gebracht, dass es sich um zwei unterschiedliche Fallgestaltungen handle. An dieser Differenzierung müsse sie sich entsprechend [REF] festhalten lassen. In § 0 Absatz 0 des Arbeitsvertrages habe die Klägerin sodann für den Fall der verspäteten Arbeitsaufnahme die tagesanteilige Zahlung einer Vertragsstrafe und für die übrigen Fälle die Zahlung eines Bruttomonatsentgelts geregelt. Damit habe sie klar zum Ausdruck gebracht, dass der Fall der Auflösung des Arbeitsverhältnisses ohne Einhaltung der maßgeblichen Kündigungsfrist kein Fall der vorübergehenden Arbeitsverweigerung darstelle, sondern eine abweichende Fallgestaltung. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Unwirksamkeit von Vertragsstrafen in Arbeitsverträgen, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Vertragsstrafe Arbeitsvertrag AGB Unwirksamkeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Vertragsstrafe",
+      "Allgemeine Geschäftsbedingungen",
+      "Unwirksamkeit von Klauseln",
+      "Kündigungsfrist",
+      "Treu und Glauben"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arbeitsrecht und Vertragsstrafen",
+      "Allgemeine Geschäftsbedingungen im Arbeitsrecht",
+      "Kündigungsfristen und Vertragsklauseln"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

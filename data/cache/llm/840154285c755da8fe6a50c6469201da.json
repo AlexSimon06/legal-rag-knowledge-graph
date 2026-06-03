@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Zulassungsgrund der Divergenz liegt nur vor, wenn die Vorinstanz mit einem ihre Entscheidung tragenden abstrakten Rechts oder verallgemeinerungsfähigen Tatsachensatz einem in der übergeordneten Rechtsprechung in Anwendung derselben Rechtsvorschrift aufgestellten ebensolchen Rechts oder Tatsachensatz widersprochen hat. Die Gegenüberstellung der voneinander abweichenden Rechtssätze ist zur ordnungsgemäßen Erhebung der Divergenzrüge unverzichtbar.\n\nFall-Text (gekürzt):\nTenor Der Antrag des Klägers auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Aachen vom 0. Dezember [DATE] wird zurückgewiesen. Der Kläger trägt die Kosten des Antragsverfahrens, für das Gerichtskosten nicht erhoben werden\nEine allein geltend gemachte Divergenz ist nicht den Anforderungen des [REF] entsprechend dargelegt. Der Kläger behauptet lediglich, das angegriffene Urteil verstoße gegen die Vorgaben aus dem Urteil des Bundesverwaltungsgerichts vom [DATE] BVerwG [REF] . Er benennt jedoch nicht wie erforderlich einen inhaltlich bestimmten, die angegriffene Entscheidung tragenden abstrakten Rechts oder verallgemeinerungsfähigen Tatsachensatz, mit dem die Vorinstanz einem in der übergeordneten Rechtsprechung in Anwendung derselben Rechtsvorschrift aufgestellten ebensolchen Rechts oder Tatsachensatz widersprochen hat. Die Gegenüberstellung der voneinander abweichenden Rechtssätze ist zur ordnungsgemäßen Erhebung der Divergenzrüge unverzichtbar.\nDiesen Anforderungen genügt das Vorbringen des Klägers nicht. Er entnimmt der angeführten Entscheidung des Bundesverwaltungsgerichts bereits zu Unrecht die allgemeine Aussage, die Tatsache der Flucht müsse bei der Beurteilung der Verfolgungsfurcht im Rahmen eines Asylbegehrens besonders berücksichtigt und bewertet werden, und zwar speziell die Einzelumstände und Beweggründe derselben. Das Bundesverwaltungsgericht hat ausdrücklich betont, eine allgemeine Regel lasse sich für die Berücksichtigung der Flucht bei der Beurteilung der Verfolgungsgefahr nicht aufstellen, auch wenn es ausgeführt hat, aus der Tatsache der Flucht könne sich ein starkes Indiz dafür ergeben, dass ein Ausländer in politischem Gegensatz zu dem Regime seines Heimatlandes stehe. Die in diesem Zusammenhang verwendete Formulierung, den Gründen der Flucht werde daher in jedem Falle nachzugehen sein, sollte angesichts der entsprechenden Klarstellung erkennbar nicht als allgemeine Regel zur Sachverhalts und Beweiswürdigung verstanden werden. Dies gilt erst recht für anders geartete Fallgestaltungen, in denen wie hier nicht einmal eine Verfolgung durch das Regime des Heimatlandes geltend gemacht wird.\nSelbst wenn man der genannten Entscheidung des Bundesverwaltungsgerichts mit dem Kläger die allgemeine Aussage entnimmt, die Tatsache der Flucht müsse bei der Beurteilung der Verfolgungsfurcht berücksichtigt werden, hat das Verwaltungsgericht keinen allgemeinen Rechts oder Tatsachensatz aufgestellt, mit dem es dieser Aussage widersprochen hat. Hierfür genügt es nicht, dass das Verwaltungsgericht die Tatsache der Flucht in seinen Entscheidungsgründen nicht gesondert berücksichtigt hat. Insoweit beschränkt sich die Beschwerdebegründung darauf, eine fehlerhafte Rechtsanwendung zu rügen, die den Zulassungsgrund der Divergenz nicht zu begründen vermag.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidung behandelt genau die Voraussetzungen der Divergenzrüge (tragender abstrakter Rechts-/Tatsachensatz, Widerspruch, notwendige Gegenüberstellung) und verneint sie mangels Darlegung."
+  }
+}

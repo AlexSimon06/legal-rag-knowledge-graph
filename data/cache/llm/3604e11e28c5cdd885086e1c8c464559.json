@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe die Vorsorgevollmacht für meinen kranken Vater, der nicht mehr in der Lage ist, seine Geschäfte selbst zu regeln. Nun hat die Bank mir gesagt, dass ich diese Vollmacht erst einmal registrieren lassen muss, bevor ich auf sein Konto zugreifen kann. Ist das rechtens?\n\nFall-Text (gekürzt):\nDie Betroffene leidet unter einer demenziellen Symptomatik. Deshalb hat ihre Tochter, die Beteiligte zu 0), eine gesetzliche Betreuung angeregt. Das Amtsgericht hat daraufhin durch Beschluss vom [DATE] die Beteiligte zu 0) zur ehrenamtlichen Betreuerin in den Aufgabenkreisen Gesundheitsfürsorge und Aufenthaltsbestimmung bestellt und die Betreuung mit Beschluss vom [DATE] auf die Aufgabenkreise der Vermögens-, Wohnungs und Heimangelegenheiten erweitert.\nGegen diesen Beschluss richtet sich nunmehr die Beschwerde des Sohnes der Betroffenen, des Beteiligten zu 0), der geltend macht, dass die Beteiligte zu 0) als Betreuerin ungeeignet sei und die Betreuung wegen der ihm von der Betroffenen am [DATE] erteilten Betreuungs und Vorsorgevollmacht nicht notwendig sei.\nEine Beschwerdeberechtigung nach [REF] fehlt dem Beteiligten zu 0), weil er durch den angefochtenen Beschluss nicht in eigenen Rechten beeinträchtigt ist. Denn Angehörige des Betroffenen können durch betreuungsrechtliche Entscheidungen grundsätzlich nicht in eigenen Rechten im Sinne dieser Vorschrift beeinträchtigt werden. Sie haben nur die Möglichkeit gegenüber dem Vormundschaftsgericht die Bestellung eines Betreuers anzuregen. Insbesondere auch aus [REF] ergibt sich kein subjektives Recht, die Betreuerbestellung für einen Angehörigen zu beantragen und selbst als Betreuer ausgewählt und bestellt zu werden. Dem Angehörigen erwächst selbst dann kein subjektives Recht auf Bestellung zum Betreuer, wenn er von dem Betroffenen als Betreuer gewünscht oder vorgeschlagen wird .\nGemäß [REF] steht gegen die angefochtene Betreuuerbestellung das Recht der Beschwerde zum Zwecke der Wahrnehmung der Interessen eines Betroffenen dessen Abkömmlingen nur zu, wenn sie im ersten Rechtszug beteiligt worden sind. Erforderlich ist eine Zuziehung als Verfahrensbeteiligte nach [REF] . Nur in diesen Fällen der Beteiligung schon im erstinstanzlichen Verfahren ist nach dem gesetzgeberischen Regelungswillen die Zuerkennung einer auf die Wahrnehmung fremder Interessen gerichteten Rechtsmittelbefugnis sachlich gerechtfertigt. Außerhalb dessen wird die Beschwerdebefugnis dem selbst nicht in eigenen Rechten betroffenen Angehörigen ausnahmslos versagt .\nDie erforderliche Beteiligung ist hier nicht gegeben. Denn das erstinstanzliche Verfahren zur Bestellung eines Betreuers war mit den Entscheidungen des Amtsgerichts vom [DATE] und [DATE] abgeschlossen, ohne dass der Beteiligte zu 0) förmlich oder auch nur informell und tatsächlich am Verfahren oder einer Verfahrenshandlung beteiligt worden ist.\nEs erscheint sachgerecht, dass das Amtsgericht diesen Antrag sachlich prüft und bescheidet. Denn die Betroffene wollte durch die Erteilung der Vorsorgevollmacht vom [DATE] auch wenn deren Wirksamkeit nach den ärztlichen Ausführungen äußerst zweifelhaft erscheint möglicherweise zum Ausdruck bringen, dass sie den Beschwerdeführer oder eine andere Person als Betreuer wünscht.\nGemäß [REF] begründet ein Betreuerwunsch oder vorschlag unabhängig von der Geschäftsfähigkeit der Betroffenen einen Vorrang dieser Person vor allen anderen in Betracht kommenden Personen. Diesem Wunsch ist grundsätzlich zu entsprechen, solange die Betroffene zumindest zu einer natürlichen Willensbildung in der Lage ist. Eine Bindung entfällt nur dann, wenn die Bestellung des Vorgeschlagenen gestützt auf hinreichende Tatsachen bei umfassender Abwägung der Beteiligteninteressen dem Wohl des Betroffenen zuwider läuft.\nHierzu sind bislang keine Feststellungen erfolgt. Denn die Betroffene war jedenfalls zum Zeitpunkt der Betreuungseinrichtung nicht in der Lage, ihre Wünsche und Interessen zum Ausdruck zu bringen und ihre Rechte auch nur ansatzweise wahrzunehmen, weil mit ihr ausweislich des Anhörungsvermerks vom [DATE] eine Verständigung über Sinn und Inhalt der Betreuung nicht möglich war und vor der Betreuungserweiterung auch keine erneute Anhörung mehr erfolgt ist. Die Beschwerdebegründung enthält zudem konkreten Vortrag dazu, dass die Beteiligte zu 0) den Wünschen und Interessen der Betroffenen zuwider handelt. Eine Rückfrage beim Pflegeheim oder der Betroffenen ist insoweit nicht erfolgt.\nEs kommt hinzu, dass das Amtsgericht bisher entgegen den gesetzlichen Vorgaben des [REF] zumindest anlässlich der erheblichen Erweiterung der Betreuung keinen Verfahrenspfleger bestellt hat und dies hier aus den oben genannten Gründen auch nicht entbehrlich gewesen sein dürfte. Jedenfalls fehlt es insoweit an der erforderlichen Begründung .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Betreuerbestellung, Beschwerdebefugnis und Betreuerwunsch; keine Aussage zu Banken oder Registrierungspflicht von Vorsorgevollmachten."
+  }
+}

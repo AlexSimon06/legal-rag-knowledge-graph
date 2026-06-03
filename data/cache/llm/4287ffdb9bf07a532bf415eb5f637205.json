@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNach der ständigen Rechtsprechung des Bundessozialgerichts ist ein operativer Eingriff in einen gesunden Körperzustand, der lediglich mittelbar psychische Leiden beeinflussen soll, in der Regel nicht als notwendige Krankenbehandlung im Sinne des [REF] zu bewerten, sondern vielmehr dem Bereich der Eigenverantwortung des Betroffenen zugewiesen. Dies gilt unabhängig davon, ob der Auslöser der psychischen Störung auf einem regelgerechten Körperzustand oder auf einer körperlichen Anomalität beruht, die als solche jedoch keinen Krankheitswert hat. Daher beschränkt sich bei psychischen Störungen die notwendige Krankenbehandlung im Allgemeinen auf eine Behandlung mit den Mitteln der Psychiatrie und Psychotherapie. Sie schließt operative Eingriffe auch dann nicht ein, wenn keine andere Möglichkeit der ärztlichen Hilfe besteht, weil eine psychiatrische oder psychotherapeutische Behandlung etwa wegen einer krankheitsbedingten Fixierung des Betroffenen auf den operativen Eingriff abgelehnt wird und damit keinen Erfolg verspricht. Dies gilt selbst im Falle einer daraus resultierenden akuten Suizidgefahr. Diese Bewertung beruht maßgeblich auf der Erwägung, dass allein das subjektive Empfinden des Betroffenen die Regelwidrigkeit und die daraus abgeleitete Behandlungsbedürftigkeit seines Zustandes nicht zu bestimmen vermag. Maßgeblich sind vielmehr objektive Kriterien, nämlich der allgemein anerkannte Stand der medizinischen Erkenntnisse und bei der Frage, ob eine Entstellung besteht der objektive Zustand einer körperlichen Auffälligkeit von so beachtlicher Erheblichkeit, dass sie die Teilhabe am Leben in der Gemeinschaft gefährdet. Andernfalls würde der Krankheitsbegriff über Gebühr relativiert und an Konturen verlieren. Eingriffe in den gesunden Körper zur mittelbaren Beeinflussung eines psychischen Leidens bedürfen daher und auch mit Rücksicht auf die damit verbundenen Risiken einer besonderen Rechtfertigung. Eine solche Rechtfertigung ist aber vor allem wegen der Schwierigkeiten einer Vorhersage der psychischen Wirkungen von körperlichen Veränderungen und der deshalb grundsätzlich unsicheren Erfolgsprognose zu verneinen. Eine Ausnahme von diesen Grundsätzen wird allein für den Fall einer besonders tiefgreifenden Form der Transsexualität in Betracht gezogen, wenn zuvor durchgeführte psychiatrische/psychotherapeutische Behandlungen ohne Erfolg geblieben sind.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Abgrenzung von notwendigen medizinischen Eingriffen und psychischen Erkrankungen.",
+    "bm25_query": "medizinische Eingriffe psychische Erkrankungen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "notwendige Krankenbehandlung",
+      "psychische Störungen",
+      "Transsexualität",
+      "medizinische Indikation",
+      "Eigenverantwortung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Medizinrecht und Behandlungsnotwendigkeit",
+      "Psychiatrie und Psychotherapie",
+      "Rechtliche Aspekte der Transsexualität"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

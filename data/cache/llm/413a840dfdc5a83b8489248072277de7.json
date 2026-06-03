@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMateriellrechtlich steht einem Anspruch nach wie vor § 0 Abs. 0 Nr. 0 RettG NRW entgegen. Danach darf die Genehmigung zur Wahrnehmung von Aufgaben der Notfallrettung oder des Krankentransports nur erteilt werden, wenn das Unternehmen und die für die Führung der Geschäfte bestellte Person zuverlässig und fachlich geeignet sind. Nach Abs. 0 Satz 0 der Vorschrift ist das Unternehmen als zuverlässig anzusehen, wenn davon ausgegangen werden kann, dass die zur Führung der Geschäfte bestellten Personen den Betrieb unter Beachtung der für die Notfallrettung und den Krankentransport geltenden Vorschriften führen und dabei die Allgemeinheit vor Schäden und Gefahren bewahren. Davon kann hier gegenwärtig nicht ausgegangen werden. Zur Begründung verweist das Gericht zwecks Vermeidung von Wiederholungen auf die Gründe des Urteils der Kammer vom 0. Juli [DATE] mit der Maßgabe, dass von den dort erwähnten Strafverfahren nur noch das der StA L, Az. [REF] , anhängig ist, in welchem dem Kläger vorgeworfen wird, jemanden zur Brandstiftung auf seinem Betriebsgelände angestiftet zu haben. Nach telefonischer Auskunft der Staatsanwaltschaft, wie sie sich aus dem Vermerk des Einzelrichters vom 0. März [DATE] ergibt, ist der Kläger in jenem Verfahren inzwischen zu einer Freiheitsstrafe von einem Jahr und fünf Monaten auf Bewährung verurteilt worden; er hat Revision eingelegt, über die noch nicht entschieden ist. Vor diesem Hintergrund, angesichts der inzwischen erfolgten Verurteilung zu einer Freiheitsstrafe, erweisen sich die in dem Urteil der Kammer vom [DATE] enthaltenen Ausführungen zur fehlenden Zuverlässigkeit nach wie vor als zutreffend. Das neuerliche Vorbringen des Klägers enthält keine Aspekte, die nicht bereits Gegenstand des vorangegangenen Klageverfahrens waren. Insbesondere hat die Kammer schon in dem Urteil vom [DATE] dargelegt, dass das Tatbestandsmerkmal der Zuverlässigkeit nicht zur Disposition der Behörde steht, weshalb eine abweichende Beurteilung der Zuverlässigkeit durch den Beklagten, sollte sie überhaupt gegeben sein, für das Gericht ohne Bedeutung wäre.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "§ 0 Abs. 0 Nr. 0 RettG NRW Genehmigung Notfallrettung Krankentransport Zuverlässigkeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Zuverlässigkeit",
+      "Notfallrettung",
+      "Krankentransport",
+      "Genehmigung",
+      "Strafverfahren"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Rettungsdienstrecht",
+      "Strafrecht und Zuverlässigkeit",
+      "Verwaltungsrechtliche Genehmigungen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

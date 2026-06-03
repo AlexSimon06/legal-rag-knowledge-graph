@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einem Jahr hatte ich eine Mietvertrag, in dem eine jährliche Indexmiete festgelegt wurde. Jetzt hat mein Vermieter die Miete ohne Vorlage der entsprechenden Indexdaten erhöht und sagt, das sei rechtens. Ich bin mir aber unsicher, ob er das so einfach machen kann.\n\nFall-Text (gekürzt):\nDie vom Beklagten und Beschwerdeführer sinngemäß hervorgehobene Rechtsfrage, ob es zur Verwirklichung des objektiven Tatbestands des [REF] es ausreiche, wenn der Nießbraucher rein rechnungsmäßig an den Ergebnissen des Mietverhältnisses beteiligt werde, ist durch die ständige Rechtsprechung des Bundesfinanzhofs bereits in dem Sinne geklärt, dass eine schlichte Beteiligung am Vermietungsergebnis gerade nicht genügt: Den Tatbestand des [REF] verwirklicht, wer Träger der Rechte und Pflichten aus einem Miet oder Pachtvertrag ist .\nVon diesen Maßstäben ist auch das Finanzgericht ausgegangen und hat dazu für den BFH nach [REF] bindend festgestellt, dass der Kläger und Beschwerdegegner als Eigentümer allein und ohne jegliche Beteiligung des Beigeladenen vermietet hat und dabei zu keinem Zeitpunkt im Interesse des beigeladenen Nießbrauchers oder auf dessen Rechnung tätig wurde.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Entscheidung zur Zuordnung der Vermietereigenschaft/Nießbrauch (steuerrechtlich). Keine Aussagen zu Anforderungen an eine Indexmieterhöhung nach § 557b BGB; daher nicht einschlägig."
+  }
+}

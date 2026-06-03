@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Kostenentscheidung beruht auf § 0a Abs. 0 Satz 0, Abs. 0 SGG i.V.m. [REF] . Die Beteiligten sind im vorliegenden Erstattungsstreit nicht von den Gerichtskosten freigestellt . Der Beigeladene hat sich am Verfahren nicht durch eine Antragstellung beteiligt; deshalb bestand keine Veranlassung, diesem Kosten zuzusprechen oder aufzuerlegen . [DATE]\n\nFall-Text (gekürzt):\nTenor Auf die sofortige weitere Beschwerde des Antragstellers wird der Beschluss der 0. Zivilkammer des Landgerichts Köln vom [DATE] [REF] abgeändert und wie folgt neu gefasst: Auf die sofortige Beschwerde des Antragstellers wird der Beschluss des Amtsgerichts Köln vom [DATE] 0 [REF] dahingehend abgeändert, dass der Beschluss der Wohnungseigentümer vom [DATE] zu Tagesordnungspunkt 0 b) insgesamt für ungültig erklärt wird. Die Gerichtskosten der Verfahren aller drei Instanzen tragen die Antragsgegner. Eine Erstattung außergerichtlicher Kosten findet nicht statt.\nEntgegen den Ausführungen des Beschwerdegerichts führt die teilweise Unwirksamkeit des Eigentümerbeschlusses vom [DATE] zu TOP 0 b) zur Unwirksamkeit des Beschlusses insgesamt, d. h. der angefochtene Eigentümerbeschluss ist auch insoweit ungültig, als Herr I zum Verwalter der Wohnungseigentümergemeinschaft bestellt worden ist. Dies ergibt sich aus einer entsprechenden Anwendung des [REF] , wonach die Nichtigkeit eines Teils eines Rechtsgeschäfts im Zweifel die Nichtigkeit des ganzen Rechtsgeschäfts zur Folge hat. Diese Regelung findet jedenfalls auf solche Eigentümerbeschlüsse entsprechende Anwendung, die wie vorliegend nicht lediglich interne Wirkung haben, sondern auf die Begründung rechtlicher Befugnisse und Pflichten gerichtet sind .\nUnter TOP 0 b) haben die Wohnungseigentümer einen einheitlichen Beschluss gefasst, der zwei selbstständige Regelungen enthält, zum einen die Verwalterbestellung und zum anderen die Bevollmächtigung der Miteigentümerin L zum Abschluss eines Verwaltervertrages. Nach der nunmehr herrschenden Organtheorie werden Rechte und Pflichten des Verwalters bereits durch seine Bestellung begründet, so dass dem Abschluss des Verwaltervertrages für die Verwalterbestellung keine konstitutive Wirkung zukommt . Allerdings bleibt der Abschluss eines Verwaltervertrages neben dem Bestellungsakt erforderlich, um die übrigen Rechtsbeziehungen zwischen den Wohnungseigentümern und dem Verwalter, insbesondere dessen Vergütungsansprüche, zu regeln. Denn ohne Vertrag hat der Verwalter gegen die Wohnungseigentümer nur einen Anspruch analog der [REF] , 0, 0 BGB auf Ersatz der tatsächlichen Aufwendungen, nicht dagegen auch einen Anspruch auf angemessene Vergütung.\nEntsprechend [REF] bleibt der Eigentümerbeschluss über die Bestellung des Verwalters trotz Ungültigkeit des Beschlusses betreffend den Abschluss des Verwaltervertrages ausnahmsweise gültig, wenn anzunehmen ist, dass die Verwalterbestellung auch ohne den nichtigen Teil beschlossen worden wäre. Maßgeblich ist, welche Entscheidung die Wohnungseigentümer bei Kenntnis der Sachlage Teilnichtigkeit nach Treu und Glauben und bei vernünftiger Abwägung aller maßgeblichen Umstände getroffen hätten, wobei auf den Zeitpunkt der Beschlussfassung abzustellen ist. Nicht ausreichend ist dabei die Feststellung, dass die Beschlussfassung über die Verwalterbestellung in jedem Fall, aber vielleicht mit anderem Inhalt, erfolgt wäre. Es muss vielmehr feststehen, dass der Beschluss so gefasst worden wäre, wie er sich ohne den nichtigen Teil darstellt.\nDies kann vorliegend auch unter Berücksichtigung des Vorbringens der Antragsgegner in der Rechtsbeschwerdeinstanz nicht festgestellt werden. Falls der Verwalter nicht nur unter der Voraussetzung einer Einigung über die Bedingungen des Verwaltervertrages tätig werden sollte, so wäre es objektiv aus Sicht der Wohnungseigentümer allein vernünftig gewesen, zumindest die Vergütungsansprüche des Verwalters zu regeln, z. B. in der Weise, dass er bis zur Einigung über den Verwaltervertrag die gesetzlichen Verwalteraufgaben und pflichten zur ortsüblichen Vergütung erfüllen soll. Dass der Verwalter die gesetzlichen Aufgaben und Pflichten bis zum Vertragsschluss allein gegen Erstattung seiner tatsächlichen Aufwendungen und ohne Anspruch auf eine angemessene Vergütung haben erfüllen sollen, kann vom Standpunkt eines verständigen Wohnungseigentümers nicht angenommen werden.\nDie Kostenentscheidung beruht auf [REF] . Es entspricht billigem Ermessen im Sinne dieser Vorschrift, den unterlegenen Antragsgegnern die Gerichtskosten aller drei Instanzen aufzuerlegen. Hingegen bestand keine Veranlassung von dem Grundsatz abzuweichen, dass in Wohnungseigentumsverfahren die Beteiligten ihre außergerichtlichen Kosten selbst zu tragen haben.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "WEG-Zivilverfahren (Verwalterbestellung, Teilnichtigkeit) mit WEG-Kostenpraxis. Die Query betrifft Kostenentscheidung im SGG-Erstattungsstreit inkl. Beigeladenem. anderes Rechtsgebiet/Problem."
+  }
+}

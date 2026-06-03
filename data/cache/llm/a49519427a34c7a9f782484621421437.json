@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZwar erfordert die Schwierigkeit der Sach und Rechtslage für ein Umgangsvermittlungsverfahren, in dem es um die Frage der weiteren Ausgestaltung des bereits durch gerichtliche Entscheidung oder gerichtlich gebilligten Vergleich geregelten Umgangs zwischen einem minderjährigen Kind und dem nicht betreuenden Elternteil geht, in der Regel die Beiordnung eines Rechtsanwalts nicht. Insoweit schließt sich der Senat der in der obergerichtlichen Rechtsprechung wohl allgemein vertretenen Meinung an. Der Zweck des Vermittlungsverfahrens besteht darin, Einvernehmen zwischen den Eltern über die Ausübung des Umgangs herbeizuführen, um eine das Kind belastende gerichtliche Vollstreckung des Umgangsrechts entbehrlich zu machen und die Belastung des Kindes bei der Ausübung des Umgangs möglichst gering zu halten. Das Umgangsvermittlungsverfahren ist von einer umfangreichen Tätigkeit des Gerichts von Amts wegen geprägt mit dem Ziel, mit den Eltern eine einvernehmliche Regelung zu erarbeiten. Hierfür sieht [REF] in Absatz 0 umfangreiche Belehrungspflichten des Gerichts und in Absatz 0 die Verpflichtung des Gerichts vor, auf ein Einvernehmen hinzuwirken. Im Fall der Erfolglosigkeit des Vermittlungsverfahrens hat das Gericht nach Absatz 0 zu prüfen, ob weitere Maßnahmen veranlasst sind. Zu berücksichtigen ist auch, dass Voraussetzung für die Durchführung eines Umgangsvermittlungsverfahrens ist, dass bereits eine gerichtliche Entscheidung oder ein gerichtlich gebilligter Vergleich vorliegt. Die Teilnahme der Kindeseltern an einem das eigentliche Umgangsrecht betreffenden gerichtlichen Verfahren lässt den Schluss zu, dass ihnen die Besonderheiten eines solchen gerichtlichen Verfahrens nicht völlig unbekannt sind. Auch die Einleitung und Wahrnehmung des Vermittlungstermins erfordert grundsätzlich keine juristischen Kenntnisse. Das gilt zunächst für den nach [REF] zu stellenden Antrag, mit dem sinngemäß geltend gemacht werden muss, dass der andere Elternteil die Durchführung einer gerichtlichen Entscheidung über eines gerichtlich gebilligten Vergleichs über den Umgang mit dem gemeinschaftlichen Kind vereitelt oder erschwert; hierzu kann sich der Rechtssuchende der Rechtsantragstelle des Gerichts gemäß [REF] wie auch der Hilfestellung durch das zuständige Jugendamt gemäß [REF] bedienen. Für die Wahrnehmung des Vermittlungstermins ist eine schriftliche Vorbereitung nicht vorgesehen und eine durchschnittliche Ausdrucksfähigkeit hinsichtlich tatsächlicher Begebenheiten und Wünsche des antragstellenden Elternteils ausreichend ist.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Recherche zu Umgangsvermittlungsverfahren.",
+    "bm25_query": "Umgangsvermittlungsverfahren, minderjähriges Kind, Eltern, gerichtliche Entscheidung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Umgangsrecht",
+      "Umgangsvermittlungsverfahren",
+      "gerichtliche Entscheidung",
+      "Eltern-Kind-Beziehung",
+      "Vermittlungsverfahren"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Familienrecht und Umgangsrecht",
+      "Umgangsrecht und Kindeswohl",
+      "Rechtsanwaltsbeiordnung im Familienrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

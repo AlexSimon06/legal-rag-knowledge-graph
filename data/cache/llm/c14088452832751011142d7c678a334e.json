@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Pflicht zur Erbringung von Arbeitsleistungen ist als Hauptpflicht essentialia negotii eines Arbeitsvertrages und damit Grundvoraussetzung für ein abhängiges Beschäftigungsverhältnis im Form eines Arbeitsverhältnisses . [DATE]\n\nFall-Text (gekürzt):\nTenor 0. Die sofortige Beschwerde des Klägers vom [DATE] gegen den Beschluss der 0. Zivilkammer des Landgerichts Paderborn vom [DATE] wird zurückgewiesen. 0. Die Rechtsbeschwerde wird nicht zugelassen, weil die Voraussetzungen des [REF] nicht vorliegen. 0. Eine Kostenentscheidung ist nicht veranlasst, [REF] .\nDie zulässige sofortige Beschwerde des Klägers gegen die Versagung von Prozesskostenhilfe wegen fehlender Erfolgsaussicht der beabsichtigten Klage hat in der Sache keinen Erfolg.\nZutreffend ist das Landgericht davon ausgegangen, dass das mit dem Klageantrag zu Ziff. 0) verfolgte Zahlungsverlangen schon deshalb nicht begründet ist, weil eine Rückabwicklung des Vertrages im Dreiecksverhältnis Lieferant Leasinggeberin Leasingnehmer in der Weise zu erfolgen hat, dass der Leasingnehmer Zahlung nicht an sich selbst, sondern nur an die Leasinggeberin verlangen kann. Gemäß Ziff. 0 der AGB der Leasinggeberin sind dem Kläger die auf Rückgewähr erbrachter Zahlungen gerichteten Ansprüche mit der Maßgabe abgetreten, dass die Rückzahlung an diese verlangt werden muss.\nDer auf die Lieferung von Standardsoftware gerichtete Vertrag ist wirksam zustande-gekommen. Es fehlt entgegen der Auffassung des Klägers nicht an einer Einigung über die wesentlichen Vertragspflichten. Mit der Beschreibung in § 0 des Vertrages vom [DATE] wurde die zu liefernde Software hinreichend bestimmt festgelegt. Insbesondere durch die Bezugnahme auf die dem Kläger zuvor während einer 0-tägigen Testphase zur Verfügung gestellte Demoversion war der Leistungsgegenstand eindeutig klargestellt. Der Umfang des Nutzungsrechtes an der Software ist in § 0 des Vertrages klar umrissen. Der Regelungsgehalt der übrigen Bestimmungen des Vertrages lässt sich bei verständiger Auslegung ebenfalls klar festlegen. Ob diese Bestimmungen überhaupt zu den essentialia negotii des Vertrages gehören, kann deshalb dahingestellt bleiben. Außerdem ergeben sich weitere Konkretisierungen aus der zeitgleich unterzeichneten \"Sondervereinbarung, in der die Softwareüberlassung als \"Kaufvertrag zum Erwerb der Software Getränkewirtschaft … zum Preis\" von 0 € netto\" bezeichnet wird.\nDass dem Kläger weder ein Widerrufs-, noch ein Kündigungs oder Rücktrittsrecht zusteht und dieser sich auch nicht durch Anfechtung wirksam vom Vertrag gelöst hat, hat das Landgericht zutreffend festgestellt. Auf die Ausführungen hierzu in den Gründen des angefochtenen Beschlusses, denen der Senat folgt, wird zur Vermeidung von Wiederholungen verwiesen. Dem Beschwerdevorbringen sind keine neuen Gesichtspunkte zu entnehmen, die eine andere Beurteilung rechtfertigen könnten.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Softwarekauf/Leasing und essentialia negotii im Kauf-/Liefervertrag, nicht die Arbeitspflicht als essentialia eines Arbeitsvertrags. Keine arbeitsrechtliche Relevanz."
+  }
+}

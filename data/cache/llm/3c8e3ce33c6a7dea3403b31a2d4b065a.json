@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSelbst wenn man die Erfolgsaussichten der in der Hauptsache erhobenen Klage als offen einstufen würde, führt eine Folgenabwägung gerade vor dem Hintergrund der aktuell exponentiell steigenden Infektionszahlen zu einem Überwiegen des Gesundheitsschutzes für dritte Personen gegenüber dem Interesse des Antragstellers, von einer vorübergehenden Quarantäne/Isolation verschont zu bleiben. Andernfalls würde ein wesentlicher Baustein bei der Bekämpfung und Eindämmung der Pandemie herausgebrochen, wenn sich Kontaktpersonen der Kategorie I als mögliche infektiöse Person weiter ungehindert unter die Bevölkerung mischen und so die Weiterverbreitung des Virus fördern könnten .\n\nFall-Text (gekürzt):\nDer Kläger hat keinen Anspruch auf Bewilligung von Prozesskostenhilfe, weil die erhobene Klage keine hinreichenden Erfolgsaussichten besitzt, [REF] , 0 ZPO. Der angegriffene Versagungsbescheid des Beklagten ist voraussichtlich rechtmäßig, weil der Kläger voraussichtlich keinen Anspruch darauf hat, dass ihm nur auf der Grundlage der österreichischen Fahrlehrererlaubnis eine deutsche Fahrlehrererlaubnis erteilt wird, vgl. §0 Abs. 0 Satz 0 VwGO.\n[REF] es sieht vor, dass dem Bewerber um eine Fahrlehrerlaubnis, der Inhaber einer in einem anderen Mitgliedstaat der Europäischen Union erteilten Fahrlehrerlaubnis oder eines in einem dieser Staaten ausgestellten Nachweises über die Befähigung zur Fahrschülerausbildung ist, abweichend von § 0 Absatz 0 Satz 0 Nummer 0 bis 0 die Fahrlehrerlaubnis der entsprechenden Klasse erteilt wird, wenn die Voraussetzungen der Richtlinie [DATE] /0/EG des Europäischen Parlaments und des Rates vom [DATE] über die Anerkennung von Berufsqualifikationen erfüllt sind. Auch EU-ausländische Befähigungsnachweise werden allerdings nicht uneingeschränkt anerkannt. Einschränkend heißt es in Absatz 0 der Norm: Unterscheidet sich die bisherige durch Ausbildung und Prüfung des Bewerbers erworbene Qualifikation wesentlich von den durch die Bestimmungen der Fahrlehrer-Ausbildungsordnung und der Prüfungsordnung für Fahrlehrer für die Aufnahme der Fahrlehrertätigkeit im Inland vorgeschriebenen Anforderungen und wird dieser Unterschied auch durch die von dem Bewerber im Rahmen seiner Berufserfahrung auch in einem Drittland erworbenen Kenntnisse nicht ausgeglichen, kann die Erteilung der Fahrlehrerlaubnis nach Absatz 0, die zur Niederlassung im Inland berechtigt, von der Teilnahme an einem Anpassungslehrgang oder einer Eignungsprüfung abhängig gemacht werden. Näheres regelt die Durchführungsverordnung zum Fahrlehrergesetz , die nach [REF] vom Bundesverkehrsministerium erlassen worden ist.\nDas österreichische Recht unterscheidet in §§ 0 ff. ÖKraftfahrG zwischen dem Fahrschullehrer und dem Fahrlehrer. § 0 ÖKraftfahrG erlaubt nur dem Fahrschullehrer, an einer Fahrschule in Österreich theoretischen und praktischen Unterricht zu erteilen. Der Fahrlehrer ist nach § 0 ÖKraftfahrG von hier nicht interessierenden Ausnahmen bei einer langjährigen Berufstätigkeit lediglich zur Erteilung von praktischem Fahrunterricht berechtigt.\nHiernach verfehlt der Kläger aller Voraussicht nach die Anerkennungsvoraussetzungen des [REF] , weil er ausweislich des Bescheids der Bezirkshauptmannschaft H. vom [DATE] nur die Fahrlehrerberechtigung, nicht aber die Fahrschullehrerberechtigung erworben hat. Die österreichische Fahrlehrerberechtigung stellt keine Fahrlehrerlaubnis i. S. d. [REF] dar. Das deutsche Recht kennt keine Zweiteilung in Fahrlehrer, die theoretischen und praktischen und solche, die nur praktischen Fahrunterricht erteilen dürfen. Aus [REF] ergibt sich vielmehr, dass jeder Fahrlehrer seine Fahrschüler umfassend theoretisch und praktisch ausbilden können muss. Eine Fahrlehrererlaubnis i. S. v. [REF] ist nur ein EU-ausländischer Befähigungsnachweis, der im Ausstellerstaat dazu berechtigt, theoretischen und praktischen Fahrunterricht zu erteilen. Da in Österreich eine solche Berechtigung nur dem Fahrschullehrer zukommt, genügt die dahinter zurückbleibende österreichische Fahrlehrerberechtigung den Anerkennungsanforderungen des [REF] nicht.\nVgl. OVG NRW, Beschluss vom [DATE] [REF] , juris Rdnr. 0 f. ; Erlass des Ministeriums für Bauen und Verkehr des Landes NRW vom [DATE] III B 0-0-0/0 zur Fahrlehrerberechtigung aus Österreich.\nEinen Anpassungslehrgang hat der Kläger nicht absolviert und auch keine Eignungsprüfung abgelegt . Eine Rückausnahme von diesen Erfordernissen nach [REF] kommt wegen der lediglich erworbenen österreichischen Fahrlehrerlaubnis von vornherein nicht in Betracht.\nVgl. Liste des Bundesverkehrsministeriums gem. [REF] , abgedruckt in: Deutsche Fahrlehrerakademie, Datensammlung und Auswertung der Anforderungen an Ausbildung und Prüfung von Fahrlehrern in Europa, Stand: [DATE] , Bl. 0, und zwar zur österreichischen Fahrschullehrerberechtigung, abrufbar unter: www.deutsche-fahrlehrer-akademie.de.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Anerkennung einer österreichischen Fahrlehrerlaubnis und PKH; kein Bezug zu Quarantäne/Isolation, Infektionsschutz oder Folgenabwägung bei Pandemie."
+  }
+}

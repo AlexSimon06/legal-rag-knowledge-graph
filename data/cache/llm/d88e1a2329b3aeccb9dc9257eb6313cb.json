@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nEs kann dahinstehen, ob die Beschwerde den Erfordernissen, die [REF] an die Darlegung der Revisionszulassungsgründe stellt, in jeder Hinsicht genügt. Denn die Beschwerde ist jedenfalls unbegründet. Der geltend gemachte Revisionszulassungsgrund der grundsätzlichen Bedeutung liegt nicht vor; der Zulassungsgrund der Notwendigkeit der Sicherung einer einheitlichen Rechtsprechung ist lediglich behauptet, aber weder weiter begründet noch dargelegt.\nEine Rechtssache hat grundsätzliche Bedeutung i.S. des [REF] , wenn die für die Beurteilung des Streitfalls maßgebliche Rechtsfrage das Interesse der Allgemeinheit an der einheitlichen Entwicklung und Handhabung des Rechts berührt. Die Rechtsfrage muss klärungsbedürftig und in dem angestrebten Revisionsverfahren klärungsfähig sein . An der Klärungsbedürftigkeit fehlt es, wenn die Rechtsfrage bereits durch die Rechtsprechung des BFH hinreichend geklärt ist und keine neuen Gesichtspunkte erkennbar sind, die eine erneute Prüfung und Entscheidung dieser Frage durch den BFH erforderlich machen .\nEine solche grundsätzliche Bedeutung liegt im Streitfall nicht vor. Die als vermeintlich bedeutsam aufgeworfene Rechtsfrage, ob sich der Mittelpunkt der Lebensinteressen in der Regel an den Beschäftigungsort verlagert, wenn die Eheleute dort in eine familiengerechte Wohnung einziehen, ist nicht klärungsbedürftig, weil diese Frage für sich betrachtet für das Vorliegen einer doppelten Haushaltsführung nicht allein entscheidungserheblich ist. Zutreffend hat das Finanzgericht insoweit auf den Beschluss des BFH vom [DATE] [REF] Bezug genommen. Danach erfordert die Entscheidung, ob der Hausstand gegenüber der Wohnung am Beschäftigungsort der Lebensmittelpunkt bzw. der Ort ist, an dem die Ehegatten in häuslicher Gemeinschaft i.S. des § 0 Abs. 0 des Bürgerlichen Gesetzbuchs zusammenleben, eine Abwägung und Bewertung aller Umstände des Einzelfalls. Indizien können sich aus einem Vergleich von Größe und Ausstattung der Wohnungen sowie aus Dauer und Häufigkeit der Aufenthalte in den Wohnungen ergeben . Im Rahmen dieser Gesamtwürdigung kann deshalb der Aspekt, dass die von den Eheleuten bezogene Wohnung nach Größe und Ausstattung ein familiengerechtes Wohnen gestattet, zwar von Bedeutung sein, bleibt aber letztlich nur ein Umstand von vielen, der in die Abwägung einzubeziehen ist.\nEntsprechendes gilt für die von den Klägern und Beschwerdeführern aufgeworfene Frage, ob grundsätzlich ein zeitlich nicht begrenztes oder befristetes Arbeitsverhältnis für eine Verlagerung des Mittelpunkts der Lebensinteressen an den Beschäftigungsort spreche. Deshalb ist auch diese Frage nicht grundsätzlich bedeutsam.\nSoweit die Kläger die Frage als vermeintlich bedeutsam aufwerfen, ob der Begriff des Mittelpunkts der Lebensinteressen i.S. des [REF] es mit dem der doppelten Haushaltsführung identisch sei, ist nicht erkennbar, inwieweit diese Frage für den Streitfall entscheidungserheblich ist; die Kläger führen dazu auch nichts aus. Dies gilt auch für die Frage, ob und in welcher Höhe Umzugskosten nach Aufgabe der doppelten Haushaltsführung als Werbungskosten abziehbar sind.\nSoweit die Kläger die Zulassung der Revision damit begründen, dass die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des BFH erfordere, belassen es die Kläger bei dieser Behauptung, ohne i.S. des [REF] näher darzulegen, inwieweit über eine entscheidungserhebliche Rechtsfrage unterschiedliche Auffassungen bei den Gerichten bestehen oder weshalb aus sonstigen Gründen eine Entscheidung des BFH zur Sicherung einer einheitlichen Rechtsprechung erforderlich sei.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Entscheidung zur Nichtzulassung der Revision und doppelter Haushaltsführung; keine Aussagen zu Feststellungsantrag/Globalantrag oder deren Statthaftigkeit."
+  }
+}

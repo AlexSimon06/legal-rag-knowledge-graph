@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Vertrag unterschrieben, der mir nicht erklärt wurde. Ist der dann trotzdem gültig?\n\nFall-Text (gekürzt):\nTenor Das Versäumnisurteil des Amtsgerichts Bochum vom [DATE] wird aufrechterhalten. Die weiteren Kosten des Rechtsstreits werden der Klägerin auferlegt. Das Urteil ist vorläufig vollstreckbar.\nIm schriftlichen Mietvertrag ist vereinbart, dass die Klägerin über die Nebenkosten jährlich abrechnet, während die Beklagten hierauf Vorauszahlungen leisten.\nDie Abrechnung weist für die Position Wasser, Abwasser, Müllabfuhr und Grundsteuer jeweils Gesamtkosten aus, die nicht denen des Gebührenbescheides bzw. der jeweiligen Stadtwerkeabrechnung entsprechen.\nSie sind vielmehr Ergebnis einer Vorabaufteilung, die deshalb durchgeführt wird, weil das Haus I 0 und weitere drei Objekte zu einer Wirtschaftseinheit zusammengefasst wurden. Die Wohnanlage verfügt über einen zentralen Müllstandplatz und zwei Heizstationen mit zentraler Warmwasseraufbereitung in den Häusern I 0 und 0, die jeweils die weiteren Häuser mitversorgen. Das gesamte Wasser läuft über die Kaltwasserzähler dieser Häuser.\nDie Klägerin begehrt Zahlungen des Abrechnungssaldos in Höhe von 0 Euro nebst Zinsen in Höhe von 0 Prozentpunkten über dem jeweiligen Basiszinssatz seit dem [DATE] .\nDie Abrechnung vom [DATE] für die Nebenkosten des Jahres [DATE] begründet wegen teilweiser formeller Unwirksamkeit keinen Zahlungsanspruch gegen die Beklagten.\nDie Abrechnung weist einen formellen Fehler auf. Denn den Mietern ist nicht mitgeteilt worden, ob und in welcher Höhe nicht umlagefähige Kosten vorab abgesetzt worden sind, BGH-Urteil vom [DATE] .\nDie hiergegen erhobenen Bedenken der Klägerin, dass diese Auffassung im Ergebnis dazu führt, dass derjenige Vermieter, der im Ergebnis richtig abrechnet, schlechter gestellt werde, als derjenige, der materiell falsch abrechne, nämlich Kosten ohne den eigentlich erforderlichen Vorwegabzug in die Abrechnung einstelle, überzeugt nicht.\nMaßgeblich ist das schützenswerte Interesse des Mieters an den Grundlagen und Maßstäben der Abrechnung. Der Bundesgerichtshof hat in seiner Entscheidung vom [DATE] die Problematik angesprochen, zu einer Änderung der Rechtsprechung ist es aber nicht gekommen. Diese wird dem Urteil als zutreffend zugrunde gelegt.\nDanach sind die Abrechnungspositionen Wasser, Abwasser, Müllabfuhr und Grundsteuer wegen formeller Unwirksamkeit nicht zu berücksichtigen. Sie übersteigen in der Sache die Höhe der Klageforderung, so dass keine weitere Forderung der Klägerin besteht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt formelle Fehler bei Nebenkostenabrechnung (Vorwegabzug), nicht die Wirksamkeit eines unterschriebenen, nicht erklärten Vertrags. Keine Aussage zur Vertragsgültigkeit."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch arbeite seit 3 Jahren in einem Büro und mein Chef hat mir vor kurzem ein Arbeitszeugnis ausgestellt, das sehr negativ ist. Darin steht, ich wäre unzuverlässig, was nicht stimmt. Ich habe immer meine Arbeit gemacht und frage mich, wie ich gegen dieses schlechte Zeugnis vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Beklagtenvertreters gegen den Streitwertbeschluss des Arbeitsgerichts Siegburg vom [DATE] in der Fassung des Nicht-Abhilfe-Beschlusses vom [DATE] wird zurückgewiesen.\nDie Streitwertbeschwerde des Prozessbevollmächtigten des Beklagten gegen den Streitwertbeschluss des Arbeitsgerichts Siegburg vom [DATE] in der Fassung des Nicht-Abhilfe-Beschlusses vom [DATE] ist zulässig, aber unbegründet. Das Arbeitsgericht Siegburg hat den Streitwert in nicht zu beanstandender Höhe festgesetzt.\nDer Streitwert des Vergleichs vom [DATE] entspricht vorliegend dem Verfahrensstreitwert. Weder Ziffer 0 des Vergleichs, noch Ziffer 0 des Vergleichs rechtfertigen den Ansatz eines sogenannten Mehrvergleichswerts.\nDie in Ziffer 0 des Vergleichs enthaltene Klausel ist unmittelbarer Bestandteil der vergleichsweisen Regelung der streitigen außerordentlichen Kündigungen und ist daher durch den Streitwert der Kündigungsschutzanträge mit abgedeckt.\nAuch Ziffer 0 rechtfertigt keinen über den allgemeinen Verfahrensstreitwert hinausgehenden Vergleichsmehrwert. Es ist weder ersichtlich, dass die Verpflichtung des Beklagten, anlässlich der Beendigung des Arbeitsverhältnisses auf entsprechendes Verlangen der Klägerin hin ein qualifiziertes Arbeitszeugnis zu erteilen, außergerichtlich zwischen den Parteien bereits streitig gewesen wäre, noch enthält die Vergleichsregelung in irgend einer Hinsicht nähere Vorgaben für die inhaltliche Gestaltung des Zeugnisses.\nAuch ein Titulierungsinteresse wegen eines möglicherweise unmittelbar drohenden Streites der Parteien über die Zeugniserteilung kann vorliegend nicht festgestellt werden. Von einem solchen Titulierungsinteresse mag zwar dann ausgegangen werden können, wenn im Zeitpunkt des Abschlusses des Vergleiches sich der Arbeitgeber mit seiner Verpflichtung zur Erteilung eines qualifizierten Zeugnisses bereits in Verzug befindet. Hiervon kann vorliegend aber nicht ausgegangen werden; denn ein sogenanntes qualifiziertes, d. h. sich auf Führung und Leistung erstreckendes Zeugnis ist gemäß [REF] ebenso wie gemäß [REF] nur auf ein entsprechendes Verlangen des Arbeitnehmers hin zu erteilen. Dass die Klägerin den Beklagten bereits vor Abschluss des Vergleiches vergeblich aufgefordert hätte, ein qualifiziertes Arbeitszeugnis zu erteilen, ist jedoch von niemandem vorgetragen worden und auch sonst nicht ersichtlich.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Streitwert/Mehrvergleichswert und Titulierungsinteresse bei Zeugniserteilung; keine Entscheidung zur inhaltlichen Richtigkeit oder Korrektur eines negativen Arbeitszeugnisses."
+  }
+}

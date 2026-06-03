@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nDie von den Klägern und Beschwerdeführern behauptete Divergenz als Unterfall des Zulassungsgrundes der Sicherung einer einheitlichen Rechtsprechung kann nur gegeben sein, wenn das Finanzgericht bei einem gleichen oder vergleichbaren Sachverhalt in einer entscheidungserheblichen Rechtsfrage von der Rechtsauffassung eines anderen Gerichts abweicht. Im Streitfall entspricht der von den Klägern in ihrer Beschwerdebegründung herausgearbeitete abstrakte Rechtssatz den Grundsätzen der einschlägigen höchstrichterlichen Rechtsprechung zur Abgrenzung von Herstellungskosten und Erhaltungsaufwendungen; wenn das FG darüber hinaus im Einzelfall bei der Beurteilung der streiterheblichen Tatsachen zu einer von der Auffassung des Klägers abweichenden Schlussfolgerung gelangt ist, liegt darin keine Abweichung in einer entscheidungserheblichen Rechtsfrage . Auch die gerügte Abweichung zum BFH-Urteil vom [DATE] [REF] liegt nicht vor; eine Divergenz kann nur in Bezug auf ein Urteil geltend gemacht werden, das im Zeitpunkt der Entscheidung über die Nichtzulassungsbeschwerde noch nicht durch neuere höchstrichterliche Rechtsprechung überholt ist .\nDie von den Klägern aufgeworfene Rechtsfrage, ob bei Grundstücken auf dem Gebiet der ehemaligen DDR die Unterscheidung zwischen Erhaltungsaufwand und nachträglichen Herstellungskosten anders zu beurteilen ist als bei in den alten Bundesländern belegenen Grundstücken, ist durch die Rechtsprechung geklärt; sie hat mithin keine grundsätzliche Bedeutung i.S. des [REF] .\nDer von den Klägern gerügte Verfahrensfehler liegt nicht vor. Die Kläger machen zu Unrecht geltend, das FG habe den Sachverhalt nicht ausreichend erforscht und damit [REF] verletzt. Bei verzichtbaren Verfahrensmängeln , zu denen auch die Verletzung der Sachaufklärungspflicht gehört, geht das Rügerecht schon durch das bloße Unterlassen einer rechtzeitigen Rüge verloren. Anders kann dies bei einem fachkundig vertretenen Verfahrensbeteiligten nur dann sein, wenn er auf Grund des Verhaltens des FG die Rüge für entbehrlich halten durfte . Die durch einen Steuerberater fachkundig vertretenen Kläger haben in der mündlichen Verhandlung vor dem FG weder das Übergehen von Beweisanträgen noch die Verletzung einer von Amts wegen auch ohne entsprechenden Beweisantrag gebotenen Sachaufklärung gerügt. Sie haben auch keinen Sachverhalt geschildert, auf Grund dessen eine solche Rüge entbehrlich hätte sein können.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Nichtzulassungsbeschwerde, Divergenz und Steuerrecht (Herstellungskosten/Erhaltungsaufwand); keine Aussage zur Statthaftigkeit eines Feststellungsantrags als Globalantrag."
+  }
+}

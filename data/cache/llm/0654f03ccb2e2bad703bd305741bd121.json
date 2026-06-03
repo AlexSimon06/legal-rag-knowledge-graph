@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nLetztlich setzte der Kläger nur seine Arbeitskraft und keine Arbeitsmittel mit der ungewissen Aussicht darauf, Einnahmen zu erzielen, ein. Soweit der Kläger vorträgt, er habe bereits zum Erreichen des Betriebshofes der Beigeladenen zu 0) sein privates Fahrzeug und damit eigene Arbeitsmittel eingesetzt, überzeugt dies nicht. Auch jeder abhängig Beschäftigte muss seinen Beschäftigungsort auf eigene Kosten erreichen, ohne dass ihn der Einsatz seines privaten Pkw für den Arbeitsweg zum Selbstständigen machen würde. Der Kläger bot mithin nicht wie dies bei einem Unternehmer der Fall ist neben seiner Arbeitskraft einen nennenswerten Einsatz an Sachmitteln, sondern nur seine Arbeitskraft an, wie dies jeder abhängig Beschäftigte tut . Die Belastung mit Risiken gerade im Zusammenhang mit der hier im Vordergrund stehenden Verwertung der Arbeitskraft spricht jedoch nur dann für Selbstständigkeit, wenn ihr auch eine größere Freiheit bei der Gestaltung und der Bestimmung des Umfangs des Einsatzes der eigenen Arbeitskraft gegenüber steht . Dies war hier aber nicht der Fall. Der Kläger konnte zwar einen ihm angebotenen Auftrag annehmen oder ablehnen. Dieser Gesichtspunkt spielt hier jedoch keine ausschlaggebende Rolle. Die Möglichkeit, Aufträge anzunehmen oder abzulehnen, kann grundsätzlich zwar als Indiz für das Vorliegen einer selbstständigen Tätigkeit angesehen werden kann, weil der Betroffene damit den Umfang seiner Tätigkeit in gewisser Weise selbst bestimmt. Doch sind auch im Rahmen abhängiger Beschäftigungsverhältnisse Vertragsgestaltungen nicht unüblich, die es weitgehend dem Arbeitnehmer überlassen, ob er im Anforderungsfall tätig werden will oder ob er ein konkretes Angebot im Einzelfall ablehnt. Denn auch in solchen Fällen, in denen auf Abruf oder in Vertretungssituationen beispielsweise wegen Erkrankung ständiger Mitarbeiter lediglich im Bedarfsfall auf bestimmte Kräfte zurückgegriffen wird, kann dem Arbeitnehmer die Möglichkeit eingeräumt sein, ein konkretes Arbeitsangebot abzulehnen . Nimmt der Betroffene das angetragene Angebot jedoch an, übt er die Tätigkeit in persönlicher Abhängigkeit in einem fremden Betrieb und damit im Rahmen einer abhängigen Beschäftigung aus und wird nicht allein wegen der grundsätzlich bestehenden Ablehnungsmöglichkeit zum selbstständig Tätigen . Da der Kläger zudem keinen Einfluss darauf hatte, ob und welche Aufträge ihm angeboten wurden, war er insoweit in Bezug auf die Gestaltung und den Umfang seiner Tätigkeit von der Beigeladenen zu 0) abhängig. [DATE]\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt Aspekte der Selbstständigkeit vs. abhängige Beschäftigung.",
+    "bm25_query": "Selbstständigkeit vs. abhängige Beschäftigung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "abhängige Beschäftigung",
+      "Selbstständigkeit",
+      "Auftragsverhältnis",
+      "Einsatz von Arbeitskraft",
+      "Risikoübernahme"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arbeitsrecht und Selbstständigkeit",
+      "Arbeitsrecht und Beschäftigungsverhältnisse"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\nDer Widerspruch gegen die Ablehnung des gesondert gestellten Antrags auf Erlass einer einstweiligen Anordnung ist zu verwerfen, weil er unzulässig ist.\nDie Verwerfung des Widerspruchs kann nach [REF] durch die Kammer erfolgen, da dieser offensichtlich unzulässig ist. Ebenso, wie die Durchführung einer mündlichen Verhandlung gemäß [REF] einen zulässigen Widerspruch voraussetzt , ist [REF] für die Zuständigkeit des Senats so auszulegen, dass der Widerspruchsführer befugt sein muss, diesen Rechtsbehelf einzulegen . Dies ist hier nicht der Fall.\naa) Der Widerspruch gegen die Ablehnung des Antrags auf Erlass einer einstweiligen Anordnung ist gemäß [REF] im Verfassungsbeschwerdeverfahren unstatthaft. Im vorliegenden Fall hat die Antragstellerin zwar bislang in der Hauptsache kein Verfahren beim Bundesverfassungsgericht eingeleitet. Allerdings kommt für die Antragstellerin, die die Verfassungswidrigkeit gegen sie ergangener behördlicher und gerichtlicher Entscheidung rügt, in der Hauptsache nur die Verfassungsbeschwerde in Betracht . Da ihr Antrag auf Erlass einer einstweiligen Anordnung nach [REF] nur im Hinblick auf eine mögliche Verfassungsbeschwerde zulässig war , steht ihr ebenso wie in dem Fall, in dem die Verfassungsbeschwerde im Zeitpunkt der Entscheidung über den einstweiligen Rechtsschutzantrag bereits anhängig ist, gemäß [REF] kein Widerspruchsrecht zu.\nAus dem Vortrag der Antragstellerin lässt sich im Übrigen nicht entnehmen, ob sie nach dem zwischenzeitlich verstrichenen Termin für die Umsetzung in eine andere kommunale Ersatzwohnung noch über das für das Antragsverfahren nach [REF] erforderliche Rechtsschutzinteresse verfügt .\nDer Antrag auf Bewilligung von Prozesskostenhilfe und Beiordnung eines Rechtsanwalts für das Widerspruchsverfahren ist abzulehnen, weil die Rechtsverfolgung keine hinreichende Aussicht auf Erfolg bietet .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft BVerfG-Verfahren (einstw. Anordnung, Widerspruchsunstatthaftigkeit) und nicht § 123 VwGO/Abschiebungsrechtsschutz oder Beschäftigungsduldung. Daher für die Query nicht einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor kurzem habe ich meine Gaststätten-Erlaubnis verloren, weil angeblich die Brandschutzvorschriften nicht eingehalten wurden. Ich habe allerdings alle erforderlichen Maßnahmen getroffen und keine vorherige Warnung erhalten. Jetzt möchte ich die Entscheidung der Behörde anfechten, weil ich mein Geschäft nicht einfach schließen kann.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0 Euro festgesetzt.\nAus den in der Beschwerdeschrift dargelegten Gründen, die der Senat gemäß [REF] allein zu prüfen hat, ergibt sich nicht, dass die Entscheidung des Verwaltungsgerichts abzuändern ist.\nDas Verwaltungsgericht hat den Antrag auf Anordnung der aufschiebenden Wirkung der Klage gegen die Ordnungsverfügung der Antragsgegnerin vom 0. [DATE] zu Recht abgelehnt. Die nach [REF] vorzunehmende Interessenabwägung zwischen dem privaten Interesse der Antragstellerin, von der sofortigen Vollziehung des Verwaltungsakts bis zum Abschluss des Hauptsacheverfahrens verschont zu bleiben, und dem öffentlichen Interesse an einem sofortigen Vollzug der Ordnungsverfügung fällt zu Lasten der Antragstellerin aus.\nDie Antragsgegnerin hat die Nutzungsuntersagung in nicht zu beanstandender Weise auf die formelle und materielle Illegalität der Nutzung des in Rede stehenden Hallenkomplexes durch die Antragstellerin gestützt. Soweit die Antragstellerin demgegenüber meint, die Beschwerde müsse schon aus den Gründen des Beschlusses des Senats vom 0. [DATE] 0 B 0/0 Erfolg haben, verkennt sie, dass die Antragsgegnerin, anders als im vorangegangenen Verfahren, die angefochtene Nutzungsuntersagung auch auf die materielle Illegalität des Vorhabens, insbesondere auf Verstöße gegen die §§ 0 Abs. 0 und 0 Abs. 0 BauO NRW gestützt hat.\nDie angefochtene Ordnungsverfügung ist wie das Verwaltungsgericht im Einzelnen ausgeführt hat offensichtlich rechtmäßig. Auf die im Wesentlichen unsubstanziierten Einwände der Antragstellerin gegen die Rechtmäßigkeit der Ordnungsverfügung kommt es im vorliegenden Verfahren nicht an. Denn unabhängig von den Erfolgsaussichten des Rechtsbehelfs im Hauptsacheverfahren wiegt das Interesse der Antragstellerin daran, für die Dauer des Hauptsacheverfahrens der Ordnungsverfügung nicht nachkommen zu müssen, geringer als das öffentliche Interesse an der Sicherstellung des Brandschutzes für diesen Zeitraum.\nDas öffentliche Vollzugsinteresse an der Nutzungsuntersagung überwiegt, weil insbesondere nach der eingeholten fachlichen Stellungnahme der Feuerwehr und den protokollierten fachkundigen Äußerungen des Brandoberamtsrats L. während des Ortstermins des Verwaltungsgerichts erhebliche Zweifel bestehen, ob der Brandschutz für den Hallenkomplex derzeit gewährleistet ist. Bei fachlich begründeten Zweifeln an der Brandsicherheit einer baulichen Anlage ist diese schon für die Dauer eines anhängigen Hauptsacheverfahrens ohne Eingehung von Kompromissen durch geeignete Maßnahmen durchzusetzen. Lassen sich die erkannten Brandschutzmängel wie hier nicht umgehend beheben, kann die Nutzungsuntersagung eine geeignete und erforderliche Maßnahme sein, den mit den Brandschutzmängeln einhergehenden Gefahren zu begegnen. Finanzielle Interessen der betroffenen Eigentümer müssen gegenüber dem Interesse an der Minimierung der Brandrisiken und der damit bezweckten Vermeidung von Schäden an Leib und Leben grundsätzlich zurücktreten.\nMaßgeblich für diese Einschätzung ist die der ständigen Rechtsprechung der Bausenate des beschließenden Gerichts zu Grunde liegende Erkenntnis, dass mit der Entstehung eines Brandes praktisch jederzeit gerechnet werden muss und dass demzufolge der Umstand, dass in vielen Gebäuden jahrzehntelang kein Brand ausgebrochen ist, nur einen Glücksfall darstellt, dessen Ende jederzeit möglich ist.\nIn einer derartigen Situation dürfen etwaige Zweifel an der Berechtigung einer Ordnungsverfügung einer Klärung im Hauptsacheverfahren vorbehalten bleiben. Dies hat im vorliegenden Verfahren mit Blick auf die Gefahren für Leib und Leben der Beschäftigten auch in Ansehung der von der Antragstellerin geschilderten Auswirkungen für ihren Betrieb zu gelten.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Nutzungsuntersagung wegen Brandschutz und Abwägung im Eilrechtsschutz; wirtschaftliche Interessen treten zurück. Aber nicht speziell zur Gaststättenerlaubnis oder Vorwarnung."
+  }
+}

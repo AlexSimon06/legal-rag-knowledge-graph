@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\n[REF] wiederum dient der Kontrolle, ob ein bereits gefasster Beschluss eines der in [REF] genannten Organe von der Verwaltung ordnungsgemäß umgesetzt wird. Das einzelne Ratsmitglied hat danach Anspruch auf Einsicht in solche Verwaltungsvorgänge, die Aufschluss über den Stand des Beschlussumsetzungsverfahrens geben.\n\nFall-Text (gekürzt):\nTenor 0. Die Beschwerde der Antragsgegnerin vom [DATE] gegen den Beschluss der Rechtspflegerin des Amtsgerichts Registergerichts Hannover vom [DATE] wird als unzulässig verworfen. 0. Die Antragsgegnerin hat die Kosten des Beschwerdeverfahrens zu tragen. 0. Die Rechtsbeschwerde wird nicht zugelassen. 0. Der Gegenstandswert des Beschwerdeverfahrens wird auf bis zu € 0, festgesetzt. Gründe I.\nDas Amtsgericht Registergericht hat die Antragstellerin als vermeintliche Gläubigerin gemäß [REF] zur Einsichtnahme in die Bücher und Schriften der betroffenen vormaligen Rechtsanwalts-GmbH ermächtigt. Dagegen hat die Antragsgegnerin, eine Rechtsanwältin, die Geschäftsführerin und Liquidatorin der Gesellschaft war und deren Bücher und Schriften gemäß [REF] verwahrt, form und fristgerecht Beschwerde erhoben. II. 0 0.) Die grundsätzlich gemäß [REF] statthafte Beschwerde gegen die vom Registergericht ausgesprochene Ermächtigung der Antragstellerin zur Einsichtnahme in die Bücher und Schriften der Gesellschaft ist bereits unzulässig, weil der nach [REF] erforderliche Beschwerdewert von mehr als € 0, nicht erreicht ist. 0 a) Die Vorschrift ist anwendbar, weil es sich um eine vermögensrechtliche Streitigkeit handelt. Dazu gehören nämlich auch auf Auskunft oder Einsichtsgewährung gerichtete Verfahren, wenn sie der Vorbereitung der Geltendmachung vermögensrechtlicher Ansprüche dienen . Dies ist hier der Fall, weil die Antragstellerin als vormalige Steuerberaterin der betroffenen Gesellschaft angebliche Honoraransprüche gegen die Gesellschaft geltend macht.\nDer Beschwerdewert bemisst sich nach dem Abwehrinteresse der Antragsgegnerin hinsichtlich der Gewährung der Einsicht, nicht hingegen nach dem hinter dem Einsichtsbegehren stehenden wirtschaftlichen Interesse der Antragstellerin am Erhalt der Informationen . Die Beschwer wird daher in erster Linie durch den voraussichtlichen Aufwand an Zeit und Kosten bestimmt, der mit der Einsichtsgewährung verbunden ist . Dieser Aufwand ist angesichts der die Antragsgegnerin ohnehin treffenden Aufbewahrungspflicht erkennbar geringfügig, so dass ihn der Senat auf höchstens € 0, geschätzt hat.\nDarüber hinaus wäre die Beschwerde aber auch aus den ihr gegenüber zutreffenden Erwägungen der angefochtenen Entscheidung, denen der Senat beitritt und auf die zur Vermeidung von Wiederholungen verwiesen wird, unbegründet, weshalb ein vorheriger Hinweis auf die Unzulässigkeit im Streitfall unterbleiben konnte.\nDie Ermächtigung zur Einsichtnahme ist einem Gläubiger zu erteilen, wenn er ein berechtigtes Interesse an der Einsichtnahme glaubhaft gemacht hat . Dies ist hier angesichts der von der Antragstellerin gegen die Gesellschaft erhobenen Klage, die auf die Behauptung noch bestehender Vergütungsansprüche gestützt wird, sowie im Hinblick auf die seitens des Prozessgerichts angezweifelte Frage der Parteifähigkeit der Gesellschaft in jenem Verfahren der Fall.\nAnders als die Beschwerdeführerin meint, ist auch keine sachliche Einschränkung des Einsichtsrechts vorzunehmen. Denn gerade weil das Einsichtsrecht der umfassenden Information der Gläubiger dient, ist grundsätzlich keine Einschränkung geboten. Nur so kann sich ein Gläubiger nämlich Gewissheit darüber verschaffen, ob alle gesetzlichen Vorgaben, die gerade auch dem Schutz der Gesellschaftsgläubiger dienen, der deshalb besonders angezeigt ist, weil ihnen grundsätzlich nur das beschränkte Haftungskapital zur Verfügung steht, von den Organen der Gesellschaft eingehalten worden sind. Anhaltspunkte dafür, dass vorliegend besondere Gesichtspunkte gegeben sein könnten, die demgegenüber ausnahmsweise eine Beschränkung des nach den vorstehenden Ausführungen grundsätzlich weit zu fassenden Einsichtsrechts erforderlich machen könnten, sind weder ersichtlich noch vorgetragen.\nOhne Belang ist schließlich der Hinweis der Beschwerdeführerin darauf, über keine „Bücher und Schriften“ in physischer Form zu verfügen, weil die Buchhaltung elektronisch geführt worden sei. Denn der Begriff der „Bücher und Schriften“ in [REF] umfasst auch Unterlagen, die in gemäß [REF] zulässiger elektronischer Form vorhanden sind . III.\nDie Kostenentscheidung folgt aus [REF] . Gründe für die Zulassung der Rechtsbeschwerde, [REF] , sind nicht gegeben. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Gläubigereinsicht in Bücher einer GmbH (Registergericht, Beschwerdewert), nicht Akteneinsicht eines Ratsmitglieds zur Kontrolle der Beschlussumsetzung im Kommunalrecht."
+  }
+}

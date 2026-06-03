@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Kammer konnte auch in der aus dem Rubrum ersichtlichen Besetzung entscheiden. Das Schreiben des Klägers zu 0 vom [DATE] stellt kein Ablehnungsgesuch im Sinne von [REF] dar, da der Kläger zu 0 darin nur auf angeblich anhängige Ablehnungsgesuche verweist, über die noch nicht entschieden sei. Selbst wenn dies anders zu sehen wäre, wäre das Gesuch offensichtlich unzulässig und daher rechtsmissbräuchlich. In der Rechtsprechung der obersten Bundesgerichtshöfe und des Bundesverfassungsgerichts ist anerkannt, dass rechtsmissbräuchliche oder gänzlich untaugliche Ablehnungsgesuche ausnahmsweise im vereinfachten Ablehnungsverfahren in der Ausgangsbesetzung des Gerichts unter Beteiligung der abgelehnten Richter behandelt werden können, wenn für die Verwerfung als unzulässig jedes Eingehen auf den Gegenstand des Verfahrens entbehrlich ist. Dies ist der Fall, wenn das Gericht einen offensichtlichen Missbrauch des Ablehnungsrechts für sachfremde Zwecke verhindern will oder lediglich eine bloße Formalentscheidung über ein offensichtlich unzulässiges Gesuch trifft, die keinerlei Beurteilung des eigenen Verhaltens durch die entscheidenden Richter und kein Eingehen auf den Verfahrensgegenstand erfordert . So liegt es hier. Hinsichtlich der Vorsitzenden beruft sich der Kläger zu 0 im Wesentlichen darauf, dass über seine sofortige Beschwerde gegen die Zurückweisung seines Ablehnungsgesuchs noch nicht entschieden worden sei. Diese Behauptung ist indes unzutreffend, da der Verwaltungsgerichtshof ... die sofortige Beschwerde des Klägers zu 0 mit Beschluss vom [DATE] ... verworfen hat. Soweit sein Vorbringen in dem Schriftsatz vom [DATE] , mit dem er gegen die Zurückweisung seines Ablehnungsgesuchs Beschwerde eingelegt hat, als weiteres Ablehnungsgesuch aufzufassen sein sollte, ist es ebenfalls offensichtlich unzulässig. Denn die neuen Rügen, die er dort hinsichtlich der Vorsitzenden erhebt, richten sich gegen die Entscheidungen in den Eilverfahren ... und 0 K ..., die gänzlich andere Sachverhalte betreffen. Im Übrigen sind die Rügen völlig haltlos und daher offensichtlich nicht geeignet, eine Besorgnis der Befangenheit im vorliegenden Verfahren zu begründen. Gleiches gilt für die Ablehnung der Richterinnen ... und ... sowie des vorliegend nicht zur Entscheidung berufenen Richters ... Auch diese Ablehnungsgesuche sind offensichtlich untauglich und daher unter Beteiligung der abgelehnten Richter als unzulässig zu verwerfen. Der Ablehnende muss grundsätzlich Befangenheitsgründe vortragen und glaubhaft machen, die sich individuell auf den oder die an der zu treffenden Entscheidung beteiligten Richter beziehen. Eine Ablehnung des gesamten Spruchkörpers ist daher grundsätzlich unzulässig . Ein Ausnahmefall liegt hier nicht vor. Abgesehen davon beruft sich der Kläger zu 0 lediglich auf die seiner Ansicht nach zu Unrecht erfolgte Zurückweisung seines Ablehnungsgesuchs und vermeintliche Verfahrensfehler, die eine Befangenheit unter keinem Gesichtspunkt zu begründen vermögen. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Ablehnungsgesuche und deren Zulässigkeit im Verfahren.",
+    "bm25_query": "Ablehnungsgesuch Unzulässigkeit Befangenheit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Ablehnungsgesuch",
+      "Befangenheit",
+      "Verfahrensrecht",
+      "Rechtsmissbrauch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verfahrensrecht und Ablehnungsgesuche",
+      "Befangenheit im Verwaltungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

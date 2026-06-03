@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Frau und ich haben uns vor einem Jahr getrennt, und wir streiten jetzt über den Zugewinn. Sie möchte die Hälfte von meinem Erbe, das ich vor der Ehe erhalten habe, obwohl sie nie etwas dazu beigetragen hat. Ich habe das Erbe aber als mein eigenes Vermögen betrachtet und hatte nie vor, es zu teilen.\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde der Antragsgegnerin wird der Beschluss des Amtsgerichts Familiengericht Coesfeld vom [DATE] abgeändert. Der Antrag des Antragstellers auf Erlass eines dinglichen Arrestes wird zurückgewiesen.Die Kosten des Verfahrens in beiden Instanzen werden dem Antragsteller auferlegt.Der Verfahrenswert für das Beschwerdeverfahren wird auf 0 € festgesetzt.\nDie zulässige Beschwerde der Antragsgegnerin ist begründet, da der Antragsteller den von ihm behaupteten Arrestanspruch trotz Hinweises des Senats vom [DATE] innerhalb der nachgelassenen Frist weder ausreichend dargelegt noch glaubhaft gemacht hat.\nSoweit der Antragsteller seinen Anspruch auf Zugewinnausgleich auf die auf den [DATE] datierte handschriftliche Vereinbarung stützt, scheitert sein Anspruch bereits an der Formunwirksamkeit dieser Erklärung.\nDer Antragsteller hat insoweit vorgetragen, dass die Ehe in die Krise geriet und die Antragsgegnerin am [DATE] wegen der sich anbahnenden Zugewinnausgleichsansprüche ein Schuldanerkenntnis über 0 Mio. Euro abgegeben habe. Rechtsgeschäfte der Ehegatten untereinander über die Ausgleichsforderung sind jedoch gemäß [REF] nur unter bestimmten Voraussetzungen zulässig. Sie sind formbedürftig notarielle Beurkundung oder gerichtliche Protokollierung und können nach dem Wortlaut nur während eines auf Auflösung der Ehe gerichteten Verfahrens, das heißt nach Rechtshängigkeit des Scheidungsantrags, für den Fall der Auflösung der Ehe getroffen werden. Wie sich dem der Antragsschrift beigefügten Beschluss des Amtsgerichts Coesfeld vom [DATE] ergibt , ist der Scheidungsantrag der Antragstellerin erst eine geraume Zeit nach dem [DATE] , nämlich im [DATE] , zugestellt worden. Auch wenn der Bundesgerichtshof grundsätzlich auch vor Anhängigkeit des Scheidungsverfahrens getroffene Vereinbarungen von Ehegatten über den Zugewinnausgleich für eine beabsichtigte Scheidung als zulässig erachtet, so wird jedoch vom Bundesgerichtshof auch in diesen Fällen die Form des [REF] verlangt , an der es hier fehlt. Denn auch Eheverträge bedürfen gemäß [REF] der notariellen Beurkundung .\nMangels notarieller Beurkundung oder gerichtlicher Protokollierung kommt auch weder ein Anspruch aus [REF] noch ein Anspruch aus [REF] in Betracht, da beide Vorschriften auf die für das Grundgeschäft vorgesehenen strengeren Formvorschriften verweisen. Dies gilt auch für ein deklaratorisches Schuldanerkenntnis .\nDer Antragsteller hat seinen Anspruch auf Zugewinnausgleich auch nicht auf andere Weise dargelegt und glaubhaft gemacht. Ein Antrag auf Zugewinnausgleich erfordert zumindest die Gegenüberstellung der beiderseitigen Endvermögen . Vorliegend hat der Antragsteller zwar Angaben zur Höhe der Investitionen in das Grundstück der Antragsgegnerin gemacht, jedoch nicht zum Wert des Grundstücks zum Zeitpunkt der Beendigung des Güterstandes. Weiterhin wären im vorliegenden Verfahren auch Angaben zum Anfangsvermögen der Antragsgegnerin erforderlich gewesen, da die Übertragung der Immobilie auf die Antragsgegnerin unstreitig im Wege der vorweggenommenen Erbfolge erfolgt ist .\nSchlüssige Angaben über die für die Berechnung des Zugewinnausgleichs maßgeblichen Umstände enthalten weder die Antragsschrift noch die weiteren Schriftsätze des Antragstellers. Hierauf ist der Antragsteller mit Verfügungen vom [DATE] und [DATE] hingewiesen worden.\nTrotz des Widerspruchs des Antragsgegners hat der Senat keine Veranlassung gesehen, die Beteiligten im Rahmen einer mündlichen Verhandlung persönlich anzuhören und sich auf diese Weise ein eigenes Bild von den Beteiligten zu verschaffen, da zusätzliche Erkenntnisse durch die Vornahme einer erneuten mündlichen Verhandlung nicht zu erwarten sind.\nDenn der auf die handschriftliche Vereinbarung gestützte Arrestanspruch scheitert aus den o.g. Gründen bereits an der Formunwirksamkeit, so dass dahinstehen kann, ob es sich bei der Unterschrift unter der o.g. Vereinbarung um diejenige der Antragsgegnerin handelt und wie es überhaupt zu dieser Vereinbarung gekommen ist.\nDa es der Antragsteller trotz entsprechender gerichtlicher Hinweise nicht vermochte, zumindest die beiderseitigen Endvermögen darzulegen und glaubhaft zu machen, erscheint insoweit eine weitere Sachverhaltsaufklärung in einer mündlichen Verhandlung nicht erfolgversprechend.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Zugewinnausgleich, aber nur Formvorschriften und Darlegungslast (Arrest, Vereinbarung). Beantwortet nicht, ob ein vor der Ehe erlangtes Erbe in den Zugewinn fällt."
+  }
+}

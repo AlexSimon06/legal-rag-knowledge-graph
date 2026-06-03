@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIm Übrigen ist die Verkündung einer naturschutzrechtlichen Schutzgebietsverordnung auch dann unwirksam, wenn eine Karte, die gemäß [REF] den geschützten Teil von Natur und Landschaft und den Geltungsbereich von Vorschriften zeichnerisch bestimmt, oder eine an deren Stelle ersatzweise gemäß [REF] in das Verkündungsblatt aufgenommene Übersichtskarte nicht in der Originalgröße, in der die jeweilige Karte Bestandteil der Beschlussfassung des Kreistags war, in dem amtlichen Verkündungsblatt abgedruckt ist . Auch aus diesem Blickwinkel ist der vom Antragsgegner gewählte Weg der Publizierung des Amtsblatts als pdf-Datei im Internet nicht geeignet, um eine rechtmäßige Verkündung der Verordnung zu gewährleisten. Denn in der pdf-Datei werden die Karte im Maßstab 0:0 sowie die Übersichtskarte im Maßstab 0:0, die gemäß [REF] sind, beide nicht oder zumindest nicht eindeutig in Originalgröße dargestellt. Geräteabhängig von der Größe des Bildschirms ändert sich nämlich die Größe der dargestellten Karten, ohne dass erkennbar ist, bei welcher Bildschirmdarstellung die Kartengröße die Größe des jeweiligen Originals zutreffend abbildet. 0 0. Auch durch die Erstellung eines einzigen gedruckten Exemplars hat der Antragsgegner die Ausgabe des Amtsblatts, in dem die Verordnung abgedruckt ist, nicht im Sinne von § 0 Abs. 0 Satz 0 NKomVG in ausreichender Auflage publiziert .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Verkündigung naturschutzrechtliche Schutzgebietsverordnung unwirksam",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Schutzgebietsverordnung",
+      "Verkündungsblatt",
+      "amtliche Bekanntmachung",
+      "Kreistagsbeschluss",
+      "NKomVG"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Naturschutzrecht",
+      "Verwaltungsrecht und Publikationspflicht",
+      "Rechtswirksamkeit von Verordnungen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

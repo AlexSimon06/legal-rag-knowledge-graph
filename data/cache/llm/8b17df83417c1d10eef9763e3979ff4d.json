@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch wurde geblitzt, aber ich war mir sicher, dass ich nicht zu schnell gefahren bin. Was kann ich jetzt machen?\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Bewilligung von Prozesskostenhilfe und Beiordnung eines Rechtsanwalts wird abgelehnt, weil die beabsichtigte Rechtsverfolgung keine hinreichende Aussicht auf Erfolg bietet. Der Antrag auf Wiedereinsetzung in den vorigen Stand wird abgelehnt. Die Verfassungsbeschwerde wird nicht zur Entscheidung angenommen, weil sie unzulässig ist. Gründe I.\nDer Antrag auf Wiedereinsetzung in den vorigen Stand ist abzulehnen, weil der Beschwerdeführer nicht hinreichend glaubhaft gemacht hat, an der Einhaltung der Frist für die Einlegung und Begründung der Verfassungsbeschwerde nach [REF] ohne Verschulden verhindert gewesen zu sein .\nIn Verfahren vor dem Bundesverfassungsgericht hat regelmäßig die im Verkehr erforderliche Sorgfalt erfüllt, wer einen über die zu erwartende Übermittlungsdauer der zu faxenden Schriftsätze samt Anlagen hinausgehenden Sicherheitszuschlag in der Größenordnung von 0 Minuten einkalkuliert sowie innerhalb der einzukalkulierenden Zeitspanne wiederholt die Übermittlung versucht . II.\nDamit ist vorliegend eine unverschuldete Fristversäumnis nicht dargetan. Der Prozessbevollmächtigte des Beschwerdeführers hat vorgetragen, dass er sich um 0:0 Uhr wiederholt um eine Übersendung des Verfassungsbeschwerdeschriftsatzes per Fax bemüht habe, dies jedoch an wiederholten Sendeabbrüchen nach circa 0 Sekunden gescheitert sei. Ihm sei bekannt, dass der Sendeabbruch bei Anwahl eines besetzen Anschlusses sofort erfolge. Ein um 0:0 Uhr unternommener Versuch einer Faxübermittlung an die Faxnummer der Kanzlei sei erfolgreich gewesen. Die letztmalig um 0:0 Uhr des Folgetages erfolglos versuchte Übermittlung des Schriftsatzes sei dann schließlich erst zwischen 0:0 Uhr und 0:0 Uhr des Folgetags gelungen.\nNach diesem Vortrag des Prozessbevollmächtigten des Beschwerdeführers wurde der Sicherheitszuschlag von 0 Minuten vorliegend nicht eingehalten, da bereits die letztlich erfolgreiche Übermittlung des 0-seitigen Verfassungsbeschwerdeschriftsatzes am Folgetag mehr als 0 Minuten in Anspruch nahm und der vollständige Schriftsatz insgesamt 0 Seiten umfasste. Anhaltspunkte dafür, dass die Verfristung auch bei Einhaltung des erforderlichen Sicherheitszuschlags eingetreten wäre, sind den Empfangsprotokollen und dem Faxbuch des Bundesverfassungsgerichts für den maßgeblichen Zeitraum nicht zu entnehmen. Im Gegenteil gingen zwischen 0:0 Uhr und 0:0 Uhr des Folgetags mehrere umfangreiche Verfassungsbeschwerden ein, ohne dass Störungen zu verzeichnen waren.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft Fristwahrung/Wiedereinsetzung und Faxübermittlung beim BVerfG, nicht Geschwindigkeitsmessung, Bußgeldverfahren oder Verteidigung gegen Blitzer."
+  }
+}

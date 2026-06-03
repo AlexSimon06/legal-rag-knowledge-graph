@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAnhaltspunkte dafür, dass einer Rückforderung der einbehaltenen Beträge [REF] entgegensteht, wonach das zum Zwecke der Erfüllung einer Verbindlichkeit geleistete nicht zurückgefordert werden kann, wenn der Leistende gewusst hat, dass er zur Leistung nicht verpflichtet war, sind nicht ersichtlich und von den Beteiligten auch nicht vorgetragen worden. Auch steht der Geltendmachung des öffentlich-rechtlichen Erstattungsanspruchs nicht der Grundsatz von Treu und Glauben entgegen, wenn wie hier der Beklagten die Rückabwicklung der von ihr erbrachten Leistung nicht möglich ist, es sei denn, es liegen besondere Umstände vor, die das Rückforderungsbegehren als besonders treuwidrig erscheinen lassen . Für die Annahme solcher Umstände reicht nicht aus, dass die Klägerin erst zwei Jahre nach Abschluss des Arbeitsvertrages 0 und 0 Jahr nach Abschluss des Arbeitsvertrages 0 den Erstattungsanspruch geltend gemacht hat. Denn allein aufgrund des Zeitablaufs durfte die Beklagte nicht darauf vertrauen, dass die Klägerin auf die Geltendmachung ihres Anspruch verzichtet bzw. die Geltendmachung verwirkt ist. Dies gilt auch mit Blick auf die Entscheidungen der Arbeitsgerichte, da der Beklagten auch die damalige Rechtsprechung der Verwaltungsgerichtsbarkeit bekannt gewesen ist. 0 Die Beklagte kann der Geltendmachung des Erstattungsanspruchs nicht entgegen halten, dass dieser im Rahmen der anzuwendenden Saldotheorie bzw. im Wege des Vorteilsausgleichs auf Null zu reduzieren sei, da die Klägerin durch die Versicherungsfreiheit und den Wert der Versorgungsanwartschaft Vorteile erlangt habe. Zwar hat das Nds. Landesarbeitsgericht in seinem Urteil vom [DATE] ausgeführt, dass die Versorgungsanwartschaft einen erheblichen Vermögensvorteil darstelle, der auch unter Berücksichtigung des Einbehalts im dort entschiedenen Fall eine um 0, DM höhere Nettovergütung als bei einem vergleichbaren rentenversicherungspflichtigen Arbeitsverhältnis zur Folge gehabt habe, und dieser Vorteil mit dem geltend gemachten Erstattungsanspruch zu saldieren sei. Diese einseitige Betrachtung der durch die Versorgungsanwartschaft begründeten Versicherungsfreiheit in der gesetzlichen Rentenversicherung nur auf Seiten des bzw. der Angestellten wird jedoch nach Auffassung der Kammer der Saldotheorie nicht gerecht. Denn im Rahmen der Saldotheorie sind die durch den Bereicherungsvorgang hervorgerufenen Vor und Nachteile bei beiden Beteiligten zu vergleichen . Dies führt vorliegend zu dem Ergebnis, dass von einer Wertverschiebung auf Seiten der Klägerin mit der Folge des Erlöschens des Erstattungsanspruchs nicht auszugehen ist. Soweit infolge der zugesicherten Versorgungsanwartschaft die Versicherungsfreiheit in der gesetzlichen Rentenversicherung bestanden und die Klägerin die Beiträge zur gesetzlichen Rentenversicherung für die Dauer ihres Angestelltenverhältnisses erspart hat, ist zu berücksichtigen, dass die Beklagte ihrerseits in gleichem Umfang Aufwendungen in Form des Arbeitgeber-Anteils zur gesetzlichen Rentenversicherung erspart hat und sich die durch die Durchführung des Arbeitsvertrages diesbezüglich hervorgerufenen Vorteile bei beiden Beteiligten wertmäßig aufwiegen. Wertmäßig als Vorteil im Sinne der Saldotheorie ist schließlich auch nicht die Versorgungsanwartschaft als solche auf Seiten der Klägerin in die Betrachtung einzustellen, da die Klägerin in das Beamtenverhältnis übernommen worden ist und somit die Beklagte ohnehin die Zeit des Angestelltenverhältnisses grundsätzlich nach [REF] bei der Berechnung der ruhegehaltsfähigen Dienstzeit zu Gunsten der Klägerin einzubeziehen hat.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher werden alle Tools aktiviert.",
+    "bm25_query": "Rückforderung einbehaltener Beträge, Erstattungsanspruch, Treu und Glauben",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Rückforderungsanspruch",
+      "Saldotheorie",
+      "Treu und Glauben",
+      "Versorgungsanwartschaft",
+      "Beamtenverhältnis"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Öffentliches Recht und Erstattungsansprüche",
+      "Arbeitsrecht und Rückforderungsansprüche",
+      "Beamtenrecht und Versorgungsanwartschaften"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

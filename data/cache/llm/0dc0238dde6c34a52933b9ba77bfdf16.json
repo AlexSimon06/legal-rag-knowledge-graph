@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMit Urteil vom [DATE] hat das SG die Klagen abgewiesen. Der Kläger habe in den streitigen Zeiträumen keinen höheren Anspruch auf Leistungen nach dem SG II. Insbesondere habe er keinen Anspruch auf einen ernährungsbedingten Mehrbedarf aufgrund seiner Laktoseintoleranz. Voraussetzung für die Gewährung dieses Mehrbedarfs sei gemäß [REF] eine gesundheitliche Beeinträchtigung, die eine Ernährung erfordere, die kostenaufwendiger sei als dies für Personen ohne diese Einschränkung der Fall sei. Mit „medizinischen Gründen“ seien nur krankheitsbedingte Gründe gemeint. Es müsse ein ursächlicher Zusammenhang zwischen einer bestehenden oder drohenden Erkrankung und der Notwendigkeit einer besonderen kostenaufwendigen Ernährung vorliegen . Vorliegend ergebe sich aufgrund der diagnostizierten Laktoseintoleranz im konkreten Fall des Klägers kein gegenüber einem Hilfebedürftigen ohne Milchzuckerunverträglichkeit erhöhter ernährungsbedingter Mehrbedarf. Ein solcher sei weder durch den behandelnden Hausarzt Dr. F noch durch den Internisten Dr. N bestätigt, der sogar ausdrücklich die Frage nach entstehenden wesentlichen Mehrkosten verneint habe. Gestützt werde diese Auffassung auch durch die im Gerichtsverfahren eingeholten Gutachten der Frau A und Frau P . Beide Sachverständige seien übereinstimmend zu dem Ergebnis gekommen, dass der Kläger keine laktosefreie Kost benötige, mithin kein völliger Verzicht auf laktosehaltige Produkte erforderlich sei. Nach Frau A seien lediglich Milch und Milchprodukte durch laktosefreie Alternativen zu ersetzen, wobei sie im weiteren Gutachten beschreibe, welche Produkte als Alternativen in Betracht kämen. Sie habe lediglich einen Mehrbedarf bejaht für den Fall des Verzehrs von 0 Litern laktosefreier Milch und eventuellen Ersatzprodukten für Margarine und Sahne. Dem sei der Beklagte zutreffend mit dem Argument entgegengetreten, dass ein Verzehr von Alternativprodukten in diesen großen Mengen nicht realistisch erscheine. Dem gegenüber sei das ernährungswissenschaftliche Gutachten der Diätassistentin Frau P im Ergebnis eindeutig. Das SG schließe sich diesem Gutachten uneingeschränkt an, da es wissenschaftlich fundiert belegt sei und durch Einkaufserfahrungen im Supermarkt untermauert werde. Insbesondere treffe die Kritik des Klägers nicht zu, die Sachverständige habe sich mit seiner persönlichen Lebens und Krankheitssituation nicht auseinandergesetzt. Das Gegenteil sei der Fall. Frau P habe unter anderem die Befunde der Ärzte genauestens gelesen und zutreffend den Einwand erhoben, dass bei dem oralen Laktoseintoleranz-Test keine Beschwerden durch den Kläger dokumentiert seien. Sie habe weiterhin überzeugend dargelegt, welche Produkte der Kläger alternativ zurückgreifen könne, um eine ausgewogene laktosearme Ernährung zu gewährleisten. Insbesondere sei sie zu dem Ergebnis gelangt, dass teure diätetische Lebensmittel oder Laktosepräparate für eine gesunde Ernährung des Klägers nicht erforderlich seien. Dementsprechend genüge das Gutachten den Anforderungen, die das BSG im Urteil vom [DATE] aufgestellt habe. Das SG teile auch nicht den Einwand des Klägers, Frau P sei nicht ausreichend qualifiziert, da sie keine Medizinerin sei. Im Rahmen des Medizinstudiums spielten Ernährungsfragen gerade keine Rolle. Für die Frage, welche spezielle Ernährung bei bestimmten Krankheiten erforderlich sei, bedürfe es eines speziell ausgebildeten Fachpersonals wie das einer Diätassistentin.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Ablehnung eines Mehrbedarfs bei Laktoseintoleranz im Sozialrecht.",
+    "bm25_query": "Laktoseintoleranz Mehrbedarf Sozialgesetzbuch II",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Laktoseintoleranz",
+      "ernährungsbedingter Mehrbedarf",
+      "Sozialgesetzbuch II",
+      "Gutachten",
+      "Krankheitsbedingte Ernährung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Leistungen",
+      "Ernährungsrecht und Gesundheitsversorgung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

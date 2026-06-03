@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Klägerin steht gegen den Beklagten ein gem. [REF] auf sie übergegangener Schadensersatzanspruch der verletzten Frau XXXr gem. [REF] in der beantragten Höhe zu. Der Beklagte hat im Sinne des [REF] eine Pflicht aus dem Behandlungsvertrag verletzt. 0 Den Beklagten traf vorliegend die Pflicht, die in der Aufwachphase befindliche, mithin unter dem Einfluss des sedativen Medikaments stehende, Patientin so zu überwachen, dass diese nicht aufgrund der durch das Medikament bestehenden geringeren Einsichts und Steuerungsfähigkeit zu Schaden kommt. Gerade im Hinblick auf das hohe Alter Frau XXX wäre es aufgrund der bewusstseinstrübenden Wirkung des Medikaments Dormicum erforderlich gewesen, zu gewährleisten, dass die Patientin so lange liegen bleibt, bis sie ihr Bewusstsein und ihre Einsichtsfähigkeit in ausreichendem Maße wiedererlangt hat . 0 Etwas anderes ergibt sich nicht aus der Behauptung des Beklagten, die Patientin sei von selbst aufgestanden, um sich die Schuhe anzuziehen. Aufgrund der unstreitig bestehenden Möglichkeit eines Gedächtnisverlusts nach Verabreichung des sedativen Medikaments Dormicum ist der für den Inhalt von Verkehrssicherungspflichten geltende Grundsatz von Bedeutung, dass derjenige, der Gefahrenquellen schafft oder verstärkt auch die notwendigen Vorkehrungen zum Schutz des Gefährdeten, hier der Patientin, treffen muss . Aus dieser Pflicht folgt vorliegend, dass der Beklagte gegen ein zu erwartendes weisungswidriges Aufstehen Vorsorge hätte treffen müssen, beispielsweise durch eine durchgehende Überwachung der Patientin oder durch eine Umgrenzung des Bettes.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt einen Schadensersatzanspruch aus Behandlungsfehlern, daher alle Tools aktiv.",
+    "bm25_query": "Schadensersatz Behandlungsfehler Aufwachphase",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Schadensersatzanspruch",
+      "Behandlungsvertrag",
+      "Verkehrssicherungspflichten",
+      "Aufsichtspflicht",
+      "Patientensicherheit"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arzthaftungsrecht",
+      "Schadensersatzrecht",
+      "Medizinrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

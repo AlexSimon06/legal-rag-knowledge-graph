@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas als allein statthafte Anhörungsrüge auszulegende Rechtsmittel des Klägers ist gemäß § 0a Abs. 0 Satz 0 VwGO als unzulässig zu verwerfen, weil es nicht in der gesetzlichen Form erhoben ist. Der Antragsteller hat entgegen § 0a Abs. 0 Satz 0 VwGO nicht dargelegt, dass der Senat in dem Beschluss vom [DATE] ‒ [REF] seinen Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat.\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde des Klägers wegen Nichtzulassung der Revision wird das Urteil des Finanzgerichts Köln vom [DATE] [REF] aufgehoben. Die Sache wird an das Finanzgericht Köln zurückverwiesen. Diesem wird die Entscheidung über die Kosten des Beschwerdeverfahrens übertragen. Gründe\nDie Beschwerde des Klägers und Beschwerdeführers ist begründet. Sie führt zur Aufhebung des angefochtenen Urteils und zur Zurückverweisung des Rechtsstreites an das Finanzgericht nach [REF] .\nDas angefochtene Urteil verletzt den Anspruch auf rechtliches Gehör , so dass ein Verfahrensfehler nach [REF] gegeben ist, da das FG zur Sache mündlich verhandelt und entschieden hat, obwohl die prozessbevollmächtigte Sozietät des Klägers am Tag der mündlichen Verhandlung wegen Erkrankung des sachbearbeitenden Rechtsanwalts eine Verlegung des Termins beantragt hatte.\nEinem Verfahrensbeteiligten wird rechtliches Gehör versagt, wenn das Gericht mündlich verhandelt und in der Sache entscheidet, obwohl er einen Antrag auf Terminsverlegung gestellt und dafür erhebliche Gründe geltend gemacht hat . Zu diesen erheblichen Gründen gehört nach der ständigen Rechtsprechung des Bundesfinanzhofs auch die Erkrankung eines Prozessbevollmächtigten .\nDie erheblichen Gründe i.S. des [REF] sind nur \"auf Verlangen\" des Vorsitzenden geltend zu machen . Wird der Antrag auf Terminsverlegung wie im Streitfall am Sitzungstag \"in letzter Minute\" gestellt und verbleibt dem Gericht keine Zeit für Maßnahmen gemäß [REF] , müssen die Beteiligten mit einer Prüfung ihres Antrags unter jedem in Frage kommenden Gesichtspunkt rechnen und von sich aus alles unternehmen, damit ihrem Vortrag ggf. auch in tatsächlicher Hinsicht gefolgt werden kann. Notwendig ist in derartigen eiligen Fällen daher entweder die Vorlage eines ärztlichen Attestes, aus dem sich eindeutig die Verhandlungsunfähigkeit des Beteiligten ergibt, oder zumindest eine so genaue Schilderung der Erkrankung samt Glaubhaftmachung, dass das Gericht selbst beurteilen kann, ob die Erkrankung so schwer ist, dass ein Erscheinen zum Termin nicht erwartet werden kann .\nKann der Prozessbevollmächtigte wegen Krankheit einen anberaumten Termin nicht wahrnehmen, so ist das Gericht gleichwohl nicht an der Durchführung des Termins gehindert, wenn die Prozessvollmacht des Klägers wie im Streitfall auf eine Sozietät ausgestellt ist und der Termin durch ein anderes Mitglied der Sozietät sachgerecht wahrgenommen werden kann . Hinderungsgründe für eine Wahrnehmung des Termins durch eine andere Person als den zuständigen Sachbearbeiter müssen, sofern sie nicht offenkundig sind, im Einzelnen vorgetragen werden ; ohne einen solchen Vortrag darf das Gericht von dem Bestehen einer Vertretungsmöglichkeit ausgehen und demgemäß das Vorliegen \"erheblicher Gründe\" für eine Terminsverlegung verneinen .\nEine kurzfristige Terminsvertretung durch einen Kollegen kann allerdings wegen fehlender Einarbeitungszeit unzumutbar sein, wenn es sich um eine umfangreiche Sache oder um nicht einfache Rechtsfragen handelt . Dem Antrag auf Terminsaufhebung ist daher im Zweifel zu folgen, sofern nicht begründeter Anlass für die Absicht einer Prozessverschleppung besteht .\nNach diesen Grundsätzen hätte das FG nicht in der Sache entscheiden dürfen, so dass ein Verfahrensmangel durch Versagung rechtlichen Gehörs vorliegt, auf dem das Urteil des FG beruht.\nDer von den Bevollmächtigten des Klägers am Sitzungstag eingereichte schriftliche Antrag auf Terminsverlegung enthielt den Hinweis auf einen \"schwerwiegenden Hörsturz\" und eine \"ärztliche Behandlung\".\nDamit hat die prozessbevollmächtigte Sozietät die Erkrankung des sachbearbeitenden Rechtsanwalts durch plausible Angaben, die zudem durch das später eingereichte Attest bestätigt wurden, hinreichend durch eigene Angaben glaubhaft gemacht.\nZudem hatte eine Mitarbeiterin der Sozietät dem FG fernmündlich mitgeteilt, dass \"keiner der Herren [Rechtsanwälte] vor Ort sei\" . Das FG hat sein Urteil darüber hinaus entscheidungserheblich darauf gestützt, dass der Kläger die Feststellungen des Landgerichts S einem Urteil von 0 Seiten nicht bestritten habe.\nSomit lag im Streitfall nicht nur ein Hinderungsgrund für eine Wahrnehmung des Termins durch eine andere Person als den zuständigen Sachbearbeiter vor, sondern war eine kurzfristige Terminsvertretung durch einen Kollegen wegen fehlender Einarbeitungszeit in Bezug auf die vom FG verwerteten Feststellungen auch unzumutbar.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Fall betrifft Gehörsverletzung bei abgelehnter Terminsverlegung (BFH/FGO). Query zielt auf Zulässigkeits-/Begründungsanforderungen der Anhörungsrüge nach VwGO. Materiell verwandt, aber anders."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZuständige Genehmigungsbehörde war hier das Bauaufsichtsamt, nicht die Feuerwehr . Eine schriftliche Äußerung des zuständigen Bauaufsichtsamts zu einer Befreiung bzw. einer Änderung der bereits zuvor schriftlich erteilten Baugenehmigung liegt unstreitig nicht vor. Der Vermerk der Feuerwehr \"kann gemacht werden 0/0/0 Steuer\" auf dem Schreiben an das Bauamt beinhaltet keine verbindliche schriftliche Äußerung der zuständigen Genehmigungsbehörde. Mit Aktenvermerk der G C vom [DATE] hat diese lediglich mitgeteilt, dass für die Schutzbeschichtung .... die Feuerwehr Düsseldorf mit der Anwendung eines Anstrichs gemäß Feld 0-0, nach freier Wahl, einverstanden sei, auch wenn für das Material der Fa. W kein Prüfzeugnis vorliege . Nachdem dieser Aktenvermerk laut Verteiler u.a. an Feuerwehr und Bauaufsichtsamt verteilt worden war, wurde eine notwendige schriftliche Befreiung bzw. entsprechende Änderung als Nachtrag zur vorhandenen Baugenehmigung unstreitig nicht erteilt. Die vorgeschriebene Schriftform der Baugenehmigung bezweckt die unentbehrliche und einwandfreie Sicherstellung und Festlegung ihres genauen Inhalts und etwaiger hinzugefügter Bedingungen oder Auflagen im Interesse der Rechtssicherheit zur Vermeidung von Meinungsverschiedenheiten, die sich sonst fast zwangsläufig ergeben würden . Mündliche Absprachen zwischen Behörde und Bauherr sind nach ständiger Rechtsprechung des OVG NRW regelmäßig bedeutungslos; jedenfalls können sie weder fehlende Bauvorlagen ersetzen noch den Inhalt vorhandener Bauvorlagen verändern . Zur Bestimmung des Regelungsgehalts einer Baugenehmigung kann grundsätzlich nicht auch nicht ergänzend auf solche vom Bauherrn vorgelegte Unterlagen abgestellt werden, die von der Baugenehmigungsbehörde nicht mit Zugehörigkeitsvermerk zum Bauschein versehen worden sind . Hierauf hat auch der gerichtlich beauftragte Sachverständige H im Rahmen der Beweisaufnahme erster Instanz hingewiesen . Unter Berücksichtigung dieser Grundsätze wird dem Zweck der Schriftform durch eine lediglich interne Äußerung der Feuerwehr vom [DATE] bzw. einen Aktenvermerk der Bauleitung der Beklagten vom [DATE] nicht genügt, wobei es ohne Belang ist, dass dieser Aktenvermerk der Bauleitung der Beklagten ausweislich des Verteilervermerks auch an die zuständige Behörde und die Feuerwehr verteilt worden ist . Daran vermag nichts zu ändern, dass die G C durch Verwendung mit der Formulierung \"der Ordnung halber\" die Feuerwehr um Einverständnis zu Abweichungen von der vorliegenden Baugenehmigung nebst brandschutztechnischen Bedingungen gebeten und mit derselben Formulierung im Aktenvermerk vom [DATE] , Anlage W 0) darauf hingewiesen hat, dass die Feuerwehr trotz Kenntnis des fehlenden Prüfzeugnisses für das Material der Schutzbeschichtung der Fa. W mit dieser Schutzbeschichtung einverstanden sei und dieses Einverständnis dort wiederholt als \"Freigabe der Schutzbeschichtung\" dargestellt hat. Daran vermag auch nichts zu ändern, dass am [DATE] eine Teil-Schlussabnahme und am [DATE] eine Gesamt-Schlussabnahme erfolgt ist, da die Schlussabnahme grundsätzlich den Mangel einer fehlenden schriftlichen Genehmigung nicht heilen konnte, d.h. die vorhandene Baugenehmigung nicht abändern und auch unbeanstandet gebliebenen Abweichungen von der Baugenehmigung nicht die Legalität verleihen konnte , erst recht nicht die streitgegenständlichen erheblichen Abweichungen der brandschutztechnischen Ausrüstung der von der Beklagten über mehrere 0 qm großflächig eingebauten Dämmung einer Geschossdecke eines Großflughafens.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte der Baugenehmigung und Behördenkommunikation.",
+    "bm25_query": "Baugenehmigung, Bauaufsichtsamt, Feuerwehr, schriftliche Genehmigung, Abweichungen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Baugenehmigung",
+      "Bauaufsichtsamt",
+      "Brandschutz",
+      "Genehmigungsbehörde",
+      "Schriftform"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bau- und Planungsrecht",
+      "Verwaltungsrecht und Genehmigungsverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

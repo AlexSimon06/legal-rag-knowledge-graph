@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\ng. Der Antragsteller kann auch nicht deshalb die Aufnahme am Standort Z... Straße erreichen, weil dort zwischenzeitlich ein Schüler abgemeldet worden ist. Denn die Schüler auf den Listenplätzen Nr. 0 und 0, die ebenfalls Widerspruch erhoben haben, würden dem Antragsteller vorgehen, weil ihr Schulweg zum Standort Z... Straße kürzer ist, als der des Antragstellers . III.\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt. Die Antragsteller haben die Kosten des Verfahrens zu tragen mit Ausnahme der außergerichtlichen Kosten der Beigeladenen, die diese selbst trägt. Der Wert des Verfahrensgegenstandes wird auf 0 € festgesetzt. Gründe\nDer Antrag der Antragsteller, der gemäß [REF] als Antrag auf Anordnung der aufschiebenden Wirkung auszulegen ist, weil eine Baugenehmigung kraft Gesetzes sofort vollziehbar ist , ist bereits unzulässig, weil den Antragstellern das Rechtsschutzinteresse fehlt. Sie haben nämlich gegen die der Beigeladenen erteilte und ihnen am [DATE] mit Rechtsbehelfsbelehrung zugestellte Baugenehmigung vom [DATE] keinen Widerspruch erhoben, so dass es an schon einem Rechtsbehelf fehlt, dessen aufschiebende Wirkung angeordnet werden könnte. Da mittlerweile auch die Widerspruchsfrist des [REF] abgelaufen ist, ist die Baugenehmigung der Beigeladenen überdies in Bestandskraft erwachsen, so dass der Antrag auch aus diesem Grunde unzulässig ist.\nEin nach [REF] statthafter Antrag auf Anordnung der aufschiebenden Wirkung setzt begriffsnotwendigerweise voraus, dass der Antragsteller einen Rechtsbehelf dies wäre im vorliegenden Fall der Widerspruch gewesen erhoben hat, der entgegen dem Regelfall des [REF] kraft Gesetzes aufschiebende Wirkung entfaltet . Einen solchen Rechtsbehelf in Gestalt des Widerspruchs haben die Antragsteller nicht erhoben. Eine Widerspruchserhebung kann insbesondere auch nicht darin gesehen werden, dass sie am [DATE] einen als „Einspruch“ bezeichneten Rechtsbehelf beim beschließenden Gericht erhoben haben. Dieser „Einspruch“ kann ungeachtet dessen, dass er offenkundig vom Bauamt der Antragsgegnerin als Widerspruch aufgefasst wurde, nicht als Widerspruch angesehen werden. 0 Ein beim Verwaltungsgericht eingereichter Schriftsatz Klage oder Antrag auf vorläufigen Rechtsschutz , der, auch wenn er im Hinblick auf das rechtliche Gehör gemäß [REF] den übrigen Beteiligten zu übermitteln ist, in erster Linie für das Gericht bestimmt ist, kann nur dann zugleich als an die Behörde gerichteter Widerspruch gewertet werden, wenn darin mit hinreichender Deutlichkeit zugleich der Wunsch nach Einleitung und Durchführung des förmlichen Widerspruchsverfahrens nach §§ 0 ff. VwGO bei der Behörde zum Ausdruck gebracht wird. Bei einer Erklärung, die nicht unmittelbar an die Behörde gerichtet ist, kann im Hinblick auf die für eine verfahrenseinleitende Handlung notwendige Klarheit auf dieses Erfordernis nicht verzichtet werden . Diese Klarheit und Deutlichkeit eines Wunsches auf Einleitung des Widerspruchsverfahrens kommt in dem Schreiben der Antragsteller vom [DATE] an keiner Stelle zum Ausdruck, denn dort legen die Antragsteller lediglich ihre Einwände gegen das Vorhaben der Beigeladenen dar, ohne überhaupt auf eine Überprüfung der Baugenehmigung durch die Antragsgegnerin auch nur mit einem Wort einzugehen.\nHinzu kommt, dass die Antragsteller auch keinen wirksamen Widerspruch mehr erheben könnten, weil die Widerspruchsfrist des [REF] zwischenzeitlich abgelaufen und die streitgegenständliche Baugenehmigung damit in Bestandskraft erwachsen ist. Nach [REF] ist der Widerspruch binnen eines Monats nach Bekanntgabe des Verwaltungsaktes zu erheben; Voraussetzung hierfür ist insoweit, dass der Beschwerte ordnungsgemäß belehrt worden ist. Dies ist vorliegend der Fall. Den Antragstellern wurde ein Abdruck der der Beigeladenen erteilten Baugenehmigung mit dem mit einer ordnungsgemäßen Rechtsbehelfsbelehrung versehenen Schreiben vom [DATE] am [DATE] gegen Postzustellungsurkunde zugestellt. Damit endete die Monatsfrist des [REF] am [DATE] . Innerhalb dieses Zeitraums haben die Antragsteller keinen Widerspruch erhoben, wie sich aus der Mitteilung der Antragsgegnerin vom [DATE] ergibt. Dies hat für den vorliegenden Antrag zur Folge, dass dieser mit Eintritt der Unanfechtbarkeit der Baugenehmigung unzulässig wurde .\nUngeachtet dessen hätte der Antrag auch in der Sache keinen Erfolg gehabt. Denn die der Beigeladenen erteilte Baugenehmigung verstößt nicht zu Lasten der Antragsteller gegen drittschützende Vorschriften. Insbesondere erweist sich die genehmigte Aufstockung des Daches um 0 m nicht als rücksichtslos, denn sie fügt sich in die Eigenart der näheren, durch ein und zweigeschossige Bebauung geprägten Umgebung ein und führt auch nicht zu unzumutbarer Verschattung ihres Grundstücks. Soweit die Antragsteller des Weiteren durch die Dachaufstockung nachteilige Auswirkungen auf den Rundfunkempfang per Satellit bzw. auf den wirtschaftlichen Betrieb einer thermischen oder Photovoltaikanlage befürchten, handelt es sich insoweit um Gesichtspunkte, die baurechtlich nicht fassbar sind und schon deshalb nicht zur Rücksichtslosigkeit des Vorhabens in baurechtlichem Sinne führen können.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Eilantrag gegen Baugenehmigung (kein Widerspruch, Frist, Nachbarschutz). Query zielt auf Schulplatzvergabe/Warteliste nach Schulwegkriterium. Kein sachlicher Bezug."
+  }
+}

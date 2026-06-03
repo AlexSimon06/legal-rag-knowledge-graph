@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nFür die Annahme einer Einstandsgemeinschaft spricht zunächst, dass die Antragsteller, wie sie selber mit Schriftsatz vom [DATE] vorgetragen haben, gemeinsam wirtschaften. Allein aus diesem Gesichtspunkt lässt nach Überzeugung des Senats jedoch nicht der Schluss auf das Vorliegen einer Verantwortungs und Einstandsgemeinschaft ziehen, da es sich hierbei um ein Verhalten handelt, das auch in reinen Wohngemeinschaften anzutreffen ist. Maßgeblich für das Vorliegen einer Einstandsgemeinschaft spricht jedoch, dass H. die Hälfte des Mietzinses trägt, obwohl er bei Berücksichtigung sämtlicher Mitbewohner lediglich verpflichtet wäre, einen Anteil von 0 Euro zu übernehmen. Durch dieses tatsächliche Verhalten hat H. in hinreichender Weise seinen nach außen erkennbaren Einstandswillen gegenüber der Antragstellerin zu 0) dokumentiert, worauf bereits das Sozialgericht zutreffend hingewiesen hat. Zu berücksichtigen ist in diesem Zusammenhang ferner, dass die Antragstellerin zu 0) H. in einer an die Antragsgegnerin überreichten Notiz vom [DATE] als ihren \"Lebensgefährten\" bezeichnet hat. Wenngleich die Bezeichnung als Lebensgefährte für sich genommen wiederum nicht ausreicht, um von einer \"eheähnlichen Gemeinschaft\" bzw. einer Einstandsgemeinschaft ausgehen zu können , gewinnt hier der Gesichtspunkt Bedeutung, dass die Antragstellerin zu 0) und H. gemeinsam wirtschaften und H. die Hälfte des Mietzinses trägt, so dass aufgrund einer Gesamtschau davon auszugehen ist, dass die Antragstellerin zu 0) und H. bereit sind, gegenseitig Verantwortung zu übernehmen und füreinander einzustehen. Demgegenüber tritt der Umstand, dass die Heiz und Betriebskosten nach Kopfteilen gezahlt werden, deutlich in den Hintergrund. Dass H. und die Antragstellerin zu 0) getrennte Konten führen und sich gegenseitig keine Kontovollmacht erteilt haben, kann angesichts der oben dargestellten Aspekte ebenfalls nicht zu einem anderen Ergebnis führen. Gegen das Vorliegen einer Einstandsgemeinschaft spricht schließlich nicht, dass H. gegenüber dem Sozialgericht erklärt hat, dass er nicht bereit sei, gegenüber den Antragstellern Verantwortung zu übernehmen. Allein derartige Erklärungen sind nämlich nicht geeignet, eine Anrechnung von Einkommen und Vermögen zu umgehen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der Einstandsgemeinschaft.",
+    "bm25_query": "Einstandsgemeinschaft, gemeinsames Wirtschaften, Verantwortungsübernahme",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Einstandsgemeinschaft",
+      "Wohngemeinschaft",
+      "eheähnliche Gemeinschaft",
+      "Verantwortungsübernahme",
+      "Lebensgefährte"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Einstandsgemeinschaft",
+      "Wohngemeinschaften und Verantwortungsübernahme"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe ein Grundstück, das an das meines Nachbarn grenzt, und er hat jetzt einen Zaun errichtet, der über die Grundstücksgrenze hinausgeht. Ich habe ihm gesagt, dass es so nicht rechtens ist, aber er ignoriert meine Warnungen. Jetzt frage ich mich, ob ich rechtlich dagegen vorgehen kann.\n\nFall-Text (gekürzt):\nGrundsätzlich bedeutsam im Sinne dieser Vorschrift ist eine Rechtssache nur, wenn für die angefochtene Entscheidung der Vorinstanz eine konkrete, fallübergreifende und bislang ungeklärte Rechtsfrage des revisiblen Rechts von Bedeutung war, deren Klärung im Revisionsverfahren zu erwarten ist und zur Erhaltung der Einheitlichkeit der Rechtsprechung oder zur Weiterentwicklung des Rechts geboten erscheint. Die von der Beklagten als grundsätzlich aufgeworfenen Fragen: Verstößt es gegen das aus dem Rechtsstaatsprinzip abzuleitende Gebot der inhaltlichen Bestimmtheit von Abgabenbescheiden und gegen den Grundsatz der Einmaligkeit der Beitragserhebung, wenn eine Vorausleistung zu Erschließungsbeiträgen nach §§ 0 ff. BauGB für jedes Grundstück, welches Teil einer sogenannten wirtschaftlichen Einheit ist, jeweils einzeln und nicht insgesamt für die wirtschaftliche Einheit festgesetzt wird? Besteht eine Rechtspflicht dahingehend, dass ausschließlich die wirtschaftliche Einheit der Vorausleistungs bzw. Beitragserhebung zugrunde zu legen ist?, erfüllen diese Voraussetzungen nicht, da sie sich bereits anhand des Gesetzes sowie der bisherigen Rechtsprechung des Bundesverwaltungsgerichts beantworten lassen.\nGemäß [REF] unterliegt ein Grundstück, das etwa aufgrund seiner geringen Größe oder seines für eine beitragsrelevante Nutzung ungeeigneten Zuschnitts nicht bebaubar oder gewerblich nutzbar ist, keiner Erschließungsbeitragspflicht. In der Rechtsprechung des Bundesverwaltungsgerichts ist geklärt, dass im Erschließungsbeitragsrecht grundsätzlich der bürgerlich-rechtliche Grundstücksbegriff maßgebend ist. Ebenfalls entschieden ist, dass, wenn ein Anliegergrundstück zwar isoliert betrachtet nicht bebaubar ist, jedoch mit einem oder mehreren Grundstücken desselben Eigentümers zusammen ein geeignetes Baugrundstück darstellt, es gröblich unangemessen wäre, den bürgerlich-rechtlichen Grundstücksbegriff zugrunde zu legen. Bei einer solchen Konstellation führte das Festhalten am Buchgrundstücksbegriff zu der unter dem Blickwinkel des auf einen angemessenen Vorteilsausgleich ausgerichteten Erschließungsbeitragsrechts unerträglichen Konsequenz, dass das betreffende Grundstück überhaupt nicht mit einem Beitrag belastet werden könnte, obgleich sich für den Eigentümer das Vorliegen nicht eines, sondern mehrerer Grundstücke baurechtlich in keiner Weise hinderlich auswirkt. Nach der Zielsetzung des Baugesetzbuchs ist deshalb in diesen Fällen darauf abzustellen, dass diese Grundstücke insgesamt bebaubar sind. Sie müssen daher als einheitliches Grundstück angesehen werden . Dementsprechend wird in diesen Fällen auch die gemäß [REF] auf dem Grundstück ruhende Last nicht auf die einzelnen Grundstücke aufgeteilt; vielmehr ruht diese ungeteilt auf der Grundstückseinheit .\nSoweit die Beschwerde die weitere Frage aufwirft, wie eine wirtschaftliche Einheit zu bilden ist, wenn das isoliert nicht bebaubare Grundstück an mehrere baulich nutzbare Grundstücke desselben Eigentümers angrenzt, ist sie für den vorliegenden Rechtsstreit nicht entscheidungserheblich, da sich der angefochtene Bescheid nicht auf eine wirtschaftliche Einheit bezieht und gerade aus diesem Grund vom Berufungsgericht beanstandet worden ist. Die Frage, ob und gegebenenfalls in welcher Weise die Gemeinde unter den von der Beschwerde genannten Umständen ein Bestimmungsrecht des Grundstückseigentümers hinsichtlich der Ausgestaltung der wirtschaftlichen Einheit zu beachten hat, musste sich dem Berufungsgericht nicht stellen und kann daher auch nicht zur Zulassung der Revision führen.\nAuch im Hinblick auf die Bestimmtheit des Vorausleistungsbescheides ist eine grundsätzliche Bedeutung der Rechtssache nicht dargelegt. Soweit sich die Beschwerde gegen die Ansicht des Berufungsgerichts wendet, der angefochtene, grundstücksbezogene Bescheid könne aus Bestimmtheitsgründen nicht dahin verstanden werden, dass er die Vorausleistung für eine Teilfläche einer wirtschaftlichen Einheit festsetze, argumentiert sie nach Art einer Revisionsbegründung, zeigt aber keine allgemein klärungsbedürftige Frage des Bundesrechts auf.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall zu Erschließungsbeiträgen und Bildung wirtschaftlicher Einheit nach BauGB; keine Aussage zu Nachbarrecht, Grenzverlauf oder Beseitigungs-/Unterlassungsansprüchen bei Zaunüberbau."
+  }
+}

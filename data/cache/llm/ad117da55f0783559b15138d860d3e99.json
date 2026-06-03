@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Umstand, dass im Urteil des russischen Gerichts keine ausdrücklichen Ausführungen zur emotionalen Verfassung des Täters während des Angriffs gemacht werden, kann diesen ebenfalls nicht entlasten. Denn den Antragsteller trifft eine Mitwirkungspflicht bei der Aufklärung der Umstände, die Ausschlussgründe im Sinne des [REF] erfüllen können. Insbesondere ist dieser verpflichtet, alle notwendigen, seinen persönlichen Bereich betreffenden Angaben zu machen, die die Behörde und das Gericht in den Stand setzen, zu prüfen, ob die Voraussetzungen des [REF] vorliegen,\n\nFall-Text (gekürzt):\nUm gemäß [REF] die grundsätzliche Bedeutung der Rechtssache oder die Erforderlichkeit einer Entscheidung des Bundesfinanzhofs zur Fortbildung des Rechts darzulegen, muss in der Beschwerdebegründung schlüssig und substantiiert unter Auseinandersetzung mit den zur aufgeworfenen Rechtsfrage in Rechtsprechung und Schrifttum vertretenen Auffassungen dargetan werden, weshalb die für bedeutsam gehaltene Rechtsfrage im Allgemeininteresse klärungsbedürftig und im Streitfall klärbar ist. Dazu muss auch dargelegt werden, in welchem Umfang, von welcher Seite und aus welchen Gründen die Beantwortung der Frage zweifelhaft und streitig ist .\nDer Kläger führt zunächst aus, der BFH habe über die Rechtsfrage, ob die Pflicht zur Abgabe der Umsatzsteuer-Voranmeldungen in elektronischer Form gemäß [REF] es mit der in [REF] enthaltenen Regelung in Einklang stehe, noch nicht entschieden. Dies alleine genügt aber nicht, um den Klärungsbedarf der zu entscheidenden Rechtsfrage darzutun . Es fehlt eine substantiierte Auseinandersetzung des Klägers mit den im Schrifttum hierzu vertretenen Auffassungen. Dazu hätte vor allem deshalb Anlass bestanden, weil das Finanzgericht sich in seiner Entscheidung ausdrücklich auf entsprechende einschlägige Literatur stützt . Der Kläger zitiert in diesem Zusammenhang lediglich einen für seine Rechtsauffassung günstigen Verwaltungserlass , ohne andererseits zur Sprache zu bringen, dass dieser Erlass kurze Zeit später wieder aufgehoben wurde .\nSoweit der Kläger vorbringt, das Urteil des FG sei \"anfechtbar\", weil darin ausgeführt werde, es sei ihm zuzumuten, einen Endbenutzer-Lizenzvertrag zum Computerprogramm der elektronischen Steuererklärung \"ELSTER\" abzuschließen, hat er damit keine Rechtsfrage aufgeworfen, die im allgemeinen Interesse klärungsbedürftig ist . Er hat zwar die seiner Meinung nach bestehenden Mängel des Endbenutzer-Lizenzvertrages, dem jeder Nutzer zustimmen muss, hinsichtlich des Anhangs A dargelegt. Das FG hat aber ausgeführt, dass die in Anhang A aufgeführten Lizenzrechte Dritter ersichtlich nicht unmittelbar die mit dem Endbenutzer-Lizenzvertrag für die unentgeltliche Nutzung eingeräumten Rechte berühren . Mit dieser Rechtsauffassung des FG hat sich der Kläger nicht auseinandergesetzt, so dass nicht ersichtlich ist, dass sich für die Nutzer durch die Zustimmung zum Vertrag nachteilige Rechtsfolgen ergeben könnten.\nAuch den behaupteten Verfahrensfehler i.S. von [REF] in Gestalt der Verletzung der dem FG von Amts wegen obliegenden Sachaufklärungspflicht nach [REF] hat der Kläger nicht den Anforderungen des [REF] entsprechend dargelegt.\nDer Kläger hätte in diesem Zusammenhang insbesondere vortragen müssen, aus welchen Gründen sich dem FG die Notwendigkeit einer weiteren Sachaufklärung auch ohne Beweisantrag hätte aufdrängen müssen und inwiefern diese Sachaufklärung auf der Grundlage des materiell-rechtlichen Standpunkts des FG zu einer anderen Entscheidung des Rechtsstreits hätte führen können .\nDaran fehlt es hier. Der Kläger hatte im Klageverfahren die Datensicherheit von \"ELSTER\" ausweislich der Entscheidungsgründe des FG-Urteils lediglich mit Nichtwissen bestritten. Er hat auch nach dem Bekanntwerden des Urteils des Niedersächsischen FG vom [DATE] [REF] keinen Beweisantrag betreffend die Datensicherheit von \"ELSTER\" gestellt . Er hat in der Beschwerdebegründung nicht dargelegt, weshalb sich dem FG bei dieser Sachlage auch ohne einen entsprechenden Antrag eine weitere Sachaufklärung diesbezüglich hätte aufdrängen müssen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Steuerrechtliche BFH-Entscheidung zu Nichtzulassungsbeschwerde/ELSTER; keine Bezüge zu Asylrecht, Mitwirkungspflicht oder Ausschlussgründen der Query."
+  }
+}

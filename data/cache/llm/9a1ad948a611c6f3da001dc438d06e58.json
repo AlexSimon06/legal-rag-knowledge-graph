@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMit Urteil vom [DATE] [REF] hat das Verwaltungsgericht die Beklagte verpflichtet, dem Kläger eine Sondernutzungserlaubnis für die Erweiterung der Außenbestuhlungsfläche vor dem Anwesen ...... gemäß seinem Antrag vom [DATE] zu erteilen. Zur Begründung hat es ausgeführt, dass das der Beklagten eingeräumte Ermessen sich zugunsten des Klägers in einer Weise verdichtet habe, dass die Erteilung der beantragten Sondernutzungserlaubnis die einzig rechtmäßige Entscheidung sei. Dies ergebe sich allerdings nicht schon unter dem Gesichtspunkt der Selbstbindung der Verwaltung. Lediglich die Grundstückssituation vor den Gaststätten in den Gebäuden ...... und ... sei mit der vor dem Eiscafé des Klägers und dem Restaurant „D...“ des Beigeladenen vergleichbar, da sich dort ebenfalls eine Treppenanlage befinde. Dort werde zwar ein nur über vier Treppenstufen erreichbares Podest zur Außenbestuhlung genutzt, hierfür habe die Beklagte jedoch keine Sondernutzungserlaubnis erteilt. Das Ermessen habe sich jedoch deshalb auf null reduziert, weil die von der Beklagten angeführten Belange eine Ablehnung der beantragten Sondernutzungserlaubnis nicht rechtfertigten und im Übrigen keine Ermessensbelange ersichtlich seien, die gegen die Erteilung der beantragten Sondernutzungserlaubnis sprächen. Soweit die Beklagte darauf abstelle, dass Beobachtungen in der Saison [DATE] ergeben hätten, dass eine Erweiterung der Außenfläche für den Kläger nicht erforderlich sei, seien keine nachprüfbaren Feststellungen getroffen worden. Im Übrigen weise der Einwand fehlender Rentabilität auch nicht den notwendigen Bezug zum Straßenrecht auf. Auch der Hinweis auf Gefahren für das Personal und die Gäste trage die ablehnende Entscheidung nicht. Insoweit stelle die Beklagte nicht auf eine Beeinträchtigung der Sicherheit und Leichtigkeit des Verkehrs ab, sodass es auch insoweit am erforderlichen straßenrechtlichen Bezug fehle. Der von der Beklagten angeführte Belang der Vermeidung einer Gefährdung von Personal und Gästen könne vielmehr Anknüpfungspunkt für ein gaststättenrechtliches, jedenfalls polizeirechtliches Handeln sein; er könne jedoch nicht zur Ablehnung des Antrags auf eine straßenrechtliche Sondernutzungserlaubnis herangezogen werden. Ob die Vermeidung einer Gefährdung von Personal und Gästen als bauplanerischer Belang anzusehen sei, der grundsätzlich in das Ermessen nach § 0 Abs. 0 Satz 0 StrG eingestellt werden dürfe, könne dahingestellt bleiben. Denn insoweit fehle es an der erforderlichen Beschlussfassung des Gemeinderates. [DATE]\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Sondernutzungserlaubnis Außenbestuhlungsfläche",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Sondernutzungserlaubnis",
+      "Ermessensausübung",
+      "Straßenrecht",
+      "Gaststättenrecht",
+      "Selbstbindung der Verwaltung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Sondernutzung",
+      "Gaststättenrecht und Erlaubnisse"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

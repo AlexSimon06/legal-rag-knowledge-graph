@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSelbst besonders intensive Geschäftsbeziehungen zwischen einer Mitunternehmerschaft und einer durch einen Mitunternehmer gehaltenen Kapitalgesellschaft reichen für sich allein nicht aus, um über eine Stärkung der Mitunternehmerstellung oder durch Verschaffung eines wirtschaftlichen Vorteils notwendiges Sonderbetriebsvermögen zu begründen. Es ist zusätzlich erforderlich, dass der Gesellschafter seine Beteiligung an der Kapitalgesellschaft in erster Linie im geschäftlichen Interesse der Personengesellschaft hält. Das ist nur der Fall, wenn der Gesichtspunkt der privaten Vermögensanlage daneben keine bedeutsame Rolle spielt. Daran fehlt es, wenn die Kapitalgesellschaft neben ihren geschäftlichen Beziehungen zur Personengesellschaft einen erheblichen eigenen Geschäftsbetrieb unterhält. In diesen Fällen übt der Mitunternehmer die Einflussmöglichkeit auf die Geschäftsführung der Kapitalgesellschaft regelmäßig nicht im wirtschaftlichen Interesse der Personengesellschaft aus . Beide Gesellschaften stehen dann mit ihren Tätigkeitsbereichen gleichrangig nebeneinander . Dies muss nach Auffassung des Senats ebenfalls gelten, wenn wie im Streitfall die Beteiligung an der Kapitalgesellschaft auch dazu dient, die Beteiligung an einer zweigliedrigen Kommanditgesellschaft zu ermöglichen. Der Senat folgt insoweit nicht der Auffassung der Finanzverwaltung, nach der die Beteiligung des Kommanditisten an einer Komplementär-GmbH bei einer zweigliedrigen Kommanditgesellschaft wegen der Begründung dieser Gesellschaft stets dazu führt, dass die GmbH-Beteiligung notwendiges Sonderbetriebsvermögen ist . Auch bei einer zweigliedrigen atypisch stillen Gesellschaft spielt der Gesichtspunkt einer anderweitigen Vermögensanlage durch die Beteiligung an der GmbH nur dann keine Rolle, wenn die GmbH keinen eigenen Geschäftsbetrieb in nennenswertem Umfang führt . Für eine zweigliedrige GmbH & Co. KG kann nichts anderes gelten.\n\nFall-Text (gekürzt):\nMaßgeblich für die Bestimmung des Streitwerts ist das nach billigem Ermessen zu schätzende wirtschaftliche Interesse des Klägers an dem Widerruf. Dies besteht in der Differenz zwischen dem vertraglich vereinbarten effektiven Jahrenszins und den jeweils aktuellen Zinssätzen. Dies entspricht einem Zinsschaden bis zu 0 EUR.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Streitwertbestimmung bei Widerruf und Zinsdifferenz; keine Aussagen zu Sonderbetriebsvermögen, Mitunternehmerschaften oder GmbH & Co. KG. Daher nicht einschlägig."
+  }
+}

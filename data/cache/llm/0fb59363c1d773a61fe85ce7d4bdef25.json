@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Kostenentscheidung beruht auf § 0a Abs. 0 Satz 0, Abs. 0 SGG i.V.m. [REF] . Die Beteiligten sind im vorliegenden Erstattungsstreit nicht von den Gerichtskosten freigestellt . Der Beigeladene hat sich am Verfahren nicht durch eine Antragstellung beteiligt; deshalb bestand keine Veranlassung, diesem Kosten zuzusprechen oder aufzuerlegen . [DATE]\n\nFall-Text (gekürzt):\nDas Landgericht hat die sofortige Beschwerde der Beteiligten zu 0) und 0) gegen den Beschluß des AG, durch den es auf den Antrag der Beteiligten zu 0) bis 0) durch einstweilige Anordnung gemäß §§ 0 Abs. 0, 0 Abs.0 WEG die Beteiligte zu 0) zum Notverwalter bestellt hat, als unzulässig verworfen und zur Begründung seiner Entscheidung im wesentlichen ausgeführt: Einstweilige Anordnungen seien nur anfechtbar, wenn sie nicht in einem anhängigen Hauptverfahren ergangen oder greifbar gesetzwidrig sind. Ein solcher Ausnahmefall liege hier nicht vor. Insbesondere habe die Amtsrichterin entsprechend ihrem Vermerk vom [DATE] beabsichtigt, nach der Notverwalterbestellung das Hauptverfahren weiter durchzuführen, so daß von einem anhängigen Hauptverfahren auszugehen sei.\nDas Verfahren gemäß [REF] kennt keine einstweilige Verfügung. An die Stelle dieses Instituts tritt in Wohnungseigentumssachen die einstweilige Anordung, die allerdings anders als die einstweilige Verfügung nicht isoliert, d.h. nicht ohne ein anhängiges Hauptsacheverfahren erlassen werden kann. Voraussetzung für den Erlaß der einstweiligen Anordnung nach [REF] ist nach allgemeiner Meinung die Anhängigkeit eines Hauptverfahrens . Das ist daraus herzuleiten, daß gemäß dem ausdrücklichen Wortlaut der vorgenannten Vorschrift der Richter nur \"für die Dauer des Verfahrens\" einstweilige Anordnungen treffen kann. Die Anordnung ist gemäß [REF] selbständig nicht anfechtbar, der Richter kann sie jedoch in jeder Lage des Hauptverfahrens von sich aus oder auf Antrag nach [REF] aufheben oder ändern, wenn die Voraussetzungen, die zum Erlaß der Anordnung geführt haben, nicht mehr vorliegen . Einen Ausnahmefall, in dem die Anfechtung zugelassen wird, nämlich insbesondere wenn wie in der Rechtsprechung anerkannt, der sich der Senat anschließt die einstweilige Anordnung nicht im Rahmen eines anhängigen Hauptverfahrens erlassen wurde oder greifbar gesetzeswidrig ist, hat das Landgericht rechtsfehlerfrei verneint.\nDie Ansicht der Beschwerdeführer, die angefochtene einstweilige Anordnung sei ohne ein anhängiges Hauptverfahren erlassen worden, teilt der Senat nicht. Die Antragsteller haben mit ihrem Antrag vom [DATE] an das Amtsgericht Rechtsantragstelle WEG dargelegt, daß der bisherige Verwalter, die Beteiligte zu 0), den Verwaltervertrag fristlos gekündigt habe, und sodann im Hinblick auch darauf, daß der Verwalter seit Ende des vorigen Jahres Rechnungen sowie die fälligen Versicherungsprämien für Gebäude und Haftpflicht nicht mehr bezahlt habe, gebeten \"um eine einstweilige Verfügung und schnellstmögliche Bestellung eines Notverwalters, der zunächst vordringlich unseren Besitz absichert und unsere Wohnungen bewohnbar erhält\". Dieser Antrag, von Naturparteien gestellt, beinhaltete ersichtlich die Veranlassung der damit gebotenen und zulässigen gerichtlichen Maßnahmen zur alsbaldigen Behebung eines verwalterlosen Zustands. Gesetzlich vorgesehen ist insoweit das Verfahren auf Bestellung eines Notverwalters. Danach kann das Wohnungseigentumsgericht auf Antrag eines Wohnungseigentümers einen Verwalter unter den Voraussetzungen des [REF] gemäß [REF] bestellen. Ferner kann es, da die insoweit erfolgende Bestellung erst mit dem Eintritt der formellen Rechtskraft der Entscheidung wirksam wird, für den Fall, daß der neue Verwalter sofort tätig werden können soll und muß, auf Antrag oder von amtswegen diesen schon für die Dauer des anhängigen Hauptverfahrens durch sofort wirksame einstweilige Anordnung nach [REF] bestimmen . Nicht anders hat das Amtsgericht den Antrag verstanden. Weil die einstweilige Anordnung über die Bestellung des benannten Notverwalters ausdrücklich nach [REF] ergangen ist, ist klargestellt, daß diese auch nur für die Dauer des Hauptverfahrens nach [REF] gilt und damit zugleich in jeder Lage des Hauptverfahrens von amtswegen oder auf Antrag nach § 0 FGG wieder aufgehoben oder geändert werden kann, wenn die Voraussetzungen, die zum Erlaß der Anordnung geführt haben, nicht mehr vorliegen. Dementsprechend hatte das Amtsgericht die Antragsteller unter dem [DATE] auch darauf hingewiesen, daß nunmehr die weitere Durchführung des Hauptverfahrens erforderlich sei, und ihnen deshalb aufgegeben, eine aktuelle Eigentümerliste vorzulegen. Danach wird nunmehr das Amtsgericht auch umgehend Termin zur mündlichen Verhandlung in der Hauptsache anzuberaumen haben.\nDie Kostenentscheidung beruht auf [REF] . Es entspricht billigem Ermessen, den unterlegenen Beteiligten zu 0) und 0) als Gesamtschuldner die Gerichtskosten des Rechtsbeschwerdeverfahrens aufzuerlegen. Für die Anordnung außergerichtlicher Kosten ist kein Raum, weil die übrigen Beteiligten am Rechtsbeschwerdeverfahren nicht beteiligt wurden .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "WEG/FGG-Verfahren zur Notverwalterbestellung; keine SGG-Anwendung. Query zielt auf Kosten im SGG-Erstattungsstreit und Beigeladene. Der Fall behandelt andere Kostenvorschriften und Konstellationen."
+  }
+}

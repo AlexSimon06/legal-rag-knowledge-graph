@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzten Monat war ich auf einem Parkplatz und habe beim Einparken ein anderes Auto touchiert. Ich habe schnell nachgesehen, ob jemand die Situation gesehen hat und bin dann weiter gefahren, weil ich dachte, es sei nichts passiert. Jetzt hat der Fahrer mich angezeigt wegen Fahrerflucht, obwohl ich nicht gemerkt habe, dass ich einen Schaden verursacht habe.\n\nFall-Text (gekürzt):\nDer Kläger ist Rechtsanwalt. Mit der Beklagten ist er durch eine „Kompakt-Rechtsschutzversicherung für Selbständige“ verbunden. Der Kläger war Pflichtverteidiger einer Frau V. Nachdem diese ihn beschimpfte, begehrte er mit Anwaltsschreiben vom [DATE] von Frau V Unterlassung der Ehrverletzung und Rufschädigung. Gegenüber der Beklagten macht er hierfür Deckungsschutz geltend.\nDer Freistellungsanspruch des Klägers besteht nicht, denn die Beklagte hat Rechtsschutz zu Recht abgelehnt. Das folgt aus § [REF] , denn gemäß Abs. 0 umfasst der Versicherungsschutz lediglich Rechtsschutz für „Schadenersatz“. Nach herkömmlicher und gefestigter Dogmatik des Zivilrechts ist zwischen Ansprüchen auf Schadenersatz und Unterlassungsansprüchen jedoch zu trennen. Das konkrete anwaltliche Tätigwerden, für das der Kläger Deckungsschutz begehrt, richtet sich ausweislich des Anwaltsschreibens vom [DATE] ausschließlich auf das Unterlassen der zukünftigen ehrverletzenden und rufschädigenden Äußerungen der Frau V.\nDie gegenteilige Argumentation des Klägers, auch insoweit liege ein „schadenersatzrechtlicher Anspruch“ vor, ist für den vorliegenden Fall konstruiert und nicht haltbar. Es trifft zu, dass eine rechtswidrige Persönlichkeitsverletzung einen Schaden darstellt, aber vorliegend macht der Kläger allein den quasinegatorischen Unterlassungsanspruch analog [REF] geltend, der verschuldensunabhängig ist, wobei der Kläger auf die „möglicherweise psychisch erkrankte Frau V“ im Schreiben vom [DATE] an die Beklagte hinweisen lässt. Ansprüche auf vorbeugende Unterlassung bzw. quasinegatorische Ansprüche wegen Beeinträchtigung absoluter Rechtsgüter unterfallen jedoch nicht dem Schadenersatz-Rechtsschutz .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Deckungsschutz in der Rechtsschutzversicherung (Unterlassung vs. Schadenersatz), nicht Fahrerflucht/§ 142 StGB nach Parkrempler. Daher für die Query nicht einschlägig."
+  }
+}

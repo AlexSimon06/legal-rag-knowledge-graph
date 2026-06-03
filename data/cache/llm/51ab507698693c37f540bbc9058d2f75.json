@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZur Begründung seiner am [DATE] erhobenen Klage vertritt der Kläger die Auffassung, eine analoge Anwendung des [REF] sei auch nach dem Urteil des BSG vom [DATE] , B [REF] R, in seinem Fall nicht möglich, denn es liege ein anderer Sachverhalt vor. Das BSG habe über einen Fall entschieden, bei dem es um die nachträgliche Bewilligung von Leistungen nach § 0 AsylbLG anstelle von Leistungen nach § 0 AsylbLG gegangen sei. Hier gehe es um die nachträgliche Bewilligung von Leistungen nach § 0 AsylbLG anstelle von Leistungen nach [REF] in Abs. 0 der Entscheidungsgründe selbst eine abweichende Entscheidungsmöglichkeit angedeutet. Das sei auch erforderlich, denn hier würden Leistungen zur Sicherung des Existenzminimums vorenthalten. Das BSG habe auch auf den Referentenentwurf zur Änderung des AsylbLG hingewiesen. Die darin enthaltene Übergangsregelung, die in § 0 eine Verkürzung des Nachzahlungszeitraumes erst für die Zeit ab Inkrafttreten vorsehe, würde völlig gegenstandslos. Die Voraussetzungen für eine Kürzung der Leistungen nach § 0a AsylbLG hätten an Anfang an nicht vorgelegen, denn die Ablehnung seines Asylfolgeantrages sei nicht bestandskräftig geworden. Der Bevollmächtigte des Klägers hat mitgeteilt, dass ihm dessen der aktueller Aufenthalt nicht bekannt sei. Von der Aushändigung einer Grenzübertrittsbescheinigung habe er erst durch die entsprechende Mitteilung der Beklagte erfahren. Ob der Kläger tatsächlich ausgereist sei, wisse er nicht, die Beklagte offensichtlich ebenso wenig.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Klage BSG Urteil AsylbLG nachträgliche Bewilligung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Asylbewerberleistungsgesetz",
+      "nachträgliche Bewilligung",
+      "Leistungen zur Sicherung des Existenzminimums",
+      "Klageverfahren",
+      "Bestandskraft"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Asylrecht",
+      "Verwaltungsrecht und Klageverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAus der Unanwendbarkeit des [REF] folgt nach Ansicht des Senats jedoch nicht, dass die Auferlegung von Kosten nach [REF] in einem Beschluss des einstweiligen Rechtschutzes keinem Beschwerdeausschluss unterliegt . Die für die Gegenauffassung angeführten Gründe hält der Senat für nicht durchgreifend. Denn die Beschwerde ist nach [REF] nicht nur in den ausdrücklich geregelten Fällen ausgeschlossen . Zudem lässt die differenzierte gesetzliche Regelung hinsichtlich des Ausschlusses der Beschwerde für Kostenentscheidungen in [REF] sowie das Fehlen einer das Berufungsverfahren betreffenden Vorschrift des [REF] nicht die Annahme zu, dass eine isolierte Anfechtung einer im Zusammenhang mit einer Sachentscheidung im Eilverfahren ergehenden Kostenregelung nach [REF] mangels eines Beschwerdeausschlusses statthaft wäre . 0 Denn die isolierte Beschwerde gegen eine Kostenentscheidung in einem Beschluss des einstweiligen Rechtsschutzverfahrens ist in entsprechender Anwendung des [REF] ausgeschlossen. Nach dieser Vorschrift ist die Berufung ausgeschlossen, wenn es sich um die Kosten des Verfahrens handelt. Diese Vorschrift findet entsprechende Anwendung auf Beschlüsse nach [REF] . Die Beschwerde ist danach ausgeschlossen, wenn im Verfahren des einstweiligen Rechtschutzes allein die Kostenentscheidung des Eilbeschlusses angegriffen wird . Die in entsprechender Anwendung für Eilbeschlüsse geltende Vorschrift des [REF] stellt nach Auffassung des Senats eine andere gesetzliche Bestimmung im Sinne des [REF] dar. Zwar gehört [REF] nicht zu den Vorschriften, auf die in [REF] verwiesen wird. Die Regelung des [REF] enthält jedoch wie die entsprechenden Vorschriften der anderen Verfahrensordnungen , [REF] , [REF] ) keine vollständige Aufzählung der für Beschlüsse anwendbaren Vorschriften . Es besteht deshalb kein sachlicher Grund, die Anfechtbarkeit der Kostenregelung als Nebenentscheidung im Urteils und Beschlussverfahren nach [REF] unterschiedlich zu behandeln. Die Vorschrift des [REF] soll die Gerichte der höheren Instanzen von Rechtsmitteln entlasten, die nur wegen der Kosten eingelegt werden . Zum anderen soll verhindert werden, dass das Rechtsmittelgericht die rechtskräftig und damit bindend gewordene Hauptsacheentscheidung im Rahmen der Kostenentscheidung inzident nachprüfen muss, weil von dieser letztlich auch die Kostenentscheidung abhängt . Ist die Hauptsache rechtskräftig, gebietet es der Grundsatz der Einheitlichkeit der Rechtsordnung, dass im Rahmen der Nebenentscheidung eine abweichende Beurteilung der Hauptsache ausgeschlossen ist . Diese Erwägungen gelten gleichermaßen für Eilverfahren nach [REF] . Der Rechtsmittelausschluss ist nach Ansicht des Senats auch deshalb angezeigt, weil kein sachlicher Grund besteht, gegen eine Kostenentscheidung in Verfahren des vorläufigen Rechtschutzes weitergehenden Rechtschutz zu gewähren, als in der Hauptsache selbst. 0 Der Ausschluss eines Rechtsmittelverfahrens allein wegen der Kosten nach [REF] umfasst nicht nur die allgemeine Kostenentscheidung nach [REF] , sondern auch die spezielle Kostenvorschrift des [REF] . Der Ausschluss eines Rechtsmittels allein wegen der Kosten soll \"stets\" das Rechtsmittel ausschließen, wenn es sich \"nur\" auf die Kosten des Verfahrens bezieht . Dies ergibt sich auch aus [REF] , wonach eine Entscheidung nach [REF] nur durch eine Kostenentscheidung im Rechtsmittelverfahren aufgehoben werden kann. Das Rechtsmittelgericht hat eine solche Entscheidung aber nur dann zu treffen, wenn es im Rahmen eines statthaften und auch sonst zulässigen Rechtsmittels neben der Hauptsache auch die Kostenentscheidung der angefochtenen Entscheidung zu prüfen hat .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anfechtbarkeit von Kostenentscheidungen im einstweiligen Rechtsschutz. Es sind spezifische Vorschriften relevant.",
+    "bm25_query": "Kostenentscheidung einstweiligen Rechtsschutz Beschwerde",
+    "use_concept_lookup": true,
+    "concepts": [
+      "einstweiliger Rechtsschutz",
+      "Kostenentscheidung",
+      "Rechtsmittelverzicht",
+      "Beschwerde",
+      "Verfahrensordnung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Einstweiliges Rechtsschutzverfahren",
+      "Kostenrecht",
+      "Rechtsmittel im Zivilprozess"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

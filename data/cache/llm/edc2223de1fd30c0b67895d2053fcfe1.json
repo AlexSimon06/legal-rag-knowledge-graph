@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEr trägt vor, entgegen der Rechtsprechung des erkennenden Senats bestehe kein Vorrang der Absenkungsregelung nach [REF] gegenüber der Versagung gemäß [REF] . Dies ergebe sich aus dem Urteil des Bundessozialgerichts vom [DATE] im Verfahren B [REF] . Überdies sei von einem schlichten Meldeversäumnis nicht mehr auszugehen, wenn der Betroffene sich generell weigere, sich untersuchen zu lassen. Dann könne auf [REF] zurückgegriffen werden. So liege der Fall hier. Soweit der Antragsteller formale Fehler im Verwaltungsverfahren behaupte, sei festzustellen, dass gerade der angefochtene Entziehungsbescheid eine hinreichende und notwendige Ermessensausübung erkennen lasse. Es liege auch eine einzelfallbezogene hinreichende Rechtsfolgenbelehrung vor. Er habe nicht nur den Gesetzestext wiedergegeben, sondern dem Antragsteller konkret und zutreffend aufgezeigt, welche Rechtsfolgen ein Verstoß nach sich ziehen könne.\n\nFall-Text (gekürzt):\nDas Gericht des Rechtszuges setzt gemäß [REF] auf Antrag, der im Schriftsatz vom [DATE] gestellt worden ist, den Wert des Gegenstandes der anwaltlichen Tätigkeit durch Beschluss selbstständig fest, wenn sich wie im vorliegenden Rechtsstreit die Gebühren in einem gerichtlichen Verfahren nicht nach dem für die Gerichtsgebühren maßgeblichen Wert bestimmen. Nach [REF] entscheidet der Senat nach Übertragung auf diesen wegen grundsätzlicher Bedeutung.\nNach [REF] beträgt der Gegenstandswert in Klageverfahren nach dem Asylgesetz 0 0 €. Nach [REF] kann das Gericht einen höheren oder einen niedrigeren Wert festsetzen, wenn der nach Absatz 0 bestimmte Wert nach den besonderen Umständen des Einzelfalles unbillig ist.\n[REF] soll für besonders einfach gelagerte und für die Betroffenen weniger bedeutsame Verfahren einerseits und für besonders umfangreiche und schwierige Verfahren andererseits eine Korrekturmöglichkeit bieten . Neben der Bedeutung, die das gerichtliche Verfahren für einen Kläger hat, sind auch der Umfang des Verfahrens und dessen Schwierigkeit zu berücksichtigen. Maßstab ist hier eine pauschalierende Betrachtung aller Hauptsacheverfahren nach dem Asylgesetz.\nDie Korrekturmöglichkeit erfordert aber besondere Umstände des Einzelfalles und eine sich daraus ergebende Unbilligkeit und ist daher bei lediglich gewissen Abweichungen vom vorausgesetzten gesetzlichen Regelfall und der im Asylbereich vorausgesetzten Spannbreite von Umfang und Schwierigkeitsgrad der Verfahren nicht eröffnet. Angesichts der Vielfalt möglicher Streitgegenstände im gerichtlichen Asylverfahren, die zudem oft auch in objektiver Klagehäufung oder mit gestaffelten Klageanträgen verfolgt werden, soll auch sonst mit dem gesetzlichen Regelwert die Gegenstandswertfestsetzung vereinfacht werden. Dies schließt indes nicht notwendig eine Differenzierung nach unterschiedlichen Klagezielen oder Klagearten vollständig aus . Besondere Umstände des Einzelfalles werden auch nicht allein dadurch ausgeschlossen, dass sie in einer Mehrzahl bestehen.\nGegenstand des vorliegenden Rechtsstreites ist eine reine Untätigkeitsklage, die sich auf die Verpflichtung der Beklagten auf bloße Bescheidung beschränkt. Diese Klage richtet sich nicht auf eine Sachprüfung eines Asylantrages im Ergebnis, gegen eine behördliche Entscheidung, die wie eine Ablehnung eines Asylantrages wegen Unzulässigkeit , verfahrensbeendende Wirkung hat und den geltend gemachten Schutz versagt, oder sonstige Entscheidungen, die Aufenthaltsrechte des Asylantragsstellers berühren. Ein auf reine Durchführung eines Asylverfahrens unter Entscheidung des Asylantrages durch das Bundesamt beschränktes Begehren erfordert keine für asylrechtliche Streitigkeiten kennzeichnende Bearbeitung; hinreichend ist die Darlegung des Zeitpunktes der Asylantragstellung, das Abwarten der Mindestfrist des [REF] und das Vorbringen, das Bundesamt für Migration und Flüchtlinge habe über den Asylantrag ohne zureichenden Grund in angemessener Frist nicht entschieden. Dieses begrenzte, asyluntypische \"Prüfprogramm\" für die Begründetheit der Klage rechtfertigt ungeachtet der Anknüpfung an das Klageziel \"Entscheidung des Asylantrages durch das Bundesamt\" die Halbierung des Gegenstandswertes nach [REF] . Dies knüpft auch an den für [REF] nicht unmittelbar anwendbaren Rechtsgedanken von Nr. 0 Streitwertkatalog [DATE] an, nach dem in Fällen, in denen lediglich Bescheidung beantragt wird, der Streitwert einen Bruchteil, mindestens jedoch 0/0 des Wertes der entsprechenden Verpflichtungsklage betragen kann; diese Absenkungsregelung bezieht sich überdies auf solche Bescheidungsklagen, in denen das Gericht für die nachfolgende Behördenbescheidung sachliche Hinweise gibt . Bei der auf bloßes Tätigwerden des Bundesamtes gerichteten reinen Bescheidungsklage ist selbst für solche Entscheidungsvorgaben kein Raum.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Asylrechtlicher Streitwert bei Untätigkeitsklage; keine Aussage zu Vorrang Absenkungsregelung vs. Versagung, Meldeversäumnis, Ermessensausübung oder Rechtsfolgenbelehrung (SGB)."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Anwendbarkeit von [REF] steht nicht entgegen, dass sich der Antragsteller möglicherweise darauf verlassen hat, der Antragsgegner werde sich gesetzestreu verhalten, und er deshalb von Vollstreckungsmaßnahmen abgesehen hat. Obwohl der Antragsgegner bis zum Beschluss über die Aussetzung der Vollstreckung am [DATE] rechtsgrundlos seiner Pflicht die Leistungsverpflichtung aus der einstweiligen Anordnung zu erfüllen, nicht nachkam und trotz des grundsätzlich gerechtfertigten Vertrauens des Bürgers in eine gesetzestreue Verwaltung kann die Anwendung der Regelung des [REF] wegen des eindeutigen und ausdrücklichen gesetzlichen Anwendungsbefehls in [REF] nicht ausgeschlossen werden . 0 Der Umstand, dass im vorliegenden Verfahren der angegriffene Beschluss wegen Ablaufs der Monatsfrist aus [REF] aufzuheben ist, hindert die Antragsteller nicht, eine erneute einstweilige Anordnung beim Sozialgericht zu erwirken. Hierdurch wird im vorliegenden Einzelfall auch dem Recht des Antragstellers auf eine effektive Rechtsschutzgewährleistung im Sinne des [REF] es und auf Sicherstellung eines menschenwürdigen Lebens, das zu gewährleisten eine verfassungsrechtliche Pflicht des Staates ist und aus dem Gebot des Schutzes der Menschenwürde i.V.m. dem Sozialstaatsprinzip folgt , Genüge getan. Schwere und unzumutbare Beeinträchtigungen treten für den Antragsteller durch die Verweisung auf die Erwirkung einer erneuten einstweiligen Anordnung auch vorübergehend nicht ein. Denn der Energieversorger hat seinen bereits erwirkten Vollstreckungsauftrag aus der vollstreckbaren Ausfertigung des Anerkenntnisurteils vom [DATE] zurückgenommen. Auch wenn der Versorger zwischenzeitlich erklärt hat, nunmehr die Versorgungsunterbrechung aus dem Anerkenntnisurteil vorantreiben zu wollen, ist bislang durch den zuständigen Gerichtsvollzieher noch kein Termin zur Vollziehung bestimmt worden; jedenfalls hat der Antragsteller dies bis zum Beschluss des heutigen Tages nicht vorgetragen. Überdies verbleibt dem Antragsteller nach der Erfahrung des Senats auch innerhalb der Zeitspanne zwischen der Bekanntgabe des Termins zur Vollziehung und dem Vollziehungstermin des Gerichtsvollziehers noch hinreichend Zeit um eine erneute einstweilige Anordnung zu erwirken.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Anwendbarkeit von [REF], Vollstreckungsmaßnahmen, einstweilige Anordnung, Rechtsschutz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Vollstreckungsrecht",
+      "einstweilige Anordnung",
+      "Rechtsschutzgewährleistung",
+      "Menschenwürde",
+      "Sozialstaatsprinzip"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Vollstreckung",
+      "Sozialrecht und Rechtsschutz",
+      "Einstweilige Anordnungen im Sozialrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

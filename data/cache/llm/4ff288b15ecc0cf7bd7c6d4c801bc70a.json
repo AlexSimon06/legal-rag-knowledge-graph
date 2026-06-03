@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Feststellung der Person, die bei dem Verkehrsverstoß am [DATE] das Fahrzeug gefahren hat, war dem Landkreis Celle als zuständiger Ordnungsbehörde nicht möglich. Nicht möglich i. S. des [REF] ist die Fahrerfeststellung dann, wenn die Behörde nach den Umständen des Einzelfalles nicht in der Lage war, den Täter zu ermitteln, obwohl sie alle angemessenen und zumutbaren Maßnahmen getroffen hat. Angemessen sind die Maßnahmen, die die Behörde in sachgerechtem und rationellem Einsatz der ihr zur Verfügung stehenden Mittel nach pflichtgemäßem Ermessen zu treffen hat, die der Bedeutung des aufzuklärenden Verkehrsverstoßes gerecht werden und erfahrungsgemäß Erfolg haben können. Dabei können sich Art und Umfang der Ermittlungstätigkeit der Behörde an der Erklärung des Fahrzeughalters ausrichten. Lehnt dieser erkennbar die Mitwirkung an einer Aufklärung des Verkehrsverstoßes ab, so ist es der Behörde regelmäßig nicht zuzumuten, wahllos zeitraubende und kaum Aussicht auf Erfolg bietende Ermittlungen zu betreiben . Ausgehend von diesen Grundsätzen hat der Landkreis Celle hier die angemessenen und zumutbaren Maßnahmen zur Ermittlung des Fahrzeugführers getroffen. Der Kläger hat an der für die Aufklärung des Verkehrsverstoßes erforderlichen Feststellung, wer das Fahrzeug am Tag des Vorfalls gefahren hat, nicht hinreichend mitgewirkt. Über die getroffenen Maßnahmen hinaus gehende Ermittlungen musste die Bußgeldbehörde nicht vornehmen. 0 An einer hinreichenden Mitwirkung des Fahrzeughalters fehlt es bereits dann, wenn er keine weiteren Angaben zu dem Personenkreis macht, der das Tatfahrzeug benutzt . Dies ist hier der Fall. Der Kläger hat auf dem ihm übersandten Anhörungsbogen zum Verkehrsverstoß keinerlei Angaben zum Fahrzeugführer gemacht. Stattdessen hat er lediglich erklärt, er könne sich nicht erinnern, das Fahrzeug „zur gegebenen Zeit am Tatort“ gefahren zu haben; er bitte um Übersendung des Beweisfotos. Auch zu dem ihm daraufhin übersandten Foto hat er sich nicht weiter geäußert. Zwei polizeilichen Vorladungen hat er nicht Folge geleistet. Auf eine Mitteilung, die ein Polizeibeamter bei einem erfolglosen Versuch, den Kläger zu Hause anzutreffen, bei dessen Wohnung hinterlassen hatte und in der er um Kontaktaufnahme mit dem Beamten gebeten worden war, hat der Kläger nicht reagiert. Die Erklärung in dem an die Polizei gerichteten Schreiben seines Anwalts vom [DATE] , der Kläger werde der Vorladung nicht Folge leisten, sondern sich gegebenenfalls über seinen Anwalt zum Vorwurf äußern, enthält keine Einlassung zur Sache. Im Übrigen ist eine schriftliche Äußerung damit nicht verlässlich angekündigt, sodass die Bußgeldbehörde eine schriftliche Einlassung des Klägers nicht abzuwarten brauchte. Selbst wenn der Kläger sich nicht mehr erinnern konnte, das Fahrzeug zur Zeit des Verkehrsverstoßes selbst gefahren zu haben, so hätte er jedenfalls den Kreis der in Betracht zu ziehenden Personen eingrenzen, diese konkret benennen und zumindest in dieser Weise die Ermittlungen nachhaltig unterstützen müssen . Ob die dem Kläger überlassene Kopie des bei der Geschwindigkeitsmessung aufgenommenen Frontfotos der Qualität der vorliegenden, hinreichend deutlichen und für eine Personenidentifizierung oder Eingrenzung des Personenkreises durchaus geeigneten Originale entsprach, kann daher offen bleiben. Der Kläger kann auch nicht erfolgreich einwenden, den polizeilichen Vorladungen habe er „aus betrieblichen Gründen“ nicht Folge leisten können. Wenn dies tatsächlich so gewesen wäre, hätte er sich an die Polizei wenden und um einen anderen Termin kümmern müssen. Unabhängig davon hätte er die erforderlichen Angaben zum Kreis der Fahrzeugnutzer auch ohne weiteres schriftlich machen können. 0 Unter Berücksichtigung der vom Kläger von Beginn an verweigerten Mitwirkung hat die Bußgeldbehörde mithilfe der Polizei die angemessenen und zumutbaren Maßnahmen zur Fahrerfeststellung getroffen. Zwar lag der Behörde ein verhältnismäßig deutliches Frontfoto vor, dessen Vergleich mit dem älteren, für eine abschließende Beurteilung allerdings nicht ausreichenden Ausweisfoto des Klägers durchaus Anlass für die Vermutung gab, dieser habe das Fahrzeug bei dem Verkehrsverstoß selbst gefahren. Die Behörde ist dem jedoch hinreichend nachgegangen, indem sie mithilfe der Polizei versucht hat, einen persönlichen Kontakt mit dem Kläger herzustellen und hierdurch einen tragfähigeren Fotoabgleich zu ermöglichen. Die Polizei durfte sich in diesem Zusammenhang insbesondere zunächst darauf beschränken, den Kläger zum Zweck des Fotoabgleichs persönlich vorzuladen. Dieses Vorgehen ist für die Polizei gerade bei berufstätigen Fahrzeughaltern regelmäßig mit geringerem Aufwand verbunden als ein Hausbesuch. Auch die Polizei muss zur Fahrerfeststellung nur diejenigen Maßnahmen treffen, die bei einem sachgerechten und rationellen Einsatz der ihr zur Verfügung stehenden Mittel in gleich gelagerten Fällen erfahrungsgemäß zum Erfolg führen. Im Übrigen hat die Polizei nach erfolglos gebliebener Vorladung versucht, den Kläger zu Hause aufzusuchen, und ihm eine Nachricht hinterlassen. Weitere Maßnahmen waren ihr im Hinblick auf die Verweigerungshaltung des Klägers und dessen nochmals im Anwaltsschreiben vom [DATE] dokumentierte fehlende Bereitschaft, bei der Fahrerfeststellung effektiv mitzuwirken, jedenfalls nicht zumutbar 0 Der Einwand des Klägers, er hätte sich möglicherweise selbst belastet, wenn er bei der Polizei vorstellig geworden wäre, steht der Fahrtenbuchanordnung nicht entgegen. Die Anordnung ist auch in diesen Fällen vom Zweck des [REF] gedeckt. Die Vorschrift soll im Interesse der Sicherheit und Ordnung des Straßenverkehrs auf die dem Fahrzeughalter mögliche und zumutbare Mitwirkung bei der Feststellung des Fahrers desjenigen Kraftfahrzeugs hinwirken, mit dem ein Verkehrsverstoß begangen wurde, und den Fahrzeughalter zur Erfüllung seiner Aufsichtspflichten anhalten. Ein doppeltes „Recht\" des Fahrzeughalters, nach einem Verkehrsverstoß einerseits im Ordnungswidrigkeitenverfahren Angaben zu verweigern und zugleich trotz fehlender Mitwirkung bei der Feststellung des Fahrzeugführers auch von einer Fahrtenbuchauflage verschont zu bleiben, besteht nicht .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Fahrerfeststellung bei Verkehrsverstößen und die Mitwirkungspflichten des Fahrzeughalters.",
+    "bm25_query": "Fahrerfeststellung Verkehrsverstoß Mitwirkungspflicht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Fahrerfeststellung",
+      "Ordnungswidrigkeitenrecht",
+      "Mitwirkungspflicht Fahrzeughalter"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verkehrsrecht und Ordnungswidrigkeiten",
+      "Fahrerfeststellung und Mitwirkungspflichten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

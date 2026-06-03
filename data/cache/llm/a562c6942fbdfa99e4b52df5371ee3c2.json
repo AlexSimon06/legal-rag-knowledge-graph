@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEs kann dahinstehen, ob das Behinderungsverbot des [REF] alle Benachteiligungen erfasst, die gerade wegen der Ausübung des Mandats erfolgen. Selbst dann folgt daraus jedenfalls kein Anspruch der ehemaligen Abgeordneten auf Ausklammerung der Zeit der Mitgliedschaft im Landtag bei der Bemessung des Elterngeldes. Unabhängig davon, ob man den Anwendungsbereich des Behinderungsverbotes auf Maßnahmen beschränkt sieht, die darauf zielen, die Übernahme oder Ausübung des Mandats zu erschweren oder unmöglich zu machen , oder ob man es als allgemeines Diskriminierungsverbot in einem weiteren Sinne versteht, gibt es nur das Ergebnis, nämlich die Abwendung oder Beseitigung der Behinderung vor . Ein Anspruch auf konkrete steuerfinanzierte Sozialleistungen wie zB das Elterngeld lässt sich daraus ebenso wenig ableiten wie ein Anspruch auf Ausklammerung der Zeit als Mitglied des Landtages bei der Ermittlung des Bemessungszeitraums. [REF] dient dem Schutz der freien Mandatsausübung und erklärt ua Benachteiligungen am Arbeitsplatz im Zusammenhang mit der Annahme und Ausübung eines Mandats für unzulässig. Daraus lässt sich für die analoge Anwendung von [REF] nichts herleiten . Die Regelung in [REF] hat zwar den Zweck, ein Absinken des Elterngeldes durch das in diesen Monaten geringere oder fehlende Erwerbseinkommen zu vermeiden . Es handelt sich aber in allen Fällen um Zeiten, in denen die Berechtigten durch Kindererziehung , Schwangerschaft oder Mutterschaft oder Erfüllung einer von Gesetz auferlegten Pflicht an der Erzielung ihres vollen Einkommens aus einer Erwerbstätigkeit gehindert waren. Wer dagegen ein Mandat als Abgeordneter ausübt und deshalb auf eine Erwerbstätigkeit verzichtet, zum Ausgleich dafür aber durch eine an seinem Statuts orientierte Geldleistung entschädigt wird, tut dies aus freien Stücken. Ein auch annähernd mit den in [REF] aufgeführten Tatbeständen vergleichbarer Sachverhalt liegt nicht vor. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt das Behinderungsverbot und Elterngeldansprüche von Abgeordneten.",
+    "bm25_query": "Behinderungsverbot Elterngeld Abgeordnete",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Behinderungsverbot",
+      "Elterngeld",
+      "Diskriminierungsverbot",
+      "Mandatsausübung",
+      "Sozialleistungen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Elterngeld",
+      "Antidiskriminierungsrecht",
+      "Rechte von Abgeordneten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

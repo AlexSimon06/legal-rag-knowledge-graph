@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nDie Anhörungsrüge ist unbegründet, weil mit ihr keine tatsächlichen Umstände dargelegt werden, aus denen sich ergeben könnte, dass der Senat den Anspruch des Antragstellers auf Gewährung rechtlichen Gehörs in entscheidungserheblicher Weise verletzt hat .\nDas Gebot rechtlichen Gehörs verpflichtet das Gericht unter anderem dazu, die Ausführungen der Verfahrensbeteiligten zur Kenntnis zu nehmen und bei seiner Entscheidung zu berücksichtigen. Es gebietet jedoch weder, dass sich das Gericht in seinen schriftlichen Gründen mit jeder Einzelheit ausdrücklich und in ausführlicher Breite auseinandersetzt, noch schützt Art. 0 Abs. 0 GG davor, dass das Gericht dem Vortrag der Beteiligten in materiell-rechtlicher Hinsicht nicht die aus deren Sicht richtige Bedeutung beimisst. Deshalb müssen, um eine Versagung rechtlichen Gehörs feststellen zu können, im Einzelfall besondere Umstände deutlich ergeben, dass tatsächliches Vorbringen eines Beteiligten entweder überhaupt nicht zur Kenntnis genommen oder bei der Entscheidung ersichtlich nicht erwogen worden ist. Überdies besteht der Anspruch nur nach Maßgabe des Prozessrechts. Ein Gehörsverstoß liegt mithin nicht schon dann vor, wenn das Gericht zur Kenntnis genommenes und in Erwägung gezogenes Vorbringen aus Gründen des formellen oder materiellen Rechts, mithin auch aus Gründen prozessualer Darlegungspflichten, unberücksichtigt lässt.\nGemessen daran sind hier keine Umstände dargetan, aus denen sich eine Gehörsverletzung ergeben könnte. Der Antragsteller macht geltend, es komme erkennbar nicht darauf an, ob worauf der angefochtene Beschluss abstelle den Anforderungen an die Kontrolle der Einhaltung der Fristen Genüge getan worden sei. Im vorliegenden Fall habe die fragliche Mitarbeiterin die Frist doppelt notiert. Üblicherweise würden die Fristen, so auch hier, kontrolliert, sofern sie ausgetragen würden. Dies geschehe durch Kontrolle des Fristenzettels mit Fristenbuch und der Akte, in der sich die zu erledigende Frist befinde. Der vorliegende Fall sei besonders, weil durch den Fehler der Mitarbeiterin, zwei Fristen zu notieren, kein Anlass bestanden habe, im Kalender zurückzugehen. Diesen Aspekt habe der Senat nicht berücksichtigt bzw. den Beschwerdeführer dazu nicht gehört.\nDamit ist nicht nachvollziehbar dargetan, dass und gegebenenfalls welches Vorbringen des Antragstellers nicht zur Kenntnis genommen oder bei der Entscheidung ersichtlich nicht erwogen worden sein soll. Soweit vorgetragen wird, es komme nicht darauf an, ob den Anforderungen an die Kontrolle der Einhaltung der Fristen Genüge getan worden sei, wird die rechtliche Würdigung des Senats angegriffen; die Anhörungsrüge dient aber nicht dazu, die rechtliche Diskussion wieder aufzunehmen. Im Übrigen verkennt die Anhörungsrüge damit die im Beschluss vom [DATE] näher dargestellten Vorgaben der Rechtsprechung an die Annahme einer unverschuldeten Fristversäumnis.\nSoweit das Vorbringen zur Fristenkontrolle bereits mit dem Wiedereinsetzungsantrag vorgetragen war, hat der Senat es im Beschluss vom [DATE] ersichtlich berücksichtigt. In diesem ist ausgeführt, die Prozessbevollmächtigten hätten keine Tatsachen dargelegt und noch weniger glaubhaft gemacht, die den Schluss zuließen, dass den zu stellenden Anforderungen genügt sei. Sie beschränkten sich darauf zu versichern und durch Vorlage von Kopien des Fristenbuchs zu belegen, die Fristenkontrolle werde von einer zuverlässigen Mitarbeiterin vorgenommen, die im konkreten Fall aus nicht mehr rekonstruierbaren Gründen den Ablauf der Frist nicht nur auf den [DATE] , sondern auch auf den [DATE] notiert habe. Dazu, wie die Beachtung einer einmal notierten Frist sowie die Ausgangskontrolle in der Kanzlei gestaltet sei und warum es gleichwohl nicht aufgefallen sei, dass der richtig notierte Fristablauf am [DATE] übersehen worden sei, fehle es schon an jeder Darlegung.\nSoweit das Vorbringen zur Begründung der Anhörungsrüge ansatzweise über dasjenige zur Begründung des Wiedereinsetzungsantrags hinausgeht, kann mit ihm eine Missachtung vorausgegangenen Vortrags nicht dargelegt sein. Im Übrigen rechtfertigte es keine abweichende Entscheidung, weil erstens insoweit die Frist des [REF] nicht eingehalten und zweitens eine unverschuldete Fristversäumnis weiterhin nicht zureichend dargetan ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Anhörungsrüge/Anspruch auf rechtliches Gehör und Fristenkontrolle, nicht Voraussetzungen/ Rechtsschutz bei Wohnungsdurchsuchungen. Thematisch nicht einschlägig."
+  }
+}

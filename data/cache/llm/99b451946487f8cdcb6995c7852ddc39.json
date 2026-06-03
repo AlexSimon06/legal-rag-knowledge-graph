@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch im Übrigen erschließt sich nicht, dass das Verwaltungsgericht, das den Kläger zweimal persönlich angehört hat und auf dessen Ausführungen vor dem Bundesamt zurückgreifen konnte, den Sachverhalt nicht ausreichend aufgeklärt hätte bzw. hier eine Überraschungsentscheidung vorliegen könnte. Das Recht auf rechtliches Gehör begründet keine Pflicht des Gerichts, die Beteiligten vorab auf seine Rechtsauffassung oder die mögliche Würdigung des Sachverhalts hinzuweisen, weil sich die tatsächliche und rechtliche Einschätzung regelmäßig erst aufgrund der abschließenden Entscheidungsfindung nach Schluss der mündlichen Verhandlung ergibt. Eine gerichtliche Hinweispflicht ‒ zur Vermeidung einer Überraschungsentscheidung ‒ besteht nur dann, wenn auch ein gewissenhafter und kundiger Prozessbeteiligter nach dem bisherigen Prozessverlauf nicht mit einer bestimmten Bewertung seines Sachvortrags durch das Verwaltungsgericht zu rechnen braucht.\n\nFall-Text (gekürzt):\nDie Beschwerde ist unbegründet. Die von der Klägerin und Beschwerdeführerin geltend gemachten Verfahrensmängel führen nicht zur Zulassung der Revision.\nDie Klägerin kann nicht mehr geltend machen, das Finanzgericht habe entgegen ihrem schriftsätzlichen Antrag unterlassen, einen sachverständigen Zeugen zu vernehmen, und dadurch seine Sachaufklärungspflicht nach [REF] verletzt.\nEin Verfahrensmangel kann nicht mehr mit Erfolg geltend gemacht werden, wenn er eine Verfahrensvorschrift betrifft, auf deren Beachtung die Prozessbeteiligten verzichten können und verzichtet haben . Zu diesen verzichtbaren Mängeln gehört auch das Übergehen eines Beweisantrags. Bei verzichtbaren Verfahrensmängeln geht das Rügerecht nicht nur durch eine ausdrückliche oder konkludente Verzichtserklärung gegenüber dem FG verloren, sondern auch durch das bloße Unterlassen einer rechtzeitigen Rüge; ein Verzichtswille ist dafür nicht erforderlich. Der Verfahrensmangel muss in der mündlichen Verhandlung gerügt werden, in der der Rügeberechtigte erschienen ist; verhandelt er zur Sache, ohne den Verfahrensmangel zu rügen, obwohl er den Mangel kannte oder kennen musste, verliert er das Rügerecht .\nDie fachkundig vertretene Klägerin hat im Streitfall keine Rüge erhoben. Die pauschale Bezugnahme der Klägerin in der mündlichen Verhandlung vom [DATE] auf ihr schriftliches Vorbringen reicht hierfür nicht aus.\nDie Klägerin hat in dieser mündlichen Verhandlung auch damit rechnen müssen, dass das FG ihrem Beweisantrag nicht entsprechen werde. Das FG hat zum Termin der mündlichen Verhandlung den von der Klägerin angebotenen sachverständigen Zeugen nicht geladen. Aufgrund des finanzgerichtlichen Grundsatzes, den Rechtsstreit möglichst in einer mündlichen Verhandlung zu erledigen , musste die Klägerin damit rechnen, dass das FG nach der mündlichen Verhandlung abschließend entscheidet und keine Beweiserhebung anordnet . Die Klägerin hat weder vorgetragen noch ist ersichtlich, dass das FG einen Beweisbeschluss angekündigt habe.\nEine Verletzung des Anspruchs der Klägerin auf rechtliches Gehör durch eine Überraschungsentscheidung oder eine Verletzung der Hinweispflicht liegen nicht vor.\nEine Überraschungsentscheidung ist anzunehmen, wenn das FG sein Urteil auf einen bis dahin nicht erörterten rechtlichen oder tatsächlichen Gesichtspunkt stützt und damit dem Rechtsstreit eine Wendung gibt, mit der auch ein gewissenhafter und kundiger Prozessbeteiligter selbst unter Berücksichtigung der Vielzahl vertretbarer Auffassungen nach dem bisherigen Verlauf der Verhandlung nicht rechnen musste. Das Gebot, rechtliches Gehör zu gewähren, verpflichtet das Gericht indes nicht, die für die Entscheidung maßgeblichen Gesichtspunkte mit den Beteiligten umfassend zu erörtern oder sie ihnen im Voraus anzudeuten. Auf naheliegende tatsächliche oder rechtliche Gesichtspunkte braucht das Gericht zumindest dann nicht hinzuweisen , wenn die Beteiligten wie im Streitfall fachkundig vertreten sind. Abgesehen davon muss ein Beteiligter bei unklarer Sach und/oder Rechtslage grundsätzlich alle vertretbaren rechtlichen oder tatsächlichen Gesichtspunkte von sich aus in Betracht ziehen und seinen Vortrag darauf einrichten .\nNach diesen Grundsätzen hat das FG anders als die Klägerin meint die Kalkulation für die Amortisation des Schiffs nicht erörtern müssen. Da die Klägerin hierzu selbst vorgetragen hat, war ihr auch bewusst, dass es auf die Kalkulation ankommt. Ferner war die Berechnung zwischen den Beteiligten umstritten.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Behandelt rechtliches Gehör/Überraschungsentscheidung und Hinweispflicht mit Maßstab des kundigen Beteiligten; entspricht den im Query aufgeworfenen Kriterien, daher einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine Reise zu einem Konzert gebucht, aber das Konzert wurde aufgrund von Covid-19 abgesagt. Ich habe die Agentur kontaktiert und um eine Erstattung gebeten, doch sie bieten mir nur einen Gutschein an. Ich möchte mein Geld zurück und weiß nicht, ob ich das verlangen kann.\n\nFall-Text (gekürzt):\nTenor Die sofortige Beschwerde wird aus den zutreffenden Gründen des angefochtenen Beschlusses, die durch das Vorbringen des Angeklagten nicht ausgeräumt werden, auf dessen Kosten als unbegründet verworfen.\nDer Senat nimmt gleichfalls Bezug auf die zutreffenden Erwägungen in der Antragsschrift der Generalstaatsanwaltschaft. Ohne weitere Anhaltspunkte ergibt sich derzeit aus der Ansteckungsgefahr mit der Covid-0-Erkrankung kein Risiko, welches nennenswert über das allgemeine Risiko, dass Verfahrensbeteiligte krankheitsbedingt an der Hauptverhandlung nicht teilnehmen können, hinausgeht. Die Zahl der Infektionen bzw. Neuinfektionen war und ist bezogen auf die Gesamtbevölkerung sehr gering. Zudem bestünde selbst im Falle einer Infektion angesichts des meist milden Krankheitsverlaufs und nach derzeitigem Stand nach dem Ablauf von zwei Wochen nach einer Infektion nicht mehr bestehender Ansteckungsgefahr eine erheblich überwiegende Wahrscheinlichkeit, dass die Hauptverhandlung bei krankheitsbedingtem Ausfall einzelner Hauptverhandlungstage immer noch innerhalb der Fristen des [REF] fortgesetzt werden kann.\nErgänzend bemerkt der Senat, dass das Rechtsmittel der sofortigen Beschwerde nach [REF] auch in den Fällen statthaft ist, in denen die erstmalige Bestellung eines weiteren Pflichtverteidigers abgelehnt wurde. Zwar spricht die Einordnung der Regelung über die Geltung des [REF] als S. 0 von [REF] zunächst einmal dafür, dass sich der Verweis auch nur auf Rechtsmittel gegen Entscheidungen nach [REF] bezieht. Abgesehen davon, dass kein vernünftiger Grund erkennbar ist, warum die Bestellung oder Nichtbestellung eines Pflichtverteidigers nach [REF] sowie die Aufhebung der Bestellung eines weiteren Pflichtverteidigers, nicht aber die Bestellung oder Ablehnung der Bestellung eines weiteren Pflichtverteidigers mit dem Rechtsmittel der sofortigen Beschwerde anfechtbar sein soll, geht der Gesetzgeber selbst von einer entsprechenden Anfechtbarkeit aller dieser Fälle aus .\nDer Angeklagte hat auch ein Rechtsschutzinteresse bzgl. eines Rechtsmittels gegen die Nichtbestellung eines Sicherungsverteidigers. [REF] dient nicht nur dem öffentlichen Interesse der Verfahrenssicherung im Sinne einer effektiven Strafrechtspflege, sondern auch dem Interesse des Angeklagten an der Wahrung des Beschleunigungsgrundsatzes .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafprozessrecht (Pflichtverteidiger, sofortige Beschwerde, Covid-Risiko im Verfahren). Keine Aussage zum Reiserecht, Konzertabsage oder Erstattungs-/Gutscheinansprüchen."
+  }
+}

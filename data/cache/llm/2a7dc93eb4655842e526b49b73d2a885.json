@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzten Monat war ich auf einem Parkplatz und habe beim Einparken ein anderes Auto touchiert. Ich habe schnell nachgesehen, ob jemand die Situation gesehen hat und bin dann weiter gefahren, weil ich dachte, es sei nichts passiert. Jetzt hat der Fahrer mich angezeigt wegen Fahrerflucht, obwohl ich nicht gemerkt habe, dass ich einen Schaden verursacht habe.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Beschuldigten gegen den Beschluss des Amtsgerichts Rockenhausen vom [DATE] wird als unbegründet kostenfällig verworfen. Gründe\nDie gemäß [REF] zulässige Beschwerde der Beschuldigten hat in der Sache keinen Erfolg. 0 Das Amtsgericht hat zu Recht der Beschuldigten die Fahrerlaubnis vorläufig entzogen, weil dringende Gründe für die Annahme vorhanden sind, dass die Fahrerlaubnis auch nach Durchführung der Hauptverhandlung entzogen werden wird . Nach dem derzeitigen Stand der Ermittlungen hat die Beschuldigte am [DATE] gegen [DATE] Uhr mit einem PKW einen Verkehrsunfall verursacht, als sie beim Ausparken aus Unachtsamkeit gegen den PKW des geschädigten Zeugen K. gefahren ist und an diesem Fahrzeug einen Sachschaden von 0 [DATE] € verursacht hat. Anschließend hat sie sich vom Unfallort entfernt, ohne Feststellungen zu ihrer Person, ihres Fahrzeugs und der Art ihrer Beteiligung ermöglicht zu haben. Der durch Rechnung der Fa. G. GmbH vom [DATE] belegte Schaden in Höhe von mehr als 0 € ist nach ständiger Rechtsprechung der Kammer als so bedeutend anzusehen, dass der vorläufige Entzug der Fahrerlaubnis gerechtfertigt ist. Hiergegen kann die Beschuldigte nicht mit Erfolg einwenden, sie habe den Schaden lediglich als geringfügig angesehen. Denn wenn ein Kraftfahrer wie hier nach dem Unfallgeschehen flüchtet, ohne sich den angerichteten Schaden anzusehen oder keine Vorstellungen über die Höhe der Reparaturkosten hat, nimmt er zumindest billigend in Kauf, dass die Kosten den von der Kammer als bedeutend eingestuften Betrag von 0 € übersteigt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Parkplatz-Unfallflucht mit behaupteter Unkenntnis/Bagatelle. Gericht: Wer wegfährt, ohne den Schaden zu prüfen, nimmt erheblichen Schaden in Kauf; rechtfertigt Entzug. Direkt einschlägig."
+  }
+}

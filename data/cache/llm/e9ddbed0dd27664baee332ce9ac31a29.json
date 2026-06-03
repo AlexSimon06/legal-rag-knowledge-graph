@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer auf Anordnung der aufschiebenden Wirkung seines Widerspruchs vom [DATE] gerichtete Eilantrag ist begründet. Die Entscheidung über die Anordnung der aufschiebenden Wirkung von Widerspruch oder Klage nach [REF] ist nach einer rechtlich gebundenen Interessenabwägung zwischen den privaten Interessen des Einzelnen an der Anordnung der aufschiebenden Wirkung und dem Interesse der Allgemeinheit an der sofortigen Vollziehung zu treffen. Der Prüfungsmaßstab für die gerichtliche Entscheidung ist nicht ausdrücklich geregelt. Für die gerichtliche Interessenabwägung ist neben einer allgemeinen Abwägung der Folgen bei Gewährung bzw. Nichtgewährung vorläufigen Rechtsschutzes vor allem auf die voraussichtlichen Erfolgsaussichten eines Rechtsbehelfs abzustellen. Dies gilt jedenfalls dann, wenn diese offensichtlich sind: An der sofortigen Vollziehung eines ersichtlich rechtswidrigen Verwaltungsaktes besteht kein überwiegendes Vollzugsinteresse, bei einem offensichtlich rechtmäßigen Verwaltungsakt scheidet ein überwiegendes privates Suspensivinteresse jedenfalls dann aus, wenn dieser kraft Gesetzes sofort vollziehbar ist. Darüber hinaus ist eine materiell akzessorische Interessenabwägung ebenfalls in all den Fällen angezeigt, in denen sich bei im entscheidungserheblichen Kern geklärtem Sachverhalt die Rechtslage und damit die Erfolgsaussichten überschauen lassen . 0 Dies zugrunde gelegt, ist die aufschiebende Wirkung des Widerspruchs vom [DATE] gegen den Bescheid vom [DATE] anzuordnen, weil der Bescheid vom [DATE] voraussichtlich rechtswidrig ist. Nach [REF] wird das Alg II unter Wegfall des Zuschlags nach [REF] in einer ersten Stufe um 0 v. H. der für den erwerbsfähigen Hilfebedürftigen nach [REF] maßgebenden Regelleistung abgesenkt, wenn der erwerbsfähige Hilfebedürftige sich trotz Belehrung über die Rechtsfolgen weigert, in der Eingliederungsvereinbarung festgelegte Pflichten zu erfüllen, insbesondere in ausreichendem Umfang Eigenbemühungen nachzuweisen. Dies gilt allerdings nicht, wenn der erwerbsfähige Hilfebedürftige einen wichtigen Grund für sein Verhalten nachweist . Voraussetzung für eine Leistungsabsenkung nach [REF] ist demnach die Erteilung einer vorherigen Rechtsfolgenbelehrung. Diese hat u. a. Warn und Erziehungsfunktion. Sie muss den Hilfebedürftigen unter Berücksichtung aller Besonderheiten des Einzelfalles über die Konsequenzen der Obliegenheitsverletzung belehren. Die Wirksamkeit der Rechtsfolgenbelehrung setzt daher voraus, dass sie konkret, verständlich, vollständig und zeitnah ergeht, sodass erkennbar ist, welche unmittelbaren und konkreten Konsequenzen sich aus einem Verstoß gegen die in der Eingliederungsvereinbarung festgelegten Pflichten ergeben . Die Rechtsfolgenbelehrung muss auch in einem engen sachlichen und zeitlichen Zusammenhang mit der geforderten Obliegenheit stehen. Grundsätzlich nicht hinreichend sind in der Vergangenheit erteilte Belehrungen oder allgemeine Merkblatthinweise .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Eilanträgen und Interessenabwägung.",
+    "bm25_query": "Eilantrag aufschiebende Wirkung Widerspruch Interessenabwägung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Eilantrag",
+      "aufschiebende Wirkung",
+      "Widerspruch",
+      "Rechtsfolgenbelehrung",
+      "Interessenabwägung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Eilanträge",
+      "Rechtsbehelfe und Interessenabwägung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

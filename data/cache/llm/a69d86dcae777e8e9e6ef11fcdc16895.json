@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Freund, der in einer schwierigen Situation steckt. Er hat einen Strafbefehl erhalten, weil er bei einer Schlägerei mitgemacht hat, aber er war nur zur falschen Zeit am falschen Ort. Er weiß nicht, wie er sich gegen die falsche Beschuldigung wehren kann.\n\nFall-Text (gekürzt):\ndie aufschiebende Wirkung der Klage 0 K 0/0 gegen den Leistungs und Gebührenbescheid der Antragsgegnerin vom [DATE] wiederherzustellen bzw. anzuordnen,\nSoweit sich der Antrag gegen die in Ziffer 0 des Leistungs und Gebührenbescheides vom [DATE] enthaltene Gebührenfestsetzung richtet ergibt sich die Unzulässigkeit unmittelbar aus § 0 Abs. 0 Satz 0 Verwaltungsgerichtsordnung . Hiernach ist in den Fällen des [REF] , also der Anforderung öffentlicher Abgaben und Kosten wie sie hier mit der Erhebung von Verwaltungsgebühren für eine eingeleitete Abschleppmaßnahme erfolgt ist der Antrag nach [REF] nur zulässig, wenn die Behörde einen Antrag auf Aussetzung der Vollziehung ganz oder zum Teil abgelehnt hat.\nDiese Voraussetzung ist nicht erfüllt. Der Antragsteller hat ausweislich des vorliegenden Verwaltungsvorganges ein erfolgloses behördliches Aussetzungsverfahren gemäß § 0 Abs. 0 VwGO bis zur Einleitung des einstweiligen Rechtsschutzverfahrens am [DATE] nicht betrieben. Er hat keinen entsprechenden Antrag bei der Antragsgegnerin gestellt. § 0 Abs. 0 Satz 0 VwGO normiert indes eine Zugangsvoraussetzung, die im Zeitpunkt des Rechtshängigwerdens des Eilantrags bei Gericht erfüllt sein muss und nicht nachgeholt werden kann. Es handelt sich damit nicht um eine bloße Sachentscheidungsvoraussetzung, die noch im Laufe des gerichtlichen Eilverfahrens verwirklicht werden könnte.\nEs liegt auch keine der in [REF] geregelten Ausnahmen vor. Die Voraussetzungen des [REF] sind mangels entsprechenden Antrages ersichtlich nicht erfüllt. Ebenso wenig droht eine Vollstreckung im Sinne von § 0 Abs. 0 Satz 0 Nr. 0 VwGO. Denn es ist weder vorgetragen noch ersichtlich, dass die Antragsgegnerin gegen den Antragsteller Vollstreckungsmaßnahmen angekündigt bzw. eingeleitet hat.\nSoweit sich der unbeschränkte Antrag des anwaltlich vertretenen Antragstellers ebenfalls gegen die in Ziffer 0 des Leistungs und Gebührenbescheides vom [DATE] enthaltene Geltendmachung von Kosten für die eingeleitete Abschleppmaßnahme richtet, ist der auf die Anordnung bzw. Wiederherstellung der aufschiebenden Wirkung der Klage gerichtete Antrag ebenfalls unzulässig.\nDie nachträgliche Geltendmachung von Kosten für eine durchgeführte Sicherstellung bzw. Ersatzvornahme ist nicht gemäß [REF] kraft Gesetzes sofort vollziehbar.\nEs handelt sich hierbei nämlich anders als bei der Verwaltungsgebühr nicht um die „Anforderung von öffentlichen Abgaben und Kosten“ im Sinne von [REF] . Eine Anforderung öffentlicher Abgaben ist nicht gegeben, weil die nachträgliche Geltendmachung von Kosten für eine Sicherstellung bzw. Ersatzvornahme nicht der Finanzierung notwendiger öffentlicher Aufgaben dient. Auch eine Anforderung öffentlicher Kosten liegt nicht vor, weil es sich nicht um Kosten, mithin öffentlich-rechtliche Gebühren und Auslagen handelt, die in einem förmlichen Verwaltungsverfahren nach den Vorschriften der Verwaltungskostengesetze auferlegt werden und für die typisch ist, dass sie nach allgemeingültigen Regeln und Tarifen mit festen Sätzen erhoben werden.\nVgl. VG Aachen, Beschluss vom [DATE] [REF] , Rn. 0 ff., juris, m.w.N.; Kopp/Schenke, Verwaltungsgerichtsordnung, 0. Auflage [DATE] , [REF] , Rn. 0, 0.\nDie aufschiebende Wirkung entfällt auch nicht gemäß [REF] i.V.m. [REF] Nordrhein-Westfalen , weil die Anforderung der Kosten einer durchgeführten Ersatzvornahme bzw. Sicherstellung keine „Maßnahme in der Verwaltungsvollstreckung“ darstellt.\nSchließlich entfällt die aufschiebende Wirkung nicht gemäß [REF] , weil die Antragsgegnerin die sofortige Vollziehung der Ziffer 0 des Leistungs und Gebührenbescheides nicht angeordnet hat.\nDie Festsetzung des Streitwertes beruht auf § 0 Abs. 0 Nr. 0, [REF] . Im Verfahren betreffend die Gewährung vorläufigen gerichtlichen Rechtsschutzes ermäßigt sich der Betrag der mit dem streitgegenständlichen Leistungs und Gebührenbescheid erhobenen Gesamtkosten um die Hälfte.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zum Verwaltungsrecht (aufschiebende Wirkung, Gebühren/Kosten nach Abschleppmaßnahme, VwGO). Kein Bezug zu Strafbefehl, Strafverfahren oder Verteidigung gegen falsche Beschuldigung."
+  }
+}

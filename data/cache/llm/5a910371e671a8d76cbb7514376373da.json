@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNach § 0 Abs. 0 S. 0 GewSchG, auf den auch § 0 Abs. 0 GewSchG verweist, sollen Gewaltschutzanordnungen befristet werden; die Frist kann verlängert werden. Die Sollvorschrift des § 0 Abs. 0 S. 0 Hs. 0 GewSchG grundsätzlich Befristung ist Ausfluss des allgemeinen Verhältnismäßigkeitsgrundsatzes; denn die gerichtliche Anordnung greift stets jedenfalls in die grundgesetzlich geschützte allgemeine Handlungsfreiheit des Täters ein. Steht nur der Erlass einer einstweiligen Anordnung in Rede, gilt das Befristungserfordernis umso mehr, weil das Familiengericht bereits nach dem gesetzlichen Wortlaut des [REF] auf Antrag eines Beteiligten durch einstweilige Anordnung nur eine „vorläufige“ Regelung nach § 0 oder § 0 GewSchG treffen kann, sofern ein dringendes Bedürfnis für ein sofortiges Tätigwerden besteht. Von einer „vorläufigen“ Regelung kann aber nur dann gesprochen werden, wenn diese von ihrem Regelungsgehalt her hinter der im Hauptsacheverfahren möglichen Regelung zurückbleibt. Die vom Gesetzgeber mit der Regelung des [REF] vorgenommene Beschränkung der einstweiligen Anordnung auf eine bloß vorläufige Regelung ist Ausfluss des auch in Ansehung der Neuregelung des [REF] weiterhin geltenden Grundsatzes, dass der Erlass der einstweiligen Anordnung auch wenn diese nun nicht mehr von der Einleitung eines entsprechenden Hauptsacheverfahrens abhängig ist in der Regel nicht zu einer Vorwegnahme der Hauptsache führen darf und sich auf eine aufgrund summarischer Prüfung zu treffende, vorläufige Regelung zu beschränken hat . Die grundsätzlich erforderliche Befristung einer einstweiligen Anordnung trägt aber nicht nur dem bereits der Verhältnismäßigkeit gerichtlicher Maßnahmen geschuldeten Verbot der Vorwegnahme der Hauptsache Rechnung. Sie ist vielmehr auch und gerade in Gewaltschutzsachen von besonderer Bedeutung. Denn die im Wege einstweiliger Anordnung getroffenen Schutzmaßnahmen kommen aus Gründen des gebotenen effektiven Opferschutzes in ihrer persönlichen, örtlichen und gegenständlichen Reichweite meist den in einer deckungsgleichen Hauptsache zu erlassenden zumindest sehr nahe, wenn nicht gleich. Das verfassungsrechtliche Übermaßverbot kann daher zumeist nur im Wege der Befristung der vorläufigen Maßnahmen überhaupt Wirkkraft entfalten. Bleibt aber nur dieser Weg, um die erforderlichen Einschränkungen der Grundrechte des Täters möglichst gering zu halten, bedarf es umso dringenderer Gründe, um gleichwohl von einer zeitlichen Beschränkung abzusehen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Gewaltschutzanordnungen und Verhältnismäßigkeit.",
+    "bm25_query": "Gewaltschutzanordnungen Befristung Verhältnismäßigkeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Gewaltschutzgesetz",
+      "einstweilige Anordnung",
+      "Verhältnismäßigkeitsgrundsatz",
+      "Opferschutz",
+      "Grundrechte"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Gewaltschutzrecht",
+      "Familienrecht und einstweilige Anordnungen",
+      "Verfassungsrecht und Grundrechte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

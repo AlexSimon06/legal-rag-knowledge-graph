@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGemäß [REF] sind kraft Gesetzes unfallversichert Personen, die Unternehmer eines landwirtschaftlichen Unternehmens sind, wenn für das Unternehmen eine landwirtschaftliche Berufsgenossenschaft zuständig ist. Der Begriff des landwirtschaftlichen Unternehmens wird in [REF] angeführt, der die Zuständigkeit der landwirtschaftlichen Berufsgenossenschaft im Einzelnen regelt. Diese ist gemäß [REF] u. a. zuständig für Unternehmen der Land und Forstwirtschaft einschließlich des Garten und Weinbaues. Der Begriff des Unternehmens wird selbst nicht in [REF] definiert; er wird vom Gesetz vorausgesetzt und von der Rechtsprechung ausgefüllt. 0 Nach der Rechtsprechung des Bundessozialgerichts ist von einem weiten unfallversicherungsrechtlichen Begriff des „landwirtschaftlichen Unternehmens“ auszugehen. So hat das BSG in seinem Urteil vom [DATE] noch auf der Grundlage der Vorschriften der Reichsversicherungsordnung festgestellt, dass ein „landwirtschaftliches Unternehmen“ nicht nur dann vorliege, wenn der Unternehmer einen landwirtschaftlichen Betrieb oder eine landwirtschaftliche Einrichtung führe. Landwirtschaftlicher Unternehmer sei vielmehr auch, wer als Besitzer von Grundstücken auf eigene Rechnung Tätigkeiten verrichte oder verrichten lasse, durch die mit dem Boden in irgendeiner Weise gewirtschaftet werde . 0 In der o. a. Entscheidung vom [DATE] , in der die Mitgliedschaft des dortigen Klägers in der landwirtschaftlichen Berufsgenossenschaft im Hinblick auf das zweimal jährliche Abmähen seines 0 ha großen Wiesengrundstücks bejaht worden ist, hat das BSG dazu insbesondere ausgeführt, das Abmähen der auf einem Grundstück gewachsenen Pflanzen sei eine mit dem Boden wirtschaftende Tätigkeit. Zur Bodenbewirtschaftung zähle nicht nur die Bestellung des Bodens durch Säen oder Pflanzen und seine Bearbeitung durch z. B. Pflügen, Düngen oder Bewässern. Sie umfasse vielmehr sämtliche Tätigkeiten, die dem Abschneiden von Bodengewächsen oder der Gewinnung von Bodenerzeugnissen dienten. Unerheblich sei, ob die Bodenerzeugnisse auf einer Aufzucht beruhten und zu welchem Zweck sie gewonnen würden. Auch das Mähen von Gras zur Heugewinnung ohne weitere Verwendung des Heus gehöre damit zu den landwirtschaftlichen Tätigkeiten . Im Einklang damit hatte bereits das Bayerische Landessozialgericht durch Urteil vom [DATE] entschieden, dass Land bewirtschaftet werde, wenn eine Wiesenfläche ein bis zweimal im Jahr gemäht und das gemähte Gut liegengelassen würden.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu landwirtschaftlichem Unternehmen und Unfallversicherung.",
+    "bm25_query": "landwirtschaftliches Unternehmen Unfallversicherung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Unfallversicherung",
+      "landwirtschaftliches Unternehmen",
+      "Berufsgenossenschaft",
+      "Bodenbewirtschaftung",
+      "Rechtsauslegung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Unfallversicherung",
+      "Landwirtschaftsrecht und Berufsgenossenschaften"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEine wesentliche Verschlechterung ist nicht schon bei einer befürchteten ungünstigen Entwicklung des Gesundheitszustandes anzunehmen, sondern nur bei außergewöhnlich schweren körperlichen oder psychischen Schäden. Konkret ist die Gefahrenlage, wenn die befürchtete Verschlimmerung des Gesundheitszustands alsbald nach der Rückkehr des Betroffenen in den Abschiebezielstaat einträte. Der Abschiebungsschutz aus [REF] dient hingegen nicht dazu, eine bestehende Erkrankung optimal zu behandeln oder ihre Heilungschancen zu verbessern.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0, EUR festgesetzt.\nDie Beschwerde hat keinen Erfolg. Das Verwaltungsgericht hat den von der Antragstellerin begehrten Abschiebungsschutz mit zutreffenden Gründen, die durch das vom Senat nur zu prüfende auf die Frage der Reisefähigkeit der Antragstellerin beschränkte Beschwerdevorbringen nicht entkräftet werden, abgelehnt.\ndurch die fachärztlichen Stellungnahmen des Dr. med. X. vom 0. und 0. [DATE] nicht durchgreifend in Frage gestellt wird, weil die darin enthaltenen Angaben zu pauschal gehalten und im Übrigen auch in der Bewertung des familiären Rahmens, den die Antragstellerin in der Türkei vorfinden wird, nicht nachvollziehbar sind.\nDer Senat hat ferner keine hinreichenden Anhaltspunkte dafür, dass die von der Antragstellerin geäußerte Kritik an der von dem Amtsarzt durchgeführten Untersuchung berechtigt sein könnte.\nnicht jede mit der Erkenntnis der Aussichtslosigkeit eines Bleiberechts für Deutschland und einer bevorstehenden Rückkehr ins Heimatland einhergehende, mithin also letztlich abschiebungsbedingte Gefährdung bzw. Verschlechterung des Gesundheitszustandes auf einen Duldungsgrund wegen Reiseunfähigkeit führt. Indem das Ausländergesetz die Abschiebung vollziehbar ausreisepflichtiger Ausländer unter bestimmten Voraussetzungen vorsieht, nimmt es in diesem Zusammenhang vielfach zu erwartende Auswirkungen auf den gesundheitlichen, insbesondere psychischen Zustand der Betroffenen in Kauf und lässt diese nur unter besonderen Umständen, von deren Vorliegen hier nicht ausgegangen werden kann, als Duldungsgründe gelten.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt gesundheitliche Gründe/Duldung und dass nicht jede abschiebungsbedingte Verschlechterung genügt. Greift aber nicht spezifisch das Kriterium „alsbald nach Rückkehr“ bzw. § 60 Abs. 7 auf."
+  }
+}

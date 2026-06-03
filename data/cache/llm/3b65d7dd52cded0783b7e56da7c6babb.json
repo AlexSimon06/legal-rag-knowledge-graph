@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Vermieter hat mir gekündigt, weil er angeblich Eigenbedarf anmeldet. Er sagt, er möchte die Wohnung für seine Tochter nutzen, doch ich habe gehört, dass sie in einer anderen Stadt lebt. Die Kündigung kam sehr plötzlich, und ich habe das Gefühl, dass er mich einfach loswerden will.\n\nFall-Text (gekürzt):\nDie Beschwerde hat keinen Erfolg. Zum Teil entspricht ihre Begründung nicht den Darlegungsanforderungen nach [REF] ; im Übrigen sind die geltend gemachten Zulassungsgründe nicht gegeben.\nDie Rechtssache hat keine grundsätzliche Bedeutung i.S. von [REF] . Denn die aufgeworfene Rechtsfrage nach Einordnung des Nebeneinanders von dinglichem Nutzungsrecht und schuldrechtlichem Mietvertrag ist zum einen geklärt . Zum anderen ist sie auch deshalb nicht grundsätzlich bedeutsam, weil das Finanzgericht bei der Beurteilung eines Mietverhältnisses zwischen nahen Angehörigen die regelmäßig nicht klärungsbedürftigen Umstände des Einzelfalles als Tatfrage zu berücksichtigen hat .\nDie Erforderlichkeit einer Entscheidung des BFH zur Sicherung einer einheitlichen Rechtsprechung ist nicht hinreichend i.S. von [REF] dargelegt. Dazu reichen weder eine Divergenz in der Würdigung von Tatsachen noch die fehlerhafte Umsetzung von Rechtsprechungsgrundsätzen auf die Besonderheiten des Einzelfalles noch bloße Subsumtionsfehler des FG aus . Dazu muss vielmehr eine die Abweichung erkennbar machende Gegenüberstellung von Rechtssätzen, eine Nichtübereinstimmung im Grundsätzlichen oder ein offensichtlicher Rechtsanwendungsfehler des FG von erheblichem Gewicht im Sinne einer willkürlichen oder greifbar gesetzwidrigen Entscheidung dargetan werden . Das ist nicht geschehen, zumal angesichts der Maßgeblichkeit der Umstände des Einzelfalles eine Abweichung im Grundsätzlichen auch nicht gegeben ist.\nMit ihrem Vorbringen rügen die Kläger und Beschwerdeführer letztlich nur eine unzutreffende Tatsachenwürdigung, fehlerhafte Rechtsanwendung und fehlerhafte Umsetzung von Rechtsprechungsgrundsätzen durch das FG, also materiell-rechtliche Fehler; damit kann jedoch die Zulassung der Revision nicht erreicht werden .\nAuch die geltend gemachten Verfahrensmängel sind weder hinreichend dargetan noch sind sie gegeben. Vielmehr haben die rechtskundig vertretenen Kläger in der mündlichen Verhandlung das Fehlen der Aussageverweigerung der Mutter der Klägerin nicht gerügt; zudem stimmten die Beteiligten mit dem FG ausweislich des Sitzungsprotokolls darin überein, dass die Mutter der Klägerin ihr Zeugnisverweigerungsrecht zuvor schriftlich ausgeübt hat. Hinsichtlich der Identität der vermeintlich die Mutter finanziell unterstützenden Person haben die Kläger weder einen Beweisantrag gestellt noch auf einen solchen oder sonstige Aufklärungsmaßnahmen hingewirkt . Überdies fehlt der Vortrag, weshalb entsprechende Rügen in der mündlichen Verhandlung nicht möglich waren . Danach haben die rechtskundig vertretenen Kläger rügelos zur Sache verhandelt und damit ihr Rügerecht verloren .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Steuerrechtliche Entscheidung zur Revisionszulassung und Mietverhältnissen unter Angehörigen; keine Aussage zur zivilrechtlichen Eigenbedarfskündigung. Für Eigenbedarf nicht einschlägig."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Richtlinie [DATE] /0/EG des Rates der Europäischen Union vom [DATE] findet auf das Mitgliedschaftsverhältnis zur Beklagten keine Anwendung . Nach ihrem Art. 0 Abs. 0 gilt die Richtlinie nicht für Leistungen jeder Art seitens der staatlichen Systeme oder der damit gleichgestellten Systeme einschließlich der staatlichen Systeme der sozialen Sicherheit oder des sozialen Schutzes. Die Beklagte als Sozialeinrichtung der früheren Deutschen Bundespost ist ein staatliches System der sozialen Sicherheit, auf das die Richtlinie [DATE] /0/EG somit nicht anwendbar ist. Verdeutlicht wird dies durch den Erwägungsgrund 0 der Richtlinie. Danach findet die Richtlinie weder Anwendung auf die Sozialversicherungs und Sozialschutzsysteme, deren Leistungen nicht einem Arbeitsentgelt in dem Sinne gleichgestellt werden, der diesem Begriff für die Anwendung des [REF] Vertrags gegeben wurde, noch auf Vergütungen jeder Art seitens des Staates, die den Zugang zu einer Beschäftigung oder die Aufrechterhaltung eines Beschäftigungsverhältnisses zum Ziel haben. Bei der Beklagten handelt es sich um ein derartiges Sozialschutzsystem. Die Leistungen der Beklagten stellen kein Arbeitsentgelt dar. Die Kassenleistungen der Beklagten werden durch die von den Mitgliedern aufzubringenden Mitgliedsbeiträge finanziert. Arbeitgeberbeiträge sind nicht vorgesehen. Die Kassenleistungen werden den Mitgliedern nach Maßgabe der Satzung erbracht. Sie sind kein nachgezogenes Entgelt für die Arbeit . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anwendbarkeit einer EU-Richtlinie auf soziale Sicherheitssysteme. Daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "EU-Richtlinie soziale Sicherheit Anwendung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "EU-Richtlinie",
+      "Soziale Sicherheit",
+      "Sozialschutzsystem",
+      "Mitgliedschaftsverhältnis",
+      "Kassenleistungen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "EU-Recht und soziale Sicherheit",
+      "Sozialrecht und Sozialversicherung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

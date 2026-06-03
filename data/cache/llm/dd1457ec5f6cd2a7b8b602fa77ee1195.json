@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Entscheidung über den Ausgleich oder Nicht-Ausgleich geringfügiger Anrechte liegt jedoch im pflichtgemäßen Ermessen . In Ausnahmefällen kann pflichtgemäßes Ermessen den Ausgleich gebieten. Hierzu bedarf es besonderer Umstände. Diese liegen z.B. vor, wenn auf Seiten eines Ehegatten mehrere Bagatellanrechte vom Ausgleich ausgenommen würden und die Grenze des [REF] überschritten wird ). Diese Ausnahme greift vorliegend ein. Die geringfügigen Ausgleichswerte der Anrechte des Antragstellers aus den unterschiedlichen Versorgungen bei der M AG belaufen sich zusammen auf insgesamt 0 € und liegen damit über der Grenze des [REF] , weil 0 Prozent der monatlichen Bezugsgröße nach [REF] am Ende der Ehezeit 0 € betrugen . Dass es sich zum einen um ein Anrecht aus einer Direktversicherung und zum anderen um zwei Anrechte aus einer privaten Rentenversicherung handelt, ist insofern nicht von Bedeutung, da für die Beurteilung der Frage, ob die Grenze des [REF] überschritten ist, keine Gleichartigkeit erforderlich ist und der Vergleich anhand der Ausgleichswerte erfolgt. Unerheblich ist auch, dass die Direktversicherung vom Arbeitgeber des Antragstellers abgeschlossen wurde, da die Versorgungsanwartschaft ausweislich der Auskunft der M bereits unverfallbar ist. Auch der Umstand, dass bei dem Vertrag Nr. ######### der Antragsteller nicht die versicherte Person ist, sondern der gemeinsame Sohn der Beteiligten, führt zu keiner anderen Bewertung, da ausweislich der Auskunft der M AG kein unwiderrufliches Bezugsrecht besteht.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Ausgleich geringfügiger Anrechte pflichtgemäßes Ermessen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Ausgleich geringfügiger Anrechte",
+      "pflichtgemäßes Ermessen",
+      "Ehezeit",
+      "Versorgungsanwartschaft",
+      "Direktversicherung",
+      "Bagatellanrechte"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Familienrecht und Vermögensausgleich",
+      "Ehe und Scheidung",
+      "Versorgungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

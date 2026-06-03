@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine Betriebsänderung i.S.v. [REF] in Form einer grundlegenden Änderung der Betriebsorganisation liegt zur Überzeugung des Beschwerdegerichts nicht vor. Von einer grundlegenden Änderung der Betriebsorganisation ist auszugehen, wenn sie sich auf den Betriebsablauf in erheblicher Weise auswirkt und einschneidende Änderungen auf die Arbeitsweise sowie die Arbeitsbedingungen der Arbeitnehmer hat . Nach der Entscheidung des Bundesarbeitsgerichts vom [DATE] bleibt es selbst dann bei der Einschränkung der Sozialplanpflicht, wenn zu dem Personalabbau weitere Maßnahmen des Arbeitgebers hinzukommen. Darauf hat bereits das Arbeitsgericht zutreffend hingewiesen. 0 b.) Nach den wechselseitigen, teilweise übereinstimmenden Bekundungen der Beteiligten im Anhörungstermin geht das Gericht davon aus, dass die Aufgabeninhalte im Rahmen des neu erteilten eingeschränkten Auftrages zur Dekontreinigung erhalten geblieben sind. Dass der Werkvertrag bereits in der Vergangenheit auf die Wünsche des Auftraggebers zugeschnitten und teilweise wie \"Arbeitnehmerüberlassung\" gelebt wurde, ist von dem Betriebsrat nicht in Abrede gestellt worden. Die intensivere Abstimmung der Urlaubsplanung mit dem Auftraggeber und die Festlegung der Einsatzabläufe nicht über die eigenen Teamleiter, sondern im Verbund mit den Meistern des Auftraggebers führen zwar zu Verschiebungen der bisherigen Zuständigkeiten und Verantwortlichkeiten; ein erhebliches Ausmaß in den Auswirkungen auf den gesamten Betriebsablauf ist aber aus Sicht des Beschwerdegerichts nicht ersichtlich . Eine Sozialplanpflicht lässt sich deshalb offenkundig nicht auf eine über den Personalabbau hinausgehende Betriebsänderung nach [REF] stützen. 0 0. Nach der Aufklärung des Sachverhalts im Anhörungstermin vor dem Beschwerdegericht, um die tatsächlichen Grundlagen der Offenkundigkeitsprüfung zu ermitteln , bleibt es deshalb bei der offensichtlichen Unzuständigkeit der Einigungsstelle für den Abschluss eines Sozialplans. Aufgrund der vorliegenden Fakten ist durch fachkundige Beurteilung durch das Gericht sofort erkennbar, dass ein Mitbestimmungsrecht des Betriebsrats in der fraglichen Angelegenheit unter keinem rechtlichen Gesichtspunkt in Frage kommt .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der relevanten rechtlichen Konzepte und Themen.",
+    "bm25_query": "Betriebsänderung, Sozialplanpflicht, Mitbestimmungsrecht, Betriebsrat",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Betriebsänderung",
+      "Sozialplanpflicht",
+      "Mitbestimmungsrecht",
+      "Betriebsrat",
+      "Betriebsorganisation"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Betriebsverfassungsrecht",
+      "Arbeitsrecht und Betriebsänderungen",
+      "Mitbestimmung im Betrieb"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

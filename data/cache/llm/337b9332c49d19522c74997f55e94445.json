@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Art der Ordnungsmaßnahme hat darauf abzustellen, inwieweit der Erziehungszweck der Schule behindert wurde. Die Wahl der jeweiligen Ordnungsmaßnahme stellt sich dabei als eine pädagogische Ermessensentscheidung der zuständigen Klassenkonferenz dar. Bei dieser Ermessensentscheidung ist darauf zu achten, dass die Ordnungsmaßnahme zur Schwere des zu ahndenden oder zu unterbindenden Verhaltens des Schülers in einem angemessenen Verhältnis steht. In der Sache ist die nach pflichtgemäßem Ermessen vorzunehmende Wahl der jeweiligen Ordnungsmaßnahme dessen unbeschadet durch pädagogische Erwägungen bestimmt, die sich daran auszurichten haben, in welcher Weise einem in der Schule nicht mehr hinzunehmenden Verhalten eines Schülers unter pädagogischen Gesichtspunkten adäquat, sinnvoll und wirksam zu begegnen ist. Das gilt in besonderem Maße für die Überweisung eines Schülers in eine andere Schule, die unter den verschiedensten pädagogischen Gesichtspunkten des Schulbetriebs erforderlich sein kann, um den Schulfrieden zu gewährleisten und das für den erforderlichen Lernfortschritt notwendige Schulklima herzustellen. Deshalb entzieht sich diese pädagogische Bewertung einer schulischen Situation, die vor allem auch eine pädagogische und psychologische Beurteilung der Person und des Verhaltens des betreffenden Schülers und etwaiger anderer Beteiligter verlangt, einer Bewertung nach allein rechtlichen Kriterien. Vielmehr steht der zuständigen Klassenkonferenz wie auch sonst bei Wertbeurteilungen im pädagogischen Bereich ein gerichtlich nur eingeschränkt überprüfbarer Wertungsspielraum zu. Die Prüfungskompetenz der Verwaltungsgerichte beschränkt sich mithin darauf zu überprüfen, ob die Voraussetzungen für die Anwendung einer Ordnungsmaßnahme vorliegen, die bestehenden Verfahrensvorschriften eingehalten worden sind, ob das zuständige Schulorgan gehandelt hat, ob von dem Ermessen ein dem gesetzlichen Zweck entsprechender Gebrauch gemacht worden ist, ob von einer richtigen und vollständigen Tatsachengrundlage ausgegangen worden ist, keine sachfremden Erwägungen angestellt worden sind, ob gleichgelagerte Fälle nicht ohne sachliche Rechtfertigung ungleich behandelt worden sind und ob die ausgewählte Maßnahme geeignet und verhältnismäßig ist .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Ermessensentscheidung bei Ordnungsmaßnahmen in Schulen, daher umfassende Suche nötig.",
+    "bm25_query": "Ordnungsmaßnahme Ermessensentscheidung Schule",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Ermessensspielraum",
+      "Ordnungsmaßnahmen",
+      "Schulrecht",
+      "Schulkonferenz",
+      "Verhältnismäßigkeit"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Schulrecht und Ordnungsmaßnahmen",
+      "Pädagogisches Ermessen",
+      "Verwaltungsrecht und Schulrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

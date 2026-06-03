@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGleichwohl verschafft die Versammlungsfreiheit kein Zutrittsrecht zu beliebigen Orten. Insbesondere gewährt sie dem Bürger keinen Zutritt zu Orten, die der Öffentlichkeit nicht allgemein zugänglich sind oder zu denen schon den äußeren Umständen nach nur zu bestimmten Zwecken Zugang gewährt wird. Die Durchführung von Versammlungen etwa in Verwaltungsgebäuden oder in eingefriedeten, der Allgemeinheit nicht geöffneten Anlagen ist von [REF] ebenso wenig geschützt wie etwa in einem öffentlichen Schwimmbad oder Krankenhaus. Von der Versammlungsfreiheit ausgenommen sind auch Orte, zu denen der Zugang individuell kontrolliert oder nur für einzelne, begrenzte Zwecke gestattet wird. Demgegenüber verbürgt die Versammlungsfreiheit die Durchführung von Versammlungen aber dort, wo ein allgemeiner öffentlicher Verkehr eröffnet ist. Wenn heute die Kommunikationsfunktion der öffentlichen Straßen, Wege und Plätze zunehmend durch weitere Foren wie Einkaufszentren, Ladenpassagen oder durch private Investoren geschaffene und betriebene Plätze als Orte des Verweilens, der Begegnung, des Flanierens, des Konsums und der Freizeitgestaltung ergänzt wird, kann die Versammlungsfreiheit für die Verkehrsflächen solcher Einrichtungen nicht ausgenommen werden, soweit eine unmittelbare Grundrechtsbindung besteht oder Private im Wege der mittelbaren Drittwirkung in Anspruch genommen werden können. Dazu muss der beabsichtigte Ort der Versammlung für den Publikumsverkehr offen stehen und einen Raum des Flanierens, des Verweilens und der Begegnung schaffen, der dem Leitbild des öffentlichen Forums entspricht. Dies gilt auch für Stätten außerhalb des öffentlichen Straßenraumes, an denen in ähnlicher Weise ein öffentlicher Verkehr eröffnet ist und Orte der allgemeinen Kommunikation entstehen. Ausschlaggebend ist die tatsächliche Bereitstellung des Ortes und ob nach diesen Umständen ein allgemeines öffentliches Forum eröffnet ist. Grundrechtlich ist unerheblich, ob der in Rede stehende Kommunikationsraum mit den Mitteln des öffentlichen Straßen und Wegerechts oder des Zivilrechts geschaffen wird .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Versammlungsfreiheit und deren Einschränkungen an bestimmten Orten.",
+    "bm25_query": "Versammlungsfreiheit Zutrittsrecht öffentliche Orte",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Versammlungsfreiheit",
+      "Öffentliches Forum",
+      "Zutrittsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Versammlungsrecht",
+      "Grundrechte und Versammlungsfreiheit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

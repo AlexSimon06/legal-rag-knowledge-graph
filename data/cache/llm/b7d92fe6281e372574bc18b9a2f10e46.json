@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas alles zeigt, dass hier genau die Strukturen vorliegen, die es als wahrscheinlich erscheinen lassen, dass es wegen problematischer Einstellung zu dem und zur Kriminalität und guter unkritischer brüderlicher Beziehung und Bekanntschaft mit Kriminellen unter den Mitgliedern zu Loyalitätskonflikten kommen kann, in deren Verlauf der Kläger sich einem entsprechenden Ansinnen nicht verschließen könnte, auch erlaubnisfreie Waffen zugunsten anderer Clubmitglieder einzusetzen oder weiterzugeben. Der Kläger bewegt sich hier auch deutschlandweit in einer brüderlich durch Kutte und Colours vernetzten Szene, die auch durchaus gewalttätig sein kann. Die wechselseitigen Besuche, die er deutschlandweit und international unternimmt, der Umstand, dass ein anderer HAMC zunächst für die Neueröffnung eines Charters garantieren muss, erst die Möglichkeit dazu eröffnen muss, und alle genannten Strukturmerkmale belegen letzten Endes die Einbindung in eine durchaus von Kriminalität und fehlendem Gesetzesrespekt geprägten Szene. Der Kläger hat insoweit in der mündlichen Verhandlung selber von „Milieutaten“ gesprochen und insoweit als Beispiele BTM und Körperverletzungsdelikte genannt. In diesem Zusammenhang ist zu berücksichtigen, dass von 0 Mitgliedern des HAMC in Baden-Württemberg 0 % in Haft sitzen, und bundesweit von 0 HAMC Mitglieder ca. 0 inhaftiert sind, was einer Quote von 0 % entspricht . Auch in Baden-Württemberg gibt es HAMC, die gewalttätig sind und verboten wurden . Zu berücksichtigen ist schließlich, dass in kriminologischer Hinsicht gilt, dass je kleiner die Gruppe ist, desto weniger man sich Gruppendruck entziehen kann . Vorliegend hat der Charter ... nur 0 Mitglieder, ist also kleine Gruppierung. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und thematisch vielschichtig, daher alle Tools aktivieren.",
+    "bm25_query": "Loyalitätskonflikte, Kriminalität, Waffen, HAMC, Gruppendruck",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Loyalitätskonflikt",
+      "Kriminalität",
+      "Waffenrecht",
+      "Bikerclubs",
+      "Gruppendruck"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Kriminalrecht und Bikerkriminalität",
+      "Waffenrecht und Kriminalität",
+      "Gruppendynamik und Kriminalität"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\n„Es ist inzwischen bereits mehrfach mit überzeugender Begründung obergerichtlich entschieden worden, dass entgegen der mit der Rechtsbeschwerdebegründung angeführten und für den Senat nicht bindenden Entscheidung des Saarländischen Verfassungsgerichtshofs vom [DATE] die nicht erfolgende Speicherung von Rohmessdaten und die entsprechend unterbliebene Überlassung entsprechender Unterlagen für sich genommen weder eine Verletzung des rechtlichen Gehörs noch einen Verstoß gegen das faire Verfahren darstellen , Beschluss vom [DATE] 0 Ss 0/0 , juris), und es sich bei dem vorliegend eingesetzten Messgerät „PoliScan Speed“ nach wie vor um ein standardisiertes Messverfahren handelt, hinsichtlich dessen ungeachtet der Frage einer erfolgenden Speicherung sämtlicher Rohmessdaten eine Verwertung der erlangten Messergebnisse uneingeschränkt zulässig ist 0 Ss-OWi 0/0 , juris).\n\nFall-Text (gekürzt):\nTenor Der Antrag des Betroffenen, die Rechtsbeschwerde gegen das Urteil des Amtsgerichts Krefeld vom [DATE] zuzulassen, wird auf seine Kosten als unbegründet verworfen.\nDurch Urteil vom 0. [DATE] hat das Amtsgericht Krefeld gemäß § 0 Abs. 0 OWiG den Einspruch verworfen, mit dem sich der Betroffene gegen den Bußgeldbescheid der Stadt Krefeld vom 0. [DATE] gewandt hat, durch den gegen ihn eine Geldbuße in Höhe von 0 Euro festgesetzt worden ist. Gegen das Urteil wendet er sich mit seinem Antrag auf Zulassung der Rechtsbeschwerde.\nDas Rechtsmittel ist unbegründet. Bei einer Geldbuße von nicht mehr als 0 Euro wird die Rechtsbeschwerde nur zugelassen, wenn es geboten ist, die Nachprüfung des Urteils zur Fortbildung des sachlichen Rechts zu ermöglichen oder das Urteil wegen Versagung des rechtlichen Gehörs aufzuheben . Diese Voraussetzungen liegen hier nicht vor.\nDie Sachrüge führt bei Verwerfungsurteilen, die keinen Schuldspruch beinhalten, nur zu einer Prüfung, die auf das Vorliegen der Verfahrensvoraussetzungen und des Fehlens von Verfahrenshindernissen eingeschränkt ist . Im hier zu beurteilenden Fall sind namentlich Verfahrenshindernisse nicht ersichtlich. Erst Recht wirft der Fall in diesem Zusammenhang keine Rechtsfragen auf, die geklärt werden müssten.\nDer Anspruch des Betroffenen auf rechtliches Gehör ist nicht verletzt. Dies käme hier nur in Betracht, wenn das Amtsgericht den Betroffenen unter Missachtung seines Vorbringens zu Unrecht nicht von seiner Pflicht zum Erscheinen in der Hauptverhandlung entbunden hätte. Das Amtsgericht hat die beantragte Entbindung jedoch mit zutreffender Begründung abgelehnt. Denn die in § 0 Abs. 0 OWiG geregelten Voraussetzungen lagen nicht vor. Namentlich war die Anwesenheit des Betroffenen zur Aufklärung wesentlicher Gesichtspunkte des Sachverhalts erforderlich.\nVorgeworfen wurde ihm, am 0. [DATE] als Führer eines Kraftfahrzeugs verbotswidrig ein Mobiltelefon benutzt zu haben. Den Vorwurf bezeugen sollte ein Polizeibeamter. Die Hauptverhandlung fand statt am 0. [DATE] , also rund vier Monate nach der Tat. Die Feststellung, ob der Betroffene verbotswidrig mobiltelefoniert hat, hing maßgeblich davon ab, ob sich der Zeuge an den konkreten Einzelfall erinnerte. Eine solche Erinnerung ist notwendig an den optischen Eindruck von dem Betroffenen geknüpft, wenn es wie hier um dessen körperliches Verhalten geht. Denn der Zeuge hätte sich konkret daran erinnern müssen, ob er gesehen hat, dass der Betroffene ein Mobiltelefon bedient hat. Dazu hätte er den Betroffenen unmittelbar identifizieren müssen. Bereits dieser Umstand rechtfertigte die Annahme, die Anwesenheit des Betroffenen sei erforderlich . Hinzukommt, dass der Zeuge den Betroffenen nach Aktenlage nicht persönlich kannte und seit der Begegnung mit ihm vier Monate verstrichen waren. Überdies wird der Zeuge als Polizeibeamter in dieser Zeit eine Vielzahl ähnlicher Vorfälle beobachtet haben. Das ist angesichts der Häufigkeit solcher Verstöße keine bloße Spekulation, sondern sehr wahrscheinlich, und es erschwert die Erinnerung an den konkreten Vorfall zusätzlich.\nDamit unterscheidet sich der hier zu beurteilende Fall des verbotswidrigen Mobiltelefonierens von anderen Verkehrsverstößen, in denen das verkehrswidrige Verhalten mittelbar beispielsweise durch Beobachtung des fahrenden Kraftfahrzeugs oder durch Auswertung einer Blutprobe festgestellt wird. In solchen Fällen mag die Annahme, ein Zeuge könne sich bei Anwesenheit des Betroffenen besser erinnern, bloß theoretisch und damit nicht ausreichend sein, dessen persönliche Anwesenheit für erforderlich zu erachten 0/0 vom 0. [DATE] <juris> für den Fall eines Verstoßes gegen § 0a Abs. 0 StVG; OLG Bamberg 0 Ss OWi 0/0 vom 0. [DATE] <juris> für den Fall eines Geschwindigkeitsverstoßes; 0 Ss OWi 0/0 vom 0. [DATE] <juris> für den Fall einer Unterschreitung des Mindesabstands; OLG Naumburg 0 Ss 0/0 vom 0. [DATE] <juris> für den Fall eines Geschwindigkeitsverstoßes). In dem hier zu beurteilenden Fall sind die aufgezeigten Umstände jedoch ausreichend, um die Annahme des Amtsgerichts zu rechtfertigen, dass der Zeuge im Angesicht des Betroffen zu zuverlässigeren Bekundungen in der Lage gewesen wäre.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Entbindung vom Erscheinen und Zeugenidentifikation bei Handyverstoß, nicht Rohmessdaten/PoliScan Speed oder standardisiertes Messverfahren. Für die Query daher nicht einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch bin vor einigen Monaten aus der Wohnung ausgezogen und habe alle relevanten Unterlagen zur endgültigen Abrechnung meiner Mietkaution eingereicht. Nun sagt die Kaution ist nicht mehr rückzahlbar, weil ich angeblich Schäden in der Wohnung hinterlassen habe. Das stimmt aber nicht, ich habe alles in einem einwandfreien Zustand hinterlassen.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Beiordnung eines Rechtsanwalts nach [REF] , hilfsweise auf Bewilligung von Prozesskostenhilfe nebst Beiordnung eines Rechtsanwalts für das Verfahren der Rechtsbeschwerde gegen den Beschluss der 0. Zivilkammer des Landgerichts Oldenburg vom [DATE] wird abgelehnt. Gründe I.\nDie Schuldnerin befindet sich, nachdem das Insolvenzverfahren über ihr Vermögen mit Beschluss vom [DATE] aufgehoben wurde, in der Wohlverhaltensperiode. Am [DATE] ordnete das Insolvenzgericht die Nachtragsverteilung bezüglich des Anspruchs der Schuldnerin auf Rückzahlung einer Mietkaution in Höhe von 0 € an, die frei geworden war, weil das Mietverhältnis über die von der Schuldnerin während des Insolvenzverfahrens gemietete Wohnung geendet hatte. Auf die hiergegen gerichtete sofortige Beschwerde der Schuldnerin hat das Beschwerdegericht ihr die Kosten für das Beschwerdeverfahren gestundet, den Antrag auf Bewilligung von Prozesskostenhilfe und Beiordnung eines Rechtsanwalts für das Beschwerdeverfahren abgelehnt, die sofortige Beschwerde zurückgewiesen und die Rechtsbeschwerde zugelassen. Zur Durchführung der beabsichtigten Rechtsbeschwerde beantragt die Schuldnerin die Beiordnung eines beim Bundesgerichtshof zugelassenen Rechtsanwalts gemäß [REF] , hilfsweise die Bewilligung von Prozesskostenhilfe mit Beiordnung eines Rechtsanwalts. II.\nDie Beiordnung eines Rechtsanwalts für das Rechtsbeschwerdeverfahren nach [REF] kommt nicht in Betracht. Die Vorschriften der [REF] über die Stundung der Verfahrenskosten sind auf die besonderen, in Rechtsbehelfsverfahren anfallenden Kosten nicht anwendbar. Gemäß [REF] kann insoweit nur Prozesskostenhilfe nach den Bestimmungen der Zivilprozessordnung gewährt und bei Vorliegen der gesetzlichen Voraussetzungen nach [REF] ein Rechtsanwalt beigeordnet werden . Im Übrigen würde die Beiordnung eines Rechtsanwalts für das Rechtsbeschwerdeverfahren nach [REF] die Stundung der Verfahrenskosten für diesen Verfahrensabschnitt voraussetzen, welche die Schuldnerin aber nicht beantragt hat .\nDie Voraussetzungen für die hilfsweise begehrte Prozesskostenhilfe mit Beiordnung eines Rechtsanwalts liegen nicht vor. Die beabsichtigte Rechtsverfolgung bietet keine hinreichende Aussicht auf Erfolg .\nDie beabsichtigte Rechtsbeschwerde wäre nach [REF] statthaft. Sie könnte im Falle der Bewilligung von Prozesskostenhilfe noch in zulässiger Weise eingelegt werden, weil der Prozesskostenhilfeantrag am letzten Tag der Rechtsbeschwerdefrist per Telefax beim Bundesgerichtshof eingegangen ist und nach Bewilligung von Prozesskostenhilfe erfolgreich Wiedereinsetzung in den vorigen Stand beantragt werden könnte.\nDas Beschwerdegericht hat die sofortige Beschwerde gegen die Anordnung der Nachtragsverteilung mit Recht zurückgewiesen. Rechtsgrundlage der Anordnung ist [REF] . Nach dieser Norm ist eine Nachtragsverteilung anzuordnen, wenn nach dem Schlusstermin Gegenstände der Masse ermittelt werden.\nBei dem während der Wohlverhaltensperiode fällig gewordenen Anspruch auf Rückzahlung der Mietkaution handelt es sich um einen Gegenstand der Insolvenzmasse. Der Anspruch entstand aufschiebend bedingt durch das Ende des Mietverhältnisses und die Rückgabe der Mietsache , als die Schuldnerin die Kaution stellte . Dies geschah zu einem Zeitpunkt, bevor das Insolvenzverfahren aufgehoben wurde. Der Schuldnerin stand daher noch während des Insolvenzverfahrens ein Anwartschaftsrecht zu , das zur Masse gehörte .\nDie Forderung auf Rückzahlung der Mietkaution gilt auch als nach dem Schlusstermin ermittelt. Dem steht nicht entgegen, dass der aufschiebend bedingte Anspruch dem Insolvenzverwalter während des Insolvenzverfahrens bereits bekannt war. Denn unter die weit auszulegende Norm des [REF] fallen auch Forderungen, die dem Verwalter bekannt waren, die aber von ihm noch nicht verwertet werden konnten .\nDie Ablehnung des Antrags der Schuldnerin auf Bewilligung von Prozesskostenhilfe und Beiordnung eines Rechtsanwalts für das Beschwerdeverfahren ist ebenfalls nicht zu beanstanden, weil die sofortige Beschwerde der Schuldnerin wie aus den vorstehenden Ausführungen folgt keine Aussicht auf Erfolg hatte , und [REF] keine Anwendung findet. Vill Gehrlein Lohmann Fischer Grupp\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft Insolvenzrecht (Nachtragsverteilung, PKH) und die Zuordnung des Kautionsrückzahlungsanspruchs zur Masse, nicht die Rückzahlung/Schadensprüfung zwischen Mieter und Vermieter."
+  }
+}

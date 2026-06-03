@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEin Nachbar hat ohne Genehmigung einen großen Wintergarten an sein Haus gebaut, der direkt an meiner Grundstücksgrenze steht. Er hat dadurch nicht nur meine Privatsphäre stark eingeschränkt, sondern es sieht auch nicht schön aus. Ich habe schon versucht, mit ihm zu reden, aber er zeigt kein Interesse.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragstellers gegen den Beschluss des Schleswig-Holsteinischen Verwaltungsgerichts 0. Kammer vom [DATE] wird zurückgewiesen. Die Kosten des Beschwerdeverfahrens hat der Antragsteller zu tragen. Gründe\nDie Beschwerde ist unbegründet, denn das Verwaltungsgericht hat den Antrag auf Gewährung vorläufigen Rechtsschutzes zu Recht und mit überzeugender Begründung, auf die der Senat Bezug nimmt, abgelehnt. Die mit der Beschwerde angeführten Gründe, die allein Gegenstand der Prüfung des Senats sind , rechtfertigen die begehrte Abänderung des angefochtenen Beschlusses nicht: 0 Es ist nicht zu beanstanden, dass der Antragsgegner die Nutzungsuntersagung nicht nur an den Pächter, sondern auch an den Antragsteller in seiner Eigenschaft als Eigentümer gerichtet hat, denn der Eigentümer ist für die vom Antragsgegner beanstandete Nutzung ebenfalls verantwortlich . Das Verwaltungsgericht ist auch zu Recht davon ausgegangen, dass bereits eine formell rechtswidrige Nutzung, die nicht offensichtlich genehmigungsfähig ist, den Erlass einer sofort vollziehbaren Nutzungsuntersagungsverfügung rechtfertigt. Dies entspricht der ständigen Rechtsprechung des Senats. Die sinngemäß geäußerte Auffassung des Antragstellers, der Erlass einer Nutzungsuntersagungsverfügung dürfe nicht allein auf die formelle Baurechtswidrigkeit gestützt werden, es müsse vielmehr festgestellt werden, dass die Nutzung auch materiell baurechtswidrig sei, überzeugt nicht: Für genehmigungspflichtige Vorhaben macht die Rechtsordnung die Aufnahme der Nutzung nun einmal von der vorherigen Genehmigung abhängig und mutet dem Eigentümer oder einem sonstigen Nutzungsinteressenten zu, vor Erteilung der Genehmigung von der Nutzung abzusehen. Nichts anderes kann gelten, wenn der Eigentümer und/oder der Betreiber sich nicht an die Vorschriften des formellen Rechts halten und die Nutzung schon vor Erteilung der Genehmigung aufnehmen. 0 Dies gilt im Grundsatz auch dann, wenn die formell rechtswidrige Nutzung bereits langjährig erfolgt ist. Die Auffassung des Antragstellers, die Antragsgegnerin habe ihre Befugnis zur Erteilung einer Nutzungsuntersagung verwirkt, trifft nicht zu. Nach allgemeinen Grundsätzen des Polizei und Ordnungsrechts kann die Befugnis zum hoheitlichen Einschreiten auf dem Gebiet der Gefahrenabwehr nicht verwirkt werden . Dies gilt nach ständiger Rechtsprechung des Senats insbesondere auch für das Bauordnungsrecht . Allerdings kann es in einem solchen Fall je nach Beurteilung des Einzelfalles geboten sein, dem Eigentümer oder sonstigen Nutzer der baulichen Anlage eine Abwicklungsfrist einzuräumen. Dies ist hier in ausreichender Weise geschehen. Der Antragsteller und sein Pächter hatten langfristig Gelegenheit, sich auf die Situation einzustellen. Spätestens seitdem der Antragsgegner den Antragsteller mit Schreiben vom [DATE] aufgefordert hatte, zwecks Legalisierung der Fremdenverkehrsnutzung Bauvorlagen einzureichen, musste der Antragsteller mit einer Nutzungsuntersagung rechnen. Bereits damals ist er auf eine eventuelle Nutzungsuntersagung hingewiesen worden. Erst nach Ablehnung des Bauantrages mit Bescheid vom [DATE] und der Überprüfung der Ablehnung durch Widerspruchsbescheid vom [DATE] hat der Antragsgegner dem Antragsteller mit Schreiben vom [DATE] den Erlass der Nutzungsuntersagungsverfügung mit Wirkung zum [DATE] angekündigt. Dieser zeitliche Vorlauf zeigt mehr als deutlich, dass der Antragsteller und sein Pächter genügend Zeit hatten, sich auf die Situation einzustellen.\nDer vom Antragsteller verpachtete Beherbergungsbetrieb ist nicht genehmigt. Eine ausdrückliche Genehmigung ist nicht erfolgt. Das Verwaltungsgericht hat im Urteil vom [DATE] [REF] auch zutreffend darauf hingewiesen, dass eine fiktive Genehmigung gemäß § 0 Abs. 0 LBO bereits deshalb nicht vorliegen kann, weil das zu genehmigende Vorhaben ein Sonderbau ist. Auf solche Vorhaben ist § 0 LBO nicht anwendbar . Die von der Antragsgegnerin beanstandete Nutzung ist auch nicht offensichtlich genehmigungsfähig. Im Gegenteil, das Verwaltungsgericht ist im Hauptsacheverfahren mit schlüssiger Begründung zu der Überzeugung gelangt, dass das beantragte Vorhaben nicht genehmigungsfähig ist. Der Antragsteller kritisiert dieses Urteil zwar, setzt sich mit den entscheidenden Punkten nur zum Teil und nicht substantiiert auseinander. Ob das Urteil des Verwaltungsgerichts sich nach einer Prüfung in einem Berufungsverfahren als sachlich richtig erweist, kann hier dahingestellt bleiben. Im gegenwärtigen Zeitpunkt bestehen jedenfalls ganz erhebliche Zweifel, dass die vom Antragsgegner beanstandete Nutzung genehmigungsfähig ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Bauordnungsrechtliche Nutzungsuntersagung bei formeller Rechtswidrigkeit; allgemein zum Einschreiten der Bauaufsicht, aber nicht speziell zu Wintergarten/Abstandsflächen oder Nachbarrechten."
+  }
+}

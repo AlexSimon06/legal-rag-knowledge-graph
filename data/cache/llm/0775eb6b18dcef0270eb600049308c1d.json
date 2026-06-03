@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche hatte ich mit meinem Nachbarn einen Streit, bei dem ich ihn versehentlich ins Gesicht geschubst habe. Jetzt hat er mich angezeigt wegen Körperverletzung und verlangt Schmerzensgeld. Ich habe nie gewollt, dass es so weit kommt, und mache mir Sorgen, was jetzt auf mich zukommt.\n\nFall-Text (gekürzt):\nTenor Der Beklagte wird verurteilt, an den Kläger ein Schmerzensgeld in Höhe von 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem jeweiligen Basiszinssatz seit dem [DATE] zu zahlen.Es wird festgestellt, dass der Beklagte verpflichtet ist, dem Kläger sämtliche materiellen Schäden sowie zukünftigen immateriellen Schäden letztere jedoch nur, soweit diese zur Zeit nicht vorhersehbar sind aus Anlass der am [DATE] in X begangenen Körperverletzung zu ersetzen, soweit die Ansprüche nicht auf Sozialversicherungsträger oder sonstige Dritte übergehen.Von den Kosten des Rechtsstreits tragen der Beklagte 0 % und der Kläger 0 %.Das Urteil ist vorläufig vollstreckbar, für den Beklagten jedoch nur gegen Sicherheitsleistung in Höhe von 0 % des jeweils zu vollstreckenden Betrages.\nDie Kostenentscheidung folgt bezüglich der getroffenen Hauptsacheentscheidung aus [REF] ; im Übrigen ergibt sie sich aus § 0 Abs. 0 S. 0, Abs. 0 ZPO, nachdem der Kläger die weitergehende Klage vollumfänglich zurückgenommen hat, und ein Grund, die Kosten des Rechtsstreits auch insoweit dem Beklagten aufzuerlegen, nicht vorlag.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Schmerzensgeld wegen Körperverletzung (zivilrechtlich), aber nur leerer Tenor ohne Begründung/Fakten; keine direkte Klärung Ihrer Haftungs-/Strafbarkeitsfrage."
+  }
+}

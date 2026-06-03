@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDabei kann im Ergebnis offen bleiben, ob die vorliegend aus der analogen Anwendung des [REF] von der Beklagten hergeleitete Entgeltberechnungsmethode ihrerseits den Anforderungen an eine rechtskonforme Auswahlentscheidung genügt.\n\nFall-Text (gekürzt):\nTenor 0. Die Beschwerde der Antragsgegnerin gegen das Urteil des Amtsgerichts Familiengericht Heilbronn vom [DATE] wird zurückgewiesen. 0. Es verbleibt bei der Kostenentscheidung der ersten Instanz. Die Kosten des Beschwerderechtszuges werden der Antragsgegnerin auferlegt. Gegenstandswert: 0 EUR. Gründe 0\nAm [DATE] schlossen die Parteien einen Ehevertrag, in dem sie Gütertrennung vereinbarten sowie auf nachehelichen Unterhalt und den Versorgungsausgleich verzichteten. 0\nBei Vertragsabschluss war die Antragsgegnerin Hausfrau. Seit [DATE] betreibt sie ein Gewerbe . Der Antragsteller ist versicherungspflichtig berufstätig. 0\nDurch Urteil des Familiengerichts Heilbronn vom [DATE] wurde die Ehe der Parteien geschieden . Der von der Antragsgegnerin gestellte Antrag auf Durchführung des Versorgungsausgleichs wurde zurückgewiesen . 0\nMit ihrer zulässigen Beschwerde beantragt die Antragsgegnerin die Durchführung des Versorgungsausgleichs, hilfsweise die Zurückverweisung an das Familiengericht. 0\nDie Beschwerde ist nicht begründet. Ein Versorgungsausgleich findet nicht statt, da die Parteien diesen wirksam durch notariellen Ehevertrag ausgeschlossen haben. 0\nDer Ehevertrag der Parteien führte nicht offenkundig zu einer derartig einseitigen Lastenverteilung für den Scheidungsfall, dass ihm wegen Verstoßes gegen die guten Sitten die Anerkennung der Rechtsordnung gemäß [REF] zu versagen ist . 0\nIm Rahmen der dieser Beurteilung zugrunde liegenden Wirksamkeitskontrolle ist eine Gesamtwürdigung vorzunehmen, die auf die individuellen Verhältnisse bei Vertragsabschluss abstellt, insbesondere auf die Einkommens und Vermögensverhältnisse, den geplanten oder bereits verwirklichten Zuschnitt der Ehe und auf die Auswirkungen auf die Ehegatten und Kinder . 0\nSubjektiv sind die von den Ehegatten mit der Abrede verfolgten Zwecke sowie die sonstigen Beweggründe zu berücksichtigen, die den begünstigten Ehegatten zu seinem Verlangen nach der ehevertraglichen Gestaltung veranlasst und den benachteiligten Ehegatten bewogen haben, diesem Verlangen zu entsprechen . 0\nDie Antragsgegnerin war vor der Eheschließung mit dem Antragsteller trotz der Betreuung von drei Kindern berufstätig gewesen. Bei Abschluss des Vertrages war das gemeinsame Kind in einem Alter, in dem die Aufnahme einer zumindest teilschichtigen Berufstätigkeit in naher Zukunft möglich gewesen wäre. Zum Zeitpunkt des Vertragsschlusses war die Antragsgegnerin 0 Jahre alt, der Aufbau einer eigenen Altersversorgung und die Sicherung der eigenen Existenz durch Berufstätigkeit daher möglich. 0\nEntscheidungserheblich ist jedoch, dass der Antragsteller den Ehevertrag nicht veranlasst hat, sondern die Antragsgegnerin dies getan hat, und zwar zu einem Zeitpunkt, als die Parteien bereits verheiratet waren. Sie hat hierzu vorgetragen, der Antragsteller habe sich in massiver Form darüber beklagt, dass er auch für die Kinder der Antragsgegnerin aus erster Ehe aufkommen müsse, wodurch es zu erheblichen Spannungen zwischen den Parteien gekommen sei. Er habe in diesem Zusammenhang geäußert, ein Ehevertrag werde ihm wenigstens die Gewissheit verschaffen, dass er nicht sein ganzes Leben lang für die Antragsgegnerin und deren Kinder arbeiten müsse. Sie habe gehofft, durch den Ehevertrag eine Lösung dieser Probleme herbeizuführen. Damit ist jedoch erkennbar, dass der Antragsteller weder zu missbilligenden Druck auf die Antragsgegnerin ausgeübt noch deren Unerfahrenheit oder Zwangslage ausgenutzt hat. 0\nEs ist zwar festzustellen, dass der Sohn der Parteien in seinem Sozialverhalten und seiner Leistungsbereitschaft erhebliche Mängel aufweist. Ausweislich der vorgelegten Atteste sind diese allerdings nicht auf die im Jahr [DATE] erlittenen Verletzungen zurückzuführen, sondern auf die schwierige familiäre Situation. Eine auf krankheitsbedingte Beeinträchtigung zurückzuführende erhöhte Betreuungsbedürftigkeit des Sohnes ist nicht gegeben, so dass die Antragsgegnerin zur Ausübung einer versicherungspflichtigen Berufstätigkeit in der Lage wäre oder dazu, ihre selbständige Tätigkeit so auszubauen, dass sie hiervon eine angemessene Altersvorsorge betreiben kann. Es ist dem Antragsteller daher nicht verwehrt, sich auf die Wirksamkeit des Ehevertrages zu berufen. 0\nDie Voraussetzungen für die Zulassung der Rechtsbeschwerde liegen nicht vor. Die Frage der Wirksamkeit von Eheverträgen ist mehrfach Gegenstand von höchstrichterlichen Entscheidungen gewesen. Der Senat weicht von diesen nicht ab. Soweit die Antragsgegnerin sich auf die Entscheidung des OLG Koblenz beruft, ist diese angesichts des völlig anderen Sachverhalts auf den vorliegenden Fall nicht übertragbar.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Familienrechtlicher Fall zur Wirksamkeit eines Ehevertrags/Versorgungsausgleichs. Die Query betrifft Entgeltberechnungsmethode und rechtskonforme Auswahlentscheidung (Vergaberecht). Kein Bezug."
+  }
+}

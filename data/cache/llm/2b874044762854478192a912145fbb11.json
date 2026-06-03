@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch war nicht zu berücksichtigen, ob und inwieweit der Kläger im Zeitpunkt der Entscheidung des Gerichts seine Steuerverbindlichkeiten bereits abgebaut hatte. Es kam allein darauf an, dass der Kläger sich in dem für die Beurteilung maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung,\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Der Beigeladene trägt die Kosten des Beschwerdeverfahrens. Der Streitwert für das Beschwerdeverfahren wird auf 0 DM festgesetzt.\nEs kann dahin stehen, ob es sich bei dem angegriffenen Beschluss des Verwaltungsgerichts um eine \"Entscheidung über die Kosten\" i.S. des [REF] handelt mit der Folge, dass die Beschwerde bereits unzulässig ist, weil eine Entscheidung in der Hauptsache nicht ergangen ist.\nJedenfalls ist die Beschwerde nicht begründet. Das Verwaltungsgericht ist zu Recht davon ausgegangen, dass der im Bezug auf seine Anwaltskosten im Verwaltungsverfahren angebrachte Kostenfestsetzungsantrag des Beigeladenen vom 0. [DATE] allenfalls auf der Grundlage eines Beschlusses entsprechend [REF] Erfolg haben könnte. Dieses Erfordernis hat im Ansatz auch der Beigeladene erkannt, indem er mit der Beschwerde zwar einerseits geltend macht, dass allein der Kostenbeamte für das Kostenfestsetzungsbegehren zuständig sei und es einer weiteren richterlichen \"Kostengrundentscheidung\" nicht bedürfe, andererseits aber ausführt, nach der Intention des Gesetzgebers müssten die Fälle, in denen ein Vorverfahren nicht stattgefunden habe, kostenmäßig genauso wie die Fälle behandelt werden, in denen ein Vorverfahren durchgeführt worden sei. Daran ist im Ansatz richtig, dass eine Festsetzung der dem Beigeladenen im Verwaltungsverfahren entstandenen Anwaltskosten nicht allein aufgrund des richterlichen Ausspruchs nach [REF] im Beschluss vom [DATE] in Betracht kommen kann. Denn angesichts dessen, dass es für die Erstattungsfähigkeit der in einem Vorverfahren entstandenen Gebühren und Auslagen eines Rechtsanwaltes stets eines gesonderten richterlichen Ausspruchs nach Maßgabe des [REF] bedarf, und zwar auch dann, wenn es um solche Kosten eines Beigeladenen geht,\nist es abwegig, bei Fehlen eines Vorverfahrens etwaige im Verwaltungsverfahren entstandene Anwaltskosten ohne weiteres als \"außergerichtliche Kosten\" im Sinne des [REF] anzusehen, über deren Erstattungsfähigkeit bei wie hier Vorliegen eines Ausspruchs nach [REF] allein der Kostenbeamte zu befinden hätte.\nDie damit entscheidungserhebliche Frage, ob in Anwendung des [REF] auch Anwaltskosten aus einem Verwaltungsverfahren nach [REF] für erstattungsfähig erklärt werden können, hat das Verwaltungsgericht zutreffend verneint. Nach dem Wortlaut und dem gesetzessystematischen Zusammenhang des [REF] ist mit dem dort genannten Vorverfahren allein und abschließend das Widerspruchsverfahren nach §§ 0 ff. VwGO gemeint.\nGegen ein auch die Kosten des Verwaltungsverfahrens einbeziehendes Verständnis der Kostenbestimmungen des § 0 Abs. 0 Satz 0 und [REF] spricht zudem, dass eine Kostenregelung dieses Inhalts von der Gesetzgebungskompetenz des Bundes nicht gedeckt wäre. Denn zumindest für Verwaltungsverfahren im Vollzug von Landesrecht fehlt dem Bund die Kompetenz zum Erlass von als Bestandteil des Verwaltungsverfahrens anzusehenden Kostenregelungen. Hinsichtlich der Kosten des Vorverfahrens im Sinne von § 0 ff. VwGO gilt diese Einschränkung demgegenüber nicht, weil das Vorverfahren Zulässigkeitsvoraussetzung des gerichtlichen Verfahrens und damit diese Kostenregelung von der Gesetzgebungskompetenz des Bundes aus [REF] gedeckt ist.\nDie Kostenentscheidung folgt aus [REF] . Die Streitwertfestsetzung beruht auf §§ 0 Abs. 0 Satz 0, 0 Abs. 0 Satz 0 GKG und entspricht dem Betrag, dessen Erstattung durch die Klägerin der Beigeladene mit dem vorliegenden Verfahren anstrebt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt ausschließlich Kostenfestsetzung/Erstattungsfähigkeit von Anwaltskosten im Verwaltungs- bzw. Vorverfahren, nicht den maßgeblichen Zeitpunkt zur Beurteilung einer Ordnungsverfügung."
+  }
+}

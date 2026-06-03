@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nOb die Grundzüge der Planung im Sinne von [REF] berührt werden, hängt von der jeweiligen Planungssituation ab . Dies setzt die Feststellung der Grundzüge der Planung voraus sowie die Feststellung, ob diese in bestimmter Weise vom Vorhaben berührt werden . Dabei hat die mit der Novellierung des [REF] durch das Bau-Raumordnungsgesetz verbundene strukturelle Änderung der Befreiungsregelung das bereits in der früheren Fassung enthaltene Tatbestandsmerkmal der \"Grundzüge der Planung\" unberührt gelassen . Die Grundzüge der Planung bilden die den Festsetzungen des Bebauungsplanes zu Grunde liegende und in ihnen zum Ausdruck kommende planerische Konzeption . Befreiungen dürfen daher nicht in einer Weise von den Festsetzungen abweichen, dass dadurch die Grundzüge der Planung berührt würden. Es scheiden daher im allgemeinen Abweichungen von Festsetzungen aus, die die Grundkonzeption des Bebauungsplans berühren, also vor allem den Charakter nach der Art der baulichen Nutzung und in bestimmter Weise auch dem Maß der baulichen Nutzung sowie den Festsetzungen zur Baudichte . Befreiungen können aus diesen Gründen nur in Betracht kommen, wenn durch sie von Festsetzungen abgewichen werden soll, die das jeweilige Konzept nicht tragen, oder wenn die Abweichung von Festsetzungen, die für die Grundzüge der Planung maßgeblich sind, nicht ins Gewicht fallen, d. h. wenn die Abweichung dem planerischen Grundkonzept nicht zuwiderläuft. Je tiefer die Befreiung in das Interessengeflecht der Planung eingreift, desto eher liegt der Schluss auf eine Änderung der Planungskonzeption nahe, die nur im Wege der Planung möglich ist. Die Befreiung kann nicht als Vehikel dafür herhalten, die von der Gemeinde getroffene planerische Regelung beiseite zu schieben. Sie darf jedenfalls von Festsetzungen, die für die Planung tragend sind nicht aus Gründen erteilt werden, die sich in einer Vielzahl gleichgelagerter Fälle oder gar für alle von einer bestimmten Festsetzung betroffenen Grundstücke anführen ließen . Ob eine Abweichung die Grundzüge der Planung berührt oder von minderem Gewicht ist, beurteilt sich nach den konkreten Umständen des Einzelfalles, nämlich dem im Bebauungsplan zum Ausdruck gebrachten planerischen Wollen. Bezogen auf dieses Wollen darf der Abweichung vom Planinhalt keine derartige Bedeutung zukommen, dass die angestrebte und im Plan zum Ausdruck gebrachte städtebauliche Ordnung in beachtlicher Weise beeinträchtigt wird. Es muss mit anderen Worten angenommen werden können, die Abweichung liege noch im Bereich dessen, was der Planer gewollt hat oder gewollt hätte, wenn er die weitere Entwicklung einschließlich des Grundes für die Abweichung gekannt hätte . Dabei können auch Festsetzungen, die nicht für die Grundkonzeption des Bebauungsplanes maßgeblich sind, die Grundzüge der Planung bestimmen, wenn ihnen nämlich ein spezifisches planerisches Konzept zu Grunde liegt . Die Festsetzung von Baufenstern gehört zur Grundkonzeption des Bebauungsplanes 0/0 und ist für dessen planerisches Konzept maßgeblich. Das ergibt sich aus Folgendem.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der Planung und Befreiungen.",
+    "bm25_query": "Grundzüge der Planung, Befreiungen, Bebauungsplan",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bebauungsplan",
+      "Befreiungsregelung",
+      "Planungskonzeption",
+      "Baudichte",
+      "Bauliche Nutzung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bauplanungsrecht",
+      "Städtebauliches Recht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEine wesentliche Verschlechterung ist nicht schon bei einer befürchteten ungünstigen Entwicklung des Gesundheitszustandes anzunehmen, sondern nur bei außergewöhnlich schweren körperlichen oder psychischen Schäden. Konkret ist die Gefahrenlage, wenn die befürchtete Verschlimmerung des Gesundheitszustands alsbald nach der Rückkehr des Betroffenen in den Abschiebezielstaat einträte. Der Abschiebungsschutz aus [REF] dient hingegen nicht dazu, eine bestehende Erkrankung optimal zu behandeln oder ihre Heilungschancen zu verbessern.\n\nFall-Text (gekürzt):\nGrundsätzliche Bedeutung im Sinne dieser Vorschrift hat eine Rechtssache nur, wenn sie eine bisher höchstrichterlich nicht beantwortete Rechtsfrage aufwirft, die sich in dem erstrebten Berufungsverfahren stellen würde und die im Interesse der einheitlichen Auslegung und Anwendung oder der Fortentwicklung des Rechts der Klärung bedarf, oder wenn sie eine tatsächliche Frage aufwirft, deren in der Berufungsentscheidung zu erwartende Klärung verallgemeinerungsfähige Auswirkungen hat. Verallgemeinerungsfähige Auswirkungen hat die Klärung einer Tatsachenfrage, wenn sich diese Frage nicht nur in dem zu entscheidenden Fall, sondern darüber hinaus auch noch für einen nicht überschaubaren Personenkreis in nicht absehbarer Zukunft stellt.\nob Flüchtlinge aus Syrien, die Syrien illegal verlassen und im Ausland um politisches Asyl nachgesucht haben, im Falle ihrer Rückkehr mit beachtlicher Wahrscheinlichkeit einer konkreten Gefährdung in Form menschenrechtswidriger Behandlung bis zur Folter ausgesetzt sein werden, insbesondere ob dies politische Verfolgung darstellt,\nverleiht der Rechtssache keine grundsätzliche Bedeutung. Der beschließende Senat hat in ständiger Rechtsprechung entschieden, dass unverfolgt illegal ausgereiste Rückkehrer nach Syrien, die sich im Ausland aufgehalten und einen Asylantrag gestellt haben, auch angesichts der Repression des syrischen Staates in Bezug auf Oppositionelle nicht mit beachtlicher Wahrscheinlichkeit politisch verfolgt werden. Rückkehrer unterliegen zwar allgemein der Gefahr der Folter oder unmenschlicher oder erniedrigender Behandlung. Dies begründet aber lediglich einen Anspruch auf Abschiebungsschutz, nicht den Anspruch, als politisch Verfolgter anerkannt zu werden.\nVgl. OVG NRW, Beschluss vom [DATE] ‐ [REF] .A ‐. NRWE Rn. 0 ff.; Beschluss vom [DATE] ‐ [REF] .A ‐, S. 0 des amtlichen Abdrucks; Beschluss vom [DATE] ‐ [REF] .A ‐, NRWE Rn. 0 ff.\nDer Umstand, dass die tatsächliche Situation in Syrien hinsichtlich der Frage einer Gruppenverfolgung des genannten Personenkreises in Deutschland unterschiedlich gewürdigt wird, kann nicht zur grundsätzlichen Bedeutung der Rechtssache unter dem Gesichtspunkt führen, dass zur Wahrung der Einheitlichkeit der Rechtsprechung eine Entscheidung des Bundesverwaltungsgerichts herbeizuführen ist. Das ist nämlich nicht möglich, da dieses Gericht an die tatsächlichen Feststellungen des Berufungsgerichts gebunden ist .\nSomit könnte eine grundsätzliche Bedeutung der Rechtssache nur damit begründet werden, dass neue Gesichtspunkte vorgebracht werden, die die genannte Frage als klärungsbedürftig geblieben oder wieder geworden erscheinen lassen.\nDas ist nicht der Fall. Der Verweis auf die Wertung der tatsächlichen Verhältnisse durch das Oberverwaltungsgericht des Landes Sachsen-Anhalt genügt dafür nicht. Die vom Kläger insoweit genannten tatsächlichen Gesichtspunkte hat auch der Senat in seiner Rechtsprechung berücksichtigt. Sie können die mit dieser Rechtsprechung übereinstimmende Beurteilung des Verwaltungsgerichts im angegriffenen Urteil nicht in Frage stellen. Belastbare Erkenntnisse, die die asylrechtlich erhebliche Gefahr einer politischen Verfolgung belegen, sind in der Entscheidung des Oberverwaltungsgerichts des Landes Sachsen-Anhalt nicht enthalten. Die Auffassung dieses Gerichts beruht mangels Referenzfällen, die es wegen ausgesetzter Abschiebungen nicht gibt, notwendigerweise auf einer wertenden Gesamtschau aller Umstände. Diese Wertung teilt der beschließende Senat in seiner Rechtsprechung nicht, weil es lebensfremd ist anzunehmen, der syrische Staat, dessen Machthaber gegen Aufständische um das politische und physische Überleben kämpfen und dabei die Kontrolle über erhebliche Landesteile verloren haben, hätte Veranlassung und Ressourcen, alle zurückgeführten unpolitischen Asylbewerber ohne erkennbaren individuellen Grund aus den in [REF] genannten Gründen zu verfolgen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt politische Verfolgung/Gefahr menschenrechtswidriger Behandlung für Syrien-Rückkehrer. Query zielt auf medizinischen Abschiebungsschutz bei Gesundheitsverschlechterung. Thema verfehlt."
+  }
+}

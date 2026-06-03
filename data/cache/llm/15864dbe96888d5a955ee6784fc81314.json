@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZu den sonstigen in einem unmittelbaren Zusammenhang mit der Sammlung einschlägigen Vorschriften gehören entgegen der Auffassung der Klägerin auch straßenrechtliche Normen. Denn die für eine Untersagung relevante Frage der Zuverlässigkeit ist nicht allein anhand der oder nur über die in § 0 Abs. 0 der EfbV genannten Kriterien zu konkretisieren. Unabhängig davon, ob im Rahmen der Entsorgungsfachbetriebeverordnung von einer abschließenden Konkretisierung der Zuverlässigkeit nach § 0 Abs. 0 Satz 0 EfbV durch Abs. 0 der Vorschrift auszugehen ist, lässt sich den Gesetzesmaterialien zum Kreislaufwirtschaftsgesetz nicht entnehmen, der Gesetzgeber habe eine einschränkende Auslegung des Zuverlässigkeitsbegriffs in [REF] in der Weise im Blick gehabt, es solle allein auf die in § 0 Abs. 0 EfbV genannten Kriterien ankommen. Denn wie dargelegt ist im Allgemeinen unzuverlässig, wer nicht die Gewähr dafür bietet, dass er die in Rede stehende Tätigkeit zukünftig ordnungsgemäß ausübt. Das schließt sämtliche Anforderungen an die Tätigkeit ein. In systematischer Hinsicht stellen die Zuverlässigkeitsregelungen in §§ 0 Abs. 0, 0 Abs. 0 Satz 0 EfbV speziellere Regelungen im Verhältnis zu [REF] dar, weil sie nur für Inhaber und verantwortliche Personen von Entsorgungsfachbetrieben gelten, während die Durchführung einer Sammlung nach [REF] nicht voraussetzt, dass das Sammlungsunternehmen Entsorgungsfachbetrieb sein muss. Entsprechendes gilt für die Person, welche eine Sammlung anzeigt oder für sie verantwortlich ist. Auch aus [REF] ergibt sich nicht, dass ein Sammler von Abfällen zwingend Entsorgungsfachbetrieb sein muss. Die in § 0 Abs. 0 EfbV genannten Kriterien mögen eine Orientierungshilfe bei der Auslegung des Zuverlässigkeitsbegriffs in [REF] darstellen, sie bilden jedoch keine Grenze in dem Sinne, dass nur die in § 0 Abs. 0 EfbV genannten Kriterien zur Beurteilung der Zuverlässigkeit im Sinne von [REF] herangezogen werden dürften und dementsprechend straßenrechtliche Aspekte außer Betracht zu bleiben hätten,\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche über mehrere Tools.",
+    "bm25_query": "Zuverlässigkeit Sammlung straßenrechtliche Normen EfbV Kreislaufwirtschaftsgesetz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Zuverlässigkeit",
+      "Entsorgungsfachbetrieb",
+      "Kreislaufwirtschaftsgesetz",
+      "EfbV",
+      "Sammlung von Abfällen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Abfallrecht und Entsorgung",
+      "Verwaltungsrecht und Zuverlässigkeit",
+      "Umweltrecht und Normen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

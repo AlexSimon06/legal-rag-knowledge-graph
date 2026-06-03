@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuch wenn zwischen dem Anschaffungswert, der vom Kläger weder im Verwaltungs noch im Gerichtsverfahren konkret beziffert worden ist, und dem seit dem [DATE] aktuell erzielbaren Verkaufserlös eine Diskrepanz besteht, begründet dies keine Unwirtschaftlichkeit. Bei frei handelbaren Vermögenswerten kann keine feste Grenze ermittelt werden, ab der eine Verwertung unwirtschaftlich ist . Dabei ist zu berücksichtigen, dass der von seiner Anlage her hoch spekulative Handel mit Aktien mit der Gefahr eines erheblichen Kursverfalls bis zum Totalverlust verbunden ist. Daher kann auch nicht unterstellt werden, dass ein ökonomisch Handelnder die Verwertung der Aktien im Regelfall unterlassen hätte, da diese zur Schadensminimierung auch dann veräußert werden, wenn sich bereits erhebliche Verluste realisiert haben. Insofern stellt sich nicht die Frage, ab welchem Grenzwert bei Aktien generell von einer offensichtlichen Unwirtschaftlichkeit der Verwertung ausgegangen werden kann. Die mit dem Erwerb bzw. dem Halten von Aktien verbundene Renditeerwartung rechtfertigt es nicht, die Frage der Wirtschaftlichkeit der Verwertung davon abhängig zu machen, ob sich die Erwartung verwirklicht hat oder nicht bzw. im letzteren Fall ob damit ein geringer oder nachhaltiger Wertverlust verbunden ist . Bei den vom Kläger im erstinstanzlichen Verfahren geltend gemachten Kursverlusten im [DATE] und den nachfolgenden Zeiträumen handelt es nicht um einen situationsbedingten Preisverfall abseits der allgemeinen Börsenrisiken , der die Verwertung des Aktiendepots gerade zum Zeitpunkt der Antragstellung offensichtlich unwirtschaftlich erscheinen lassen könnte. Denn es ist eine allgemeinkundige Tatsache, dass der Kurs der U-Aktie von einem Höchststand im Jahr [DATE] auf 0 EUR im Jahr [DATE] gefallen ist und sich die Aktie von diesem Kursverlust bislang nicht erholt hat . Mithin handelt es sich um einen andauernden Kursverlust.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte der Wirtschaftlichkeit von Aktienverkäufen.",
+    "bm25_query": "Wirtschaftlichkeit von Aktienverkäufen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Wirtschaftlichkeit",
+      "Aktienverwertung",
+      "Kursverlust",
+      "Schadensminimierung",
+      "Börsenrisiken"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Wirtschaftsrecht und Aktienhandel",
+      "Schadenersatzrecht und Wertverlust"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

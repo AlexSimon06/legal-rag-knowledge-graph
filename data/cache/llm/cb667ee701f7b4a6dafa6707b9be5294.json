@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt, weil die Antragstellerin einen der gesetzlichen Gründe für die Zulassung der Beschwerde gemäß § 0 Abs. 0 iVm [REF] nicht einmal geltend gemacht und schon damit dem Darlegungserfordernis des [REF] nicht entsprochen hat. Mit einer zukünftigen Begründung kann dem genannten Erfordernis nicht genügt werden, weil die in [REF] normierte Frist für die Darlegung, die als gesetzliche Frist durch das Gericht nicht verlängert werden kann, angesichts der am [DATE] erfolgten Zustellung des angefochtenen Beschlusses bereits abgelaufen ist. Die Antragstellerin trägt die Kosten des Antragsverfahrens . Der Streitwert wird unter Änderung der erstinstanzlichen Streitwertfestsetzung für beide Rechtszüge auf je 0, DM festgesetzt . Der Senat hält insofern seine bisherige Rechtsprechung nicht mehr aufrecht und folgt nunmehr aus Gründen einer einheitlichen Handhabung der Streitwertpraxis des Bundesverwaltungsgerichts, das für eine allein gegen eine Abschiebungsandrohung ge-richtete Klage einen Streitwert von 0, DM annimmt , der für das Verfahren zur Gewährung vorläufigen Rechtsschutzes wie hier zu halbieren ist. Dieser Beschluss ist unanfechtbar .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Streitwert im einstweiligen Rechtsschutz (Halbierung nach BVerwG bei Abschiebungsandrohung), aber nicht spezifisch die Herabsetzung des Auffangstreitwerts nach st. Rspr. des VGH BW."
+  }
+}

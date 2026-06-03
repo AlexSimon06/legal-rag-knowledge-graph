@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\ndie aufschiebende Wirkung der Klage [REF] .A gegen die in Ziffer 0 des Bescheids vom [DATE] enthaltene Anordnung der Abschiebung nach Italien anzuordnen,\nRechtsgrundlage für die Abschiebungsanordnung ist [REF] es . Danach ordnet das Bundesamt, sofern ein Ausländer in einen für die Durchführung des Asylverfahrens zuständigen Staat abgeschoben werden soll, die Abschiebung in diesen Staat an, sobald feststeht, dass sie durchgeführt werden kann. Diese Voraussetzungen liegen offenkundig vor.\nItalien ist gemäß [REF] für die Prüfung des in Deutschland gestellten Antrags auf internationalen Schutz zuständig, da der Antragsteller mit einem gültigen italienischen Visum am [DATE] nach Italien eingereist war und dort Inhaber eines bis zum [DATE] gültigen Aufenthaltstitels ist. Auch nach möglichem Ablauf des Aufenthaltstitels bleibt Italien zuständig, vgl. [REF] .\nDie Antragsgegnerin hat rechtzeitig das Wiederaufnahmeersuchen gestellt und das Aufnahmegesuch gilt als von Italien angenommen , Art. 0 und 0 Abs. 0 Dublin III-VO).\nEbenso wenig liegen ernsthafte Anhaltspunkte dafür vor, dass die Zuständigkeit nach [REF] wegen systemischer Schwachstellen des Asylverfahren und/oder der Aufnahmebedingungen in Italien übergegangen oder in der Person des Antragstellers entgegen Ziffer 0 des angefochtenen Bescheids ein Abschiebungsverbot nach [REF] vorliegen könnte.\nVgl. VG Gera, Beschluss vom [DATE] [REF] , juris, Rn. 0 ff. ; VG Düsseldorf, Beschluss vom [DATE] [REF] .A , juris, Rn. 0 bis 0, mit weiteren Nachweisen; schon OVG NRW, Urteil vom [DATE] [REF] .A , juris, Rn. 0 ff.\nInsoweit machte der Antragsteller am [DATE] gegenüber dem Bundesamt für Migration und Flüchtlinge geltend, einer Rückkehr nach Italien stünden keine Gründe entgegen, er müsse dann „wo anders“ um Asyl nachsuchen. Im gerichtlichen Verfahren trägt er insoweit lediglich vor, eine legale Verlängerung des italienischen Aufenthaltstitels nach Abschluss des Studiums scheide aus. Er habe Verwandtschaft in Deutschland und wolle nicht nach Afghanistan zurück, da ihm dort die Ermordung durch die Taliban drohe.\nHiermit zeigt er nicht ansatzweise auf, dass seiner Überstellung nach Italien irgendwie geartete Hindernisse entgegenstünden. Vielmehr kann der Antragsteller in einem geordneten Verfahren nach der Dublin III-VO nach Italien, einem Mitgliedsstaat der Europäischen Union, überstellt werden, wo er sein Ziel, internationalen Schutz zu erhalten, ohne Probleme verfolgen kann.\nLediglich angemerkt sei, dass dem Antragsteller bei einer aus seiner Sicht rechtswidrigen Behandlung oder Entscheidung seines Asylantrags in Italien sowohl effektiver nationaler gerichtlicher Rechtsschutz\nals auch entsprechende Rechtsschutzmöglichkeiten zum Europäischen Gerichtshof der Europäischen Union oder zum Europäischen Gerichtshof für Menschenrechte zur Verfügung stehen.\nSollte Ziffer 0 des angefochtenen Bescheids ebenfalls zum Gegenstand des vorliegenden Eilantrags gemacht worden sein, so ist diese rechtlich nicht zu beanstanden. Auch insoweit folgt das Gericht entsprechend [REF] der Begründung des angefochtenen Bescheids. Der Antragsteller zeigt auch unter Berücksichtigung der vermeintlichen Verwandtschaft in Deutschland keinen Umstand auf, der die festgesetzte Frist als ermessensfehlerhaft erscheinen lassen könnte.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Eilrechtsschutz gegen Dublin-Abschiebung (VA) und materielle Zuständigkeit. Die Query zielt auf Zulässigkeit/Statthaftigkeit bei fehlendem VA und Rechtsschutzinteresse. Nur Randbezug."
+  }
+}

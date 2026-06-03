@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Pflicht zur Erbringung von Arbeitsleistungen ist als Hauptpflicht essentialia negotii eines Arbeitsvertrages und damit Grundvoraussetzung für ein abhängiges Beschäftigungsverhältnis im Form eines Arbeitsverhältnisses . [DATE]\n\nFall-Text (gekürzt):\nDer Wert eines Vergleichs ergibt sich aus dem Wert der rechtshängigen und nichtrechtshängigen Ansprüche, die erledigt werden und nicht aus dem Wert dessen, was die Parteien aus dem Vergleich erlangen oder welche Leistungen sie zum Zwecke der Erledigung der Streitpunkte übernehmen . Daraus folgt z. B., dass auch außerhalb des Arbeitsverhältnisses ein vereinbarter Kapitalbetrag in einem sogenannten Abfindungsvergleich nicht für den Wert eines Vergleichs maßgeblich ist . Der Streitwert eines Vergleichs ist anders ausgedrückt gleichbedeutend mit dem Wert der Streitgegenstände, die durch den Vergleich beigelegt werden. Er ist nicht gleichbedeutend mit dem Wert der Leistungen, die sich die Parteien in dem Vergleich im Wege des gegenseitigen Nachgebens gegenseitig versprechen .\nWie schon der Begriff „Streitgegenstand“ nahe legt, muss es sich bei den wertbestimmenden Gegenständen um „streitige“ Gegenstände handeln . Es muss sich was den Mehrwert anbelangt um die Ausdehnung des Vergleichs auf bereits „rechtshängige“ oder „nichtrechtshängige Streitgegenstände“ bzw. „Miterledigung anderer Streitpunkte“ handeln.\nIn einem Prozessvergleich kann aber über die Erledigung streitgegenständlicher und nichtstreitgegenständlicher Ansprüche hinaus die Ungewissheit über künftige Ansprüche, insbesondere Schadensersatzansprüche beseitigt werden. Dieses Letztere kann zu einem Mehrwert führen. Dabei ist indes der sozialpolitische Zweck des [REF] zu beachten .\nEine Ausgleichsklausel kann in diesem Zusammenhang nur den Verfahrensgegenstand betreffen. Sie kann aber auch darüber hinaus Gewissheit über das Bestehen und Nichtbestehen von Ansprüchen begründen. Kommt der Ausgleichsklausel nur ein klarstellender Charakter zu, rechtfertigt dies regelmäßig nicht die Annahme eines Vergleichsmehrwerts .\nIm Übrigen ist darauf abzustellen, mit welcher Wahrscheinlichkeit noch künftige Forderungen auftreten werden. Die Gefahr einer Verwirklichung der künftigen Forderung bzw. die Gefahr der ernstlichen und erfolgreichen Inanspruchnahme kann im Einzelfall aber so unwahrscheinlich sein, dass der Ausgleichsklausel jede selbstständige wirtschaftliche Bedeutung fehlt und nur der Ansatz eines „Erinnerungswertes“ gerechtfertigt ist .\nIm vorliegenden Fall hatte die Beklagte mit Schriftsatz vom [DATE] auf einen im [DATE] eingetretenen Wasserschaden hingewiesen und diesem Schriftsatz ihr Schreiben vom [DATE] an den Kläger beigelegt. Darin waren konkrete Schäden benannt. Zusammenfassen hieß es:\nIm Weiteren hieß es, das man einen Zahlungsvorschlag erwarte, wie der Kläger gedenke, den Schaden zu ersetzen. „Rein informativ“ wurde dem Kläger mitgeteilt, „dass wir den Pfändbaren Anteil ihres Lohnes von November in Höhe von 0 EUR bereits einbehalten werden“. Weiter hieß es:\n„Sollten Sie eine private Haftpflichtversicherung haben, stellen wir Ihnen anheim, den Schaden dort zu melden. Ersetzt ihre Versicherung den Schaden, werden wir Ihnen den Einbehalt nachträglich erstatten.“\nHier hatte die Beklagte also bereits für einen konkreten Schaden Schadensersatz in Höhe von 0 EUR gefordert. Es ist daher nach den vorstehenden Grundsätzen richtig, der Ausgleichsklausel den Wert dieses geltend gemachten Schadens beizumessen.\nHier fehlt es an jeder Konkretisierung der Schäden. Hinsichtlich der zeitlichen Dimension wird nur pauschal auf die Vergangenheit verwiesen. Aus dem Schriftsatz ergibt sich, dass die Beklagte diese angeblichen Schäden in der Vergangenheit nicht erstattet verlangt hat. Auch mit Schriftsatz vom [DATE] wurden die Schäden nicht in dem Sinne gegenüber dem Kläger geltend gemacht, dass die Beklagte Ersatz forderte. Vielmehr handelte es sich insoweit erkennbar um „Säbelrasseln“, wie es der Prozessbevollmächtigte der Beklagten im Schriftsatz vom [DATE] bezeichnet hat.\nDahinstehen kann dabei, dass nichts dafür zu erkennen ist, dass diese Ansprüche jemals zuvor schriftlich geltend gemacht wurden und auch im Übrigen die Ausschlussfristen des § 0 des Rahmen-Tarifvertrags für gewerbliche Arbeitnehmer des Dachdeckerhandwerks, der allgemein verbindlich ist, eingehalten worden wären. Schließlich hat der Prozessbevollmächtigte der Beklagten im Schriftsatz vom [DATE] darauf hingewiesen, dass er ausdrücklich im Kammertermin verneint habe, dass die Beklagte sich noch auf Schadensersatzansprüche zwischen 0 und 0 EUR berufe.\nInsgesamt war damit die Gefahr einer ernstlichen und erfolgreichen Inanspruchnahme des Klägers zum Zeitpunkt des Abschlusses des Vergleichs so unwahrscheinlich, dass der Ausgleichsklausel über die genannten 0 EUR hinaus eine selbstständige wirtschaftliche Bedeutung fehlt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Streitwert/Mehrwert eines Prozessvergleichs und Ausgleichsklauseln, nicht die Essentialia negotii (Arbeitsleistungspflicht) eines Arbeitsvertrags oder das Vorliegen eines Arbeitsverhältnisses."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Zulässigkeit eines Bescheides, mit dem wie hier die Ersatzpflicht dem Grunde nach festgestellt wird, ohne zugleich über die Höhe des Ersatzanspruchs des Grundsicherungsträgers zu entscheiden, ist in Rechtsprechung und Literatur umstritten . Nach Auffassung des Senats bietet [REF] II keine hinreichende Ermächtigungsgrundlage für den Erlass eines derartigen Feststellungsbescheides. Zwar hat das Bundesverwaltungsgericht für den damaligen Kostenersatzanspruch nach § 0a BSHG entschieden, dass eine eigenständige Feststellung über die Verpflichtung zum Kostenersatz, bei der die Heranziehung zum Kostenersatz einer gesonderten Regelung vorbehalten bleibt, durch das Gesetz nicht ausgeschlossen sei . Dieser Auffassung vermag der Senat aber für den in [REF] II geregelten Ersatzanspruch nicht zu folgen. In dieser Vorschrift kommt lediglich die Befugnis zum Erlass eines Verwaltungsakts zur Durchsetzung des Ersatzanspruchs zum Ausdruck. Eine Befugnis des Grundsicherungsträgers, über bloße Elemente oder Vorfragen des Ersatzanspruchs, die nicht unmittelbar selbst schon Rechte und Pflichten begründen, zu entscheiden, ist ihr demgegenüber nicht zu entnehmen. Der Gesetzesvorbehalt , welcher für das Sozialrecht einfachgesetzlich in [REF] buch normiert ist, verlangt nach der Rechtsprechung des BSG gerade für feststellende Verwaltungsakte, die definitionsgemäß inhaltlich deklaratorisch sind, also nur die bestehende Rechtslage verbindlich feststellen, eine enge Anbindung an die gesetzliche Ermächtigung . Hieran fehlt es vorliegend. [REF] n. F. spricht lediglich von der Geltendmachung des Ersatzanspruchs, womit nur die Durchsetzung im Wege des Leistungsbescheids gemeint sein kann, und in [REF] wird der Leistungsbescheid ausdrücklich erwähnt, während der Erlass eines Bescheides über die Ersatzpflicht dem Grunde nach im Gesetzeswortlaut noch nicht einmal einen Anklang findet. Auf die Einführung eines sog. Grundlagenbescheides, wie er aus steuerrechtlichen Regelungen bekannt ist, hat der Gesetzgeber worauf das SG Augsburg zutreffend hinweist im Recht der Grundsicherung für Arbeitsuchende gerade verzichtet. Einer Auslegung des § 0 SGB II dahingehend, dass sich der Grundsicherungsträger gleichwohl auf die Feststellung der Ersatzpflicht als verbindliche Grundlage für den späteren Erlass von Leistungsbescheiden beschränken darf, steht vor allem auch der Umstand entgegen, dass dem Leistungsberechtigten damit eine unzumutbare Anfechtungslast aufgebürdet wird. Ein Bescheid, welcher nur die Ersatzpflicht dem Grunde nach feststellt, ohne zugleich auch den Ersatzanspruch der Höhe nach zu konkretisieren, führt dem Betroffenen die ggf. gravierenden finanziellen Konsequenzen nur unzureichend vor Augen . Lässt der Betroffene den Feststellungsbescheid bestandskräftig werden, läuft er Gefahr, dass der Grundsicherungsträger auf dessen Grundlage einen Leistungsbescheid erlässt und ohne weitere Prüfung davon ausgeht, dass die Ersatzpflicht dem Grunde nach bereits bestandkräftig festgestellt ist. Zwar ist ein derartiger Feststellungsbescheid einem Überprüfungsantrag nach [REF] zugänglich, allerdings trägt der Betroffene dann die objektive Beweislast für dessen Rechtswidrigkeit. Da der Feststellungsbescheid die Grundlage für mehrere Leistungsbescheide sein kann, ist er gegenüber einem einzelnen Leistungsbescheid, in dem die Ersatzpflicht nur inzident festgestellt wird, mit besonderen Belastungen verbunden und bedarf auch vor diesem Hintergrund einer ausreichenden gesetzlichen Ermächtigungsgrundlage .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Zulässigkeit von Feststellungsbescheiden im Sozialrecht, daher umfassende Recherche nötig.",
+    "bm25_query": "Zulässigkeit Feststellungsbescheid Ersatzpflicht Grundsicherung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Feststellungsbescheid",
+      "Ersatzpflicht",
+      "Grundsicherung",
+      "Verwaltungsakt",
+      "Sozialrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Verwaltungsakte",
+      "Ersatzansprüche im Sozialrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

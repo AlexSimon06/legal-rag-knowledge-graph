@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Beschwerde gegen den Beschluss des Verwaltungsgerichts vom [DATE] ist unbegründet. Das Verwaltungsgericht hat den auf Gewährung vorläufigen Rechtsschutzes gerichteten Antrag zu Recht und mit zutreffender Begründung, auf die der Senat Bezug nimmt, abgelehnt. Die dagegen erhobenen Bedenken die Antragstellerin teilt der Senat nicht. Die Voraussetzungen für die Beseitigungsanordnung stellt die Antragstellerin nicht ernsthaft in Frage. In der Beschwerdebegründung klingt zwar an, dass die beanstandete Aufschüttung materiell rechtmäßig sein könnte, weil sie bereits jetzt in einem im Zusammenhang bebauten Ortsteil gemäß [REF] liege. Sie legt dies jedoch nicht ansatzweise dar, wie dies gemäß [REF] geboten gewesen wäre. Auch von Amts wegen ist dies nach Aktenlage nicht erkennbar. Ihre näher begründete Kritik richtet sich lediglich gegen die Ermessensausübung bei Erlass der Grundverfügung und gegen die Anordnung der sofortigen Vollziehung. Beides überzeugt nicht: 0 Ihre Auffassung, sie die Antragstellerin dürfe nicht als Zustandsstörerin in Anspruch genommen werden, weil die ... GmbH als Handlungsstörerin vorrangig verantwortlich sei, überzeugt nicht. Entgegen der Auffassung der Antragstellerin gibt es kein Rangverhältnis zwischen dem Handlungsstörer und dem Zustandsstörer in dem Sinne, dass generell der Handlungsstörer in Anspruch zu nehmen sei . Die von der Antragstellerin für ihre Auffassung zitierte Entscheidung des OVG Hamburg bezieht sich auch nur auf die ihrer Entscheidung zu Grunde liegende Fallgruppe der sogenannten „Altlasten“. Für die Ausübung des Ermessens bei der Auswahl des Störers ist vielmehr in erster Linie der Grundsatz der Effektivität der Störungsbeseitigung maßgeblich. Erweist sich die Inanspruchnahme des Handlungsstörers als ebenso effektiv wie die Verpflichtung des Zustandsstörer, so mögen Billigkeitsgründe dann zu Lasten des Handlungsstörers sprechen, wenn die Störung völlig außerhalb der Einflussmöglichkeiten des Eigentümers/Besitzers erfolgt. Eine solche Situation lag hier jedoch nicht vor. Hier kam als Handlungsstörer nämlich nicht eine völlig fremde Person, auf die die Antragstellerin keinerlei Einfluss hatte, als Handlungsstörerin in Betracht, sondern der von ihr beauftragte Herr ... und die von Herrn ... weiter beauftragte ... GmbH. Zudem hatte die Antragstellerin geltend gemacht, dass der von ihr erteilte Auftrag sich auf 0 cbm beschränkt habe. Jedenfalls bei dieser Sachlage brauchte der Antragsgegner nicht alle möglichen Handlungsstörer und daran knüpft die Kritik der Antragstellerin im Kern an ihr Verschulden zu ermitteln. Insbesondere war es nicht ihre Aufgabe, dem Hinweis auf eventuelle Vertragsverletzungen in dem Verhältnis .../... GmbH nachzugehen. Um eine möglichst effektive Beseitigung der Störung zu gewährleisten, durfte sie die zweifelsfrei als Eigentümerin ermittelte Antragstellerin in ihrer Eigenschaft als Zustandsstörerin in Anspruch nehmen. Entgegen der Auffassung der Antragstellerin bezieht die angefochtene Verfügung sich auch nicht auf die angrenzenden Flurstücke ... und ..., die nicht in ihrem Eigentum stehen. Der Wortlaut der angefochtenen Verfügung ist insoweit eindeutig. Diese bezieht sich nach ihrem Tenor nur auf das Grundstück der Antragstellerin . Die Anordnung der sofortigen Vollziehung, die ausdrücklich auf die Verfügung vom [DATE] Bezug nimmt, erweitert den räumlichen Geltungsbereich nicht. Die in der Anlage zur Vollzugsanordnung gekennzeichnete schraffierte Fläche macht lediglich deutlich, dass die Aufschüttung die Grenzen des Flurstücks überschreitet; die Beseitigungsanordnung wird dadurch sachlich aber nicht erweitert. 0 Die Verfügung verstößt nicht gegen das Übermaßverbot. Wegen der negativen Vorbildwirkung rechtfertigt in der Regel bereits eine formell rechtswidrige Nutzung den Erlass einer sofort vollziehbaren Nutzungsuntersagungsverfügung . Diese Grundsätze gelten gleichermaßen für Beseitigungsverfügungen in Bezug auf formell rechtswidrig errichtete bauliche Anlagen, wenn die Beseitigung mit keinem oder einem nur geringen Substanzverlust verbunden ist . Eine solche Situation liegt hier vor. Die Auffassung der Antragstellerin, die Beseitigung der Aufschüttung führe zu einem wesentlichen Substanzverlust, weil das vorhandene Erdreich nicht klar von der Aufschüttung abgegrenzt werden könne, verkennt den Begriff des Substanzverlusts. Mit ihrer Argumentation zeigt die Antragstellerin Probleme auf, die sich möglicherweise bei dem Vollzug der Maßnahme stellen können; diese haben jedoch keinen Zusammenhang zu der Frage, ob durch die Beseitigung der Aufschüttung die Substanz einer baulichen Anlage zerstört wird. Das Gleiche gilt für die von der Antragstellerin erwähnten Probleme der Abgrenzung zu den Nachbargrundstücken.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt eine Beschwerde gegen eine Beseitigungsverfügung im Verwaltungsrecht.",
+    "bm25_query": "Beseitigungsanordnung Verwaltungsgericht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Beseitigungsanordnung",
+      "Verwaltungsrecht",
+      "vorläufiger Rechtsschutz"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Beseitigungsanordnungen",
+      "Rechtsschutz im Verwaltungsverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

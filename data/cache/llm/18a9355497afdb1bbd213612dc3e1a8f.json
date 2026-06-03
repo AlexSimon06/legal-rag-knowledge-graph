@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Bruder hat letztens bei einem Konzert die Security-Mitarbeiter angegriffen, weil sie ihn aus dem Bereich des Bühnenbereichs verweisen wollten. Jetzt steht er vor Gericht und hat Angst vor einer hohen Strafe, obwohl er sagt, dass er sich nur gewehrt hat.\n\nFall-Text (gekürzt):\nTenor Das Ablehnungsgesuch gegen die Mitglieder des Zweiten Senats wird als unzulässig verworfen. Die Verfassungsbeschwerde wird nicht zur Entscheidung angenommen. Gründe\nDie Verwerfung des Ablehnungsgesuchs kann mit der Sachentscheidung erfolgen, weil dieses offensichtlich unzulässig ist. Bei offensichtlicher Unzulässigkeit bedarf es keiner dienstlichen Stellungnahme der abgelehnten Richter; diese sind auch von der Entscheidung über das offensichtlich unzulässige Ablehnungsgesuch nicht ausgeschlossen .\nDie offensichtliche Unzulässigkeit hinsichtlich der nicht namentlich bezeichneten Richterinnen und Richter des Zweiten Senats des Bundesverfassungsgerichts ergibt sich bereits daraus, dass diese nicht zur Mitwirkung in diesem Verfahren berufen sind .\nDas Ablehnungsgesuch ist auch, soweit die Richterinnen und Richter Huber, \"Kessel-Wulf\" und König namentlich bezeichnet werden, offensichtlich unzulässig; es enthält lediglich Ausführungen, die zur Begründung der Besorgnis der Befangenheit gänzlich ungeeignet sind . Die Beschwerdeführerin hat zur Begründung lediglich auf ein sie betreffendes Verfassungsbeschwerdeverfahren verwiesen, über das die zum Teil unrichtig namentlich benannten Abgelehnten entschieden haben. Die Mitwirkung an einer Entscheidung in einem vorangegangenen Verfassungsbeschwerdeverfahren desselben Beschwerdeführers kann jedoch für sich die Besorgnis der Befangenheit im Sinne des [REF] offensichtlich nicht begründen . Dies gilt auch dann, wenn der Verweis wie vorliegend allein durch die unsubstantiierte Behauptung ergänzt wird, aus den Akten des vorhergehenden Verfassungsbeschwerdeverfahrens würde sich aus nicht nachvollziehbar dargelegten Gründen ergeben, dass die beanstandete Entscheidung der Abgelehnten in der Sache falsch gewesen sei; die Behauptung der inhaltlichen Unrichtigkeit einer richterlichen Entscheidung alleine erlaubt den Schluss auf eine Besorgnis der Befangenheit nicht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu Ablehnungsgesuchen/Befangenheit am BVerfG; keine Aussage zu Notwehr, Körperverletzung oder Angriff auf Security bei Konzert. Für die Strafrechtsfrage nicht einschlägig."
+  }
+}

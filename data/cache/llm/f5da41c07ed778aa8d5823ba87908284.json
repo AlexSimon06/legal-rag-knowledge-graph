@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nTenor Das Urteil des Amtsgerichts Rotenburg vom [DATE] [REF] verletzt den Beschwerdeführer in seinem Recht aus [REF] es. Das Urteil wird aufgehoben. Die Sache wird an das Amtsgericht Rotenburg zurückverwiesen. Der Beschluss des Amtsgerichts Rotenburg vom [DATE] [REF] ist damit gegenstandslos. ... Gründe\nDer Beschwerdeführer klagte vor dem Amtsgericht Rotenburg . Nach Eingang der Klageerwiderung der Beklagten verfügte das Amtsgericht die Übermittlung einer Durchschrift an den Beschwerdeführer. Dieser behauptet, ihn habe die Klageerwiderung nicht erreicht; ob sie ihm tatsächlich zugegangen ist, lässt sich nicht mehr feststellen. Eine Replik durch den Beschwerdeführer erfolgte jedenfalls nicht. Mit Urteil vom [DATE] wies das Amtsgericht die Klage ab, da der Beschwerdeführer im Hinblick auf verschiedene Umstände keinen Beweis angeboten beziehungsweise den Tatsachenvortrag der Beklagten nicht bestritten habe.\nDer Beschwerdeführer erhob daraufhin Anhörungsrüge nach [REF] und rügte, dass ihm die Klageerwiderung nicht zugegangen sei. Mit Beschluss vom [DATE] wies das Amtsgericht die Anhörungsrüge des Beschwerdeführers zurück, da letztlich unaufklärbar bleibe, ob die Klageerwiderung dem Beschwerdeführer zugegangen sei. Im Rahmen des [REF] sei es nicht ausreichend, wenn ein unterbliebener Zugang lediglich nicht auszuschließen sei. II.\nMit seiner gegen das Urteil des Amtsgerichts vom [DATE] gerichteten Verfassungsbeschwerde rügt der Beschwerdeführer eine Verletzung des [REF] . Die im Beschluss vom [DATE] vertretene Rechtsauffassung des Gerichts sei unzutreffend, da es nicht möglich sei zu beweisen, dass ein Schriftsatz nicht eingegangen beziehungsweise anderweitig untergegangen sei. Dem Beschwerdeführer könne es nicht zugerechnet werden, wenn die Klageerwiderung auf dem Postweg verloren gegangen sei, da er nur für Fehler verantwortlich gemacht werden könne, die seiner Kontrolle unterlägen. III.\nDie Kammer nimmt die Verfassungsbeschwerde zur Entscheidung an und gibt ihr statt, weil dies zur Durchsetzung des Rechts des Beschwerdeführers aus [REF] angezeigt ist . Zu dieser Entscheidung ist die Kammer berufen, weil die maßgeblichen verfassungsrechtlichen Fragen zum Inhalt des Anspruches auf rechtliches Gehör durch das Bundesverfassungsgericht bereits entschieden sind und die Verfassungsbeschwerde insoweit zulässig und offensichtlich begründet ist .\nDer Anspruch auf rechtliches Gehör ist eng verknüpft mit dem Recht auf Information. Eine [REF] genügende Gewährung rechtlichen Gehörs setzt voraus, dass die Verfahrensbeteiligten zu erkennen vermögen, auf welchen Tatsachenvortrag es für die Entscheidung ankommen kann. Sie müssen sich bei Anwendung der gebotenen Sorgfalt über den gesamten Verfahrensstoff informieren können . Dabei erschöpft sich [REF] nicht im Recht der Beteiligten, im Verfahren überhaupt gehört zu werden, sondern gewährleistet die Gelegenheit, sich zu dem der Entscheidung zugrunde liegenden Sachverhalt zu äußern, also grundsätzlich zu jeder dem Gericht zur Entscheidung unterbreiteten Stellungnahme der Gegenseite . Eine Verletzung von [REF] scheidet daher nicht schon deshalb aus, weil sich eine Partei in einem früheren Stadium des Verfahrens hat äußern können und geäußert hat. Vielmehr darf ein Gericht seiner Entscheidung keine Tatsachen oder Beweisergebnisse zugrunde legen, ohne den Parteien vorher Gelegenheit zu geben, sich zu ihnen zu äußern . Von Gerichten übersandte Mitteilungen können verloren gehen; geschieht die Übersendung formlos, so besteht keine Vermutung für den Zugang. Der Bürger trägt weder das Risiko des Verlustes im Übermittlungswege noch eine irgendwie geartete Beweislast für den Nichtzugang .\nNach diesen Maßstäben verletzt die angegriffene Entscheidung den Beschwerdeführer in seinem Anspruch auf rechtliches Gehör. Das Amtsgericht hat der Entscheidung die Ausführungen aus der Klageerwiderung zugrunde gelegt, mit denen der Vortrag des Beschwerdeführers teilweise bestritten wurde, teilweise aber auch neue Tatsachen vorgetragen wurden. Die Übersendung der Klageerwiderung erfolgte formlos, so dass keine Vermutung für den Zugang besteht. Die im Beschluss vom [DATE] geäußerte Rechtsauffassung des Amtsgerichts ist vor diesem Hintergrund offensichtlich unrichtig und willkürlich.\nDie angegriffene Entscheidung beruht auf der Verletzung des [REF] . Es kann nicht ausgeschlossen werden, dass die Anhörung des Beschwerdeführers zu einer anderen, ihm günstigeren Entscheidung geführt hätte . Nach dem Vortrag im Verfahren der Verfassungsbeschwerde hätte der Beschwerdeführer den Vortrag der Beklagten bestritten und streitige Behauptungen unter Beweis gestellt.\nGemäß § 0c Abs. 0 Satz 0, Abs. 0 in Verbindung mit [REF] ist die angegriffene Entscheidung aufzuheben und das Verfahren an das Amtsgericht Rotenburg zur erneuten Entscheidung zurückzuverweisen. Der Beschluss vom 0. Juli [DATE] wird hierdurch gegenstandslos.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft rechtliches Gehör und Zustellung/ Zugang einer Klageerwiderung im Zivilverfahren; Query fragt nach polizeilicher Wohnungsdurchsuchung. Kein unmittelbarer Bezug."
+  }
+}

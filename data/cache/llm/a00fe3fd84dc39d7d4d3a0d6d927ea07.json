@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nFür die Entscheidung im vorliegenden Fall ist unerheblich, ob die Anrechnung des überschießenden Erwerbseinkommen des Klägers zu 0.) bei den übrigen Klägern rechtmäßig gewesen ist, weil diese Regelungen bestandskräftig sind und deshalb auf die tatsächliche Leistungsgewährung abzustellen ist . Zweifelhaft ist auch, ob eine Korrektur im Rahmen eines Verfahrens nach [REF] noch möglich ist, weil die Überprüfung von Leistungsansprüchen nach [REF] auf den Zeitraum der letzten vier Jahre vor Einreichung des entsprechenden Überprüfungsantrages beschränkt ist und die gesamte Familie nach Aktenlage in der Zeit von [DATE] bis [DATE] keine Leistungen nach dem AsylbLG erhalten hatte. 0 Weder die Zeiten der Erwerbstätigkeit noch die Zeiten des Leistungsbezuges nach dem SGB III können für die Erfüllung der 0-Monats-Frist des § 0 Abs 0 AsylbLG herangezogen werden. Der Senat interpretiert die zeitlichen Voraussetzungen im Sinne von § 0 Abs 0 AsylbLG in ständiger Rechtsprechung nicht als reine \"Wartefrist\", sondern hat wiederholt darauf abgestellt, dass die Leistungsberechtigten des AsylbLG während des Aufenthalts in der Bundesrepublik auch tatsächlich Leistungen zur Sicherung des Lebensunterhaltes bezogen haben müssen. Deshalb ist allein die tatsächliche Dauer des Aufenthalts in der Bundesrepublik ohne Leistungsbezug für nicht ausreichend erachtet worden . Dieser Auffassung hat sich inzwischen auch das BSG durch Urteil vom [DATE] angeschlossen, in dem hervorgehoben wird, dass die Vorbezugszeit des § 0 Abs. 0 AsylbLG keine Wartefrist ist, innerhalb der es unerheblich wäre, ob und welche Leistungen der Ausländer bezogen hat. 0 Somit sind Zeiten, in denen keine Sozialleistungen bezogen wurden, d.h. hier Zeiten mit ausreichendem Erwerbseinkommen, nicht berücksichtigungsfähig. 0 Darüber hinaus sind auch schon nach der bisherigen Rechtsprechung des Senats Zeiten nicht berücksichtigungsfähig, in denen lediglich Leistungen nach dem SGB III bezogen worden sind, weil es hierbei nicht um Sozialleistungen im Sinne des § 0 Abs. 0 AsylbLG handelt, sondern um nicht vergleichbare Einkommensersatzleistungen . Bei diesen Leistungen handelt es sich zum Einen um Einkommensersatzleistungen, die im Gegensatz zu steuerfinanzierten Sozialleistungen als Ausfall für entgangenes Entgelt konzipiert sind und berechnet werden nach dem maßgeblichen Bemessungszeitraum und dem erzielten Bemessungsentgelt. Ohne eine vorherige Beitragsleistung in die gesetzliche Arbeitslosenversicherung war ein Anspruch auf Arbeitslosengeld bzw. hilfe nicht möglich. Zum Anderen liegen diese Leistungen regelmäßig oberhalb des Niveaus der Leistungen nach § 0 AsylbLG. Deshalb ist es nicht gerechtfertigt diese Personen anders zu behandeln als diejenigen, die aufgrund der Höhe ihres Erwerbseinkommens keine Sozialleistungen erhalten. Anders könnte der Fall nur dann liegen, wenn neben Leistungen nach dem SGB III aufstockend sonstige Sozialleistungen bezogen wurden, was im vorliegenden Fall jedoch für die hier relevanten Zeiträume bei den Klägern zu 0.), 0.) und 0.) nicht gegeben war. Der Senat hat auch nach nochmaliger Überprüfung keine Veranlassung, von dieser Rechtsprechung abzuweichen, zumal das BSG nach dem Urteil vom [DATE] B 0/0b AY 0/0 außerdem auch die Berücksichtigung gleichartiger Sozialleistungen, wie etwa nach dem BSHG, dem SGB II oder dem SGB XII, nicht zulässt. 0 Die Regelung des § 0 Abs. 0 AsylbLG verstößt auch nicht gegen den Gleichheitsgrundsatz aus [REF] . Dieser Grundsatz ist nur dann verletzt, wenn für die unterschiedliche Behandlung von ähnlichen Sachverhalten ein vernünftiger, einleuchtender Grund fehlt . Er ist aber nicht schon dann verletzt, wenn der Gesetzgeber Unterscheidungen, die er vornehmen darf, nicht vornimmt. Es bleibt grundsätzlich ihm überlassen, diejenigen Sachverhalte auszuwählen, an die er dieselbe Rechtsfolge knüpft, die er also im Rechtssinn als gleich ansehen will . Der Gesetzgeber setzt für den Erhalt erhöhter Leistungen nach § 0 AsylbLG den tatsächlichen Bezug von Leistungen nach § 0 AsylbLG über einen Zeitraum von 0 Monaten und nicht nur einen bloßen Zeitablauf oder die Dauer der Leistungsberechtigung im Sinne des § 0 AsylbLG dem Grunde nach voraus. Der erhöhte Bezug von Leistungen nach § 0 AsylbLG stellt gegenüber dem Leistungsbezug nach den §§ 0, 0 AsylbLG eine Sonderreglung dar. Mit dem Bezug abgesenkter Leistungen soll der Anreiz gemindert werden, aus wirtschaftlichen Gründen nach Deutschland zu kommen . Der Sinn und Zweck der Norm gilt grundsätzlich auch schon bei langjährig in der Bundesrepublik lebenden und womöglich erwerbstätigen Ausländern, die erst spät von staatlichen Sozialleistungen abhängig werden.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt komplexe Aspekte des AsylbLG und der Leistungsansprüche, daher alle Tools aktivieren.",
+    "bm25_query": "AsylbLG Leistungsansprüche Erwerbseinkommen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Asylbewerberleistungsgesetz",
+      "Leistungsanspruch",
+      "Einkommensersatzleistungen",
+      "Gleichheitsgrundsatz",
+      "Sozialleistungen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und Sozialleistungen",
+      "Leistungsansprüche im AsylbLG",
+      "Einkommensersatzleistungen und deren Behandlung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

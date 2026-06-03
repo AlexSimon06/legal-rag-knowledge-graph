@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nSo wurden im [DATE] die drei letzten irakischen Städte, die sich noch unter der Kontrolle des IS befanden, Al-Qaim, Ana und Rawa, von den irakischen Streitkräften zurückerobert , Länderinformationsblatt der Staatendokumentation, Irak, [DATE] , S. 0 m.w.N.). Die Großstadt Mossul wurde im [DATE] befreit, die Städte Sindschar und Ramadi sogar bereits Ende [DATE] zurückerobert , Länderinformationsblatt der Staatendokumentation, Irak, [DATE] , S. 0). Einhergehend mit den Gebietsverlusten hat der IS auch wesentliche Einnahmen, insbesondere aus Ölquellen, verloren , Länderinformationsblatt der Staatendokumentation, Irak, [DATE] , S. 0; Focus Online, Wir erleben das Ende des falschen Staats von Daesch, [DATE] ). Dass der IS angesichts dieser Entwicklung nochmals wesentliche Teile des Nordiraks erobern wird können, erscheint unwahrscheinlich. Zwar ist dem Kläger zuzugeben, dass die territoriale Zurückdrängung des IS nicht zwangsläufig bedeutet, dass alle Kämpfer des IS getötet oder inhaftiert worden sind. In der Tat sind viele Kämpfer entweder in die Wüste geflohen oder haben sich unter die Zivilbevölkerung gemischt , Länderinformationsblatt der Staatendokumentation, Irak, [DATE] , S. 0). Vor diesem Hintergrund muss damit gerechnet werden, dass der IS künftig auch in Ninive terroristische Anschläge verüben wird. Derartige terroristische Anschläge stellen aber keine gezielten Verfolgungsmaßnahmen aufgrund der Religionszugehörigkeit der Opfer dar. Denn dabei handelt es sich vielmehr um eine allgemeine Gefahr für die Bevölkerung, die nicht im Zusammenhang mit der Flüchtlingseigenschaft nach [REF] steht, sondern bei der Zuerkennung des subsidiären Schutzstatus gemäß [REF] zu berücksichtigen ist . Im Zeitpunkt der Entscheidung des Gerichts ist daher nicht davon auszugehen, dass der IS in der Lage ist beziehungsweise in absehbarer Zukunft sein wird, Yesiden in der Region Ninive systematisch zu verfolgen . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Sicherheitslage im Irak und mögliche Verfolgung von Minderheiten, daher komplexe Themen.",
+    "bm25_query": "IS Irak Verfolgung Yesiden",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Terrorismus",
+      "subsidiärer Schutz",
+      "Religionsverfolgung",
+      "Flüchtlingsrecht",
+      "Sicherheitslage Irak"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und Flüchtlingsschutz",
+      "Terrorismus und Menschenrechte",
+      "Religionsfreiheit und Verfolgung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

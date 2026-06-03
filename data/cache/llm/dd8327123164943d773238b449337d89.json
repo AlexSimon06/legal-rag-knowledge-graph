@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAllein der Umstand, dass durch die Entscheidung über die Mittelzuteilung bzw. die Einräumung der Verfügungsbefugnis oder umgekehrt deren Entziehung die Wissenschaftsfreiheit des Hochschullehrers aus [REF] , Art. 0 Abs. 0 LV berührt ist, führt nicht dazu, dass diese Entscheidung Außenwirkung i.S. des [REF] VwVfG entfalten würde, sondern es handelt sich um eine bloße Organisationsmaßnahme .\n\nFall-Text (gekürzt):\nDer Kläger macht zu Unrecht geltend, die Rechtssache habe grundsätzliche Bedeutung i.S. von [REF] ; denn die von dem Kläger aufgeworfene Rechtsfrage ob Wiedereinsetzung auch dann zu gewähren sei, wenn innerhalb der Antragsfrist die versäumte Handlung nachgeholt werde und die Tatsachen, die zur Versäumung der Frist geführt hätten, sich aus der nachgeholten Rechtshandlung selbst ergäben, jedoch ergänzende Angaben, warum die Fristversäumnis erfolgte, erst nach Ablauf der 0-tägigen Frist des [REF] dargelegt und glaubhaft gemacht würden ist höchstrichterlich geklärt. Es entspricht der ständigen Rechtsprechung des Bundesfinanzhofs , dass es für eine Wiedereinsetzung nicht ausreicht, innerhalb der Antragsfrist des [REF] lediglich die versäumte Rechtshandlung nachzuholen. Vielmehr müssen innerhalb dieser Frist auch die für eine Wiedereinsetzung wesentlichen Tatsachen schlüssig vorgetragen werden . Lediglich die Glaubhaftmachung der innerhalb der Frist vorgetragenen Gründe kann auch noch \"im Verfahren über den Antrag\" erfolgen. Das Finanzgericht ist auch nicht verpflichtet, von sich aus zu ermitteln, ob Gründe gegeben sind, die eine Wiedereinsetzung in den vorigen Stand rechtfertigen können. Nach Ablauf der Frist des [REF] können Wiedereinsetzungsgründe nicht mehr nachgeschoben, sondern nur noch unklare und unvollständige Angaben ergänzt oder vervollständigt werden .\nIm Übrigen würde es sich bei der Frage, ob sich die Wiedereinsetzung in den vorigen Stand rechtfertigenden Tatsachen aus einer nachgeholten Rechtshandlung ergeben, um eine auf den Einzelfall bezogene und damit nicht verallgemeinerungsfähige Beurteilung handeln, die der Beweiswürdigung und damit dem materiellen Recht zuzuordnen ist. Ob danach Wiedereinsetzung zu gewähren wäre, ist keine Rechtsfrage i.S. des [REF] , sondern eine Tatfrage.\nDer Vollständigkeit halber weist der Senat darauf hin, dass die von dem Kläger aufgeworfene Frage im vorliegenden Verfahren auch nicht entscheidungserheblich wäre. Denn das FG hat keine Feststellungen dahin getroffen, dass sich im Streitfall die Tatsachen, die zur Versäumung der Frist geführt haben, aus der nachgeholten Rechtshandlung hier der verspätet eingegangenen Klage selbst ergeben. Wie der Beklagte und Beschwerdegegner in der Beschwerdeerwiderung zutreffend ausführt, hätten zu diesen \"Tatsachen\" auch die Gründe gehört, die belegen könnten, dass die Säumnis unverschuldet war .\nWird die Zulassung der Revision gemäß [REF] wegen Divergenz zu Entscheidungen des BFH und anderer Gerichte begründet, sind tragende und abstrakte Rechtssätze aus dem angefochtenen Urteil des FG einerseits und den behaupteten Divergenzentscheidungen andererseits herauszuarbeiten und so einander gegenüberzustellen, dass eine Abweichung verdeutlicht wird. Insbesondere muss es sich um einen vergleichbaren Sachverhalt und eine identische Rechtsfrage handeln . Die Rüge eines bloßen Subsumtionsfehlers und eine Divergenz in der Würdigung von Tatsachen reicht zur schlüssigen Darlegung eines Revisionszulassungsgrundes gemäß [REF] nicht aus. Denn nicht schon die Unrichtigkeit des FG-Urteils im Einzelnen, sondern erst dessen Fehlerhaftigkeit im Grundsätzlichen rechtfertigt die Zulassung der Revision wegen Divergenz . Die Beschwerde des Klägers lässt eine diesem Maßstab gerecht werdende Begründung vermissen.\nWird die Nichtzulassungsbeschwerde auf einen Verfahrensmangel gestützt, bedarf es hierfür eines Vortrags der Tatsachen, die den gerügten Verfahrensmangel schlüssig ergeben. Außerdem muss dargelegt werden, dass die angefochtene Entscheidung ausgehend von der insoweit maßgebenden, ggf. auch unrichtigen materiell-rechtlichen Auffassung des FG auf dem geltend gemachten Verfahrensmangel beruhen kann, es also ohne den Verfahrensmangel möglicherweise anders ausgefallen wäre . Diesen Anforderungen wird die Beschwerdebegründung des Klägers nicht gerecht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Wiedereinsetzung/Nichtzulassungsbeschwerde im Steuerprozessrecht (FGO), nicht Außenwirkung von Hochschul-Organisationsakten oder Wissenschaftsfreiheit nach VwVfG/GG."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSelbst wenn man die Erfolgsaussichten der in der Hauptsache erhobenen Klage als offen einstufen würde, führt eine Folgenabwägung gerade vor dem Hintergrund der aktuell exponentiell steigenden Infektionszahlen zu einem Überwiegen des Gesundheitsschutzes für dritte Personen gegenüber dem Interesse des Antragstellers, von einer vorübergehenden Quarantäne/Isolation verschont zu bleiben. Andernfalls würde ein wesentlicher Baustein bei der Bekämpfung und Eindämmung der Pandemie herausgebrochen, wenn sich Kontaktpersonen der Kategorie I als mögliche infektiöse Person weiter ungehindert unter die Bevölkerung mischen und so die Weiterverbreitung des Virus fördern könnten .\n\nFall-Text (gekürzt):\nDie Beschwerde gegen den Beschluss vom [DATE] , mit dem es das Verwaltungsgericht abgelehnt hat, dem Antragsteller Prozesskostenhilfe für die von ihm beabsichtigte, im Entwurf vorgelegte Klage mit den Anträgen zu bewilligen,\nordnungsgemäß Auskunft darüber zu erteilen, um welchen Tatvorwurf es sich bei der Tat vom [DATE] und der Tat vom [DATE] im Einzelnen handelt, hilfsweise\nunter Aufhebung des Bescheides vom [DATE] , Az: D 0-0 IV W 0/ [DATE] AS, aufzugeben, die Löschung der Daten des Klägers in der INPOL-Datei zu veranlassen,“\nFür die Bewilligung von Prozesskostenhilfe ist kein Raum mehr, da der Antragsgegner vor Klageerhebung die von dem Antragsteller erstrebte Datenlöschung vorgenommen und sich hierdurch wovon auch der Antragsteller in seinem Schriftsatz vom [DATE] ausgegangen ist der Streit zwischen den Beteiligten in der Hauptsache erledigt hat. Dadurch ist, ohne dass es noch darauf ankäme, aus welchen Gründen die Erledigung eingetreten ist, die Erfolgsaussicht der im Erledigungszeitpunkt noch nicht anhängigen Klage entfallen. Das schließt die nachträgliche Bewilligung von Prozesskostenhilfe aus\nvgl. Zöller/Philippi, ZPO, 0. Auflage [DATE] , § 0 Rdnr. 0 a; OLG Köln, Beschluss vom [DATE] 0 WF 0-0 ; OLG Bamberg, Beschluss vom [DATE] [REF] , jeweils zitiert nach Juris.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft PKH nach Erledigung wegen Datenlöschung (INPOL). Kein Bezug zu Quarantäne/Isolation, Infektionsschutz oder Folgenabwägung im Eilrechtsschutz."
+  }
+}

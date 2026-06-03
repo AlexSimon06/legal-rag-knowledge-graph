@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuch müsste sich die Klägerin z.B. gegenüber Übergriffen seitens privater Dritter auf den Schutz der Polizei verweisen lassen, die nicht erwiesenermaßen nicht in der Lage oder nicht willens ist, Schutz vor Verfolgung zu bieten . Nach den Erkenntnissen auch des Auswärtigen Amtes könnten zwar die staatlichen Bemühungen zur Prävention bzw. Ermittlung und Strafverfolgung bei Angriffen Dritter gegenüber Roma bisweilen als unzureichend bewertet werden. Um hieraus aber den Schluss ziehen zu können, der serbische Staat sei erwiesenermaßen nicht in der Lage oder nicht willens, Schutz vor der Verfolgung zu bieten, bedarf es zumindest dann, wenn eine generelle, an die Ethnie anknüpfende Schutzverweigerung des Staates behauptet wird, konkreter und gesicherter Anhaltspunkte dafür, dass der Staat keine zureichenden Vorkehrungen zur Eindämmung privater Gewalt gegenüber bestimmten Bevölkerungsgruppen getroffen hat bzw. seine Machtmittel zur Ahndung gewaltsamer Übergriffe nicht ausreichen . Der Umstand allein, dass die staatlichen Organe trotz prinzipieller Schutzbereitschaft nicht immer in der Lage sind, die Betroffenen vor derartigen Übergriffen wirkungsvoll zu schützen, reicht hierfür nicht aus. Kein Staat vermag einen schlechthin perfekten, lückenlosen Schutz zu gewähren und sicherzustellen, dass Fehlverhalten, Fehlentscheidungen einschließlich sog. Amtswalterexzesse bei der Erfüllung der ihm zukommenden Aufgabe der Wahrung des inneren Friedens nicht vorkommen. Deshalb lässt weder eine Lückenhaftigkeit des Systems staatlicher Schutzgewährung überhaupt noch eine im Einzelfall von den Betroffenen erfahrene Schutzversagung als solche schon staatliche Schutzbereitschaft oder Schutzfähigkeit entfallen. Umgekehrt ist eine grundsätzliche Schutzbereitschaft des Staates zu bejahen, wenn die zum Schutz der Bevölkerung bestellten Behörden bei Übergriffen Privater zur Schutzgewährung ohne Ansehen der Person verpflichtet und dazu von der Regierung auch landesweit angehalten sind, was in Serbien der Fall ist, auch wenn die Polizei, wie bereits ausgeführt, nach wie vor nicht in allen Fällen mit der gebotenen Konsequenz gegen Übergriffe auf Minderheiten vorzugehen scheint. Jedoch führen Anzeigen von Minderheitsangehörigen auch in der Praxis zu Gerichtsprozessen . Zudem könnte sie sich unbehelligt an anderer Stelle in Serbien aufhalten, hatte und hätte mithin eine zumutbare inländische Fluchtalternative. Gründe für die Gewährung subsidiären Schutzes liegen schon danach ebenso nicht vor. Ihr droht auch kein ernsthafter Schaden im Sinne des [REF] . Ebenso wenig liegen insoweit Abschiebungsverbote nach [REF] vor.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Schutz vor Verfolgung, staatliche Schutzbereitschaft, Roma, Serbien",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Schutzpflicht des Staates",
+      "Rassismus und Diskriminierung",
+      "subsidiärer Schutz",
+      "Fluchtalternative",
+      "staatliche Schutzgewährung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und Schutz vor Verfolgung",
+      "Menschenrechte und staatliche Verantwortung",
+      "Diskriminierungsschutz und Minderheitenrechte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

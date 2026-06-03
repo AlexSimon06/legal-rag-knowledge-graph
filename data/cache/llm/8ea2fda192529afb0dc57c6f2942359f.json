@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche habe ich für eine Demonstration eine Genehmigung von der Stadt angefragt, um für mehr Klimaschutz zu protestieren. Heute habe ich jedoch einen Bescheid bekommen, dass die Genehmigung abgelehnt wurde, weil angeblich ein anderer Event zur gleichen Zeit stattfinden soll. Ich finde die Entscheidung ungerecht und will wissen, ob ich gegen diesen Bescheid vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Der Kläger trägt die Kosten des Verfahrens. Das Urteil ist vorläufig vollstreckbar. Der Kläger darf die Vollstreckung durch Sicherheitsleistung in Höhe des auf Grund des Urteils vollstreckbaren Betrags abwenden, wenn nicht der Beklagte vor der Vollstreckung Sicherheit in Höhe des jeweils zu vollstreckenden Betrags leistet.\nDer Kläger ist deutscher Staatsangehöriger und lebt in Paraguay. Im [DATE] übermittelte er nach seinen Angaben an weit über tausend Städte und Kreise in Deutschland einen Text, in dem er unter Bezugnahme auf [REF] und [REF] bzw. vergleichbare landesrechtliche Regelungen im Wesentlichen verschiedene Vorschläge und Anregungen macht, die sich mit Möglichkeiten zur Verbesserung der Haushaltssituation befassen.\nAm [DATE] hat der Kläger die vorliegende Klage mit dem Ziel erhoben, den Beklagten zu veranlassen, sich weiter mit seinen Anliegen zu befassen. Er bringt im Wesentlichen vor, er habe ähnliche Aktionen erfolgreich in verschiedenen Ländern Südamerikas ausgeführt. Er habe inzwischen über fünfhundert weitere Anregungen und Beschwerden ausgearbeitet, wodurch sofort mehrere Millionen an Kosten eingespart werden könnten.\n\"0. Alle Stadt und Kreisverwaltungen muessen unverzueglich, also ohne schuldhafte Verzoegerungen, meine Anregungen und Beschwerden an die Fraktionen, an alle Ratsherren bzw. Kreistagsabgeordnete, an alle Bezirksvertretungen bzw. an alle kreisangehoerigen Gemeinden weiterleiten. Wer hat bessere Vorschlaege?\nDie bisher erfolgten Postunterschlagungen werden durch das Gericht missbilligt, denn Politiker haben die Aufgabe die Verwaltung zu kontrollieren und daher ist es eine grobe Postunterschlagung, wenn Briefe nicht an die gewaehlten Ratsherren und Kreistagsabgeordnete weitergeleitet werden.\nMeine Anregungen und Bedenken sind unverzueglich oeffentlich in der naechsten Ratssitzung bzw. Kreistagssitzung und in den Ausschuessen zu beraten. Der Unterzeichner ist ueber die Stellungnahme zu den Anregungen und Beschwerden zu unterrichten. Auch die Verwaltungsvorlagen zu meinen Antraegen sind offenzulegen. Ebenso die Beschluesse der Politiker.\nDas Gericht schaltet die Staatsanwaltschaften ein, wenn die Post weiterhin den gewaehlten Volksvertretern unterschlagen wird. Das Gericht setzt den Behoerden eine Frist fuer die Weiterleitung an die Volksvertreter und fuer die Beantwortung.\nMeine Antraege an die Stadt und Kreisverwaltungen sind auch als Petition zu werten. Petitionen sind an die Volksvertreter gemaess Grundgesetz zuzustellen.\"\nEr bringt im Wesentlichen vor: Die Klage sei unzulässig. Für die Behandlung der Anträge des Klägers sei er der Beklagte nicht zuständig. Es bestünde kein subjektiv-öffentlicher Anspruch auf ein aufsichtsrechtliches Handeln. Ein Rechtsschutzbedürfnis des Klägers liege nicht vor. Schließlich sei die Klage mangels Substantiierung des Klagebegehrens auch unbegründet.\nDas Gericht entscheidet über die Klage, obwohl der Kläger nicht zu der mündlichen Verhandlung erschienen ist. Dieser ist über seinen Zustellungsbevollmächtigten ordnungsgemäß zur mündlichen Verhandlung geladen und bei der Ladung darauf hingewiesen worden, dass beim Ausbleiben eines Beteiligten auch ohne ihn verhandelt und entschieden werden kann ).\nDie Klage ist unzulässig. Dem Kläger fehlt das erforderliche Rechtsschutzbedürfnis für sein Begehren. Nach den Regelungen der VwGO kann nur derjenige zulässigerweise Klage erheben, der ein rechtlich schutzwürdiges Anliegen verfolgt. Daran fehlt es hier.\nAus der Menge der vom Kläger angeschriebenen Städte und Kreise nach seinen Angaben weit über tausend und aus seinem Hinweis auf über fünfhundert weitere, von ihm ausgearbeitete Anregungen und Beschwerden folgt, dass es ihm tatsächlich lediglich um eine rechtsmissbräuchliche Inanspruchnahme öffentlicher Stellen, nicht aber um Sachanliegen geht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft missbräuchliche Massenanträge und fehlendes Rechtsschutzbedürfnis, nicht Versammlungsrecht oder die Anfechtung eines ablehnenden Demonstrationsbescheids."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch arbeite seit 5 Jahren in einem Unternehmen und der Betriebsrat hat eine neue Regelung zur Arbeitszeit eingeführt, die mir nicht in den Kram passt. Ich habe nicht an der Abstimmung teilnehmen können, da ich krank war. Jetzt fühle ich mich benachteiligt und frage mich, ob ich etwas unternehmen kann, um meine Meinung zu äußern.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde gegen die Nichtzulassung der Revision in dem Urteil des 0. Zivilsenats des Oberlandesgerichts Düsseldorf vom [DATE] wird auf Kosten der Beklagten zurückgewiesen. Der Streitwert wird auf 0 € festgesetzt. Gründe\nDie Beschwerde deckt keinen Zulassungsrund auf. Die angefochtene Entscheidung wird bereits durch die Hauptbegründung getragen, dass die Aufrechnung der Beklagten an § 0 Abs. 0 Nr. 0, [REF] scheitert.\nZutreffend ist das Berufungsgericht davon ausgegangen, dass [REF] eingreift, weil der Schuldner mit einem von der Beklagten erkannten Benachteiligungsvorsatz vorgegangen ist.\nDer Schuldner handelt dann mit Benachteiligungsvorsatz, wenn er die Benachteiligung der Gläubiger im Allgemeinen als Erfolg seiner Rechtshandlung will oder als mutmaßliche Folge erkennt und billigt. Er muss also entweder wissen, dass er neben dem Anfechtungsgegner nicht alle Gläubiger innerhalb angemessener Zeit befriedigen kann, oder aber sich diese Folge als möglich vorgestellt, sie aber in Kauf genommen haben, ohne sich durch die Vorstellung dieser Möglichkeit von seinem Handeln abhalten zu lassen . Hat der Schuldners sich die Benachteiligung nur als möglich vorgestellt, so ist zu unterscheiden, ob er den Fall, dass sie nicht eintrete, erwartet und wünscht, oder ob er die Benachteiligung in Kauf nimmt, ohne sich durch die Vorstellung dieser Möglichkeit von seinem Handeln abhalten zu lassen. Im ersteren Fall hat er die Benachteiligung nicht gewollt, im zweiten dagegen ist der Benachteiligungsvorsatz gegeben .\nDanach sind die Voraussetzungen eines Benachteiligungsvorsatzes im Streitfall erfüllt. Der Schuldner hat, wie die Beklagte erkannte, eine Gläubigerbenachteiligung gebilligt, weil er in Kenntnis der gegen ihn gerichteten Forderungen seiner Arbeitnehmer, ohne die gerichtliche Klärung der bereits anhängigen Rechtsstreitigkeiten abzuwarten, die Beklagte bevorzugt befriedigt hat. Selbst wenn er die Forderungen der Arbeitnehmer persönlich als unbegründet erachtete, hat er in Kauf genommen, dass diese Forderungen, wenn sie wie tatsächlich geschehen rechtskräftig zuerkannt werden, infolge der vorherigen Befriedigung der Beklagten einen Ausfall erleiden.\nDie Feststellung einer Zahlungseinstellung des Schuldners scheitert nicht wie die Beklagte geltend macht daran, dass dieser lediglich zahlungsunwillig war.\nDie im Insolvenzrecht unerhebliche Zahlungsunwilligkeit liegt nur vor, wenn gleichzeitig Zahlungsfähigkeit gegeben ist. Lag eine Zahlungseinstellung vor, wird gemäß [REF] gesetzlich vermutet, dass nicht lediglich Zahlungsunwilligkeit, sondern Zahlungsunfähigkeit vorliegt. Die Zahlungsunfähigkeit kann vom Prozessgegner widerlegt werden. Dazu ist es ihm unbenommen, der auf eine Zahlungseinstellung gestützten Annahme der Zahlungsunfähigkeit etwa durch den Antrag auf Einholung eines Sachverständigengutachtens oder auf Vernehmung vom Zeugen zum Nachweis entgegenzutreten, dass eine Liquiditätsbilanz im maßgebenden Zeitraum für den Schuldner eine Deckungslücke von weniger als 0 v.H. auswies . Einen solchen Antrag hat die Beklagte ausweislich ihres Beschwerdevorbringens nicht gestellt.\nInsoweit ist das Vorbringen der Beklagten bereits widersprüchlich, weil sie einerseits geltend macht, von der Unbegründetheit der weiteren gegen den Schuldner gerichteten Forderungen ausgegangen zu sein, die Gehörsrüge hingegen darauf stützt, von diesen Forderungen überhaupt keine Kenntnis gehabt zu haben. Davon abgesehen kann die Beklagte mit diesem Vorbringen nicht durchdringen, weil das Berufungsgericht eine Kenntnis der Forderungen festgestellt hat. Diese tatbestandlichen Feststellungen können mangels Einlegung eines Tatbestandsberichtigungsantrags in dem Beschwerdeverfahren nicht mehr mit Verfahrensrügen angegriffen werden, sondern sind als bindend zugrunde zu legen .\nVon einer weitergehenden Begründung wird gemäß [REF] abgesehen, weil sie nicht geeignet wäre, zur Klärung der Voraussetzungen beizutragen, unter denen eine Revision zuzulassen ist. Kayser Gehrlein Lohmann Fischer Pape\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Insolvenzrechtliche Anfechtung (Benachteiligungsvorsatz/Zahlungsunfähigkeit); kein Bezug zu Mitbestimmung/Arbeitszeitregelung durch Betriebsrat oder Individualrechten des Arbeitnehmers."
+  }
+}

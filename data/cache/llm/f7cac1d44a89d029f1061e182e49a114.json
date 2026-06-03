@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZunächst ist die Grundnorm zum öffentlichen Dienst in [REF] nicht dadurch verletzt, dass der Lebenspartner des Klägers nicht in die Hinterbliebenenversorgung einbezogen ist. Die Hinterbliebenenversorgung ist Teil der Alimentationspflicht des Dienstherrn . Die Alimentationspflicht umfasst aber lediglich die Beamtenfamilie im engeren Sinn, zu der neben dem jeweiligen Beamten nur dessen Ehegatte und Kinder zählen. Lebenspartner können sich mithin nicht auf das Alimentationsprinzip berufen. Dies wurde bereits in dem zwischen den Parteien ergangenen Urteil der Kammer vom [DATE] im Parallelverfahren [REF] .KO dargelegt. Auf dieses und die dortige Nachweise, insbesondere auf den Beschluss des Bundesverfassungsgerichts vom [DATE] wird zur Vermeidung von Wiederholungen verwiesen. 0 b) [REF] erfordert ebenfalls keine Gleichstellung des Lebenspartners des Klägers mit Ehegatten. Die Differenzierung knüpft nämlich nicht an einem der dort genannten Kriterien, sondern am Familienstand und der Geschlechtskombination der Partner an. Der Umstand, dass für beides mittelbar die sexuelle Orientierung bedeutsam ist, ist in diesem Zusammenhang irrelevant, da diese in den abschließenden Katalog der unzulässigen Differenzierungskriterien nicht zusätzlich aufgenommen werden kann. Beide Gesichtspunkte wurden ebenfalls bereits in der Entscheidung im Parallelverfahren erörtert; auf diese und die in diesem Zusammenhang zitierten Entscheidungen wird wiederum verwiesen. 0 c) Der in [REF] verankerte allgemeine Gleichheitssatz ist durch die Differenzierung zwischen Eheleuten und Lebenspartnern wie dem des Klägers bei der Hinterbliebenenversorgung nicht verletzt. Das Bundesverfassungsgericht hat im Beschluss vom [DATE] dazu, wann eine ungerechtfertigte Ungleichbehandlung dieser Personengruppen unter Beachtung des verfassungsrechtlichen Schutzes der Ehe vorliegt, Folgendes ausgeführt :\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Hinterbliebenenversorgung Lebenspartner Alimentationspflicht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Hinterbliebenenversorgung",
+      "Alimentationspflicht",
+      "Gleichheitssatz",
+      "Lebenspartner",
+      "Ehe",
+      "Bundesverfassungsgericht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Beamtenrecht und Hinterbliebenenversorgung",
+      "Ehe- und Lebenspartnerschaftsrecht",
+      "Gleichbehandlungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

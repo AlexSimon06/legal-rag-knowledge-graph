@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDaraus, dass ausschließlich Erweiterungs und Umstrukturierungsinvestitionen genehmigungsfähig sind, folgt allerdings nur, dass in Abgrenzung zu den genannten Investitionen solche Investitionen aus dem Kreis der genehmigungsfähigen Maßnahmen ausgeschlossen sind, die dem bloßen Ersatz dienen und somit über die allgemeine Erlösobergrenze nach [REF] zu refinanzieren sind . Die Definition dient dazu, grundsätzlich genehmigungsfähige Investitionen von nicht genehmigungsfähigen Investitionen abzugrenzen. Diese Abgrenzung nimmt der Bundesgerichtshof dahingehend vor, dass eine Maßnahme als Erweiterungs oder Umstrukturierungsinvestition im Sinne von § 0 Abs. 0 Satz 0 bzw. Abs. 0 und Abs. 0 ARegV anzusehen ist, wenn sie sich nicht im Austausch bereits vorhandener Komponenten und damit zwangsläufig einhergehenden Verbesserungen erschöpft, sondern jedenfalls auch zu einer nicht nur unbedeutenden Vergrößerung des Netzes oder zu einer nicht nur unbedeutenden Veränderung von sonstigen technischen Parametern führt, die für den Betrieb des Netzes erheblich sind . Ersatzinvestitionen, auf die [REF] nicht anwendbar ist, liegen hingegen dann vor, wenn z. B. bestehende Leitungen oder Anlagen nach Ablauf ihrer Lebensdauer unmittelbar, also unter Beibehaltung ihrer grundlegenden technischen Konfiguration und räumlichen Verteilung im Netzgebiet, ersetzt werden, aber auch dann, wenn im Zuge der Erneuerung technische Spezifikationen verändert und eine geänderte räumliche Verteilung gewählt wird . Derartige reine Ersatzbeschaffungen sind aufgrund ihres Gegenstandes keine genehmigungsfähigen Investitionen i.S.d. [REF] .\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt. Die Kläger tragen die Kosten des Zulassungsverfahrens als Gesamtschuldner. Der Streitwert wird auch für das Zulassungsverfahren auf 0, Euro festgesetzt.\nDas fristgerechte Zulassungsvorbringen führt nicht zu den geltend gemachten ernstlichen Zweifeln an der Richtigkeit der erstinstanzlichen Entscheidung im Sinne des [REF] .\nDer Einwand der Kläger, das Verwaltungsgericht habe die Ordnungsverfügung nur insoweit bestätigen dürfen, als die Anlage höher als 0 m sei, weckt keine ernstlichen Zweifel an der Richtigkeit des angegriffenen Urteils.\nDie Beklagte durfte den Komplettabriss anordnen. Die Bauaufsichtsbehörde ist regelmäßig und so auch hier gehalten, den vollständigen Abriss der die Abstandflächen nicht einhaltenden Anlage anzuordnen, sofern diese weder bautechnisch noch nach den Vorstellungen des Bauherrn teilbar ist. Dies beruht auf der Erwägung, dass es einerseits nicht Aufgabe der Bauaufsicht ist, für den Bauherrn die Planung eines bauordnungsrechtlich beanstandungsfreien Vorhabens zu übernehmen, und dass andererseits dem Bauherrn nicht gegen seinen Willen eine neue Anlage aufgedrängt werden darf.\nIm Übrigen obliegt es dem Bauherrn, den Rückbau einer baulichen Anlage auf ein rechtlich zulässiges und deshalb genehmigungsfähige Maß als Austauschmittel anzubieten und die dafür erforderlichen Unterlagen vorzulegen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Bauordnungsrechtliche Abrissverfügung (Abstandsflächen), keine Aussagen zur ARegV oder zur Abgrenzung Erweiterungs-/Umstrukturierungs- vs. Ersatzinvestitionen."
+  }
+}

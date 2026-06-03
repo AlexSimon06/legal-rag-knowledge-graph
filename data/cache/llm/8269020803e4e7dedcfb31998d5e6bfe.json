@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Jahren eine private Krankenversicherung abgeschlossen und nun eine Behandlung benötigt, die sehr teuer ist. Die Versicherung hat allerdings die Kostenübernahme abgelehnt, weil sie sagt, ich hätte falsche Angaben zu meinem Gesundheitszustand gemacht. Ich habe alles richtig angegeben und verstehe nicht, warum sie nicht zahlen will.\n\nFall-Text (gekürzt):\nNach [REF] kann das Gericht der Hauptsache eine einstweilige Anordnung zur Regelung eines vorläufigen Zustandes in Bezug auf ein streitiges Rechtsverhältnis nur dann erlassen, wenn eine solche Regelung zur Abwendung wesentlicher Nachteile nötig erscheint.\nIn diesem Sinne hat die Antragstellerin wesentliche Nachteile nicht glaubhaft gemacht. Ausweislich des von der Antragstellerin überreichten Vertrages zur Übergabe von Tieren vom [DATE] hat die Antragstellerin unter diesem Datum beim Tierschutzverein C M e.V. einen Schäferhund-Mischling zum Preis von 0 DM erworben. Seit dieser Zeit unterhält die Klägerin das Tier und trägt nach Aktenlage die erforderlichen Kosten hierfür. Die Antragstellerin hat mit ihrer einstweiligen Anordnung nicht schlüssig dargelegt und daher auch nicht glaubhaft gemacht, warum sie nunmehr die Kosten der Tierhaltung nicht mehr aufbringen kann. Der Erlass einer einstweiligen Anordnung scheitert daher schon am Vorliegen eines Anordnungsgrundes.\nDas Gericht weist allerdings darauf hin, dass das Gericht erhebliche Zweifel hat, ob die Antragstellerin einen Anspruch auf Übernahme der Kosten für den derzeit gehaltenen Hund hat. Ausweislich der von der Antragstellerin vorgelegten psychologischen und ärztlichen Bescheinigungen ist es aus therapeutischen Gründen notwendig, dass die Antragstellerin ein Haustier hält. Selbst wenn es in diesem Rahmen erforderlich sein sollte, dass es sich dabei zwingend um einen Hund handelt, ist aus keiner der Bescheinigungen ersichtlich, dass der therapeutische Erfolg nur bei Haltung eines Großhundes erzielt werden kann. Immerhin hat sich die Antragstellerin einen Schäferhund-Mischling angeschafft. Dieser Hund verursacht natürlich erhebliche Kosten, von der Anschaffung über die bei solch großen Hunden dann auch erforderliche Hundeausbildung, ein Mehr an Futter und teure Tierarztbehandlungen. Selbst wenn die Antragsgegnerin in der Hauptsache verpflichtet sein sollte, die Kosten einer Hundehaltung zu übernehmen, so wird sich dies wohl nur auf einen kleinen Hund beschränken.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft einstweilige Anordnung und Kostenübernahme für therapeutische Hundehaltung; keine Aussagen zu PKV, Leistungsablehnung wegen Falschangaben oder vorvertraglicher Anzeigepflicht."
+  }
+}

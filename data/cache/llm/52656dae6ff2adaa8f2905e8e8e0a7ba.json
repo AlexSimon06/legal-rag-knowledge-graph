@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nRichtig ist, dass der Begriff „Sacklochbohrung“ die Vorgabe beinhaltet, dass ein vollständiger Durchtritt eines in die Bohrung eingreifenden Gegenstandes nicht möglich ist, sondern ein innerer Anschlag für den Gegenstand, hier den Scharnierdorn, gebildet wird. Zutreffend ist auch, dass Patentanspruch 0 die in dem Adapterstück ausgebildete Bohrung nicht bloß als „Sacklochbohrung“, sondern als „Sacklochbohrung zum Aufsetzen auf einen Scharnierdorn“ bezeichnet. Der Sacklochbohrung wird damit eine konkrete Funktion zugeordnet, wobei der Fachmann der Funktionsangabe „zum Aufsetzen auf einen Scharnierdorn“ entnimmt, dass die Sacklochbohrung so ausgestaltet sein soll, dass sie für einen korrespondierenden Scharnierdorn , welcher in der WC-Keramik befestigt ist , einen Aufsetzanschlag bzw. ein Widerlager bildet. Bei der klagepatentgemäßen „Sacklochbohrung zum Aufsetzen auf einen Scharnierdorn“ handelt es sich demgemäß um eine Sacklochbohrung, die den Scharnierdorn aufnimmt, die aber den vollständigen Durchtritt des Scharnierdorns durch die Bohrung verhindert und die somit einen Aufsetzanschlag für den Scharnierdorn bildet. Zur Erfüllung dieser Funktion bedarf es nicht notwendigerweise einer Bohrung mit einem durchgehend geschlossenen Boden. Vielmehr kann die genannte Funktion z. B. auch durch eine durchgängige, sich verjüngende Stufenbohrung bzw. eine Bohrung mit einer an der Innenumfangswandung ausgebildeten Ringschulter, die sich radial in das Bohrungsloch erstreckt, erfüllt werden. Dies ändert aber nichts daran, dass Patentanspruch 0 eine „Sacklochbohrung“ verlangt, worunter der Fachmann wie ausgeführt eine Bohrung versteht, die das Adapterstück nicht vollständig durchdringt. Auch wenn grundsätzlich eine funktionsorientierte Auslegung angebracht ist und Merkmale und Begriffe des Patentanspruchs regelmäßig so zu deuten sind, wie dies angesichts der ihnen nach dem offenbarten Erfindungsgedanken zugedachten technischen Funktion angemessen ist , darf die gebotene funktionale Betrachtung bei räumlich-körperlich definierten Merkmalen nicht dazu führen, dass ihr Inhalt auf die bloße Funktion reduziert und das Merkmal in einem Sinne interpretiert wird, der mit der räumlich-körperlichen Ausgestaltung, wie sie dem Merkmal eigen ist, nicht mehr in Übereinstimmung steht . Anderenfalls würde die Grenze zwischen wortsinngemäßer und äquivalenter Benutzung aufgelöst, die indessen schon wegen der beschränkten Zulässigkeit des Formstein-Einwandes nur bei einer äquivalenten Benutzung beachtlich ist. Verlangt also z. B. das Klagepatent die Verbindung zweier Bauteile mittels einer „Schraube“, so darf dieses Merkmal nicht ausschließlich von seiner Funktion her ausgelegt und im Sinne einer beliebigen lösbaren Verbindung verstanden werden, selbst wenn es für die Zwecke der Erfindung nur auf die Lösbarkeit der Verbindung ankommt . Nichts anderes gilt, wenn das Klagepatent wie hier die Ausbildung einer „Sacklochbohrung“ in einem Bauteil verlangt, zur Erfüllung der dieser Bohrung zugedachten Funktion aber z. B. auch eine durchgängige Stufenbohrung ausreicht.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt spezifische Aspekte des Patentrechts, insbesondere zur Auslegung von Patentansprüchen.",
+    "bm25_query": "Sacklochbohrung Patentanspruch Auslegung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Patentanspruch",
+      "Sacklochbohrung",
+      "äquivalente Benutzung",
+      "Funktionsauslegung",
+      "technische Funktion"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Patentrecht und Patentansprüche",
+      "Technische Schutzrechte",
+      "Auslegung von Patenten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

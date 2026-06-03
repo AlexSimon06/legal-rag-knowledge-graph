@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nFür die Konstellation der wirksam erfolgten Beschränkung der Berufung und der Erreichung des insoweit angestrebten Ziels ist die Pflicht des Berufungsführers, die gerichtlichen und außergerichtlichen Auslagen zu tragen, die bei einer innerhalb der Berufungsbegründungsfrist abgegebenen Beschränkungserklärung vermeidbar gewesen wären, uneingeschränkt anerkannt .\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde des Antragsgegners wird der Beschluss der 0a Zivilkammer des Landgerichts Düsseldorf vom „ [DATE] “ abgeändert. Die Verpflichtung des Antragsgegners zur Zahlung von Gerichtskos-ten bemisst sich nach einem Teilstreitwert von 0 €. Die weitergehende Beschwerde wird zurückgewiesen. Kosten werden nicht erstattet.\nDer Antrag auf Streitwertbegünstigung ist zulässig. Er ist im einstweiligen Verfügungsverfahren grundsätzlich bis zum Widerspruchstermin zu stellen. Wird wie hier kein Widerspruch eingelegt, ist der Antrag innerhalb angemessener Frist, die vorliegend gewahrt ist, zu stellen .\nDas Landgericht hat eine Streitbegünstigung nach [REF] zu Unrecht mit der Begründung abgelehnt, es sei im Fall des Vertriebs von Markenfälschungen kein sachgerechtes Ergebnis, wenn der Geschädigte einen Teil der Verfahrenskosten selbst tragen müsse und der Antragsgegner könne sich nicht darauf berufen, dass ihm die Verletzung der Marke der Antragstellerin nicht bekannt gewesen sei.\nAuch wenn die Bedenken des Landgerichts, dass die Streitwertbegünstigung zu einer Finanzierung eines Teils der Prozesskosten durch den gerade obsiegenden Prozessgegner führt, durchaus Gewicht haben mögen, kann mit der Argumentation des Landgerichts eine Streitwertbegünstigung nicht generell abgelehnt werden, denn damit würde die gesetzgeberische Intention unterlaufen. Auch ist für die Inanspruchnahme einer Streitwertbegünstigung nicht Voraussetzung, dass der Betroffene schuldlos in das Verfahren verstrickt worden ist. Eine Versagung der Streitwertbegünstigung kommt vielmehr erst dann in Betracht, wenn verlässliche Anhaltspunkte für eine missbräuchliche Prozessführung vorliegen . Von einer missbräuchlichen Verfahrensführung des Antraggegners kann hier jedoch keine Rede sein. Der Antragsgegner ist vorgerichtlich nicht abgemahnt worden und hat die Aussichtslosigkeit seiner Verteidigung sofort gesehen und dementsprechend eine Abschlusserklärung abgegeben.\nNach den nicht bestrittenen Ausführungen des Antragsgegners würde die Belastung mit den Prozesskosten nach einem Streitwert von 0 € seine wirtschaftliche Lage erheblich gefährden. Der Antragsgegner hat glaubhaft gemacht, dass ihm seit mehreren Jahren kein über der Pfändungsfreigrenze liegendes Einkommen mehr verbleibt.\nBei einem Streitwert von 0 € hätte der Antragsgegner Gerichtskosten von 0 € und gegnerische Anwaltskosten von 0 € zu tragen. Bei einem Streitwert von 0 € hätte der Antragsgegner Gerichtskosten von 0 € und gegnerische Anwaltskosten von 0 € zu tragen, was einen Gesamtbetrag von 0 € ergibt. Dass Kosten in dieser Größenordnung vom Antragsgegner aufgebracht werden können, ergibt sich daraus, dass er nach seinem eigenen Vortrag auf Seite 0 des Schriftsatzes vom [DATE] vor Abgabe der Abschlusserklärung von Gesamtkosten von 0 € ausgegangen ist und diese für hinnehmbar gehalten hat.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Streitwertbegünstigung/Kosten im einstw. Verfügungsverfahren, nicht die Kostentragung bei wirksamer Berufungsbeschränkung und deren zeitlicher Erklärung."
+  }
+}

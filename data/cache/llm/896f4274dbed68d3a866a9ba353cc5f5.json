@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche habe ich für eine Demonstration eine Genehmigung von der Stadt angefragt, um für mehr Klimaschutz zu protestieren. Heute habe ich jedoch einen Bescheid bekommen, dass die Genehmigung abgelehnt wurde, weil angeblich ein anderer Event zur gleichen Zeit stattfinden soll. Ich finde die Entscheidung ungerecht und will wissen, ob ich gegen diesen Bescheid vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Antragstellerin gegen den Be-schluss des Verwaltungsgerichts Aachen vom [DATE] wird auf Kosten der Antragstellerin zurückgewiesen. Der Streitwert wird auch für das Beschwerdeverfah-ren auf 0, Euro festgesetzt.\nDie Beschwerde hat keinen Erfolg. Das Verwaltungsgericht hat den Antrag der Antragstellerin, den Antragsgegner im Wege der einstweiligen Anordnung zu verpflichten, der Antragstellerin die beantragten Genehmigungen zum Betrieb eines Notfallkrankenwagens sowie zum Betrieb eines Rettungswagens vorläufig bis zur rechtkräftigen Entscheidung in der Hauptsache zu erteilen, zu Recht abgelehnt.\nDas Begehren der Antragstellerin zielt auf eine unzulässige zeitlich begrenzte Vorwegnahme der Hauptsache. Eine solche Vorwegnahme der Hauptsache kommt nur in Betracht, wenn im Rahmen des Anordnungsgrundes glaubhaft gemacht wird, dass ohne Ergehen der einstweiligen Anordnung bis zum Zeitpunkt der Hauptsacheentscheidung unzumutbare Nachteile eintreten und wenn glaubhaft gemacht wird, dass für das Bestehen eines Anordnungsanspruchs ein hoher Grad an Wahrscheinlichkeit spricht. Das Verwaltungsgericht hat die anzuwendenden Maßstäbe zutreffend dargestellt.\nDie Antragstellerin hat weder einen Anordnungsanspruch glaubhaft gemacht, noch mit dem erforderlichen Grad an Wahrscheinlichkeit dargelegt, dass ihr ohne Ergehen der einstweiligen Anordnung bis zum Zeitpunkt der Hauptsacheentscheidung unzumutbare Nachteile entstehen . Solche unzumutbaren Nachteile können existentielle Nachteile wirtschaftlicher Art sein; die unzumutbaren Nachteile können aber auch darin bestehen, dass irreversible Grundrechtsverletzungen zugefügt werden. Insoweit ist auch darauf abzustellen, welchen Grad Grundrechtsverletzungen erreichen würden.\nZu den unzumutbaren Nachteilen hat die Antragstellerin bezogen auf ihre konkreten Verhältnisse nichts vorgetragen, sondern geltend gemacht, aus dem ihrer Ansicht nach bestehenden Anspruch auf Erteilung der Genehmigungen nach dem Rettungsgesetz NRW folge ohne Weiteres auch der Anordnungsgrund, da ihr nicht zugemutet werden könne, bis zum Abschluss eines Hauptsacheverfahrens abzuwarten. Diese Auffassung folge aus der Rechtsprechung des Bundesverfassungs-gerichts und des beschließenden Senats.\nDas ist allerdings nicht der Fall. Soweit sich die Antragstellerin zur Begründung ihrer Rechtsansicht auf den Beschluss des Senats vom [DATE] beruft, kann sie daraus keinen allgemeiner Rechtssatz des Inhalts für sich in Anspruch nehmen, dass das Vorliegen des Anordnungsanspruchs in jedem Falle auch den erforderlichen Anordnungsgrund begründe. Eine solche Auffassung würde dazu führen, dass im Ergebnis auf die Prüfung des Anordnungsgrunds zu verzichten wäre, was allerdings auch in den besonderen Konstellationen der beantragten Vorwegnahme der Hauptsacheentscheidung grundsätzlich nicht der Fall ist.\nVielmehr sind die Voraussetzungen für den Erlass einer einstweiligen Anordnung, Anordnungsanspruch und Anordnungsgrund, in einem Verhältnis gegenseitiger Abhängigkeit zu sehen. Bei einem solchen Zusammenspiel ist nicht ausgeschlossen, dass etwa das Merkmal des Anordnungsgrundes aus Gründen der Gewährung effektiven Rechtsschutzes in den Hintergrund tritt oder völlig entbehrlich wird, wenn sich das Vorliegen eines Anordnungsanspruch in einer solchen Weise aufdrängt, dass er auch mit der im vorläufigen Rechtsschutz möglichen Prüfung eindeutig erkennbar wird.\nDavon kann im vorliegenden Verfahren allerdings nicht die Rede sein. Das Vorliegen eines Genehmigungsanspruchs nach dem Rettungsgesetz NRW und damit eines Anordnungsanspruchs im vorliegenden Eilrechtsschutzverfahren ist zwischen den Beteiligten in einer solchen Weise umstritten, dass eine eindeutige Bejahung des geltend gemachten Anspruchs nicht möglich ist. Im zugehörigen Klageverfahren [REF] führt die Antragstellerin aus, die aus ihrer Sicht einem Genehmigungsanspruch wohl entgegenstehende Rechtsprechung des Senats zur Sicherstellungspflicht des öffentlichen Rettungswesens stehe nicht im Einklang mit der Rechtsprechung des Bundesverfassungsgerichts. Es liegt auf der Hand, dass die Überprüfung dieses Vorbringens einem Hauptsacheverfahren vorbehalten sein muss und nicht mit den im Eilrechtsschutz zur Verfügung stehenden Mitteln eine Entscheidung zugunsten der Antragstellerin getroffen werden kann.\nDie Antragstellerin hat auch nichts dafür vorgetragen, dass ein Fall vorliegt, in dem die Versagung des vorläufigen Rechtsschutzes zur endgültigen Vereitelung des von ihr geltend gemachten Anspruchs führen würde und aus diesem Grunde die Vorwegnahme der Hauptsache durch Erlass der begehrten einstweiligen Anordnung gerechtfertigt wäre.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Kein Versammlungsrecht; betrifft Rettungswagen-Genehmigung. Jedoch relevante Grundsätze zum einstweiligen Rechtsschutz (Anordnungsanspruch/-grund, Vorwegnahme), die bei Demo-Ablehnung eine Rolle spielen können."
+  }
+}

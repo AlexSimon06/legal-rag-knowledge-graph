@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Beklagte durfte die besonderen Brandschutzanforderungen jedoch auf [REF] stützen. Danach können an bauliche Anlagen oder Räume besonderer Art oder Nutzung im Einzelfall besondere Anforderungen gestellt werden, soweit die Vorschriften der § [REF] en nicht ausreichen, um die Anforderungen des § 0 zu wahren. Diese Anforderungen können sich insbesondere auf den Brandschutz erstrecken. 0 Zu den baulichen Anlagen besonderer Art oder Nutzung gehören gem. [REF] insbesondere Verkaufsstätten. Hierunter fallen unabhängig von ihrer Größe Einzelhandelsbetriebe aller Art mit Verkaufsräumen wie Läden, SB-Märkte, Fachmärkte oder Einkaufszentren. Dass die Verkaufsstättenverordnung lediglich für solche Verkaufsstätten gilt, deren Verkaufsräume und Ladenstraßen eine Fläche von insgesamt mehr als [DATE] m0 haben, führt nicht dazu, dass auch die Regelung des § 0 Abs. 0 Nr. 0 nur für Verkaufsstätten dieser Größe gilt . Bei dem beantragten Lebensmittelmarkt und dem Bäcker handelt es sich damit um bauliche Anlagen besonderer Art. 0 [REF] macht es vom Einzelfall abhängig, ob an bauliche Anlagen besonderer Art besondere Anforderungen zu stellen sind. Die NBauO erfasst allgemein nur die am häufigsten vorkommenden Anlagen. Dazu gehören in erster Linie Wohn und Bürogebäude, auf deren normale nutzungsbedingte Ansprüche und Gefahrenpotentiale die generalisierenden Regelungen der §§ 0 und 0ff. der NBauO und der DVNBauO zugeschnitten sind. Die Bauaufsichtsbehörde muss daher die Möglichkeit haben, für bauliche Anlagen besonderer Art und Nutzung im Einzelfall besondere Anforderungen zu stellen, soweit dies zur Wahrung der grundsätzlichen Anforderungen des [REF] erforderlich ist. Die Entscheidung über solche besonderen Anforderungen ist jedoch nicht ins freie Ermessen der Bauaufsichtsbehörde gestellt, sondern hat sich daran zu orientieren, was zur Wahrung der Anforderungen des [REF] erforderlich ist .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt spezifische rechtliche Anforderungen im Bau- und Brandschutzrecht.",
+    "bm25_query": "Brandschutzanforderungen bauliche Anlagen besondere Art",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Brandschutz",
+      "Bauordnung",
+      "Verkaufsstättenverordnung",
+      "Bauaufsichtsbehörde",
+      "besondere Anforderungen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bau- und Brandschutzrecht",
+      "Verwaltungsrecht und Bauaufsicht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Vermieter hat mir gekündigt, weil er angeblich Eigenbedarf anmeldet. Er sagt, er möchte die Wohnung für seine Tochter nutzen, doch ich habe gehört, dass sie in einer anderen Stadt lebt. Die Kündigung kam sehr plötzlich, und ich habe das Gefühl, dass er mich einfach loswerden will.\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Die Kosten des Rechtsstreits tragen die Klägerinnen. Das Urteil ist vorläufig vollstreckbar. Die Klägerinnen dürfen die Vollstreckung des Beklagten gegen Sicherheitsleistung in Höhe von 0 % des vollstreckbaren Betrages abwenden, wenn nicht der Beklagte vor der Vollstreckung Sicherheit in gleicher Höhe leistet.\nZwischen den Klägerinnen als Vermieterinnen und dem Beklagten als Mieter besteht seit [DATE] ein Wohnraummietverhältnis. Mit Schreiben vom [DATE] sprachen die Klägerinnen dem Beklagten die ordentliche Kündigung des Mietverhältnisses wegen Eigenbedarfs aus.\nden Beklagten zu verurteilen, die Wohnung im 0. OG Vorderhaus des Objektes I-Straße XX, B-Stadt, bestehend aus 0 Zimmern, 0 Kochnische, 0 Diele und einer Dusche/WC vollständig geräumt nebst allen Schlüsseln an sie herauszugeben.\nDenn das Mietverhältnis wurde durch die ausgesprochene ordentliche Kündigung vom [DATE] nicht beendet, zumal jedenfalls nicht erwiesen ist, dass diese Kündigung materiell-rechtlich wirksam war. Die Voraussetzungen für den behaupteten Kündigungsgrund „Eigenbedarf“ sind zumindest bezüglich des erforderlichen Nutzungswillens nicht substantiiert dargetan und unter Beweis gestellt. Eigenbedarf iSd [REF] setzt bekanntlich nicht nur ein Nutzungsinteresse voraus, sondern auch einen tatsächlichen Nutzungswillen. Insoweit kann dahinstehen, ob das bestrittene Nutzungsinteresse substantiiert dargelegt und tauglich unter Beweis gestellt ist. Denn jedenfalls ist der bestrittene tatsächliche Nutzungswille der Klägerin zu 0. weder substantiiert dargetan noch tauglich unter Beweis gestellt . Insoweit hätten die Klägerinnen mindestens sog. „Stütztatsachen“ vortragen und beweisen müssen, die den Schluss auf den Nutzungswillen rechtfertigen . Dies haben die Klägerinnen auch nicht ansatzweise unternommen. Aus dem bloßen Nutzungsinteresse lässt sich der Nutzungswille regelmäßig nicht herleiten. Etwas anderes mag allenfalls dann gelten, wenn es gegen jede Vernunft wäre, dem Nutzungsinteresse nicht den Nutzungswillen folgen zu lassen. Hiervon kann jedoch nicht die Rede sein.\nOhnedies erscheint das Vorliegen eines Nutzungswillens der Klägerinnen unplausibel und damit vorgeschoben. Es ist weder ersichtlich noch wird dies von den Klägerinnnen nachvollziehbar vorgetragen, warum die Klägerin zu 0. plötzlich obwohl die tatsächlichen Umstände seit dem Übergang des Mietverhältnisses auf die Klägerinnen unverändert geblieben sind die von dem Beklagten bewohnte Wohnung für sich benötigen soll. Gegen das Bestehen eines Nutzungswillens spricht auch durchgreifend, dass das Räumungsbegehren in dem Rechtsstreit AG Aachen 0 [REF] nur hilfsweise und dies auch erst, nachdem den Klägerinnen die Klageerwiderung zugegangen war, auf den angeblichen Eigenbedarf gestützt wurde. Hätte ein tatsächlicher Nutzungswille vorgelegen , wäre das Räumungsbegehren bei lebensnaher Betrachtung zugleich auf Eigenbedarf gestützt worden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidet zur Unwirksamkeit einer Eigenbedarfskündigung mangels substantiiertem Nutzungswillen; verlangt Stütztatsachen und prüft Plausibilität/vorgeschobenen Bedarf. Direkt einschlägig für Anfechtung."
+  }
+}

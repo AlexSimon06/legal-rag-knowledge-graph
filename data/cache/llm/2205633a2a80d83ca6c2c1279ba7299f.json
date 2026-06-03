@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nFür die Beantwortung der somit entscheidenden Frage nach der leichten Freischaltbarkeit der im Einfuhrzeitpunkt noch nicht vorhandenen dv-in-Funktion fehlt es an tatsächlichen Feststellungen des FG. Dem angefochtenen Urteil lässt sich nur entnehmen, dass der streitige Camcorder für die Freischaltung der dv-in-Funktion materiell nicht verändert werden muss, sondern hierfür eine Umkodierung der Software erforderlich ist. Sollte dies dahin zu verstehen sein, dass das FG im Fall einer Freischaltung der dv-in-Funktion mittels Umkodierung der Software von einer leichten Freischaltbarkeit im Sinne der EuGH-Rechtsprechung ausgeht, könnte dem nicht gefolgt werden. Denn der EuGH hat in seinem Urteil in Slg. [DATE] , I-0 Rz 0 eine Freischaltung der dv-in-Funktion, die z.B. eine Suche im Internet nach einer Anleitung für die Betätigung der Tasten oder den Kauf einer bestimmten Software und den Anschluss des Camcorders an einen PC erfordert, nicht als einen leicht ausführbaren, sondern als einen verhältnismäßig komplexen Vorgang bezeichnet, woraus entnommen werden kann, dass eine Freischaltung durch Änderung der Software nicht stets als eine leicht zu bewerkstelligende Freischaltung anzusehen ist . Im Streitfall fehlen entsprechende Feststellungen des FG, auf welche Weise die Software des streitigen Camcorders zur Freischaltung seiner dv-in-Funktion umkodiert werden muss. Aus dem FG-Urteil ergibt sich auch nicht, ob eventuell die Freischaltung in der beim Kauf des Geräts zur Verfügung gestellten Bedienungsanleitung erläutert wird, wobei allerdings allein ein Hinweis in der Bedienungsanleitung auf eine vorhandene dv-in-Funktion insoweit nicht reichen dürfte, da der Camcorder im Zeitpunkt seines Verkaufs ja unstreitig über diese Funktion verfügt. Entsprechende Feststellungen sind im zweiten Rechtsgang nachzuholen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die rechtlichen Aspekte der Freischaltbarkeit von Funktionen in Geräten, daher sind technische und rechtliche Konzepte relevant.",
+    "bm25_query": "Freischaltbarkeit dv-in-Funktion Camcorder",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Freischaltbarkeit",
+      "dv-in-Funktion",
+      "Softwareumkodierung",
+      "EuGH-Rechtsprechung",
+      "Gerätefunktionen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Technologierecht und Software",
+      "Europäisches Recht und Verbraucherrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Deine Hauptaufgabe ist es, den beschriebenen Sachverhalt\nin präzise juristische Konzepte zu übersetzen.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n  Topics: [\"Mietrecht und Kündigungsschutz\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche mit der Original-Query.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe.\n   WÄHLE BEVORZUGT aus dieser Liste tatsächlich existierender Konzepte:\n   Revision, Prozesskostenhilfe, Sachverständigengutachten, Rechtliches Gehör, Aufschiebende Wirkung, Einstweilige Anordnung, Zulassung der Berufung, Berufung, Wiedereinsetzung in den vorigen Stand, Streitwertfestsetzung, Aufschiebende Wirkung des Widerspruchs, Unterlassungsanspruch, Baugenehmigung, Zurückverweisung, Schmerzensgeld, Aufhebung des Urteils, Sofortige Vollziehung, Vertrauensschutz, Verjährung, Streitwert, Anordnungsanspruch, Aufrechnung, grundsätzliche Bedeutung, Schadensersatzanspruch, Rechtsschutzbedürfnis, Bebauungsplan, Schadensersatz, Anhörungsrüge, Flüchtlingseigenschaft, Gesamtschuldnerische Haftung, Einstweilige Verfügung, Beweiswürdigung, Nichtzulassungsbeschwerde, Annahmeverzug, Gegenstandswert, Aufhebung, Abmahnung, Verkehrssicherungspflicht, Verwirkung, dienstliche Beurteilung, Abschiebungsandrohung, Prozesskostenhilfe (PKH), Neue Verhandlung und Entscheidung, subsidiärer Schutz, Aussetzung der Vollziehung, Zwangsgeldandrohung, Auskunftsanspruch, Zulassung der Revision, Planfeststellungsbeschluss, Wiederholungsgefahr, Versorgungsausgleich, Außerordentliche Kündigung, Einstweiliger Rechtsschutz, Besorgnis der Befangenheit, Kindeswohl, betriebsbedingte Kündigung, Zinsen, Verhältnismäßigkeit, Betriebsübergang, grobe Fahrlässigkeit, Sozialauswahl, Feststellungsinteresse, Rechtsbeschwerde, Rücksichtnahmegebot, Mitverschulden, Entziehung der Fahrerlaubnis, Feststellungsklage, politische Verfolgung, Fristlose Kündigung, Wiederherstellung der aufschiebenden Wirkung, Verfahrenskostenhilfe, Gleichbehandlungsgrundsatz, Kosten des Revisionsverfahrens, Widerrufsbelehrung, Landesarbeitsgericht, Rundfunkbeitrag, Basiszinssatz, Duldung, Versetzung, Terminsgebühr, Antragsbefugnis, Ungerechtfertigte Bereicherung, Kosten der Revision, Fahrtenbuchauflage, Bedarfsgemeinschaft, Zahlungsanspruch, Aufklärungspflicht, Abfindung, aufschiebende Wirkung, MDK-Gutachten, Bewerbungsverfahrensanspruch, Versäumnisurteil, Betriebsratsanhörung, Anordnungsgrund, Wiederherstellung aufschiebender Wirkung, Betriebsgefahr, Insolvenzverfahren, Anordnung der sofortigen Vollziehung, Sofortvollzug, Abschiebung, Einrede der Verjährung, Behandlungsfehler, aufschiebende Wirkung der Klage, Verzugszinsen, Arglistige Täuschung, Bauvorbescheid, Kostenfestsetzung, Ermessensfehler, Bestandsschutz, Erledigungserklärung, Interessenabwägung, gefährliche Körperverletzung, Arbeitsunfähigkeit, Gewöhnlicher Aufenthalt, Eingruppierung, Handeltreiben mit Betäubungsmitteln, Umweltverträglichkeitsprüfung (UVP), Rechtsmissbrauch, Vaterschaftsanerkennung, Berufungsgericht, Strafzumessung, Kostenfestsetzungsbeschluss, Mitwirkungspflicht, Zwangsgeld, Grad der Behinderung (GdB), Nichtzulassung der Revision, Eurodac-Treffer, Verfassungsbeschwerde, Abschiebungsanordnung, Insolvenzverwalter, Eingliederungshilfe, Ausweisung, Ernstliche Zweifel an der Richtigkeit des Urteils, Kindesunterhalt, Kostenverteilung, Einbürgerung, Anfechtungsklage, Allgemeines Persönlichkeitsrecht, Fürsorgepflicht des Dienstherrn, Zwangsvollstreckung, Untätigkeitsklage, irreführende Werbung, Beiordnung Rechtsanwalt, Verfahrensmangel, Eidesstattliche Versicherung, Handelsregistereintragung, Kindergeld, Vorläufiger Rechtsschutz, Veränderungssperre, Interne Teilung, Beihilfe, Urlaubsabgeltung, sicherer Drittstaat, deutsche Volkszugehörigkeit, Ernstliche Zweifel, Feststellungsurteil, Darlegungs- und Beweislast, Akteneinsicht, Einigungsgebühr, Tateinheit, Vergütungsanspruch, Rechtsschutzinteresse, Vergleich, Ordnungsgeld, Untersagungsverfügung, Fahrerlaubnisentziehung, Abtretung, Feststellungsantrag, Vorsteuerabzug, Auswahlentscheidung, Festsetzungsverjährung, Ersatzvornahme, Wiedereinsetzung, Berufsfreiheit (Art. 12 GG), Betriebs- und Geschäftsgeheimnisse, Einstweilige Anordnung (§123 VwGO), Trennungsunterhalt, Pfändungs- und Überweisungsbeschluss, Erstattungsanspruch, Weiterbeschäftigungsanspruch, Erschließungsbeitrag, Unmöglichkeit der Fahrerfeststellung, Gebietsgewährleistungsanspruch, Schadensminderungspflicht, Klage, Vermittlung von Sportwetten, selbständiges Beweisverfahren, Abschiebungsverbot, ordentliche Kündigung, Zurückbehaltungsrecht, Zinsanspruch, Verjährungseinrede, Altersdiskriminierung, Betrug, Ermessensausübung, Arbeitsunfall, amtsärztliches Gutachten, Spätaussiedlerbescheinigung, Vollstreckung, Nutzungsentschädigung\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n  Empfohlene Defaults für Laien-Queries:\n  bm25=0.6, concept_lookup=1.0, topic_match=1.2, graph_expanded=0.8\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIch habe ein Grundstück, das an das meines Nachbarn grenzt, und er hat jetzt einen Zaun errichtet, der über die Grundstücksgrenze hinausgeht. Ich habe ihm gesagt, dass es so nicht rechtens ist, aber er ignoriert meine Warnungen. Jetzt frage ich mich, ob ich rechtlich dagegen vorgehen kann.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Der Sachverhalt betrifft Nachbarrecht und Grundstücksgrenzen, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Nachbarrecht Zaun Grundstücksgrenze",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Nachbarrecht",
+      "Grenzüberbau",
+      "Unterlassungsanspruch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Nachbarrecht und Grundstücksgrenzen"
+    ],
+    "use_graph_expanded": false,
+    "weights": {
+      "bm25": 0.6,
+      "concept_lookup": 1.0,
+      "topic_match": 1.2,
+      "graph_expanded": 0.0
+    }
+  }
+}

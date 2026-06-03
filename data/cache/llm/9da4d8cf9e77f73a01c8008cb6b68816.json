@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Feststellung des Vorsatzes als inneres Tatbestandsmerkmal ist nicht zu beanstanden und anhand objektiver Kriterien nachvollziehbar. Aus dem Tathergang ergibt sich, dass der Täter den Tod des Opfers zumindest als möglich angesehen und in Kauf genommen hatte, um dessen Angriff zu beenden. Denn er hat das Opfer mit einer 0 cm langen Klinge mehr als 0 Mal in den Brust-, Bauch und Schulterbereich gestochen. Davon waren allein 0 Stiche tödlich, weil sie gezielt in den linken Brustbereich ausgeführt wurden und zu einer Verletzung lebenswichtiger Organe führten. Bei einer Vielzahl derartig schwerer Verletzungen in Bereichen mit lebenswichtigen Organen muss ein Täter mit dem Tod des Opfers rechnen,\n\nFall-Text (gekürzt):\nTenor Der Senat stimmt der Auffassung des vorlegenden Senats zu, wonach beim vorsätzlichen Tötungsdelikt die Feststellung von Tötungsabsicht zu Lasten des Angeklagten strafschärfend berücksichtigt werden kann. An entgegenstehender eigener Rechtsprechung hält er nicht fest. Gründe\nDer Senat hat die strafschärfende Berücksichtigung von Tötungsabsicht bei einer Verurteilung wegen Totschlags in der Vergangenheit mehrfach als Verstoß gegen [REF] bewertet . Zuletzt hat er diese Frage ausdrücklich offengelassen . Der Senat hält an seiner früheren Rechtsprechung nicht mehr fest.\nDer Senat ist allerdings nicht der Ansicht, dass im Bereich des subjektiven Tatbestands eine vom Gesetzgeber grundsätzlich anerkannte Schuldschwereskala gilt und deshalb das Vorliegen von Tötungsabsicht schon für sich genommen regelmäßig einen Straferschwernisgrund darstellt. Stattdessen kommt es auch hier auf den Einzelfall an.\nDie Strafzumessung ist Sache des Tatrichters. Es ist seine Aufgabe, auf der Grundlage des umfassenden Eindrucks, den er in der Hauptverhandlung von der Tat und der Persönlichkeit des Täters gewonnen hat, die wesentlichen entlastenden und belastenden Umstände festzustellen, sie zu bewerten und hierbei gegeneinander abzuwägen . Bei der Entscheidung über die Bewertungsrichtung der zumessungserheblichen Umstände und bei der Strafzumessung überhaupt kann der Tatrichter nicht von einem normativen Normalfall ausgehen. Die Annahme eines normativen Normalfalls widerspräche der Systematik des deutschen Strafrechts, das dem Tatrichter weite Strafrahmen zur Verfügung stellt und in [REF] lediglich einzelne wichtige Strafzumessungsgesichtspunkte aufführt, ohne dass es sich dabei um eine erschöpfende Aufzählung handelt . Soweit in [REF] die Beweggründe und Ziele des Täters, die aus der Tat sprechende Gesinnung und der bei der Tat aufgewendete Wille genannt werden, handelt es sich um Leitpunkte für die Bestimmung des subjektiven Handlungsunrechts. Die einzelnen Vorsatzformen treffen dazu für sich genommen keine unmittelbare Aussage. Sie bedürfen stets einer Würdigung im Zusammenhang mit den Vorstellungen und Zielen des Täters .\nAbsichtlich tötet, wem es bei seinem Tun auf die Herbeiführung des Todes ankommt. Dabei ist es gleichgültig, ob die Erreichung des Todeserfolges für sicher oder nur für möglich gehalten wird. Ebenso wenig kommt es darauf an, ob sie erwünscht ist oder bedauert wird . Mit Tötungsabsicht handelt daher auch, wer den Tod eines anderen nicht um seiner selbst willen herbeiführen will, in ihm aber ein notwendiges Zwischenziel auf dem Weg zum eigentlich angestrebten Ziel sieht .\nDass der Täter den Tod des Opfers als Ziel seiner Handlung anstrebt, spricht zwar für eine besonders starke Abweichung von den Maßstäben der Rechtsordnung ; es belegt aber für sich allein noch nicht das Vorliegen einer besonders verwerflichen Gesinnung oder eine besondere Stärke seines verbrecherischen Willens. Dies zeigt sich beispielhaft bei der Mitleidstötung. Wer einem moribunden Angehörigen das Leben nimmt, um ihn von schwerem Leiden zu befreien, tötet absichtlich. Dabei wird das fraglos strafmildernd zu bewertende Handlungsziel unmittelbar mit der Herbeiführung des nur deshalb angestrebten tatbestandsmäßigen Erfolges erreicht. Eine isolierte Negativbewertung der Tötungsabsicht am Maßstab einer generellen „Schuldschwereskala im Bereich des subjektiven Tatbestands“ bei gleichzeitiger Positivbewertung des nur durch eine Tötung erreichbaren Handlungsziels würde zu einer Aufspaltung der Bewertung des an sich einheitlichen subjektiven Handlungsunrechts führen. Auch bestünde die Gefahr, dass es insoweit zu einer dem Strafzumessungsrecht wesensfremden Schematisierung kommt. Ähnlich liegt es, wenn der Täter, wie etwa in den „Haustyrannen-Fällen“, aus einer notstandsähnlichen Situation heraus absichtlich tötet.\nTötungsabsicht wird für sich genommen allerdings dann als selbstständiger Straferschwernisgrund herangezogen werden können, wenn es dem Täter auf die Herbeiführung des Todes um seiner selbst willen ankommt und keine weiteren relevanten Handlungsziele festgestellt werden können. In diesem Fall nähert sich das subjektive Handlungsunrecht dem Mordmerkmal der Mordlust an . Sost-Scheible Cierniak Franke Quentin Feilcke\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Strafzumessung (straferschwerende Berücksichtigung von Tötungsabsicht), nicht die Feststellung von Vorsatz aus objektiven Tatumständen; daher nur teilweise einschlägig."
+  }
+}

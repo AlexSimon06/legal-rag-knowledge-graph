@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach einem Totalschaden an meinem Auto habe ich einen Mietwagen über die Versicherung gebucht. Jetzt will die Versicherung die Kosten nicht übernehmen und sagt, ich hätte nicht rechtzeitig einen Kostenvoranschlag einholen lassen. Ich habe den Unfall aber direkt gemeldet und die Abwicklung organisiert, wie kann ich die Versicherung überzeugen, die Kosten zu übernehmen?\n\nFall-Text (gekürzt):\nDas Wandelungsbegehren des Klägers ist gerechtfer-tigt, weil der Beklagte ihm beim Kauf arglistig verschwiegen hat, daß der verkaufte PKW einen Totalschaden erlitten hatte, der dem Umfang nach über die von dem Beklagten offenbarten Schäden an der linken Fahrzeugseite hinausging.\nEs kann kein Zweifel bestehen, daß der Beklagte beim Ankauf des Fahrzeugs dessen Zustand, wie er aus dem von dem Kläger mit der Berufung vorgeleg-ten Sachverständigengutachten ersichtlich ist, in vollem Umfange erkannt hat. Allein aus den dem Gutachten beigfügten Fotos lassen sich Beschädi-gungen an der rechten Fahrzeugseite deutlich er-kennen. Vor dem Ankauf hat der Beklagte das Fahr-zeug, das er reparieren lassen wollte natürlich untersucht oder untersuchen lassen. Dabei kann ihm nicht verborgen geblieben sein, daß es sich um einen Totalschaden gehandelt hat. Dafür sprach auch bereits der Kaufpreis über 0 DM und der in dem Kaufvertrag enthaltene Hinweis \"stark unfallgeschädigt\". Wenn der Beklagte unter diesen Umständen lediglich die linksseitigen Schäden of-fenbarte, die übrigen aber, die insgesamt den To-talschaden ausmachten, verschwieg, so handelte er arglistig.\nSeine Verteidigung, er habe doch alles getan, um dem Kläger den Erhalt weiterer Informationen zu ermöglichen, belegt vor dem Hintergrund des vor-gelegten Gutachtens allenfalls das besondere Ge-schick des Beklagten, den Kläger über die weiter-gehenen Schäden zu täuschen.\nDie linksseitigen Schäden mußte er schon deshalb offenbaren, weil sie auch für den Kläger als Laien erkennbar waren. Das Angebot zur TÜV-Über-prüfung, zur Kompressionsmessung und zur Vorla-ge der Ersatzteilrechnungen sowie Fotos besagen zugunsten des Beklagten an sich wenig, denn all dies war zwar geeignet, dem Kläger die Seriosität des Beklagten zu suggerieren, konnte aber letzlich bei Ausschöpfung dieser Angebote durch den Kläger nicht zu nachteiligen Ergebnissen für den Beklag-ten führen.\nDie TÜV-Überprüfung bezieht sich auf die Fahr-tauglichkeit des PKW, dient aber nicht dazu, alle reparierten Vorschäden zu ermitteln. Die Kompressionsmessung hat auch nichts mit den hier interessierenden Vorschäden zu tun. Die Ersatz-teilrechnungen belegen nur, daß die bei der of-fensichtlich \"privat\" vorgenommenen Reparatur ein-gebauten Teile Original-Opel-Ersatzteile gewesen sind. Nichts wird damit aber zur Fachgemäßheit der durchgeführten Reparaturen oder zur Erforderlich-keit weiterer Reparaturmaßnahmen ausgesagt. Was schließlich die Fotos angeht, darf man davon ausgehen, daß dem Kläger allenfalls Fotos von der linken Fahrzeugseite gezeigt worden wären.\nSelbst wenn man zugunsten des Beklagten unter-stellen wollte, dieser habe die Schäden an der linken Fahrzeugseite als die allein wesentlichen angesehen, so hätte er doch, als bei der Besichti-gung auch Schäden an der rechten Seite auffielen, auf die Fragen der Zeugen Sp. die Wahrheit sagen müssen. Hier ist er aber, wie den Aussagen der ge-nannten Zeugen zu entnehmen ist, ausgewichen.\nDas arglistige Verhalten des Beklagten hat auch zu einer tatsächlichen Täuschung des Klägers und zu dessen Kaufentschluß geführt. Auch wenn die Zeugen Sp. aufgrund der festgestellten Schäden an der rechten Seite Verdacht geschöpft hatten, was einen Unfallschaden anging, so sind etwaige Bedenken bei dem Kläger aber offensichtlich durch das gesamte Auftreten des Beklagten zerstreut worden.\nDas Wandelungsbegehren ist aus den dargelegten Gründen gerechtfertigt und auch nicht wie der Beklagte meint wegen der Geringfügigkeit der be-anstandeten Mängel nach [REF] unzulässig, denn es handelte sich eben nicht um einen geringfügigen Mangel, wenn das Fahrzeug einen Totalschaden er-litten hatte.\n[REF] findet keine Anwendung, weil nicht ersichtlich ist, daß der Kläger bereits in erster Instanz auf das Sachverständigengutachten T. und St. vom [DATE] zurückgreifen konnte.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft arglistige Täuschung beim Kfz-Kauf (Wandelung), nicht Versicherungsrecht zu Mietwagenkosten oder Pflicht zum Kostenvoranschlag. Für die Query daher nicht einschlägig."
+  }
+}

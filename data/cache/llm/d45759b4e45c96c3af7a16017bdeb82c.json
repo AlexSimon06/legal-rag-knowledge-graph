@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDiese Entscheidung, die nicht den prozessrechtlichen Vorgaben des [REF] unterliegt , trifft der Senat ohne mündliche Verhandlung durch Beschluss und gemäß [REF] ohne Mitwirkung der ehrenamtlichen Richterinnen und Richter.\n\nFall-Text (gekürzt):\nDie Revision ist nicht wegen eines Verfahrensfehlers zuzulassen, weil die Klägerin und Beschwerdeführerin keinen Verfahrensmangel geltend gemacht hat, auf dem die Entscheidung beruhen kann. Unabhängig davon, ob das Finanzgericht zu Recht davon ausgegangen ist, dass der Beklagte und Beschwerdegegner \"ausweislich der Akten\" zu keinem Zeitpunkt ausdrücklich oder stillschweigend der Umsatzsteuervoranmeldung zugestimmt hat oder ob sich so die Klägerin eine Zustimmung des FA aus der Zusendung einer Abtretungsanzeige ergibt, beruht das Urteil des FG hierauf nicht, weil es sich hierbei nur um eine Hilfserwägung handelt. Denn das FG hat das Vorliegen eines Erstattungsanspruchs nach [REF] im Wesentlichen deshalb abgelehnt, weil es aufgrund der Voranmeldung nicht zu einer Zahlung gekommen ist. Ein Erstattungsanspruch nach [REF] setzt eine Zahlung ohne rechtlichen Grund voraus . Ein Rückforderungsanspruch i.S. des [REF] ist daher nur der Anspruch auf Rückzahlung zu Unrecht ohne rechtlichen Grund ausgezahlter Vorsteuerüberschüsse .\nZur Darlegung der grundsätzlichen Bedeutung einer Rechtssache wäre es Aufgabe der Klägerin gewesen, innerhalb der Beschwerdefrist eine abstrakte Rechtsfrage herauszustellen, der grundsätzliche Bedeutung für die Allgemeinheit zukommen soll . Die entscheidungserhebliche Rechtsfrage muss hinreichend konkretisiert und in der Beschwerdebegründung schlüssig und substantiiert unter Auseinandersetzung mit den zur aufgeworfenen Rechtsfrage in Rechtsprechung und Schrifttum vertretenen Auffassungen dargelegt werden, weshalb die für bedeutsam gehaltene Rechtsfrage im Allgemeininteresse klärungsbedürftig und im Streitfall klärbar ist. Darzulegen ist, in welchem Umfang, von welcher Seite und aus welchen Gründen die Beantwortung der Frage zweifelhaft und streitig ist . Hat der BFH bereits früher über die Rechtsfrage entschieden, muss der Beschwerdeführer darüber hinaus begründen, weshalb er gleichwohl eine erneute Entscheidung zu dieser Frage für erforderlich hält. Hierzu muss er substantiiert vortragen, welche neuen und gewichtigen, vom BFH noch nicht geprüften Argumente in der Rechtsprechung der Finanzgerichte und/oder in der Literatur gegen die Rechtsprechung des BFH vorgebracht worden sind . Gleiches gilt für den von der Klägerin geltend gemachten Zulassungsgrund der Erforderlichkeit einer Entscheidung des BFH zur Fortbildung des Rechts , der ein Unterfall der grundsätzlichen Bedeutung ist. In beiden Fällen muss es sich um eine klärungsbedürftige und klärbare Rechtsfrage handeln .\nDie Klägerin hat es versäumt, eine konkrete Rechtsfrage zu formulieren. Die im Schriftsatz vom [DATE] formulierte Rechtsfrage ist schon deshalb unbeachtlich, weil die Beschwerdefrist bereits abgelaufen war. Ganz abgesehen davon hat sich die Klägerin weder mit der Rechtsprechung zu [REF] auseinandergesetzt, noch dargelegt, in welchem Umfang, von welcher Seite und aus welchen Gründen die Beantwortung der Rechtsfrage zweifelhaft und umstritten ist. Insbesondere soweit die Klägerin meint, [REF] sei verfassungswidrig, fehlt es schon an der Auseinandersetzung mit der Rechtsprechung hierzu. Denn es ist geklärt, dass der Zweck des [REF] darin besteht, zu Gunsten des FA zu vermeiden, dass der Steuerpflichtige mit der Begründung, der Steuerbescheid sei unwirksam bekannt gegeben worden, innerhalb der fünfjährigen Zahlungsverjährungsfrist eine Erstattung der gezahlten Steuern verlangen kann, ohne dass das FA die Steuerfestsetzung innerhalb der vierjährigen Festsetzungsfrist durch wirksame Bekanntgabe des Steuerbescheids nachholen könnte . Dass diese Regelung verfassungsgemäß ist, hat das Bundesverfassungsgericht bereits entschieden .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Zulassung der Revision und § 37 AO; keine Auseinandersetzung mit Entscheidung ohne mündliche Verhandlung oder ohne ehrenamtliche Richter gem. [REF]."
+  }
+}

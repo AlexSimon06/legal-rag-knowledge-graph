@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas als allein statthafte Anhörungsrüge auszulegende Rechtsmittel des Klägers ist gemäß § 0a Abs. 0 Satz 0 VwGO als unzulässig zu verwerfen, weil es nicht in der gesetzlichen Form erhoben ist. Der Antragsteller hat entgegen § 0a Abs. 0 Satz 0 VwGO nicht dargelegt, dass der Senat in dem Beschluss vom [DATE] ‒ [REF] seinen Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat.\n\nFall-Text (gekürzt):\nDie Anhörungsrüge ist unbegründet, weil mit ihr keine tatsächlichen Umstände dargelegt werden, aus denen sich ergeben könnte, dass der Senat den Anspruch der Kläger auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat .\nDas Gebot des rechtlichen Gehörs verpflichtet das Oberverwaltungsgericht, die entscheidungserheblichen Ausführungen der Verfahrensbeteiligten zur Kenntnis zu nehmen und in Erwägung zu ziehen. Dass dies nicht geschehen ist, ergibt sich aus der Gehörsrüge vom [DATE] nicht.\nMit ihrem Vortrag, sie hätten den Ablehnungsbescheid nicht am [DATE] in Shitomir, sondern erst eine Woche vor Abfassen des Widerspruchsschreibens der Klägerin in Deutschland erhalten, zeigen die Kläger nicht auf, dass der Senat entscheidungserhebliches Vorbringen aus der Zulassungsbegründungsschrift nicht zur Kenntnis genommen und in Erwägung gezogen hat. Der Senat hat in seinem Beschluss vom [DATE] [REF] maßgeblich darauf abgestellt, dass die Kläger mit ihrer Zulassungsbegründungsschrift nicht dem Argument im verwaltungsgerichtlichen Urteil substantiiert entgegengetreten seien, die Klägerin zu 0. habe bereits im Prozesskostenhilfeverfahren den Erhalt des Ablehnungsbescheids am [DATE] nicht mehr in Abrede gestellt, so dass keine Anhaltspunkte vorlägen, von einem anderen Bekanntgabetermin auszugehen. Aus dieser im Rügeverfahren nicht substantiiert in Zweifel gezogenen Begründung folgt, dass die Frage, ob der Ablehnungsbescheid nicht doch erst zu einem späteren Zeitpunkt zugegangen ist, im Rahmen der Prüfung der geltend gemachten ernstlichen Zweifel i. S. d. [REF] mangels substantiierter Darlegung nicht mehr entscheidungserheblich war. Deshalb betrifft auch der das gesamte Rügevorbringen prägende sinngemäße Vorhalt, es sei ohne ausreichende Beachtung der von den Klägern im Prozesskostenhilfeverfahren und im Hauptsacheverfahren gemachten Angaben davon ausgegangen worden, dass überhaupt eine realistische Möglichkeit eines Erhalts des Ablehnungsbescheides im damaligen Zeitraum bestanden habe, nicht die Entscheidungsfindung des Senats, sondern die mit der vorliegenden Rüge von vornherein nicht angreifbare Sachverhalts und Beweiswürdigung durch das Verwaltungsgericht.\nMit ihrem weiteren sinngemäßen Vorbringen, sie hätten mit der Zulassungsbegründung vom [DATE] hinreichend substantiiert Umstände vorgetragen, aus denen der Schluss gezogen werden müsse, dass jedenfalls der angenommene Bekanntgabezeitpunkt als solcher nicht zutreffen könne, haben die Kläger ebenfalls eine Gehörsverletzung durch den Senat nicht dargelegt. Denn mit diesem Vorbringen wird der Sache nach lediglich die insbesondere unter Rückgriff auf Angaben der Kläger zu 0. und 0. im Asylverfahren begründete rechtliche Würdigung des Senats als fehlerhaft angegriffen, dass die Behauptung, der Ablehnungsbescheid habe wegen der Lebensverhältnisse Anfang [DATE] in der Ukraine nicht wirksam bekannt gegeben werden können, nicht überzeuge. Der in [REF] verankerte Anspruch auf rechtliches Gehör, dessen Durchsetzung die Anhörungsrüge dient, schützt jedoch nicht davor, dass das Gericht dem zur Kenntnis genommenen und in Erwägung gezogenen Vorbringen nicht folgt, sondern aus Gründen des materiellen rechts oder des Prozessrechts zu einem anderen Ergebnis gelangt als der Beteiligte es für richtig hält.\nEine Gehörsverletzung durch den Senat wird auch nicht mit dem Rügevorbringen dargelegt, die Kläger hätten nicht die Möglichkeit gehabt, ordnungsgemäß vom Heimatland aus das Verfahren durchzuführen. Denn der Senat hat ernstliche Zweifel an dem verwaltungsgerichtlichen Urteil insoweit schon deshalb verneint, weil dem Zulassungsvorbringen diesbezüglich keine substantiierte Darlegung zu entnehmen war, und die Kläger sind dieser Bewertung im Rügeverfahren nicht substantiiert entgegengetreten.\nDie Rügen der Kläger, das Verwaltungsgericht habe ihren Beweisantrag zu Unrecht abgelehnt und auch seine Pflicht zur Amtsermittlung verletzt, vermag eine Gehörsverletzung durch den Senat schon im Ansatz nicht darzulegen; ihr entsprechendes, auf die Verfahrensweise des Verwaltungsgerichts bezogenes und dem Zulassungsgrund des [REF] zugeordnetes Vorbringen hat der Senat in seinem Beschluss vom [DATE] gewürdigt . Soweit die Kläger schließlich geltend machen, auch der Senat habe gegen den Amtsermittlungsgrundsatz verstoßen, liegt dem eine Verkennung der Funktion des Zulassungsverfahrens zugrunde. Denn im Zulassungsverfahren ist auf der Grundlage des Zulassungsvorbringens lediglich zu prüfen, ob die geltend gemachten Zulassungsgründe vorliegen und deshalb die Berufung zuzulassen ist; eine weitere Aufklärung des Sachverhalts bzw. Beweiserhebung im Zulassungsverfahren scheidet deswegen grundsätzlich aus.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Anhörungsrüge: fehlende substantiierte Darlegung einer entscheidungserheblichen Gehörsverletzung. Fall verneint diese, stuft Rüge aber als unbegründet statt unzulässig ein. Daher nur teilweise einschlägig."
+  }
+}

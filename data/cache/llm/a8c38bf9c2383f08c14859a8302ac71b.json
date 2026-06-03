@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nTenor Die Beschwerden der Kläger gegen die Nichtzulassung der Revision im Beschluss des Landessozialgerichts Niedersachsen-Bremen vom [DATE] werden als unzulässig verworfen. Die Anträge, ihnen für das Beschwerdeverfahren Prozesskostenhilfe zu gewähren und Rechtsanwalt A beizuordnen, werden abgelehnt. Kosten des Beschwerdeverfahrens sind nicht zu erstatten. Gründe\nDie Kläger hatten durch ihren Prozessbevollmächtigten gegen einen Bescheid über die Übernahme einer Heizkostennachzahlung Widerspruch eingelegt. Der Beklagte bewilligte mit Widerspruchsbescheid eine weitere Heizkostennachzahlung in Höhe von 0 Euro und wies den Widerspruch im Übrigen als unbegründet zurück. Der Widerspruchsbescheid sah hinsichtlich der Aufwendungen eine Erstattung in Höhe von 0 % vor .\nGegen den Widerspruchsbescheid legte der Prozessbevollmächtigte der Kläger wegen der Kostenentscheidung wiederum Widerspruch ein, der vom Beklagten als unzulässig verworfen wurde. Das SG hat die Klage abgewiesen , das LSG die Berufung zurückgewiesen . Das LSG hat ausgeführt, dass die Klage gegen die Kostenentscheidung im Widerspruchsbescheid vom [DATE] unzulässig sei, weil die Klagefrist nicht gewahrt worden sei. Im Übrigen sei ein gesondertes Widerspruchsverfahren gegen eine Kostenentscheidung in einem vorhergehenden Widerspruchsverfahren unzulässig.\nMit ihren gegen die Nichtzulassung der Revision im Beschluss des LSG gerichteten Beschwerden machen die Kläger den Zulassungsgrund der grundsätzlichen Bedeutung der Rechtssache geltend. Bei der Kostengrundentscheidung in einem Widerspruchsbescheid handele es sich um einen Verwaltungsakt. Aus dem Reglungszusammenhang ergebe sich die Erforderlichkeit der Durchführung eines Widerspruchsverfahrens. Hierfür sprächen auch Sinn und Zweck des Widerspruchsverfahrens, das der Selbstkontrolle der Verwaltung und der Verbesserung des Rechtsschutzes des Bürgers diene.\nDie Beschwerden sind nicht zulässig, denn die als Zulassungsgrund geltend gemachte grundsätzliche Bedeutung der Rechtssache ist nicht in der nach [REF] gebotenen Weise dargelegt.\nDie grundsätzliche Bedeutung einer Rechtssache lässt sich nur darlegen, indem die Beschwerdebegründung ausführt, welche Rechtsfrage sich ernsthaft stellt, deren Klärung über den zu entscheidenden Einzelfall hinaus aus Gründen der Rechtseinheit oder Rechtsfortbildung im allgemeinen Interesse erforderlich und deren Klärung durch das Revisionsgericht zu erwarten ist . Die Beschwerdebegründung hat deshalb auszuführen, inwiefern die Rechtsfrage nach dem Stand von Rechtsprechung und gegebenenfalls des Schrifttums nicht ohne Weiteres zu beantworten ist und den Schritt darzustellen, den das Revisionsgericht zur Klärung der Rechtslage im Allgemeininteresse vornehmen soll .\nDiese Voraussetzungen erfüllt die Beschwerdebegründung nicht. Sie legt die Klärungsbedürftigkeit der Rechtsfrage nicht hinreichend dar. Als höchstrichterlich geklärt muss eine Rechtsfrage auch dann angesehen werden, wenn das Revisionsgericht sie zwar noch nicht ausdrücklich entschieden hat, zur Auslegung des anzuwendenden Rechts aber schon eine oder mehrere höchstrichterliche Entscheidungen ergangen sind, die ausreichende Anhaltspunkte zur Klärung der von der Beschwerde als grundsätzlich herausgestellten Rechtsfrage geben . Die erforderliche Auseinandersetzung mit der Rechtsprechung des BSG zu [REF] , die übereinstimmend voraussetzt, dass ein gesondertes Vorverfahren hinsichtlich der Kostenentscheidung entbehrlich ist, ist der Beschwerdebegründung nicht zu entnehmen. Berücksichtigung hätte zB die Rechtsprechung des BSG finden müssen, wonach allein in der gerichtlichen Kostenentscheidung erstmals über die Kosten eines Widerspruchs gegen einen Bescheid mit unzutreffender Rechtsbehelfsbelehrung zu entscheiden ist, soweit dieser Bescheid Gegenstand eines Gerichtsverfahrens geworden ist .\nDen Klägern steht Prozesskostenhilfe nicht zu, weil ihre Rechtsverfolgung aus den genannten Gründen keine Aussicht auf Erfolg bietet . Aus diesem Grund entfällt auch die Beiordnung eines Rechtsanwalts.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidet Darlegung der „grundsätzlichen Bedeutung“ bei Nichtzulassungsbeschwerde (SGG) und Begründungsanforderungen, aber nicht im VwGO/Verwaltungsgerichts-Kontext; daher nur teilweise einschlägig."
+  }
+}

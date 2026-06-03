@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Höhe der Strafe wird durch den Strafrahmen begrenzt. Der ausländische Gesetzgeber hat bei Strafzumessung dabei einen weiten Gestaltungsspielraum. Denn auch dem deutschen Gesetzgeber wird vom Bundesverfassungsgericht bei der Bemessung des Strafrahmens ein entsprechender Gestaltungsspielraum zugebilligt. Der Gesetzgeber darf und muss bei der Bemessung des Strafrahmens für einen Straftatbestand von der Typik des von ihm missbilligten Verhaltens ausgehen. Die Festlegung des Strafrahmens beruht auf einem nur in Grenzen rational begründbaren Akt gesetzgeberischer Wertung. Welche Sanktion für eine Straftat abstrakt oder konkret angemessen ist und wo die Grenzen einer an der Verfassung orientierten Strafandrohung zu ziehen sind, hängt von einer Fülle von Wertungen ab. Das Grundgesetz gesteht dem Gesetzgeber bei der Normierung von Strafandrohungen deshalb einen weiten Gestaltungsspielraum zu. Dem trägt das Bundesverfassungsgericht bei der inhaltlichen Überprüfung gesetzlicher Strafandrohungen Rechnung. Es kann in solchen Fällen einen Verstoß gegen den Schuldgrund oder das Übermaßverbot nur dann feststellen, wenn die gesetzliche Regelung gemessen an der Idee der Gerechtigkeit zu schlechthin untragbaren Ergebnissen führt. Dies wäre der Fall, wenn sich die angedrohte Strafe nach Art und Maß der strafbewehrten Handlung als schlechthin unangemessen oder gar grausam, unmenschlich oder erniedrigend darstellt. Zur Vermeidung unverhältnismäßiger Sanktionen genügt in der Regel, dass der Gesetzgeber dem Richter die Verhängung schuldangemessener Strafen innerhalb eines entsprechenden Strafrahmens bei der Strafzumessung ermöglicht. Davon kann namentlich dort ausgegangen werden, wo der Deliktstatbestand präzise unzweifelhaft strafwürdiges Unrecht umschreibt und die Strafe nur noch vom Maß der individuellen Schuld im Einzelfall abhängt . [DATE]\n\nFall-Text (gekürzt):\nDie Kammer entscheidet unter Mitwirkung von Vizepräsident Kirchhof und Richter des Bundesverfassungsgerichts Schluckebier; diese wie auch die übrigen Mitglieder des Ersten Senats sind nicht wegen des vom Beschwerdeführer formulierten Ablehnungsgesuchs von der Mitwirkung ausgeschlossen. Der Befangenheitsantrag ist offensichtlich unzulässig.\nDas Vorbringen enthält lediglich Ausführungen, die zur Begründung der Besorgnis der Befangenheit im Sinne von [REF] gänzlich ungeeignet sind. Das ergibt sich, soweit alle Mitglieder des Ersten Senats pauschal als befangen abgelehnt werden, schon aus diesem Umstand selbst. Auch hinsichtlich der Mitglieder des Senats, die an früheren Entscheidungen des Bundesverfassungsgerichts zur Erhebung von Kranken und Pflegeversicherungsbeiträgen auf Kapitalleistungen aus Direktversicherungen beteiligt waren, ist der Verweis auf diese Mitwirkung von vornherein ungeeignet, um die Besorgnis der Befangenheit zu begründen . [REF] bestimmt insofern abschließend, dass die richterliche Vorbefassung mit einer Sache nur dann zum Ausschluss führt, wenn sie in einem früheren Rechtszug erfolgt ist und eine Mitwirkung an der angefochtenen Entscheidung zum Inhalt hatte. Nicht ausgeschlossen ist dagegen ein Richter, der sich bereits früher in anderen Verfahren zu einer entscheidungserheblichen Rechtsfrage in bestimmter Weise geäußert hat. Selbst wenn er eine bestimmte Rechtsauffassung ständig vertritt, ist er in einem Verfahren nicht ausgeschlossen, das auf die Änderung dieser Rechtsauffassung abzielt.\nDer Beschwerdeführer argumentiert weiter, die Befangenheit ergebe sich aus einer bewusst rechtswidrigen Zuordnung des hiesigen Verfahrens zum Ersten Senat. Dieses Vorbringen ist von einem offensichtlichen Fehlverständnis der Zuständigkeitsregelungen insbesondere übersieht der Beschwerdeführer die sich aus [REF] ergebende regelmäßige Zuständigkeit des Ersten Senats für die Bearbeitung von Verfassungsbeschwerden und von der Idee geprägt, der Erste Senat wolle alle die Verbeitragung von Direktversicherungen betreffenden Verfahren in rechtsbeugender Weise an sich ziehen, um entsprechende Verfassungsbeschwerden auf diese Weise \"loszuwerden\". Auch dieses Vorbringen ist damit zur Begründung der Besorgnis der Befangenheit gänzlich ungeeignet und das Gesuch auch insofern rechtsmissbräuchlich.\nDa das Gesuch offensichtlich unzulässig ist, bedarf es keiner dienstlichen Stellungnahme der abgelehnten Richter. Eine Verwerfung des Gesuchs in der abschließenden Entscheidung und unter Mitwirkung der abgelehnten Richter ist ausreichend.\nIn der Sache wird nach [REF] von einer Begründung abgesehen, nachdem zur Frage der Beitragserhebung auf Kapitalleistungen der betrieblichen Altersversorgung schon verfassungsgerichtliche Rechtsprechung vorliegt . Allerdings wird der Beschwerdeführer darauf hingewiesen, dass er mit der Auferlegung einer Gebühr nach [REF] rechnen muss, wenn er zukünftig zur Begründung einer Verfassungsbeschwerde erneut Schreiben vorlegen sollte, die beleidigenden oder verletzenden Charakter aufweisen und jegliche Sachlichkeit vermissen lassen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu Befangenheitsgesuch und Zuständigkeit; keine Aussagen zu Strafrahmen, gesetzgeberischem Gestaltungsspielraum oder Übermaßverbot. Daher für die Query nicht einschlägig."
+  }
+}

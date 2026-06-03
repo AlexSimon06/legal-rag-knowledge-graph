@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIm Hauptsacheverfahren kann der Ast daher grundsätzlich nur die Verpflichtung erstreiten, dass die Ag erneut unter Beachtung der Rechtsauffassung des Gerichts entscheiden muss. Im Verfahren zur Gewährung vorläufigen Rechtsschutzes bei Erlass einer Regelungsanordnung ist dann eine Ausnahme von diesem Grundsatz geboten, wenn durch eine entsprechende Regelungsanordnung kein wirksamer Rechtsschutz erreicht werden könnte. Deswegen kann einstweilen im Rahmen der Regelungsanordnung eine Verpflichtung zur Gewährung einer streitigen Ermessensleistung dann ausgesprochen werden, wenn eine überwiegende Wahrscheinlichkeit dafür besteht, dass bei einer erneuten Ermessensbetätigung eine Entscheidung zugunsten des Anspruchstellers ergehen würde. Der Senat schließt sich insoweit der Entscheidung des Landessozialgerichts Niedersachsen-Bremen vom [DATE] L [REF] ER an. Hierbei ist zu berücksichtigen, dass die Qualität der Blista als besondere Einrichtung für behinderte Menschen, hier für Sehbehinderte, unstreitig ist. Auch hält die Ag den Ausbildungsgang Fachinformatik als solchen für Sehbehinderte für geeignet. Berücksichtigt man zudem die zumindest als sinnvoll zu erachtende medizinische Anbindung des Ast an das Transplantationszentrum in N, so spricht viel dafür, dass die Ag bei Eignung des Ast für den von ihm angestrebten Ausbildungsgang eine entsprechende Förderentscheidung treffen wird. Sie kann sich demgegenüber nicht ohne weiteres darauf zurückziehen, dass auch andere Leistungen geeignet sein könnten, das Teilhabeziel zu erreichen. Sie muss insoweit bei Ablehnung eines bestimmten Ausbildungswunsches konkrete und geeignete Gegenvorschläge machen und den Versicherten insoweit \"an die Hand nehmen\" . Ausreichend konkretisierte Vorschläge sind bislang nicht ersichtlich. Die vorgeschlagene Durchführung einer Arbeitserprobung ist mit Blick auf das Hauptsacheverfahren sicherlich sinnvoll, stellt aber keine gleichwertige Alternative dar, wenn sich das von dem Ast ins Auge gefasste Bildungsziel bereits als geeignet erweist.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Hauptsacheverfahren, vorläufiger Rechtsschutz, Ermessensleistung, Regelungsanordnung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "vorläufiger Rechtsschutz",
+      "Ermessensausübung",
+      "Regelungsanordnung",
+      "Teilhabeziel",
+      "Ausbildungsförderung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und vorläufiger Rechtsschutz",
+      "Sozialrecht und Teilhabe",
+      "Ermessensspielraum in der Verwaltung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

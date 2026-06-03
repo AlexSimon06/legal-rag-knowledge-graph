@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch hatte letzte Woche einen Auffahrunfall, weil der Fahrer vor mir plötzlich bremste. Ich konnte nicht mehr rechtzeitig anhalten und bin auf ihn aufgefahren. Der andere Fahrer behauptet jetzt, ich sei schuld, weil ich zu dicht aufgefahren sei, aber ich habe eine Dashcam, die zeigt, dass er ohne Grund gebremst hat.\n\nFall-Text (gekürzt):\nDas Rechtmittel hat keine Aussicht auf Erfolg. Dabei kann dahinstehen, ob dem Landgericht insoweit zu folgen ist, als es die Aktivlegitimation des Klägers wegen fehlenden Eigentums an dem angeblich beschädigten Fahrzeug verneint hat. Das Landgericht hat die Klage im Ergebnis aber zu Recht abgewiesen, weil nach den unstreitigen Gesamtumständen davon auszugehen, dass der Unfall von dem Kläger und dem Beklagten zu 0) fingiert worden ist. Diese Unfallverabredung schließt als Einwilligung des Klägers in die Sachbeschädigung einen Ersatzanspruch sowohl aus [REF] als auch aus [REF] aus .\nHinsichtlich der Beweislast und Beweisführung gelten folgende Grundsätze: Der geschädigte Anspruchsteller hat das äußere Unfallgeschehen, also den Zusammenstoß der beteiligten Fahrzeuge nachzuweisen. Steht das äußere Unfallgeschehen fest, so müssen der Schädiger und sein Versicherer den Nachweis führen, dass der Geschädigte in die Beschädigung seines Fahrzeuges eingewilligt hat . Aufgrund der Indizien muss zur Überzeugung des Gerichts ein Unfallhergang festgestellt werden können, der auf eine einverständliche Schädigung hindeutet. Hierbei kommt es nicht darauf an, ob einzelne Gesichtspunkte für sich genommen einen gestellten Unfall beweisen. Einzelne Indizien können vielmehr ein Mosaik bilden, welches im Gesamtbild erkennen lässt, dass der Unfall fingiert ist . Häufen sich in auffälliger Weise Merkmale, die für gestellte Unfälle typisch sind und bestehen hierauf deutende gewichtige Verdachtsgründe, so sind an den Indizienbeweis keine zu strengen Anforderungen zu stellen , 0; Geigel-Kunschert, Der Haftpflichtprozess, 0. Aufl., 0. Kapitel Rdn. 0). Es bedarf keines lückenlosen Nachweises. Vielmehr reicht die erhebliche Wahrscheinlichkeit einer Manipulation durch das Aufzeigen einer Vielzahl von Beweisanzeichen aus, die aufgrund ihrer ungewöhnlichen Häufung für einen verabredeten Unfall sprechen .\nEine derartige Vielzahl von Indizien, die auf einen gestellten Unfall hindeuten, liegt hier wie die Beklagte zu 0) in ihrer Berufungserwiderung aufgelistet hat vor :\nDas beschädigte Fahrzeug ist ein Luxusautomobil, das sich der Kläger erst kurz vor dem angeblichen Unfall angeschafft haben will, ohne selbst über die dafür erforderlichen finanziellen Mittel zu verfügen.\nDer Beklagte zu 0), der sich gegen die Klage nicht verteidigt und nicht auffindbar ist, soll den behaupteten Unfall mit einem alten wertlosen I verursacht haben, der erst wenige Wochen zuvor auf ihn zugelassen worden war; er hat die Police nicht eingelöst, so dass er nach [REF] keinen Versicherungsschutz mehr genießt. Er ist in ein ähnliches Unfallgeschehen verwickelt, das Gegenstand des Verfahrens LG Aachen [REF] ist.\nDer Kläger hat sowohl in der eidesstattlichen Versicherung als auch im vorliegenden Verfahren falsche und unvollständige Angaben gemacht, die er mehrfach „nachgebessert“ hat.\nBei der erforderlichen Gesamtschau rechtfertigen diese Indizien den Schuss darauf, dass das Unfallgeschehen gestellt und die Berufung schon aus diesem Grunde zurückzuweisen ist. Dies kann im Verfahren nach [REF] erfolgen. Das Rechtsmittel hat auch dann keine Aussicht auf Erfolg, wenn sich das angefochtene Urteil nicht mit der Begründung des Vordergerichts, sondern mit einer anderen Begründung aufrechterhalten lässt .\nDer Antrag des Klägers auf Bewilligung von Prozesskostenhilfe für die Durchführung der Berufung wird zurückgewiesen, weil es der Rechtsverfolgung an der nach [REF] notwendigen hinreichenden Aussicht auf Erfolg fehlt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall zu gestelltem Unfall (Unfallverabredung) und Indizienbeweis; keine Entscheidung zu Haftung beim plötzlichen Bremsen/Auffahrunfall oder Dashcam. Für die konkrete Query daher nicht einschlägig."
+  }
+}

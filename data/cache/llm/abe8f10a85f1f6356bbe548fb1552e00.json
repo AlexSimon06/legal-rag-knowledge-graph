@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuf welche Weise die Klägerin der Anordnung, Rechtsverstöße gegen eine landesrechtliche Vorschrift zu unterlassen, nachkommt, durfte nämlich in zulässiger Weise ihr selbst als verpflichteter Adressatin überlassen werden . Von der Klägerin wird erwartet, dass entsprechende Vorkehrungen getroffen werden, die das Erreichen des in dem Bescheid genannten Zieles sicherstellen. Maßgeblich ist einzig, dass vom Gebiet des Landes Baden-Württemberg aus Spielangebote der Klägerin nicht mehr angenommen werden können und diesbezügliche Werbung nicht mehr abgerufen werden kann. Auch vor dem Hintergrund, dass in Schleswig-Holstein das Internetangebot zwischenzeitlich zugelassen werden könnte, wird mit dieser Verpflichtung von der Klägerin weder etwas rechtlich oder tatsächlich Unmögliches verlangt, noch ist ihr die Befolgung unzumutbar. Da das Verfahren der Geolokalisation existiert, ist jedenfalls nicht von einer technischen Unmöglichkeit des angegriffenen Bescheids auszugehen. Gerichtsbekannte Internetauftritte anderer Glücksspielveranstalter zeigen, dass es inzwischen Geolokalisationsverfahren gibt, die den Zugriff auf Internetseiten von bestimmten geografischen Gebieten aus verhindern können . Wenngleich möglicherweise nicht ausgeschlossen werden kann, dass gewisse geringfügige Fehlerquoten vorhanden sind oder einzelne Spieler die technischen Hürden bewusst zu umgehen wissen, ändert dies nichts an der technischen Umsetzungsmöglichkeit der streitgegenständlichen Verfügung. Denn die ernsthafte Verwendung des Geolokalisationsverfahrens nach dem aktuellen Stand der Technik ist nach Auffassung der Kammer als Erfüllung der Untersagungsverfügung anzusehen und Umgehungen durch Einzelne sowie vereinzelte, technisch noch nicht vermeidbare Ungenauigkeiten der Geolokalisation wären der Klägerin nicht zuzurechnen, wovon auch die Beklagtenseite, wie deren Vertreter in der mündlichen Verhandlung nochmals bekräftigte, ausgeht. Dies gilt insbesondere für gewisse Unschärfen im Bereich der Landesgrenzen, die aber zwischen Baden-Württemberg und Schleswig-Holstein nicht bestehen. Sollte es, wie die Klägerin befürchtet, aufgrund der Verwendung neuer Kommunikationsmedien bei der Geolokalisation doch zu bedeutsameren Abweichungen als bislang kommen, wäre ihr eine Kombination der Geolokalisation beispielsweise mit einer Handyortung anzusinnen. Etwaige diesbezügliche datenschutzrechtliche Bedenken der Klägerin teilt das Gericht nicht. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Rechtsverstöße landesrechtliche Vorschrift Unterlassung Geolokalisation",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Geolokalisationsverfahren",
+      "Rechtsverstöße",
+      "Untersagungsverfügung",
+      "Glücksspielrecht",
+      "Datenschutzrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Glücksspielrecht und Geolokalisation",
+      "Rechtsverstöße und Verwaltungshandeln",
+      "Datenschutzrecht und technische Umsetzung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

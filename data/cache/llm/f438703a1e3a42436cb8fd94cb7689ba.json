@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEr trägt vor, entgegen der Rechtsprechung des erkennenden Senats bestehe kein Vorrang der Absenkungsregelung nach [REF] gegenüber der Versagung gemäß [REF] . Dies ergebe sich aus dem Urteil des Bundessozialgerichts vom [DATE] im Verfahren B [REF] . Überdies sei von einem schlichten Meldeversäumnis nicht mehr auszugehen, wenn der Betroffene sich generell weigere, sich untersuchen zu lassen. Dann könne auf [REF] zurückgegriffen werden. So liege der Fall hier. Soweit der Antragsteller formale Fehler im Verwaltungsverfahren behaupte, sei festzustellen, dass gerade der angefochtene Entziehungsbescheid eine hinreichende und notwendige Ermessensausübung erkennen lasse. Es liege auch eine einzelfallbezogene hinreichende Rechtsfolgenbelehrung vor. Er habe nicht nur den Gesetzestext wiedergegeben, sondern dem Antragsteller konkret und zutreffend aufgezeigt, welche Rechtsfolgen ein Verstoß nach sich ziehen könne.\n\nFall-Text (gekürzt):\nZu Recht hat die Abteilungsrichterin auf die Erinnerung des Prozessbevollmächtigten der Beklagten entschieden, dass die im Termin entstandene Termins und Einigungsgebühr als gesetzliche Vergütung zu Gunsten des Prozessbevollmächtigten der Beklagten festzusetzen ist.\nDer Beklagten wurde durch Beschluss vom [DATE] unter Beiordnung von Rechtsanwalt T. ratenfreie Prozesskostenhilfe bewilligt. Die bewilligte Prozesskostenhilfe wurde ausdrücklich auf den Vergleich und die erhöhte Terminsgebühr erstreckt. Entgegen der Ansicht des Bezirksrevisors steht der Festsetzung einer Termins und Einigungsgebühr zu Gunsten von Herrn Rechtsanwalt T. nicht entgegen, dass der beigeordnete Rechtsanwalt nicht persönlich den Termin vom [DATE] wahrgenommen hat, sondern sich im Termin von Herrn Rechtsanwalt L. hat vertreten lassen.\nGemäß [REF] erhält ein im Wege der Prozesskostenhilfe beigeordneter Rechtsanwalt die gesetzliche Vergütung aus der Staatskasse, also die nach dem RVG berechnete Vergütung. [REF] sieht eine Vergütung auch für den Fall vor, dass der Rechtsanwalt, der eine Tätigkeit nicht persönlich erbringt, sich durch einen anderen Rechtsanwalt vertreten lässt. Zwar schuldet der Prozessbevollmächtigte der von ihm vertretenen Partei grundsätzlich die nach dem Anwaltsvertrag zu erbringenden Dienste in eigener Person , jedoch war die im Termin persönlich anwesende Beklagte mit einem Auftreten von Herrn Rechtsanwalt L. in Untervollmacht für Herrn Rechtsanwalt T. einverstanden. In gleicher Weise wie die Partei muss auch die Landeskasse die vertragsgemäße Erfüllung der Anwaltspflichten durch einen Vertreter im Sinne von [REF] gegen sich gelten lassen, da die Beiordnung auf eine Anwaltstätigkeit im Rahmen eines privatrechtlichen Anwaltsvertrages abstellt .\nMehrkosten durch die Vertretung gemäß [REF] entstehen der Staatskasse nicht, da ein etwaiger Ausgleich im Innenverhältnis zwischen den Rechtsanwälten stattfindet. Ein Vergütungsanspruch von Herrn Rechtsanwalt L. gegen die Staatskasse besteht nicht. Zu Recht hat das Amtsgericht Herrn Rechtsanwalt L. deshalb auch nicht beigeordnet, sondern es bei der Beiordnung von Rechtsanwalt T. belassen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft PKH und Anwaltsvergütung/Vertretung im Termin nach RVG; Query zielt auf SGB-rechtliche Sanktionen/Versagung, Meldeversäumnis, Rechtsfolgenbelehrung. Kein Sachzusammenhang."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\nDie zulässige Klage ist unbegründet. Die Kläger haben keinen Anspruch darauf, dass die Beklagten ihre beiden Katzen so halten müssen, dass diese nicht mehr auf den Balkon der Kläger gelangen können.\nIn der Rechtsprechung ist insoweit anerkannt, dass aus dem nachbarschaftsrechtlichen Gemeinschaftsverhältnis die Pflicht eines Nachbarn folgt, Katzenhaltung mit freiem Auslauf zu dulden, auch wenn sein Grundstück dabei durch Kotablagerungen verunreinigt wird. Ein Grundstückseigentümer oder Mieter kann daher einem Katzenhalter nicht verbieten, dass zumindest zwei Katzen das Grundstück zeitweilig betreten . Es ist mit dem Gebot der gegenseitigen Rücksichtnahme nicht vereinbar, einem Grundstücksnachbarn ein uneingeschränktes Verbietungsrecht einzuräumen, wie es die Kläger hier beantragen.\nDieser durchgängigen Rechtsprechung schließt sich auch das erkennende Gericht an. Dabei kann es keinen Unterschied machen, ob sich die Katzen im Erdgeschoss oder im zweiten Stock aufhalten. Grundlage der Duldungspflicht ist das Gebot der gegenseitigen Rücksichtnahme, das im Obergeschoss genauso gilt wie in ebenerdigen Räumen. Gerade bei Katzen, deren Sozialverhalten bekanntermaßen auch das Klettern und das Aufhalten in größerer Höhe umfasst, ist nicht ersichtlich, wieso diese im Obergeschoss weniger zu dulden wären als im Erdgeschoss.\nGegebenenfalls könnte bei übermäßiger, die Zumutbarkeitsgrenze überschreitender Belastung ein Anspruch auf Einschränkung der Einwirkung bestehen. Entsprechende außergerichtliche und auch im Verfahren selbst unterbreitete Vorschläge der Beklagten haben die Kläger aber durchgängig zurückgewiesen. Wer selbst aber nicht bereit ist, im Rahmen des nachbarschaftsrechtlichen Gemeinschaftsverhältnisses Rücksicht zu üben und Entgegenkommen zu zeigen, muss gegebenenfalls auch eine übermäßige Belastung hinnehmen, wenn er sich der Reduzierung der Belastung durch sein eigenes Verhalten entzieht und für die Belastungshöhe damit selbst mit verantwortlich ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft nachbarschaftsrechtliche Katzenhaltung; Query betrifft verwaltungsprozessuales Rechtsschutzinteresse/Antrag im Abschiebungskontext. Keine Überschneidung."
+  }
+}

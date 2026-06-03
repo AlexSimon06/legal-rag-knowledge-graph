@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Rechtsprechung stellt im Zusammenhang mit der Frage, wann gegen ein Mitglied einer gewaltbereiten Fangruppierung bzw. einer Hooligangruppe ein Aufenthalts und Betretungsverbot erlassen werden kann, weil Tatsachen die Annahme rechtfertigen, dass diese Person in dem vom Aufenthaltsverbot erfassten Bereich eine Straftat begehen oder zu ihrer Begehung beitragen wird, keine allzu strengen Anforderungen. So wird zu Recht nicht verlangt, dass dem Betroffenen im Einzelnen eine konkrete Tatbegehung nachgewiesen werden kann ; selbst der Nachweis der Zugehörigkeit zum Kernbereich der gewalttätigen Fan bzw. Hooliganszene wird als nicht erforderlich erachtet . Begründet wird dies in den genannten Entscheidungen überzeugend damit, dass eine von einem Mitglied einer gewaltbereiten Gruppierung ausgehende Gefahr schon darin besteht, dass dieser durch seine zum Ausdruck gebrachte Zugehörigkeit zu dieser Gruppe die Gewaltbereitschaft fördert und für diejenigen, die persönlich Gewalt anwenden, eine zumindest psychologische Stütze darstellt. Die von Hooligans oder anderen gewaltbereiten Fans etwa einer Ultra-Gruppierung begangenen Straftaten haben ein typisches Erscheinungsbild und stellen sich als Deliktstyp dar, der aus der homogenen Gruppe heraus initiiert und gesteigert wird. Die gewaltbereite Szene benötigt ein unterstützendes Umfeld; schon die bloße Anwesenheit von Gleichgesinnten trägt zur Gewaltbereitschaft derjenigen bei, die ihrem Kernbereich zuzurechnen sind und aus der Anonymität der Gruppe heraus agieren. Andererseits lassen sich Maßnahmen auf Grundlage des § 0a Abs. 0 PolG nicht auf reine Vermutungen stützen; vielmehr müssen aussagekräftige, tatsächliche Hinweise dafür vorliegen, dass der Betreffende nicht nur allgemein, sondern gerade dort, wo das Aufenthaltsverbot gelten soll, eine Straftat verüben wird . [DATE]\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Aufenthalts- und Betretungsverbote für gewaltbereite Fangruppierungen, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Aufenthaltsverbot Betretungsverbot Hooligans",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Aufenthaltsverbot",
+      "Betretungsverbot",
+      "Hooliganismus",
+      "Gewaltbereite Fangruppierungen",
+      "Sicherheitsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Öffentliches Recht und Sicherheit",
+      "Strafrecht und Hooliganismus"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

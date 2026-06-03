@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch wurde vor einer Woche blitzen, während ich mit 70 km/h in einer 50er-Zone gefahren bin. Ich habe die Messung angezweifelt, weil ich mir sicher bin, dass ich nicht so schnell gefahren bin. Jetzt habe ich einen Bußgeldbescheid bekommen und möchte wissen, ob ich dagegen Widerspruch einlegen kann.\n\nFall-Text (gekürzt):\nTenor Das angefochtene Urteil wird im Rechtsfolgenausspruch mit den dazu-gehörigen Feststellungen aufgehoben. Im Umfang der Aufhebung wird die Sache zu neuer Verhandlung und Entscheidung, auch über die Kosten der Rechtsbeschwerde, an das Amtsgericht Bielefeld zurückverwiesen. Die weitergehende Rechtsbeschwerde wird als unbegründet verworfen.\nDas Amtsgericht hat den Betroffenen wegen fahrlässiger Überschreitung der zulässigen Höchstgeschwindigkeit zu einer Geldbuße von 0 € verurteilt sowie ein Fahrverbot für die Dauer von einem Monat angeordnet. Bei der Bemessung der Geldbuße hat das Amtsgericht die in Nr. 0 des Bußgeldkatalogs zur BKatV vorgesehene Regelgeldbuße von 0 € aufgrund von Voreintragungen des Betroffenen im Verkehrszentralregister auf 0 € erhöht.\nDie Rechtsbeschwerde des Betroffenen, mit der er die Verletzung sachlichen Rechts rügt, hat den aus der Beschlussformel ersichtlichen Teilerfolg; im Übrigen ist sie unbegründet.\nDer Schuldspruch hält rechtlicher Überprüfung stand. Zur Vermeidung von Wiederholungen verweist der Senat insoweit auf die zutreffenden Ausführungen in der Antragsschrift der Generalstaatsanwaltschaft Hamm vom [DATE] .\nIm vorliegenden Fall ist es unschädlich, dass das Amtsgericht in den Urteilsgründen rechtsfehlerhaft „gemäß [REF] “ [Anmerkung des Senats: gemeint sein dürfte [REF] ] auf die Messleiste des Lichtbildes, das bei der Geschwindigkeitsmessung aufgenommen wurde, verwiesen hat . Eine Verweisung ermöglicht die Regelung in § 0 Abs. 0 Satz 0 StPO nur auf Abbildungen. Eine Abbildung ist eine unmittelbar durch Gesichts oder Tastsinn wahrnehmbare Wiedergabe der Außenwelt ; hierzu zählen insbesondere Fotos auch Radarfotos und Abzüge von anderen Bildträgern . Schriftliche Aufzeichnungen über das Ergebnis einer Geschwindigkeitsmessung\nGeschwindigkeit) sind keine Abbildungen und zwar auch dann nicht, wenn diese Aufzeichnungen auf einem Radarfoto eingeblendet sind , sondern Urkunden . Dieser Rechtsfehler wirkt sich hier bei der sachlich-rechtlichen Überprüfung des Urteils indes nicht aus, weil alle für die Beurteilung durch das Rechtsbeschwerdegericht erforderlichen Angaben auch noch einmal in den Urteilsgründen selbst enthalten sind.\nDer Rechtsfolgenausspruch hält sachlich-rechtlicher Nachprüfung indes nicht stand. Das Urteil enthält mit Ausnahme der Mitteilung, dass der Betroffene derzeit arbeitslos ist, keine näheren Darlegungen zu dessen wirtschaftlichen Verhältnissen, obwohl derartige Darlegungen hier geboten gewesen wären.\nNach der Rechtsprechung des Senats sind bei der Verhängung der im Bußgeldkatalog vorgesehenen Regelgeldbußen unabhängig von der Höhe der Geldbuße grundsätzlich keine näheren Ausführungen zu den wirtschaftlichen Verhältnissen des Betroffenen in den Urteilsgründen erforderlich . Etwas anderes gilt nur dann, wenn tatsächliche Anhaltspunkte dafür gegeben sind, dass die wirtschaftlichen Verhältnisse außergewöhnlich gut oder schlecht sind . Nach diesen Grundsätzen hätte sich das Amtsgericht hier in den Urteilsgründen\nnäher mit den wirtschaftlichen Verhältnissen des Betroffenen auseinandersetzen müssen. Denn die Arbeitslosigkeit des Betroffenen ist regelmäßig als Anhaltspunkt für möglicherweise außergewöhnlich schlechte wirtschaftliche Verhältnisse anzu-sehen\nWegen der Wechselwirkung zwischen der Höhe der Geldbuße und dem Fahrverbot ist das angefochtene Urteil nach [REF] , [REF] im gesamten Rechtsfolgenausspruch mit den dazugehörigen Feststellungen aufzuheben und die Sache insoweit gemäß [REF] zu neuer Verhandlung und Entscheidung, auch über die Kosten des Rechtsbeschwerdeverfahrens, an das Amts-gericht Bielefeld zurückzuverweisen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "OWi-Sache, aber betrifft Rechtsbeschwerde und Rechtsfolgen (Geldbuße/Fahrverbot, Begründungspflichten), nicht die Frage des Einspruchs gegen den Bußgeldbescheid oder die Anfechtung der Messung."
+  }
+}

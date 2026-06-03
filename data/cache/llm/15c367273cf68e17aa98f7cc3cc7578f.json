@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche habe ich ein Abonnement für einen Streaming-Dienst abgeschlossen, weil ich ein günstiges Angebot gesehen habe. Jetzt habe ich festgestellt, dass ich per Klick in eine teurere Abo-Falle geraten bin, und möchte das Abo kündigen. Der Anbieter sagt, ich müsse trotzdem die gesamte Monatsgebühr zahlen, da ich mich in den Allgemeinen Geschäftsbedingungen nicht richtig informiert habe.\n\nFall-Text (gekürzt):\nTenor Die Beklagte wird verurteilt, an den Kläger 0 € nebst Zinsen in Höhe von 0 % seit dem [DATE] zu zahlen. Die Beklagte trägt die Kosten des Rechtsstreits. Das Urteil ist vorläufig vollstreckbar.\nDas Verfahren ist nicht gemäß [REF] unterbrochen. Danach ist das Verfahren unterbrochen, wenn die Verwaltungs und Verfügungsbefugnis über das Vermögen des Schuldners auf einen vorläufigen Insolvenzverwalter übergeht. Voraussetzung ist die Bestellung eines vorläufigen Insolvenzverwalters, wenn sie mit dem Erlass eines allgemeinen Verfügungsverbots verbunden wird, § 0 Abs. 0 S. 0 i.V.m. § 0 Abs. 0 Nr. 0, 0 InsO . Ein solches Verfügungsverbot ist laut öffentlicher Bekanntmachung nicht bestimmt worden, sondern lediglich, dass Verfügungen der Schuldnerin nur noch mit Zustimmung des Insolvenzverwalters wirksam sind.\nDer Kläger hat gegen die Beklagte einen Anspruch aus Vertrag auf Auszahlung des Aktionsbonus’ in Höhe von 0 €. In der hier entscheidungserheblichen Ziffer 0. der AGB der Beklagten in der Fassung vom [DATE] heißt es u.a.: „ Wenn Sie als Neukunde einen Vertrag mit Fa. GT schließen, gewährt Ihnen Fa. GT einen einmaligen Bonus. Dieser wird nach zwölf Monaten Belieferungszeit fällig und spätestens mit der ersten Jahresrechnung verrechnet. Der Bonus entfällt bei Kündigung innerhalb des ersten Belieferungsjahres, es sei denn, die Kündigung wird erst nach Ablauf des ersten Belieferungsjahres wirksam.“\nUnstreitig sind die AGB der Beklagten in der vorgenannten Fassung in den Vertrag einbezogen worden. Ebenso unstreitig war der Kläger Neukunde der Beklagten und wurde genau zwölf Monate von ihr mit Strom beliefert. Er erklärte während dieser zwölf Monate die Kündigung nach Ablauf des ersten Bezugsjahres.\nDas Gericht schließt sich der nunmehr vorliegenden Entscheidung des Bundesgerichtshofs an . Da es sich um eine Rechtsansicht handelt, bedurfte es keines weiteren Hinweises des Gerichts. Die Regelung der Ziffer 0 der AGB ist mehrdeutig. Zweifel über die Auslegung Allgemeiner Geschäftsbedingungen gehen gem. [REF] zu Lasten des Verwenders . Allgemeine Geschäftsbedingungen sind ausgehend von den Verständnismöglichkeiten eines rechtlich nicht vorgebildeten durchschnittlichen Vertragspartners einheitlich so auszulegen, wie sie von verständigen und redlichen Vertragspartnern unter Abwägung der Interessen der normalerweise beteiligten Kreise verstanden werden; dabei sind sie unabhängig von der Gestaltung des Einzelfalls sowie dem Willen und den Belangen der jeweils konkreten Vertragspartner nach ihrem typischen Sinn auszulegen . Ansatzpunkt für die bei einem Formularvertrag gebotene objektive, nicht am Willen der konkreten Vertragspartner zu orientierende Auslegung ist in erster Linie der Vertragswortlaut. Die Formulierung der vorliegenden Klausel kann für einen juristisch nicht vorgebildeten Kunden ohne weiteres dahin verstanden werden, dass ein Anspruch auf den Bonus bereits dann besteht, wenn der Vertrag mindestens ein Jahr bestanden hat . Die Klausel ist deshalb nach [REF] in diesem Sinne auszulegen. Die Formulierung des letzten Satzes ist für den Kunden missverständlich. Sie kann einerseits so interpretiert werden, dass ein Bonusanspruch bei Kündigung während des ersten Vertragsjahres dann entfällt, wenn der Kündigungsausspruch innerhalb dieses Jahres wirksam wird oder wenn die Kündigungswirkung noch innerhalb dieses Jahres liegt. Für den Durchschnittskunden ist diese Formulierung jedenfalls nicht eindeutig verständlich. Will die Beklagte ausschließlich die Vertragstreue des Kunden belohnen, also Neukunden einen Treuebonus nur auszahlen, wenn sie mehr als 0 Jahr in der Belieferung verbleiben, so muss sie dies in ihren Allgemeinen Geschäftsbedingungen auch so unmissverständlich ausdrücken.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt AGB-Auslegung zugunsten des Verbrauchers bei Mehrdeutigkeit. Sachverhalt (Strombonus nach 12 Monaten) unterscheidet sich von Streaming-Kündigung/Monatsgebühr/Widerruf."
+  }
+}

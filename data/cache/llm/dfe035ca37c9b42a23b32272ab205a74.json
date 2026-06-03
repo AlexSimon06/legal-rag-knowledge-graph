@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine Anpassung des so ermittelten Börsenwerts an eine günstige Entwicklung von Markt oder Branchenindizes, wie sie der Bundesgerichtshof ausnahmsweise für Fälle erwogen hat , in denen ein längerer Zeitraum zwischen der Ankündigung und dem Tag der Hauptversammlung verstrichen ist , ist nicht veranlasst. Dahinter steht die Überlegung, dass Minderheitsaktionäre durch das Abstellen auf einen Zeitraum vor der Bekanntgabe benachteiligt sein könnten, wenn damit ein Börsenwert fixiert, die angekündigte Strukturmaßnahme anschließend aber nicht zügig in der gebotenen und möglichen Zeit umgesetzt, sondern zögerlich behandelt wird . Diese Annahme ist regelmäßig von vornherein dann nicht gerechtfertigt, wenn weniger als 0 Monate verstrichen sind . Hier sind von der Ankündigung durch die Ad-hoc-Mitteilung vom [DATE] bis zur Hauptversammlung am [DATE] nur 0 0/0 Monate vergangen. Für eine zögerliche Umsetzung der Maßnahme gibt es zudem keine Anhaltspunkte. Die sachverständige Prüferin wurde auf Antrag der Vertragsparteien vom [DATE] mit Beschluss des Landgerichts Stuttgart vom [DATE] bestellt und die Bewertungsgutachter wurden mit Schreiben vom [DATE] förmlich beauftragt . Gutachten und Prüfbericht wurden unmittelbar nach Abschluss der unverzüglich aufgenommenen und bis Mitte [DATE] dauernden Bewertungs und Prüfungshandlungen vorgelegt, so dass die verbleibende Zeit für die fristwahrende Einberufung der Hauptversammlung ausreichend, aber nicht übermäßig lang war. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse von Konzepten und Themen.",
+    "bm25_query": "Börsenwert Anpassung Hauptversammlung Bundesgerichtshof",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Börsenwert",
+      "Hauptversammlung",
+      "Minderheitsaktionäre",
+      "Ad-hoc-Mitteilung",
+      "Bewertungsgutachten"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Aktienrecht und Hauptversammlungen",
+      "Kapitalmarktrecht und Börsenwertanpassung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Wochen einen Bußgeldbescheid wegen Falschparkens bekommen, allerdings war ich zu der Zeit gar nicht in der Stadt, sondern auf Geschäftsreise. Ich habe nachgefragt, ob die Beamten einen Beweis für meine angebliche Tat haben, aber ich habe bisher keine Antwort erhalten. Nun möchte ich Widerspruch einlegen, weil ich mir sicher bin, dass es ein Fehler ist, weiß aber nicht genau, wie ich das machen soll.\n\nFall-Text (gekürzt):\nDie Beschwerde ist unbegründet. Der von den Klägern und Beschwerdeführern geltend gemachte Zulassungsgrund einer \"greifbaren Gesetzwidrigkeit\" der Vorentscheidung liegt nicht vor.\nEine Entscheidung des Bundesfinanzhofs zur Sicherung einer einheitlichen Rechtsprechung i.S. von [REF] ist nicht geboten. Zwar ist die Revision auch zuzulassen, wenn ein Rechtsfehler des Finanzgerichts zu einer \"greifbar gesetzwidrigen\" Entscheidung geführt hat. Eine greifbare Gesetzwidrigkeit liegt vor, wenn die angefochtene Entscheidung objektiv willkürlich erscheint, auf sachfremden Erwägungen beruht und unter keinem Gesichtspunkt rechtlich vertretbar ist Daran fehlt es im Streitfall. Unterhalb dieser Grenze liegende erhebliche Rechtsfehler reichen nicht aus, um die Revision zuzulassen .\nAuch nach Auffassung des FG sind unter Beachtung der BFH-Rechtsprechung Vertragsverhältnisse zwischen nahen Angehörigen steuerrechtlich grundsätzlich anzuerkennen, wenn die Verträge bürgerlich-rechtlich wirksam vereinbart worden sind und sowohl die Gestaltung als auch die Durchführung des Vereinbarten dem zwischen Fremden Üblichen entsprechen . Diese besonderen Anforderungen der Rechtsprechung bilden allerdings nur Beweisanzeichen bei der im Rahmen einer Gesamtbetrachtung zu treffenden Entscheidung, sind aber keine Tatbestandsmerkmale. Dementsprechend hat das FG im Rahmen seiner \"Würdigung aller Umstände des Streitfalles\" mehrere Indizien in seine Gesamtwürdigung einbezogen und ist zu dem Ergebnis gelangt, dass inhaltliche Gestaltung und tatsächliche Durchführung des streitigen Kaufvertrages einem Fremdvergleich nicht standhalten. Dies wäre auch revisionsrechtlich nicht zu beanstanden, zumal die Überprüfung dieser Gesamtwürdigung durch den BFH sich darauf beschränkt, ob das FG von zutreffenden Kriterien ausgegangen ist, alle maßgeblichen Beweisanzeichen einbezogen und dabei nicht gegen Denkansätze oder Erfahrungssätze verstoßen hat . Insbesondere ist ein Widerspruch zu eigenen Feststellungen im FG-Urteil nicht ersichtlich; auf die im Verfahren der Aussetzung der Vollziehung getroffenen Feststellungen kommt es nicht an.\nHinsichtlich der geäußerten verfassungsrechtlichen Bedenken fehlt es bereits an einer an den Vorgaben des Grundgesetzes sowie der einschlägigen Rechtsprechung des Bundesverfassungsgerichts orientierten Auseinandersetzung mit der Problematik.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Steuerfall (Verträge unter Angehörigen, greifbare Gesetzwidrigkeit). Kein Bezug zu Ordnungswidrigkeiten/Bußgeldbescheid oder Widerspruch gegen Falschparken."
+  }
+}

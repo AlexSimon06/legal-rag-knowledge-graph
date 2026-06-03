@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nWenn jemand stirbt und das Geld an die Kinder vererbt, müssen die Kinder dann Steuern zahlen? Wie funktioniert das?\n\nFall-Text (gekürzt):\nTenor Die Berufung des Klägers gegen das Urteil des Amtsgerichts Krefeld vom [DATE] wird zurückgewiesen. Die Kosten der Berufung hat der Kläger zu zahlen. Das Urteil ist vorläufig vollstreckbar. Die Revision wird nicht zugelassen. Streitwert für die Berufungsinstanz: € 0\nK T hatte durch notarielles Testament vom [DATE] seine Ehefrau, Martha T, als Vorerbin und seine beiden Töchter, B und C T, als Nacherbinnen eingesetzt. Für den Fall, dass noch weitere Kinder in der Ehe geboren werden würden, war bestimmt, dass diese zu gleichen Teilen und Rechten neben die beiden Töchter als Nacherben treten sollten.\nDer Großvater des Klägers, K T, verstarb am [DATE] . Seine Ehefrau, die von ihm eingesetzte Vorerbin, verstarb am [DATE] . Zu diesem Zeitpunkt war die Mutter des Klägers, B T, bereits vorverstorben. Der Kläger hatte die Erbschaft nach seiner Mutter ausgeschlagen.\nDas Amtsgericht Krefeld hat die Klage am [DATE] abgewiesen. Hiergegen richtet sich die Berufung des Klägers, der seinen Antrag erster Instanz weiterverfolgt. Die Beklagte beantragt die Zurückweisung der Berufung.\nDas Amtsgericht Krefeld hat die Klage zu Recht und mit zutreffender Begründung abgewiesen. Der Kläger ist nicht neben seiner Tante Erbe nach seinem Großvater geworden, da er das Erbe seiner Mutter ausgeschlagen hat.\nEntgegen der Berufung greift zugunsten des Klägers nicht [REF] ein. Die Auslegungsregel des [REF] erfasst den Fall, dass ein als Nacherbe eingesetzter Abkömmling zwischen Testamentserrichtung und Erbfall wegfällt . Verstirbt der Nacherbe jedoch wie hier erst zwischen Erbfall und Nacherbfall, vererbt sich sein Nacherbrecht grds. auf seine Erben. Das folgt aus [REF] , wonach dann, wenn der eingesetzte Nacherbe vor dem Eintritt des Falles der Nacherbfolge, aber nach dem Eintritt des Erbfalls stirbt, sein Recht auf seine Erben übergeht, sofern nicht ein anderer Wille des Erblassers anzunehmen ist. Aus dem Umstand, dass der Nacherbe ein Abkömmling des Erblassers ist, kann allein nicht gefolgert werden, dass der Erblasser die Vererblichkeit der Nacherbenanwartschaft nicht gewollt hat . Überlebt der Nacherbe den Erblasser, erlangt er ein Anwartschaftsrecht ; dieses Anwartschaftsrecht fällt gemäß § 0 Abs. 0 S. 0 BGB grds. in den Nachlass des Nacherben.\nWie das Amtsgericht zutreffend festgestellt hat, wäre danach die Klage nur begründet gewesen, wenn der Kläger das Erbe seiner Mutter nicht ausgeschlagen hätte. Mit Ausschlagung des Erbes ist das Anwartschaftsrecht nicht auf den Kläger übergegangen, so dass es auch durch den Tod seiner Großmutter, die als Vorerbin eingesetzt war, nicht in seiner Person zum Vollrecht erstarken konnte.\nEine andere rechtliche Würdigung folgt auch nicht aus den Ausführungen des Klägers im nicht nachgelassenen Schriftsatz vom [DATE] . Der Kläger wäre mit dem Tod seiner Mutter nur dann Inhaber der Nacherbenanwartschaft geworden, wenn er seine Mutter beerbt hätte. Dies folgt unmittelbar aus dem Gesetzeswortlaut des [REF] , wonach das Nacherbrecht des eingesetzten Nacherben auf \"seine\" Erben übergeht. Der Kläger ist jedoch durch die Ausschlagung nicht Erbe nach seiner Mutter geworden, so dass ihm wie das Amtsgericht treffend dargelegt hat auch das Erbe nach seinem Großvater nicht angefallen ist.\nDie Revision wird nicht zugelassen, da die Rechtssache gemäß [REF] weder grundsätzliche Bedeutung hat noch die Fortbildung des Rechts oder die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des Revisionsgerichts erfordert.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft erbrechtliche Fragen zu Vorerbe/Nacherbe und Ausschlagung; keine Aussage zu Erbschaftsteuer oder steuerlichen Pflichten der Kinder."
+  }
+}

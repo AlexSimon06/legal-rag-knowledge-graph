@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDiese Entscheidung, die nicht den prozessrechtlichen Vorgaben des [REF] unterliegt , trifft der Senat ohne mündliche Verhandlung durch Beschluss und gemäß [REF] ohne Mitwirkung der ehrenamtlichen Richterinnen und Richter.\n\nFall-Text (gekürzt):\nMit Beschluss vom [DATE] hat das Landgericht Offenburg den Streitwert für das Verfahren vor dem Landgericht in der Sache [REF] auf 0 EUR festgesetzt. Gegen diese Streitwertfestsetzung richtet sich das Beschwerdeschreiben des Klägers vom [DATE] . Das Schreiben ist nicht unterschrieben. Das Landgericht hat der Beschwerde mit Beschluss vom [DATE] nicht abgeholfen und sie dem Oberlandesgericht Karlsruhe Zivilsenate in Freiburg zur Entscheidung vorgelegt. 0\nDer Umstand, dass der Kläger die Beschwerdeschrift nicht unterschrieben hat, steht der Zulässigkeit nicht entgegen. Es liegt eine „schriftliche“ Beschwerde im Sinne von [REF] vor. Die maschinenschriftliche Form des Beschwerdeschreibens mit der maschinenschriftlichen Angabe des Namens des Klägers unter der Beschwerdeschrift ist im vorliegenden Fall ausreichend. 0\nIn vielen Vorschriften des Prozessrechts ist vorgesehen, dass Erklärungen von Beteiligten „schriftlich“ abzugeben sind. Der prozessrechtliche Begriff „schriftlich“ ist nicht identisch mit dem Begriff der Schriftform in [REF] . Der prozessrechtliche Begriff der Schriftlichkeit ist vielmehr eigenständig zu bestimmen, wobei es allein darauf ankommt, welcher Grad von Formenstrenge nach den maßgeblichen verfahrensrechtlichen Vorschriften sinnvoll zu fordern ist. Die prozessrechtlichen Anforderungen der Schriftlichkeit sollen sicherstellen, dass aus einem Schriftstück eindeutig erkennbar ist, von welcher Person die betreffende Erklärung stammt, und welches der Inhalt der Erklärung ist. Außerdem muss feststehen, dass es sich bei dem Schriftstück nicht nur um einen Entwurf handelt, sondern das es mit Wissen und Willen des Berechtigten dem Gericht zugeleitet worden ist . Daraus ergibt sich, dass zwar in vielen Fällen eine Unterschrift für notwendig erachtet wird, da im Verhältnis zum Gericht durch die Unterschrift klargestellt wird, dass das Schriftstück mit Wissen und Willen des Berechtigtem dem Gericht zugeleitet worden ist. Die Rechtsprechung verlangt daher insbesondere bei Anwaltsschriftsätzen zur Unterscheidung von Entwürfen eine Unterschrift des Anwalts . 0\nVon diesen Grundsätzen ausgehend kann ein Schriftstück, das nicht von einem Anwalt herrührt, im Einzelfall die Anforderungen der „Schriftlichkeit“ auch dann erfüllen, wenn eine Unterschrift fehlt . Es kommt entscheidend darauf an, ob im konkreten Fall die prozessrechtlichen Anforderungen an die Schriftlichkeit erfüllt sind. Dies ist vorliegend der Fall. Der Inhalt des Beschwerdeschriftsatzes vom [DATE] ist eindeutig. Dass es sich nicht um einen Entwurf, sondern nach dem Willen des Klägers um eine rechtsgestaltende prozessrechtliche Erklärung handelt, ergibt sich aus dem Zusammenhang. Denn der Kläger hat in einem früheren Schriftsatz vom [DATE] klargestellt, dass seine Schreiben an das Gericht auch ohne Unterschrift rechtsgestaltende Willenserklärungen enthalten sollen. Auf die Gründe für diese Verfahrensweise des Klägers kommt es nicht an. Es ist gleichzeitig darauf hinzuweisen, dass die Frage, ob ein Schriftsatz ohne Unterschrift eine wirksame schriftliche Prozesserklärung enthält, aus den angegebenen Gründen eine Frage der Bewertung der Umstände des Einzelfalls ist. Die Frage, unter welchen anderen Umständen eine Unterschrift des Klägers unter einem Schriftstück erforderlich sein kann, um die Anforderungen an die „Schriftlichkeit“ zu wahren, bedarf vorliegend keiner Entscheidung. 0\nDer Senat hat dem Kläger im Beschwerdeverfahren eine Gelegenheit zur Stellungnahme eingeräumt. Auf seinen Antrag hat der Senat die hierfür gesetzte Frist bis zum [DATE] verlängert. Eine weitere Fristverlängerung auf den Antrag vom [DATE] kam nicht in Betracht, da der Antrag keine Begründung enthält.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Berührt das Thema (Beschluss ohne mündliche Verhandlung; Hinweis auf keine ehrenamtlichen Richter), entscheidet aber primär zur Schriftlichkeit/Unterschrift der Beschwerde, nicht zu dieser Verfahrensfrage."
+  }
+}

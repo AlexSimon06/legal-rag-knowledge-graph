@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Experte für verständliche Rechtssprache. Deine Aufgabe ist es,\njuristische Sachverhalte und Fragen so zu formulieren, wie ein normaler\nBürger ohne juristische Ausbildung sie stellen würde.\n\nRegeln:\n- Jede Query beschreibt eine realistische Situation oder Frage aus dem\n  deutschen Rechtsalltag.\n- KEINE juristischen Fachbegriffe (kein \"Anfechtung\", \"Verjährung\",\n  \"Schadensersatz\", \"Kündigungsschutz\", \"Unterlassungsanspruch\" etc.).\n  Stattdessen Alltagssprache verwenden.\n- Jede Query soll 1–3 Sätze lang sein.\n- Die Queries sollen thematisch breit gestreut sein: Miete, Arbeit,\n  Familie, Verkehr, Internet, Nachbarn, Erben, Polizei, Schule, Arzt,\n  Verträge, Geld, Behörden, Umwelt, Bau etc.\n- Keine Duplikate oder zu ähnliche Queries.\n- Antworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Generiere genau 10 juristische Laien-Queries auf Deutsch.\n\nBatch 4/10 — Themenblock: Verkehr & Auto (Unfall, Blitzer, Führerschein, Fahrerflucht, Parkplatz, Versicherung)\n\nDie Queries sollen klingen wie echte Fragen von normalen Bürgern, die\nein Rechtsproblem haben, aber keine Ahnung von Jura. Keine Paragraphen,\nkeine Fachbegriffe, nur Alltagsdeutsch.\n\nBeispiele für den gewünschten Stil:\n- \"Mein Vermieter will mich rauswerfen, obwohl ich immer pünktlich gezahlt habe. Kann der das einfach so?\"\n- \"Mein Chef hat mir von einem Tag auf den anderen gekündigt. Ich war seit 5 Jahren in der Firma.\"\n- \"Jemand ist mir hinten drauf gefahren und will jetzt nicht zahlen. Was kann ich tun?\"\n- \"Meine Nachbarin filmt mit einer Kamera in meinen Garten. Darf die das?\"\n",
+    "schema_name": "LaypersonQueries",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queries"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Die Laien-Query in Alltagsdeutsch (1–3 Sätze)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.9
+  },
+  "response": {
+    "queries": [
+      {
+        "text": "Ich wurde geblitzt, aber ich war mir sicher, dass ich nicht zu schnell gefahren bin. Was kann ich jetzt machen?"
+      },
+      {
+        "text": "Ich habe einen Unfall gehabt und der andere Fahrer ist einfach weggefahren. Was soll ich jetzt tun?"
+      },
+      {
+        "text": "Mein Auto war auf einem Parkplatz, aber jetzt ist es beschädigt worden. Wer zahlt das?"
+      },
+      {
+        "text": "Ich habe meinen Führerschein verloren und weiß nicht, was ich jetzt machen soll. Wo muss ich hin?"
+      },
+      {
+        "text": "Ich habe einen kleinen Auffahrunfall gehabt und es ist nichts kaputt gegangen. Muss ich den anderen informieren?"
+      },
+      {
+        "text": "Meine Versicherung hat meinen Schaden abgelehnt. Kann ich da noch etwas tun?"
+      },
+      {
+        "text": "Ich habe von einem Bekannten gehört, dass man bei Fahrerflucht ganz schlimm bestraft wird. Stimmt das?"
+      },
+      {
+        "text": "Ich wurde für einen Parkverstoß bestraft, aber ich war nicht der Fahrer. Was kann ich tun?"
+      },
+      {
+        "text": "Kann ich meinen Führerschein zurückbekommen, wenn ich ihn wegen Alkohol verloren habe?"
+      },
+      {
+        "text": "Ich habe auf der Autobahn einen anderen Autofahrer gesehen, der extrem rasant gefahren ist. Soll ich das melden?"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nA. Gegen die Zulässigkeit des von der Kammer erlassenen Grund und Teilurteils bestehen keine Bedenken. Gemäß [REF] ist der Erlass eines Teilurteils zulässig, wenn ein teilbarer Streitgegenstand entscheidungsreif und unabhängig von der Entscheidung über den restlichen Streitgegenstand ist. Diese Voraussetzungen liegen hier vor. Bei dem von dem Landgericht durch Teilurteil entschiedenen Anspruch der Klägerin geht es um einen Schadenersatz wegen Verzugs. Bei diesem Anspruch handelt es sich nicht etwa um einen unselbständigen Rechnungsposten eines im Übrigen einheitlichen Abrechnungssaldos, bei dem der Erlass eines Teilurteils nicht in Betracht kommt , sondern um eine selbständige, von den übrigen Ansprüchen abgrenzbare Forderung. Wegen der weiterhin geltend gemachten Ansprüche auf Rückzahlung einer angeblich zuviel bezahlten Vergütung bzw. Erstattung der Mehrkosten für die Beauftragung eines Nachfolgeunternehmens hat das Landgericht ein Grundurteil erlassen und damit den Anforderungen des [REF] genüge getan . Es besteht auch keine Gefahr, dass sich die angefochtene Entscheidung und eine zu einem späteren Zeitpunkt zu treffende Entscheidung über die restlichen Zahlungsansprüche widersprechen. Zwar sind alle Ansprüche abhängig von der Frage, ob die Klägerin zu einer fristlosen Kündigung des mit der Beklagten abgeschlossenen Werkvertrages gemäß § 0 Nr. 0 VOB/B berechtigt war. Dies hat die Kammer bejaht und insoweit das Teilurteil mit einem Grundurteil verbunden. An diese in dem angefochtenen Urteil entschiedene Vorfrage ist sie gebunden. Lediglich über die Höhe der insoweit geltend gemachten Zahlungsansprüche wird noch zu entscheiden sein.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Zulässigkeit Teilurteil, Schadenersatz Verzugsanspruch, Grundurteil, Werkvertrag",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Teilurteil",
+      "Schadenersatz",
+      "Werkvertrag",
+      "Grundurteil",
+      "Verzugsanspruch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zivilprozessrecht und Teilurteile",
+      "Schadenersatzrecht",
+      "Werkvertragsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

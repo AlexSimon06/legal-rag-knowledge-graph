@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nSolche Besonderheiten hat die Klägerin auch mit ihrem Berufungszulassungsantrag nicht dargelegt. Nach den insoweit unwidersprochen gebliebenen Feststellungen des Verwaltungsgerichts bestehen nach Mitteilung der Polizeiinspektion N. auf der genannten Strecke keine Erkenntnisse über Kriminalitätsschwerpunkte . Soweit die Klägerin hiergegen einwendet, das Verwaltungsgericht habe nicht allein darauf abstellen dürfen, dass es nach kriminalstatistischen Berichten noch nicht zu kriminellen Übergriffen in dem maßgeblichen Wegeabschnitt gekommen sei, sondern habe „selbst den Streckenabschnitt bei Dunkelheit in Augenschein nehmen müssen“, ist dies unbehelflich. Damit stellt sie die Einschätzung des Verwaltungsgerichts, der Schulweg sei nicht besonders gefährlich, nicht durchgreifend in Frage, sondern stellt lediglich ihre eigene Einschätzung an die Stelle der Polizeibehörden. Dass das Gericht aber genau auf diese Erkenntnisse abstellt, ist nicht nur naheliegend, sondern drängt sich geradezu auf. Der durch die zuständige Polizeibehörde mit konkreten Tatsachen aus der Kriminalstatistik untermauerten Beurteilung kommt ein ungleich höherer Aussagewert auch für die vom Gericht vorzunehmende tatsächliche prognostische Würdigung zu als subjektiven Bewertungen der Eltern . Die Durchführung einer Ortstermins war im Übrigen schon deshalb nicht geboten, weil das in den einschlägigen Rechtsstreitigkeiten erfahrene Verwaltungsgericht das vorliegend in dem mit dem Berufungszulassungsantrag angegriffenen Urteil auch ausdrücklich auf seine Erkenntnisse aus dem Verfahren [REF] .NW zu dem hier streitgegenständlichen Streckenabschnitt verwiesen hat unschwer in der Lage war, die örtlichen Gegebenheiten allein mit Hilfe des auch in den Verwaltungsakten umfangreich enthaltenen Karten und Bildmaterials zu beurteilen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Berufungszulassungsantrag, Kriminalitätsschwerpunkte, Schulweg, Verwaltungsgericht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kriminalstatistik",
+      "Einschätzung der Gefährlichkeit",
+      "Ortstermin",
+      "Verwaltungsgerichtsbarkeit",
+      "Berufungszulassungsantrag"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Berufungszulassung",
+      "Sicherheitsrecht und Kriminalität",
+      "Verwaltungsgericht und Tatsachenwürdigung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

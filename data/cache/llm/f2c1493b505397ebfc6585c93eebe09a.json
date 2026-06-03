@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Zulassung der Berufung wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird auch für das Zulassungsverfahren auf die Wertstufe bis 0 Euro festgesetzt.\nEine Rechtssache hat grundsätzliche Bedeutung, wenn sie eine im Berufungsverfahren klärungsbedürftige und für die Entscheidung dieses Verfahrens erhebliche Rechts oder Tatsachenfrage aufwirft, deren Beantwortung über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Dabei ist zur Darlegung dieses Zulassungsgrundes die Frage auszuformulieren und substantiiert auszuführen, warum sie für entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\nDem Vorbringen des Klägers zu diesem Zulassungsgrund lässt sich bereits keine ausformulierte Rechtsfrage entnehmen. Soweit sich seinem Vortrag sinngemäß die Frage entnehmen lässt, ob der Dienstherr verpflichtet war, auf die Ausschlussfrist des [REF] hinzuweisen und ihm ggf. bei einem Verstoß gegen diese Hinweisflicht eine Berufung auf die Ausschlussfrist im vorliegenden Fall als treuwidrig verwehrt wäre, fehlt es darüber hinaus an der Darlegung, inwieweit der Frage Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Direkt einschlägig: definiert „grundsätzliche Bedeutung“ und die Darlegungsanforderungen (auszuformulierende Frage, Entscheidungsrelevanz, Bedeutung über den Einzelfall)."
+  }
+}

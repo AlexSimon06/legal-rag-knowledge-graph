@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Frau und ich haben uns vor einem Jahr getrennt, und wir streiten jetzt über den Zugewinn. Sie möchte die Hälfte von meinem Erbe, das ich vor der Ehe erhalten habe, obwohl sie nie etwas dazu beigetragen hat. Ich habe das Erbe aber als mein eigenes Vermögen betrachtet und hatte nie vor, es zu teilen.\n\nFall-Text (gekürzt):\nTenor Der Versäumnisbeschluss des Senats vom [DATE] wird aufrechterhalten. Die weiteren Kosten des Rechtsbeschwerdeverfahrens werden der Antragstellerin auferlegt. Von Rechts wegen Gründe I.\nDie Beteiligten sind geschiedene Eheleute. Sie streiten über den Zugewinnausgleich, insbesondere darüber, ob der Antragsgegner wirksam die Verjährungseinrede erhoben hat.\nDie Antragstellerin hat vor dem Amtsgericht beantragt, den Ehemann zur Zahlung von 0 €, zur Vorlage von Belegen, Abgabe der eidesstattlichen Versicherung und Zahlung eines weiteren, noch zu beziffernden Betrags zu verpflichten. Das Amtsgericht hat die Anträge der Ehefrau wegen Verjährung abgewiesen. Auf die Beschwerde der Ehefrau hat das Oberlandesgericht festgestellt, dass der Auskunfts und Beleganspruch erledigt ist, im Übrigen hat es den Beschluss des Amtsgerichts aufgehoben und das Verfahren an das Amtsgericht zurückverwiesen.\nAuf die dagegen eingelegte Rechtsbeschwerde des Ehemanns hat der Senat durch Versäumnisbeschluss vom [DATE] den angefochtenen Beschluss aufgehoben und die Beschwerde der Ehefrau gegen die amtsgerichtliche Entscheidung zurückgewiesen. Dagegen richtet sich der rechtzeitig eingelegte Einspruch der Ehefrau, die die Aufhebung des Versäumnisbeschlusses und die Zurückweisung der Rechtsbeschwerde erstrebt.\nDer Senat hat seiner Entscheidung ausgehend von den vom Oberlandesgericht getroffenen Feststellungen zugrunde gelegt, dass die Verjährungsfrist abgelaufen ist. Die von der Ehefrau insoweit erhobene Gegenrüge, mit der sie wegen weiterer als der vom Oberlandesgericht berücksichtigten Vergleichsverhandlungen eine längere Hemmung der Verjährung geltend macht, greift nicht durch.\nInsoweit ist der Senat an die im Beschluss des Oberlandesgerichts enthaltene tatbestandliche Feststellung gebunden, nach der die Beteiligten in der mündlichen Verhandlung vor dem Oberlandesgericht unstreitig gestellt haben, dass sie nur in der Zeit vom [DATE] bis zum [DATE] verhandelt hätten. Tatbestandliche Feststellungen des Beschwerdegerichts in einer Familienstreitsache können nicht mit der Verfahrensrüge aus [REF] oder mit einer entsprechenden verfahrensrechtlichen Gegenrüge des Rechtsbeschwerdegegners angegriffen werden, sondern allein mit einem Antrag auf Tatbestandsberichtigung .\nEinen Antrag auf Tatbestandsberichtigung hat die Ehefrau nicht gestellt. Das Oberlandesgericht hat ausgehend von seinen im angefochtenen Beschluss getroffenen Feststellungen den Ablauf der Verjährungsfrist zutreffend berechnet.\nSoweit die Ehefrau Einwände gegen die vom Senat im Hinblick auf die Wirkungen eines Verjährungsverzichts vertretene Rechtsauffassung erhebt, hält der Senat daran nach erneuter Überprüfung fest.\nDie von der Ehefrau angeführte Entscheidung des Bundesgerichtshofs enthält zwar die Aussage, der Gläubiger könne den Verzicht nur so verstehen, dass er rechtlich so gestellt sein solle, als würde die Verjährungsfrist erst mit der Verzichtsfrist ablaufen. Dabei handelt es sich im entschiedenen Fall indessen lediglich um die Begründung der Rechtsfolge, dass der Klageeinreichung eine Rückwirkungsfiktion zukommt . Diese ist der Ehefrau auch im vorliegenden Fall zugutegekommen, nachdem sie ihren verfahrenseinleitenden Antrag erst am letzten Tag der Verzichtsfrist eingereicht hat. Weitergehende Aussagen lassen sich der Entscheidung nicht entnehmen. Auch weitere von der Ehefrau angeführte Rechtsprechung bezieht sich auf die rechtzeitige Einleitung des Gerichtsverfahrens, über die im vorliegenden Fall nicht zu entscheiden ist.\nEntgegen der Ansicht der Ehefrau ist die Annahme des Senats, dass ein befristeter Verzicht dem Gläubiger im Zweifel lediglich ermöglichen soll, die Forderung bis zum Ablauf der Verzichtsfrist gerichtlich geltend zu machen, nicht verfehlt. Der Senat verweist insoweit zur Vermeidung von Wiederholungen auf die Gründe des Versäumnisbeschlusses vom [DATE] . Die hiergegen mit dem Einspruch vorgebrachten Einwände tragen der Besonderheit des befristeten Verjährungsverzichts nicht hinreichend Rechnung und vermögen die vom Senat angewandte Auslegungsregel nicht in Frage zu stellen.\nAuf die Frage, welche Wirkung der nach Ablauf der Verjährungsfrist erfolgten Zahlung beizulegen ist, kommt es demnach nicht an. Dose Klinkhammer Günter Botur Guhling\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Zugewinnausgleich, aber nur Verjährung und Verjährungsverzicht; nicht die materielle Frage, ob voreheliches Erbe in den Zugewinn fällt."
+  }
+}

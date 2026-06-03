@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Tochter wird in der Schule gemobbt, und die Lehrerin hilft nicht. Was kann ich tun, um ihr zu helfen?\n\nFall-Text (gekürzt):\nDie Beschwerde der Antragsgegnerin gegen den Beschluss des Verwaltungsgerichts, mit dem dieses die Antragsgegnerin im Wege der einstweiligen Anordnung verpflichtet hat, dem Antragsteller vorläufig Eingliederungshilfe nach 0 a SGB VIII durch Übernahme der Kosten für einen Schulbegleiter zu gewähren, hat keinen Erfolg.\nDas Verwaltungsgericht hat zu Recht angenommen, dass der Antragsteller einen Anspruch auf die von ihm begehrte Übernahme der Kosten für einen Schulbegleiter im Rahmen der Eingliederungshilfe nach 0 a SGB VIII hinreichend glaubhaft gemacht hat, weil er dieser Hilfe für den der Entscheidung der Schulbehörde entsprechenden Besuch der Haupt und Realschule in D. bedarf. Dem kann die Antragsgegnerin nicht entgegen halten, dass der Antragsteller wegen seines sonderpädagogischen Förderbedarfs nach wie vor einer Förderschule zugewiesen sei und daher die Haupt und Realschule nicht die geeignete Schule für ihn sei. 0 Nach § 0 Abs. 0 Satz 0 NSchG sind Schüler mit einem sonderpädagogischen Förderbedarf, der hier in dem Bescheid der Landesschulbehörde vom [DATE] erstmals festgestellt worden ist, zum Besuch der für sie geeigneten Förderschule verpflichtet. Diese Verpflichtung besteht jedoch nach Satz 0 dieser Vorschrift nicht, wenn die notwendige Förderung in einer Schule einer anderen Schulform gewährleistet ist. Ob die Verpflichtung zum Besuch einer Förderschule besteht und welche Schule zu besuchen ist, entscheidet nach § 0 Abs. 0 Satz 0 NSchG die Schulbehörde. Diese Entscheidung der Schulbehörde hat der Jugendhilfeträger zu respektieren und hinzunehmen, und zwar auch dann, wenn die Schulbehörde die Auswahl unter mehreren nach dem Bedarf des Schülers in Betracht kommenden Schulen / Schulformen letztlich dessen Eltern überlassen hat .\nHier hat die Landesschulbehörde in ihrem Bescheid vom [DATE] , der mit \"Entscheidung über den weiteren Schulbesuch\" überschrieben ist, festgestellt, dass bei dem Antragsteller ein Förderbedarf mit dem Schwerpunkt Sprache weiterhin besteht, die Eltern jedoch mit dem Besuch der zuständigen Förderschule nicht einverstanden sind, und auf dieser Grundlage sodann mit der an die Eltern gerichteten Aufforderung \"Deshalb melden Sie ihren Sohn bitte zum [DATE] in der Haupt und Realschule E. in D. an\" entschieden, dass der Antragsteller die von seinen Eltern gewählte Haupt und Realschule besuchen soll. Demnach hat die Landesschulbehörde eine Entscheidung gemäß § 0 Abs. 0 Satz 0 NSchG getroffen, wonach bei dem Antragsteller zwar weiterhin ein sonderpädagogischer Förderbedarf besteht , er jedoch nicht zum Besuch der Förderschule verpflichtet ist, weil die notwendige Förderung offenbar auch in einer anderen Schulform gewährleistet ist , und er stattdessen die Haupt und Realschule in D. besuchen soll. Bestätigt wird diese Auslegung durch das Schreiben der Landesschulbehörde vom [DATE] , in dem sie eine integrative Beschulung mit einer Schulbegleitung, die auch für den Besuch der Förderschule erforderlich wäre, für möglich hält. Diese Entscheidung der Schulbehörde hat die Antragsgegnerin mangels eigener Kompetenz und Zuständigkeit hinzunehmen und kann sie daher nicht mit eigenen Erwägungen über die geeignete Schulform in Frage stellen. Dies würde nach der zitierten Rechtsprechung des Bundesverwaltungsgerichts im Übrigen auch dann gelten, wenn der Bescheid der Landesschulbehörde vom [DATE] dahingehend zu verstehen wäre, dass sie den Eltern letztlich die Entscheidung überlassen hätte, ob sie ihr Kind bei der Förderschule oder der ebenfalls geeigneten Haupt und Realschule anmelden. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Entscheidung zur Eingliederungshilfe/Schulbegleiter bei sonderpädagogischem Förderbedarf und Zuständigkeiten; keine Aussagen zu Mobbing oder schulischer Schutzpflicht in solchen Fällen."
+  }
+}

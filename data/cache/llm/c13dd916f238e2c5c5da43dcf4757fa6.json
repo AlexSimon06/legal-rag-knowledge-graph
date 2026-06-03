@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nDie Beschwerde ist unzulässig und durch Beschluss zu verwerfen . Der Kläger und Beschwerdeführer hat die von ihm geltend gemachten Zulassungsgründe nicht in einer den Anforderungen des [REF] genügenden Form dargelegt.\nDie Familienkasse Berlin-Brandenburg der Bundesagentur für Arbeit ist aufgrund eines Organisationsaktes im Wege des gesetzlichen Parteiwechsels in die Beteiligtenstellung der Agentur für Arbeit Berlin Mitte Familienkasse eingetreten .\nSoweit der Kläger in der Beschwerdebegründung ausführt, die Vorentscheidung verstoße gegen das Grundgesetz , macht er sinngemäß die grundsätzliche Bedeutung der Rechtssache geltend .\nFür die Darlegung der grundsätzlichen Bedeutung muss der Beschwerdeführer eine konkrete Rechtsfrage formulieren und substantiiert auf ihre Klärungsbedürftigkeit, ihre über den Einzelfall hinausgehende Bedeutung sowie darauf eingehen, weshalb von der Beantwortung der Rechtsfrage die Entscheidung über die Rechtssache abhängt . Eine Rechtsfrage, die der BFH bereits geklärt hat, bedarf im Regelfall keiner erneuten Klärung im Revisionsverfahren . Hat der BFH die Rechtsfrage noch nicht entschieden, muss der Beschwerdeführer darlegen, in welchem Umfang, von welcher Seite und aus welchen Gründen sie umstritten ist . Macht ein Beschwerdeführer mit der Nichtzulassungsbeschwerde verfassungsrechtliche Bedenken gegen eine gesetzliche Regelung geltend, so ist darüber hinaus eine substantiierte, an den Vorgaben des GG und der einschlägigen Rechtsprechung des Bundesverfassungsgerichts und des BFH orientierte Auseinandersetzung mit der Problematik erforderlich .\nDer Kläger trägt sinngemäß vor, die gesetzliche Regelung, die für den Kindergeldbezug von Ausländern auf deren Aufenthaltsstatus abstelle, verstoße gegen [REF] , wenn die hierdurch ausgelöste Ausschlusswirkung deutsche Kinder treffe. Der Gesetzgeber habe bei Neufassung des § 0b des Bürgerlichen Gesetzbuches mit der Wahl des Wortes \"verwenden\" klargestellt, dass das Kind einen Anspruch auf Auszahlung des Kindergeldes oder die Erbringung entsprechender Naturalleistungen gegen denjenigen Elternteil habe, der das Kindergeld von der Familienkasse ausgezahlt erhalte. Danach sei der Kindergeldanspruch ein Anspruch des Kindes. Stellte man gleichwohl auf den Aufenthaltsstatus der Eltern ab, würden deutsche Kinder benachteiligt werden.\nSelbst wenn der Kläger mit diesen Ausführungen die hinreichend konkrete Rechtsfrage formuliert haben sollte, ob [REF] es in der für den Streitzeitraum geltenden Fassung verfassungsgemäß sei, wenn von dessen Ausschlusswirkung deutsche Kinder betroffen seien, trägt der Kläger nicht vor, aus welchen Gründen diese Rechtsfrage klärungsbedürftig sein soll. Er legt keinen Streitstand zu dieser Frage dar.\nDaneben fehlt eine Auseinandersetzung mit dem Verfassungsrecht. Der Kläger behauptet zwar, es liege ein Verstoß gegen [REF] vor, weil deutsche Kinder benachteiligt würden. Er setzt sich aber weder mit den verfassungsrechtlichen Vorgaben der [REF] noch mit der einschlägigen Rechtsprechung des BVerfG auseinander. Es bleibt auch unerläutert, warum der Verfassungsverstoß aus der Benachteiligung deutscher Kinder resultieren soll, obwohl die Kinder nach den §§ 0 ff. EStG selbst nicht anspruchsberechtigt sind. Der Kreis der Anspruchsberechtigten wird in [REF] festgelegt; Kinder gehören nicht hierzu. Abgesehen davon hat sich der Kläger nicht mit der Rechtsprechung des beschließenden Senats auseinandergesetzt, nach der [REF] verfassungsrechtlich unbedenklich, insbesondere nicht gleichheitswidrig ist .\nSoweit der Kläger diesen Zulassungsgrund auf seine vorstehend dargelegten Überlegungen stützt, scheidet eine Zulassung aus den genannten Gründen aus. Der Zulassungsgrund der Rechtsfortbildung stellt einen Spezialfall der grundsätzlichen Bedeutung i.S. des [REF] dar und setzt daher ebenfalls die Darlegung und das Vorliegen einer klärungsbedürftigen und klärbaren Rechtsfrage voraus . Hieran fehlt es.\nSoweit der Kläger ausführt, im Zeitpunkt der Normierung des [REF] hätten andere Einbürgerungsvorschriften als heute bzw. im Jahr [DATE] gegolten, bezeichnet er hiermit ebenfalls keine klärungsbedürftige und klärbare Rechtsfrage.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung behandelt Darlegung der „grundsätzlichen Bedeutung“ (FGO/BFH) und Rechtsfortbildung. Die Query zielt auf Zulassung der Berufung (VwGO). Nur analog verwertbar, nicht unmittelbar einschlägig."
+  }
+}

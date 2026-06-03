@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nVor diesem Hintergrund ergibt die Würdigung der tatsächlichen Umstände, dass vorliegend eine Zwangsvollstreckung nicht ernstlich drohte. Eine drohende Zwangsvollstreckung konnte zunächst nicht aus dem Umstand abgeleitet werden, dass die Beklagte ursprünglich auch die verjährten Forderungen im Zwangsversteigerungsverfahren angemeldet hatte. Zu diesem Zeitpunkt hatte die Klägerin die Einrede der Verjährung noch nicht erhoben, so dass keine materiellen Einwendungen gegen den titulierten Anspruch bestanden . Zwar hatte die Beklagte nach Erhebung der Einrede der Verjährung zunächst mit Schreiben vom [DATE] erklärt, zum Versteigerungstermin die verjährten Zinsen nicht angemeldet zu haben. Mit Schreiben vom [DATE] und damit vor Zustellung der Klageschrift hat sie jedoch ausdrücklich erklärt, dass sie „die verjährten Zinsen nicht beanspruche“ und „noch einmal ausdrücklich auf die Geltendmachung der verjährten Zinsen“ verzichte. Ob hierin bereits ein materiell-rechtliches Angebot auf Abschluss eines Verzichtsvertrages liegt, ist zwar zweifelhaft; jedenfalls lässt diese Äußerung bereits Rückschlüsse auf den mangelnden Vollstreckungswillen zu. Hinzu kommt, dass die Beklagte mit Schreiben vom gleichen Tag ihren Zwangsversteigerungsantrag auf die nicht verjährten Forderungsteile beschränkt und das Amtsgericht Detmold sodann antragsgemäß das Zwangsversteigerungsverfahren insoweit wieder aufgehoben hatte. Weiter ist zu berücksichtigen, dass die Beklagte sogar den Versuch unternommen hat, entsprechend der vorzitierten Grundlinie des BGH die vollstreckbare Ausfertigung gem. [REF] auf die nicht verjährten Forderungsteile zu beschränken und damit ernstlich dokumentiert hat, eine Zwangsvollstreckung der verjährten Zinsen keinesfalls zu beabsichtigen. Entgegen der Auffassung der Klägerin war das Amtsgericht für den Antrag aus [REF] auch zuständig, da sich die notarielle Urkunde in der Verwahrung des Amtsgerichts Detmold befunden hatte . Dass der Rechtspfleger diesen Antrag abschlägig beschieden und die Beklagte gegen die Entscheidung des Rechtspflegers keine weiteren Rechtsbehelfe ergriffen hatte, kann nicht der redlichen Beklagten zur Last fallen, sondern belegt eher, wie wenig praktikabel das Vorgehen über [REF] sein kann. Eine Vollstreckung aus den verjährten Grundschuldzinsen ist ferner auch deswegen fernliegend, weil bereits das Grundschuldkapital und die nicht verjährten Zinsen die noch valutierende Forderung weit übersteigen, so dass für die Zwangsvollstreckung aus verjährten Zinsen keinerlei Bedarf besteht. In der Gesamtschau der vorstehenden Gesichtspunkte liegt nach Auffassung des Senats ein „unzweifelhaftes Nicht-mehr-Drohen“ der Vollstreckung der verjährten Forderungsteile vor. Es wäre unter den gegebenen Umständen von der Beklagten mehr als unvernünftig, unternähme sie auch nur den Versuch, wegen der verjährten Zinsforderung zu vollstrecken; ein solches Verhalten ist bei lebensnaher Bewertung schlechterdings nicht zu erwarten, sondern vielmehr sicher auszuschließen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Themen Zwangsvollstreckung und Verjährung, daher sind alle Tools relevant.",
+    "bm25_query": "Zwangsvollstreckung Verjährung Vollstreckungswillen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Zwangsvollstreckung",
+      "Verjährung",
+      "Vollstreckungsabwehr",
+      "Verzichtsvertrag",
+      "titulierte Forderung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zwangsvollstreckungsrecht",
+      "Verjährungsrecht",
+      "Forderungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

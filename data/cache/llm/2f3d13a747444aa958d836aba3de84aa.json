@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Kosten eines Privatgutachtens gehören unter bestimmten Voraussetzungen zu den Kosten des Rechtsstreits und können im Verfahren nach §§ 0 ff. ZPO festgesetzt werden, wenn sie notwendig waren. Erscheint der Weg über die Kostenfestsetzung nicht als hinreichend sicher, so können die Kosten des Gutachtens als Nebenforderung eingeklagt werden, soweit ein materiellrechtlicher Anspruch besteht. Die Kosten eines Sachverständigengutachtens gehören zu den mit dem Schaden unmittelbar verbundenen und gemäß [REF] auszugleichenden Vermögensnachteilen, soweit die Begutachtung zur Geltendmachung des Schadensersatzanspruchs erforderlich und zweckmäßig ist. Für die Frage der Erforderlichkeit und Zweckmäßigkeit einer solchen Begutachtung ist auf die Sicht des Geschädigten zum Zeitpunkt der Beauftragung abzustellen. Demnach kommt es darauf an, ob ein verständig und wirtschaftlich denkender Geschädigter nach seinen Erkenntnissen und Möglichkeiten die Einschaltung eines Sachverständigen für geboten erachten durfte . Damit sind die selben Maßstäbe anzulegen wie bei der Prüfung, ob ein Privatgutachten notwendig gem. [REF] ist. 0 Im Allgemeinen hat jede Partei ihre Anspruchsberechtigung bzw. Einstandspflicht in eigener Verantwortung zu prüfen und die dadurch entstehenden Kosten selbst zu tragen, während die Einholung eines Gutachtens im Rahmen eines Prozesses dem Gericht obliegt . Der hierin zum Ausdruck kommende Vorrang der gerichtlichen Beweisaufnahme gebietet es, an die Erstattungsfähigkeit von Kosten insbesondere durch Einholung von Privatgutachten strenge Anforderungen zu stellen . Gewicht hat auch die im Rahmen der Prüfung der Prozessbezogenheit maßgebliche Überlegung, dass der Gegner die Kosten des Privatgutachtens schwer einschätzen kann, was wegen des kostenrechtlichen Transparenzgebots zur Zurückhaltung hinsichtlich der Erstattungsfähigkeit von Privatgutachterkosten zwingt. Nur ausnahmsweise können die Kosten eines Privatgutachtens deshalb als notwendig angesehen werden. Eine Notwendigkeit kann sich hinsichtlich sog. prozessvorbereitender Privatgutachten vor allem aus dem Grundsatz eines fairen Zugangs zum Verfahren ergeben und hinsichtlich sog. prozessbegleitender Privatgutachten aus dem Gebot der verfahrensrechtlichen Chancen und Waffengleichheit. Es soll unerheblich sein, ob die Partei ihren Gegner über die voraussichtlichen Privatgutachterkosten unterrichtet hat oder nicht, weil die gebotene Einschränkung der Erstattungsfähigkeit über das Tatbestandsmerkmal der Notwendigkeit hinreichend sei . Die Rechtsprechung hat einen einzelfallbezogenen Kanon entwickelt. Das Gericht verlangt die Substanziierung des Vortrags, die der Partei ohne ein Privatgutachten nicht möglich ist . Eine Partei kann ohne ein Gutachten nicht sachgerecht vortragen , mag es um die Ermittlung eines klagebegründenden Sachverhalts gehen, die Prüfung der Verteidigungsaussicht oder die qualifizierte Stellungnahme zu einem Beweisergebnis . Hierbei gilt es aber auch den Grundsatz angemessen zu berücksichtigen, dass dem Gericht eine Aufklärungs und Hinweispflicht obliegt und dass in der Regel die Vortragslast des [REF] von den Parteien nicht verlangt, sich Fachkenntnisse zu verschaffen, sondern sich danach bestimmt, was die Parteien wahrgenommen haben . Fachkenntnisse müssen sie in der Regel nur dann einsetzen, wenn diese ohnehin vorhanden sind und den eigenen Verantwortungsbereich betreffen. Daher ist auch bei schwierigen Sachverhalten ein Privatgutachten nur ausnahmsweise notwendig, insbesondere dann, wenn es eingeholt werden muss, um einer gerichtlichen Auflage zu genügen. Es bedarf besonderer technischer Kenntnisse, um einen Anspruch abzuwehren z.B. aus einem Versicherungsvertrag wegen des begründeten Verdachts eines fingierten Unfalls . Zur Vorbereitung eines Eilantrags gem. §§ 0 ff. ZPO kann wegen der Beschränkung in den Beweismitteln ein Privatgutachten notwendig sein . Kosten für private Rechtsgutachten sind grundsätzlich nicht notwendig, weil es Sache eines Rechtsanwalts und Gerichts ist, die Rechtslage zu beurteilen. Anders kann es sein, wenn es um die Beurteilung einer besonders schwierigen Sach und Rechtslage mit Bezügen zum ausländischen und internationalen Recht geht und die Partei die Einholung des Rechtsgutachtens darüber hinaus für sachdienlich erachten durfte . Notwendig kann ein Privatgutachten sein, um den Erwerbsverlust eines Selbständigen darzulegen oder einen Unternehmenswert , wenn hierzu betriebswirtschaftliches oder ähnliches Detailwissen erforderlich ist, über das auch ein Rechtsanwalt nicht verfügen kann. Notwendig kann die Teilnahme eines Privatgutachters im Rahmen einer Anhörung des gerichtlichen Sachverständigen sein . Die Notwendigkeit gilt als festgestellt, wenn das Gericht dem Wunsch nach Beiladung des Privatgutachters zum Beweisaufnahmetermin entspricht .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte zu Privatgutachten und Kosten. Daher alle Tools aktivieren.",
+    "bm25_query": "Kosten Privatgutachten ZPO",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kostenfestsetzung",
+      "Sachverständigengutachten",
+      "Erstattungsfähigkeit",
+      "Prozessrecht",
+      "Privatgutachten"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zivilprozessrecht und Kosten",
+      "Gutachten im Zivilrecht",
+      "Rechtsanwaltsvergütung und Gutachten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\n„Zur Erörterung insoweit besteht jedenfalls dann Anlass, wenn gesetzlich vertypte Milderungsgründe für den Angeklagten sprechen und nach Lage des Falles die Anwendung des normalen Strafrahmens nicht gerade fernliegt . Insbesondere kann das Vorliegen des vertypten Strafmilderungsgrundes des [REF] jedenfalls im Zusammenwirken mit den allgemeinen Strafmilderungsgründen Anlass geben, trotz Vorliegen eines Regelbeispiels einen besonders schweren Fall zu verneinen . Das Vorliegen dieses Strafmilderungsgrundes ist hier vom Amtsgericht in allen Fällen angenommen worden, ohne dass eine Erörterung erfolgt ist, wie sich dieses auf die Regelwirkung des [REF] auswirkt. Darüber hinaus hat das Amtsgericht weitere Strafmilderungsgründe festgestellt wie denjenigen, dass in allen Fällen die entwendeten Waren an die Berechtigten zurückgelangt sind. Ferner ist hier der Wert der erlangten Beute von Bedeutung. Dieser beträgt im Höchstfalle 0 EUR. Zumindest in den Fällen 0, 0 und 0 dabei eklatant in Fall 0 war die Geringwertigkeitsgrenze von 0 EUR nur geringfügig überschritten. Die Annahme von Gewerbsmäßigkeit ist aber auch bei zahlreichen vorgeworfenen Fällen zweifelhaft, wenn der Schaden die Geringwertigkeitsgrenze nur knapp übersteigt, der Gesamtschaden relativ gering war und gewichtige zu Gunsten des Täters sprechende Umstände vorliegen . So liegt der Fall hier. Dabei ist im Einzelfall die Annahme eines besonders schweren Falles im Sinne von [REF] nicht zwingend ausgeschlossen. Allerdings muss sich das Tatgericht mit den vorgenannten Gesichtspunkten im Rahmen der Frage des Eintritts der Regelwirkung auseinandersetzen und gegebenenfalls begründen, warum trotz Vorliegens der beschriebenen Milderungsgründe gleichwohl von dem Strafrahmen des [REF] auszugehen ist.“\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Strafmilderungsgründe und deren Auswirkungen auf den Strafrahmen.",
+    "bm25_query": "Strafmilderungsgründe Regelwirkung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Strafmilderung",
+      "Regelbeispiel",
+      "Geringwertigkeitsgrenze"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Strafrecht und Strafmilderung",
+      "Strafrahmen und Milderungsgründe"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

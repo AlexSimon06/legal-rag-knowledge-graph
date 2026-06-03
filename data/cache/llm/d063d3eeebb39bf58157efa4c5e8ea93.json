@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer der Hochschule somit nach § 0 Abs. 0 HG NRW zukommende Beurteilungsspielraum ist indes nicht unbegrenzt. Sie ist vielmehr denjenigen Bindungen unterworfen, die sich aus dem Willkürverbot und dem Rechtsstaatsprinzip ergeben. Insbesondere muss sichergestellt sein, dass die Entscheidung mit dem notwendigen Maß an fachwissenschaftlichem Sachverstand getroffen wird, also auf einer hinreichend sachkundigen Bewertung der wissenschaftlichen Leistungen des Bewerbers beruht.\n\nFall-Text (gekürzt):\nDie Befugnis zur Anrufung der Gerichte nach [REF] kann im Einzelfall der Verwirkung unterliegen. Ist demnach eine Verwirkung grundsätzlich denkbar, so müssen an deren Voraussetzungen dieselben Maßstäbe angelegt werden, die für Prozessnormen gelten, die den Rechtsweg nach [REF] regeln . Eine den Zugang zum Rechtsmittel erschwerende Auslegung und Anwendung prozessualer Vorschriften beanstandet das Bundesverfassungsgericht dann, wenn sie aus Sachgründen nicht mehr zu rechtfertigen und damit schlechterdings unvertretbar sind, sich somit als objektiv willkürlich erweisen und dadurch den Zugang zur nächsten Instanz unzumutbar einschränken . Ob im Einzelfall Verwirkung eingetreten ist, ist indes eine Frage der Würdigung des Sachverhalts und der Anwendung einfachen Rechts, die grundsätzlich allein von den Fachgerichten zu verantworten und insofern der Nachprüfung durch das Bundesverfassungsgericht entzogen ist. Von einer willkürlichen Annahme der Verwirkung kann aber jedenfalls dann nicht die Rede sein, wenn der Zeitraum, auf den dabei abgestellt wird, nicht zu kurz bemessen ist und die rechtzeitige Anrufung des Gerichts den Betroffenen möglich, zumutbar und von ihnen zu erwarten war .\nBei Zugrundelegung dieses Maßstabs kann eine Verletzung des Gebots effektiven Rechtsschutzes durch die Annahme einer Verwirkung nicht festgestellt werden.\nEingedenk des vorliegend verstrichenen Zeitraums von mehr als 0 Jahren sowie der von der Beklagten erfolgten Aufforderung, wenn der Beschwerdeführer einen Widerspruchsbescheid wünsche, solle er dies schriftlich mit teilen und einen Kostenvorschuss einzahlen, bestehen im vorliegenden Fall keine Anhaltspunkte für eine Überschreitung der durch das Willkürverbot gezogenen Grenze.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Verwirkung und Zugang zum Rechtsmittel/effektiven Rechtsschutz, nicht den Beurteilungsspielraum der Hochschule oder die fachwissenschaftliche Leistungsbewertung."
+  }
+}

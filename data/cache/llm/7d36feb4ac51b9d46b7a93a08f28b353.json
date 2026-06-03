@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Zulassungsgrund der Divergenz liegt nur vor, wenn die Vorinstanz mit einem ihre Entscheidung tragenden abstrakten Rechts oder verallgemeinerungsfähigen Tatsachensatz einem in der übergeordneten Rechtsprechung in Anwendung derselben Rechtsvorschrift aufgestellten ebensolchen Rechts oder Tatsachensatz widersprochen hat. Die Gegenüberstellung der voneinander abweichenden Rechtssätze ist zur ordnungsgemäßen Erhebung der Divergenzrüge unverzichtbar.\n\nFall-Text (gekürzt):\nDer Kläger stand als Forstamtmann im Dienst des Beklagten. Mit Ablauf des Monats [DATE] wurde er wegen Dienstunfähigkeit in den Ruhestand versetzt. Mit Bescheid vom [DATE] erkannte der Beklagte die Erkrankung des Klägers an Borreliose mit nachfolgendem Postborreliose-Syndrom als Berufserkrankung gemäß [REF] an. Diesen Bescheid nahm der Beklagte mit Verfügung vom [DATE] mit Wirkung für die Vergangenheit zurück. Das Verwaltungsgericht hat die Klage gegen diesen Bescheid abgewiesen. Der Verwaltungsgerichtshof hat die Berufung zurückgewiesen.\nDie Revision ist nicht wegen Divergenz zuzulassen. Eine die Revision eröffnende Divergenz ist nur dann im Sinne des [REF] hinreichend bezeichnet, wenn die Beschwerde einen inhaltlich bestimmten, die angefochtene Entscheidung tragenden abstrakten Rechtssatz benennt, mit dem die Vorinstanz einem in der Rechtsprechung des Bundesverwaltungsgerichts aufgestellten ebensolchen, die Entscheidung des Bundesverwaltungsgerichts tragenden Rechtssatz in Anwendung derselben Rechtsvorschrift widersprochen hat . Dies ist der Beschwerde nicht zu entnehmen.\nDie Beschwerde legt nicht dar, dass der Verwaltungsgerichtshof in Anwendung derselben Rechtsvorschrift von einem durch das Bundesverwaltungsgericht in den von der Beschwerde angeführten Urteilen aufgestellten Rechtssatz mit einem widersprechenden Rechtssatz abgerückt ist. Der Verwaltungsgerichtshof ist in seinem Urteil von der Anwendbarkeit des [REF] es ausgegangen und hat den angegriffenen Rücknahmebescheid hieran gemessen. Demgegenüber werden in den von der Beschwerde herangezogenen Urteilen des Bundesverwaltungsgerichts vom [DATE] und vom [DATE] keine für die Rücknahme eines begünstigenden Verwaltungsakts maßgeblichen Rechtsvorschriften genannt. Dies hat seine Ursache darin, dass die Urteile jeweils solche Sachbereiche betreffen, die nicht bereits vor dem Erlass der Verwaltungsverfahrensgesetze des Bundes und der Länder ab dem Jahr [DATE] durch ein besonderes Verfahrensgesetz geregelt waren. Fehlten ausdrückliche gesetzliche Bestimmungen für das Verwaltungshandeln, wurde die Rechtmäßigkeit behördlichen Handelns nach ungeschriebenen, von der Rechtsprechung ohne Allgemeinverbindlichkeit entwickelten, allgemeinen Grundsätzen des Verwaltungs und Verfahrensrechts beurteilt . Die Berufung auf Entscheidungen des Bundesverwaltungsgerichts zu diesen allgemeinen Grundsätzen genügt den Anforderungen an die Darlegung einer Divergenz nach [REF] nicht, wenn das Urteil des Berufungsgerichts in Anwendung einer gesetzlichen Regelung ergangen ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidung klärt genau den Zulassungsgrund der Divergenz: Widerspruch abstrakter Rechtssätze bei Anwendung derselben Norm und Notwendigkeit der Gegenüberstellung in der Beschwerde."
+  }
+}

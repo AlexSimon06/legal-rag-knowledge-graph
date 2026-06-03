@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine Partei genügt ihrer Darlegungslast, wenn sie Tatsachen vorträgt, die in Verbindung mit einem Rechtssatz geeignet sind, das geltend gemachte Recht als in ihrer Person entstanden erscheinen zu lassen. Das Gericht muss anhand des Parteivortrags beurteilen können, ob die gesetzlichen Voraussetzungen der an eine Behauptung geknüpften Rechtsfolgen erfüllt sind. Genügt das Parteivorbringen diesen Anforderungen an die Substantiierung, kann der Vortrag weiterer Einzeltatsachen, die etwa den Zeitpunkt und den Vorgang bestimmter Ereignisse betreffen, nicht verlangt werden; es ist dann Sache des Tatrichters, bei der Beweisaufnahme die benannten Zeugen nach Einzelheiten zu befragen, die ihm für die Zuverlässigkeit der Bekundungen erforderlich erscheinen . Hierbei ist auch zu berücksichtigen, welche Angaben einer Partei zumutbar und möglich sind. Falls sie keinen Einblick in die Geschehensabläufe hat und ihr die Beweisführung deshalb erschwert ist, darf sie auch nur vermutete Tatsachen unter Beweis stellen. Sie ist grundsätzlich nicht gehindert, Tatsachen zu behaupten, über die sie keine genauen Kenntnisse hat, die sie aber nach Lage der Dinge für wahrscheinlich hält . Die Ablehnung eines Beweises für eine erhebliche Tatsache ist nur zulässig, wenn die unter Beweis gestellte Tatsache so ungenau bezeichnet ist, dass ihre Erheblichkeit nicht beurteilt werden kann oder wenn sie ohne greifbare Anhaltspunkte für das Vorliegen eines bestimmten Sachverhalts willkürlich ins Blaue hinein aufgestellt worden ist, mithin aus der Luft gegriffen ist und sich deshalb als Rechtsmissbrauch darstellt. Bei der Annahme von Willkür in diesem Sinne ist allerdings Zurückhaltung geboten. In der Regel wird sie nur bei Fehlen jeglicher Anhaltspunkte vorliegen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche über Darlegungslast und Beweisführung.",
+    "bm25_query": "Darlegungslast Beweisführung Tatsachen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Darlegungslast",
+      "Beweislast",
+      "Rechtsmissbrauch",
+      "Tatrichter",
+      "Beweisaufnahme"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zivilprozessrecht und Beweisführung",
+      "Beweisrecht und Tatsachenbehauptung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

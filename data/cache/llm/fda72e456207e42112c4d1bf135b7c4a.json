@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMit Urteil vom [DATE] hat das Sozialgericht Duisburg den Beklagten unter Abänderung des Bescheides vom [DATE] in der Gestalt des Widerspruchsbescheides vom [DATE] verurteilt, dem Kläger für die Zeit vom [DATE] bis zum [DATE] weitere Leistungen nach dem SGB II in Höhe von 0 Euro zu gewähren. Der vom Kläger angefochtene Bescheid sei rechtswidrig. Der Kläger sei in den streitbefangenen Zeiträumen dem Grunde nach leistungsberechtigt, da er die Voraussetzungen des [REF] erfülle. Er habe Anspruch auf die Gewährung des Regelbedarfs für einen Alleinstehenden nach [REF] analog. Diese Vorschrift sei nicht direkt anwendbar. Alleinstehend sei jeder Hilfebedürftige, der keiner Bedarfsgemeinschaft mit anderen Hilfebedürftigen angehöre bzw. alleine eine Bedarfsgemeinschaft bilde. Dies sei vorliegend nicht der Fall, weil der Kläger mit seiner Ehefrau sowie den gemeinsamen Kindern in einer Bedarfsgemeinschaft lebe. Dies gelte unabhängig davon, ob die einbezogene Person selbst leistungsberechtigt nach dem SGB II sei. Dem Kläger sei jedoch weder in direkter noch analoger Anwendung des [REF] der Regelbedarf für Partner zu gewähren. Durch diese Norm solle sichergestellt werden, dass Partner einer Bedarfsgemeinschaft statt 0 % zusammen nur 0 % des Regelsatzes für Alleinstehende erhalten. Hintergrund seien Einsparpotenziale und Synergieeffekte, die sich aus dem gemeinsamen Zusammenleben und Wirtschaften ergäben und sich entsprechend bedarfsmindernd auswirkten. Hierbei solle jedem Partner jeweils ein gleichberechtigter eigener Leistungsanspruch in Höhe von 0 % zustehen, unabhängig vom Geschlecht oder der Eigenschaft als Haushaltsvorstand. [REF] solle gerade keine Regelung zu der Situation treffen, dass der Partner gar keine Leistungen nach dem SGB II erhalte, sondern beispielsweise Leistungen nach dem SGB XII oder dem AsylbLG . Die Vorschrift gehe vielmehr davon aus, dass beide Partner über das SGB II leistungsberechtigt seien. Auch eine entsprechende Anwendung des [REF] scheide aus. Der Sachverhalt sei mit einer gemischten Bedarfsgemeinschaft, in der ein Partner Leistungen nach dem AsylbLG und der andere nach dem SGB II beziehe, auch nach der Entscheidung des Bundesverfassungsgerichts vom [DATE] [REF] , [REF] weiterhin nicht vergleichbar. Nach der Konzeption des SGB II sollten Asylbewerber, ausreisepflichtige und geduldete Personen als Leistungsberechtigte nach dem AsylbLG keine Leistungen der Grundsicherung für Arbeitsuche erhalten. Der Gesetzgeber habe mit dem AsylbLG für den betroffenen Personenkreis ein besonderes Sicherungssystem geschaffen, das eigenständige und abschließende Regelungen zur Sicherung des Lebensunterhalts enthalte. Systemprägend im Asylbewerberleistungsrecht sei die konkret individuelle Bedarfsdeckung durch Sachleistungen . Wegen der Abhängigkeit vom konkreten Bedarf des Leistungsberechtigten lasse sich ein der pauschalierten Regelleistung vergleichbarer monatlicher Wert der Leistungen nicht feststellen. Selbst wenn die Hilfe nach dem AsylbLG als Geldleistung oder in Wertgutscheinen gewährt werde, führe dies nicht zu einer Vergleichbarkeit der Regelungen des SGB II und des AsylbLG, da die Beträge des [REF] identischen Prozentsatz abbildeten. Durch die Entscheidung des Bundesverfassungsgerichts habe sich hieran grundlegend nichts verändert. Zwar habe das Bundesverfassungsgericht festgestellt, dass die Geldleistungen für Asylbewerber, die seit [DATE] unverändert geblieben waren, evident zu niedrig seien und gegen das Grundrecht auf Gewährleistung eines menschenwürdigen Existenzminimums verstießen. Bis der Gesetzgeber eine verfassungskonforme Neuregelung erlassen habe, seien die fraglichen Geldleistungen ab dem [DATE] in ihrer Höhe orientiert an den jeweiligen Regelsätzen des SGB II und SGB XII zu berechnen, gekürzt um den Bedarf für Innenausstattung, Haushaltsgeräte und gegenstände. Hierdurch seien jedoch die dargestellten Bedenken gegen eine analoge Anwendung des [REF] nicht entfallen. Die Übergangsregelung führe zwar zu einer gewissen Angleichung der Leistungen nach § 0 AsylbLG an das allgemeine Grundsicherungsrecht. Gleichwohl bestehe die grundlegende Entscheidung, Bedarfe des physischen Existenzminimums durch Sachleistungen zu decken, fort.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Leistungsansprüche nach SGB II und AsylbLG, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "SGB II Leistungsanspruch Bedarfsgemeinschaft",
+    "use_concept_lookup": true,
+    "concepts": [
+      "SGB II",
+      "Bedarfsgemeinschaft",
+      "Leistungsanspruch",
+      "AsylbLG",
+      "Regelbedarf"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Grundsicherung",
+      "SGB II und Asylbewerberleistungen",
+      "Leistungsansprüche im Sozialrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

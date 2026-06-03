@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Benennung der Gesamtgehaltsspanne erfolgt zwar unter Verwendung des Indikativs und es fehlt im ersten Teil des Satzes zudem anders als im zweiten Teil oder bspw. in den Absätzen [0], [0], [0] eine Kennzeichnung als „bevorzugt“ oder „noch bevorzugter“. Darüber hinaus kennzeichnet der Satzteil „die gleichzeitig damit verwendet werden kann“ die Erörterungen nicht als bloßes Ausführungsbeispiel. Aufgrund der Selbstbeschränkung des Klagepatents ist nun vielmehr die Verwendung der zusätzlichen Komponente zwingend. Ebenso ist es nicht ausgeschlossen, dass Passagen des besonderen Teils einer Beschreibung Ausführungen enthalten, die allgemeines Gedankengut der Erfindung wiedergeben und diese folglich über deren gesamte Breite bestimmen . Schließlich mag ein Fachmann bei Zusammensetzungen grundsätzlich Hinweise für die Mengenanteile in Erfahrung bringen wollen und daher bei Abwesenheit ausdrücklicher Hinweise im Patentwortlaut die Patentschrift im Übrigen befragen .\n\nFall-Text (gekürzt):\nDie von dem Beklagten und Beschwerdeführer aufgeworfene Frage hat keine grundsätzliche Bedeutung ; es ist auch keine Entscheidung durch den Bundesfinanzhof zur Fortbildung des Rechts erforderlich .\nDie vom FA als grundsätzlich bedeutsam bezeichnete Frage, ob die Vermietung von Ferienwohnungen im eigenen Namen für fremde Rechnung nach Einführung der Dienstleistungskommission in [REF] es [DATE] in der seit dem [DATE] geltenden Fassung eine Reiseleistung ist, ist bereits geklärt.\nDementsprechend hat der BFH bereits mehrfach, auch nach Ergehen der anderslautenden Verwaltungsauffassung in Abschn. 0 Abs. 0 Satz 0 der Umsatzsteuer-Richtlinien [DATE] entschieden, dass [REF] auch bei der Ausführung von Reiseleistungen im eigenen Namen für fremde Rechnung vorliegen kann .\nDie Auffassung des FA, die bezeichneten BFH-Entscheidungen seien \"nicht auf die vorliegende Rechtsfrage uneingeschränkt übertragbar\", weil jeweils andere Sachverhalte betroffen gewesen seien, teilt der Senat nicht.\nDas BFH-Urteil in BFHE 0, 0, BStBl II [DATE] , 0, wonach eine Reiseleistung i.S. des [REF] auch dann vorliegt, wenn ein Unternehmer die Weitervermietung von Wohnungen in eigenem Namen für fremde Rechnung erbringt, ist zwar vor Einführung der Dienstleistungskommission in das UStG zum [DATE] ergangen. Der BFH hat aber seine Entscheidung auf eine richtlinienkonforme Auslegung des UStG durch Heranziehung der Regelung der Dienstleistungskommission in [REF] des Rates vom [DATE] zur Harmonisierung der Rechtsvorschriften der Mitgliedstaaten über die Umsatzsteuern gestützt . Diese Bestimmung wurde durch die Neuregelung des [REF] in der ab dem [DATE] geltenden Fassung umgesetzt .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Umsatzsteuer/Reiseleistungen (BFH). Query betrifft Patentrecht zur Auslegung von Anspruch/Beschreibung. Kein Bezug."
+  }
+}

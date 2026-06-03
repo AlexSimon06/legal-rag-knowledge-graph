@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDass dies nicht nur dem Gesetz , sondern auch dem Willen des Gesetzgebers dieser Bestimmung entspricht, ergibt sich aus der Einfügung des Satz 0 in [REF] durch [REF] KHSG) vom [DATE] . Dieser lautet: \"Als Prüfung nach Satz 0 ist jede Prüfung der Abrechnung eines Krankenhauses anzusehen, mit der die Krankenkasse den medizinischen Dienst beauftragt und die eine Datenerhebung durch den medizinischen Dienst beim Krankenhaus erfordert.\" Zwar ist Artikel 0 Nr. 0a KHSG erst am [DATE] in Kraft getreten . Jedoch wird aus der Gesetzesbegründung deutlich, dass der eingefügte Satz 0 eine Auslegungsbestimmung enthält, die auch für die Vergangenheit und bereits abgerechnete Behandlungsfälle gilt. So heißt es in der Begründung zu [REF] : \"In einem Urteil des Bundessozialgerichts hat der erkennende 0. Senat eine rechtliche Differenzierung zwischen Auffälligkeitsprüfungen und Prüfungen auf sachlich-rechnerische Richtigkeit einer Krankenhausrechnung vorgenommen. Während er auf Auffälligkeitsprüfungen § 0 Absatz 0c anwendet, ist er der Auffassung, dass diese Vorschrift für Prüfungen der sachlich-rechnerischen Richtigkeit nicht gilt. Für Letztere gelte weder die Frist des § 0 Absatz 0c Satz 0 noch die Pflicht zur Entrichtung eine Aufwandspauschale nach § 0 Absatz 0c Satz 0. Vielmehr unterlägen sie einem eigenen Prüfregime. Infolge dieses Urteils sind zwischen Krankenhäusern und Krankenkassen Probleme entstanden, weil Kranken¬kassen sich bei Prüfungen der Krankenhausabrechnungen durch den Medizinischen Dienst der Krankenversiche¬rung vermehrt auf den Standpunkt stellen, es handele sich um Prüfungen der sachlich-rechnerischen Rich¬tigkeit, bei denen keine Aufwandspauschale zu zahlen und keine Frist zu beachten sei. Hinzu kommt, dass im Schrifttum teilweise kritisiert wird, dass es für die Trennung der beiden Prüfarten im Gesetz keine hinreichende Stütze gebe und es an Abgrenzungskriterien fehle. Deshalb wird mit der Neuregelung des § 0 Absatz 0c Satz 0 nunmehr bestimmt, dass sich die Fristen und Anzeigeregelung des Satzes 0 und die Regelung zur Aufwandspauschale in Satz 0 auf jede Prüfung der Abrech¬nung einer stationären Behandlung beziehen, mit der eine Krankenkasse den MDK beauftragt und die eine Da-tenerhebung durch den MDK beim Krankenhaus erfordert. Dies gilt sowohl für die vom 0. Senat des BSG ange¬sprochenen Auffälligkeitsprüfungen als auch für die Prüfungen auf sachlich-rechnerische Richtigkeit. Mit der Voraussetzung, dass es sich um Prüfungen handeln muss, die eine Datenerhebung durch den MDK erfordern, wird auf das vom BSG entwickelte System der dreistufigen Sachverhaltsermittlung Bezug genommen. Dadurch wird in Übereinstimmung mit diesem Ansatz zum Ausdruck gebracht, dass § 0 Absatz 0c nur für Prüfungen auf der dritten Stufe der Sachverhaltserhebung anwendbar ist. Dies ist dann der Fall, wenn der MDK den Prüfauftrag der Krankenkasse nur mit Angaben und Unterlagen des Krankenhauses erfüllen kann und deshalb eine Prüfung durchführen muss, die Außenwirkung auf das Krankenhaus hat. Durch eine derartige Prüfung entsteht dem Krankenhaus ein besonderer Aufwand, der falls es nicht zu einer Minderung des Abrechnungsbetrages kommt durch die Pauschale zu entschädigen ist.\" Mit der Regelung des [REF] wird also kein neues Recht für künftige, ab [DATE] zu behandelnden Fälle geschaffen, sondern auch für abgeschlossene Prüffälle im Sinne von [REF] klargestellt, dass als Prüfung nach Satz 0 jede Prüfung einer Krankenhausabrechnung gilt, mit der die Krankenkasse den MDK beauftragt und die eine Datenerhebung durch den MDK beim Krankenhaus erfordert. Da dies auf alle hier 0 streitbefangenen Fälle zutrifft, hat die Klägerin die Aufwandspauschale zu Recht gezahlt und keinen Anspruch auf deren Erstattung.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt spezifische rechtliche Aspekte des KHSG. Daher werden alle Tools aktiviert.",
+    "bm25_query": "Prüfung Krankenhausabrechnung KHSG Aufwandspauschale",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Krankenhausabrechnung",
+      "Aufwandspauschale",
+      "Prüfregime",
+      "Krankenkassen",
+      "Medizinischer Dienst der Krankenversicherung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Krankenhausrecht und Abrechnung",
+      "Sozialrecht und Prüfungen",
+      "Gesetzgebung im Gesundheitswesen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Kläger wegen Nichtzulassung der Revision gegen das Urteil des Hessischen Finanzgerichts vom [DATE] [REF] wird als unzulässig verworfen. Die Kosten des Beschwerdeverfahrens haben die Kläger zu tragen. Gründe\nDie Beschwerde der Kläger und Beschwerdeführer ist unzulässig und daher durch Beschluss zu verwerfen. Die Kläger haben den geltend gemachten Zulassungsgrund der grundsätzlichen Bedeutung der Rechtssache nicht in einer den Anforderungen des [REF] genügenden Weise dargelegt.\nEine Rechtssache hat grundsätzliche Bedeutung i.S. des [REF] , wenn die für die Beurteilung des Streitfalls maßgebliche Rechtsfrage das Interesse der Allgemeinheit an der einheitlichen Entwicklung und Handhabung des Rechts berührt. Dabei muss die Rechtsfrage klärungsbedürftig und in dem angestrebten Revisionsverfahren klärungsfähig sein .\nFür die Darlegung der grundsätzlichen Bedeutung muss der Beschwerdeführer eine konkrete Rechtsfrage formulieren und substantiiert auf ihre Klärungsbedürftigkeit, ihre über den Einzelfall hinausgehende Bedeutung sowie darauf eingehen, weshalb von der Beantwortung der Rechtsfrage die Entscheidung über die Rechtssache abhängt .\nDie Kläger haben schon keine konkrete Rechtsfrage formuliert. Die ordnungsgemäße Konkretisierung erfordert regelmäßig, dass die Rechtsfrage mit \"Ja\" oder mit \"Nein\" beantwortet werden kann; das schließt nicht aus, dass eine Frage gestellt wird, die je nach den formulierten Voraussetzungen mehrere Antworten zulässt. Unzulässig ist jedoch eine Fragestellung, deren Beantwortung von den Umständen des Einzelfalls abhängt und damit auf die Antwort \"Kann sein\" hinausläuft .\nHiervon ausgehend ist die von den Klägern formulierte Rechtsfrage, wann Aufwendungen im Anwendungsbereich des [REF] es zwangsläufig seien, wenn der Steuerpflichtige diesen Aufwendungen nicht ausweichen könne, zu pauschal. Ihre Beantwortung läuft auf eine gutachterliche Stellungnahme hinaus, die nicht nur mit \"Ja\" oder \"Nein\" beantwortet werden kann, sondern eine weite Ausdifferenzierung erfordert. Im Übrigen regelt bereits das Gesetz selbst, dass einem Steuerpflichtigen Aufwendungen dann zwangsläufig erwachsen, wenn er sich ihnen aus rechtlichen, tatsächlichen oder sittlichen Gründen nicht entziehen kann. Dies ist nach der ständigen Rechtsprechung des BFH der Fall, wenn die aufgeführten Gründe der Zwangsläufigkeit von außen, das heißt vom Willen der Steuerpflichtigen unabhängig, auf ihre Entschließung in einer Weise einwirken, dass sie ihnen nicht ausweichen können .\nAuch die weiteren Ausführungen der Kläger ändern daran nichts. Denn aus diesen ergibt sich gerade, dass die Beantwortung ihrer Rechtsfrage allein von den Umständen des Einzelfalls abhängt.\nDer BFH hat insbesondere bereits entschieden, dass die Leistung einer Wiedergutmachungsauflage nicht zwangsläufig im vorstehenden Sinn ist, weil die Einstellung des Strafverfahrens unter Erteilung von Auflagen und Weisungen nach [REF] die Zustimmung des Angeschuldigten voraussetzt . Der Betroffene kann sonach frei entscheiden, ob er eine Auflage übernehmen und die damit verbundenen Zahlungen leisten oder zur Klärung der von ihm behaupteten Unschuld die Fortführung des Strafverfahrens hinnehmen möchte.\nSoweit die Kläger detailliert ausführen, warum ihrer Ansicht nach im Streitfall angesichts der im Falle einer Verurteilung wegen Steuerhinterziehung drohenden außerstrafrechtlichen Konsequenzen gleichwohl von einer Zwangslage auszugehen sei, rügen sie nach Art einer Revisionsbegründung die fehlerhafte Rechtsanwendung durch das Finanzgericht, die grundsätzlich jedoch nicht zur Zulassung der Revision führt .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Behandelt genau die Anforderungen an die Darlegung der grundsätzlichen Bedeutung (konkrete Ja/Nein‑Frage, Klärungsbedürftigkeit/-fähigkeit, über den Einzelfall hinaus). Direkt einschlägig zur Query."
+  }
+}

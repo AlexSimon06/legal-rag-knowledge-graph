@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNach der Gesetzesbegründung soll [REF] die Art. 0 und 0 der Richtlinie [DATE] /0/EU umsetzen , wobei [REF] auch die Definition aus Art. 0 lit. f) der Richtlinie [DATE] /0/EU aufgreift, wonach einem Drittstaatsangehörigen der subsidiäre Schutzstatus zuzuerkennen ist, wenn er stichhaltige Gründe für die Annahme vorbringt, dass er bei einer Rückkehr in sein Heimatland tatsächlich Gefahr liefe, einen ernsthaften Schaden im Sinne des Art. 0 der Richtlinie [DATE] /0/EU zu erleiden. Der in dem Tatbestandsmerkmal „... tatsächlich Gefahr liefe...“ enthaltene Wahrscheinlichkeitsmaßstab orientiert sich an der Rechtsprechung des Europäischen Gerichtshofs für Menschenrechte . Dieser stellt bei der Prüfung des [REF] auf die tatsächliche Gefahr ab ; das entspricht dem Maßstab der beachtlichen Wahrscheinlichkeit . Dieser Maßstab setzt voraus, dass bei einer zusammenfassenden Würdigung des zur Prüfung gestellten Lebenssachverhalts die für eine Gefahr eines ernsthaften Schadens sprechenden Umstände ein größeres Gewicht besitzen und deshalb gegenüber den dagegen sprechenden Tatsachen überwiegen. Dabei ist eine „qualifizierende“ Betrachtungsweise im Sinne einer Gewichtung und Abwägung aller festgestellten Umstände und ihrer Bedeutung anzulegen . Die Tatsache, dass ein Antragsteller bereits einen sonstigen ernsthaften Schaden erlitten hat bzw. von einem solchen ernsthaften Schaden unmittelbar bedroht war, ist nach Art. 0 Abs. 0 der Richtlinie [DATE] /0/EU ein ernsthafter Hinweis darauf, dass er tatsächlich Gefahr läuft, ernsthaften Schaden zu erleiden, es sei denn, stichhaltige Gründe sprechen dagegen, dass der Antragsteller erneut von einem solchen Schaden bedroht wird.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse von Konzepten und Themen.",
+    "bm25_query": "subsidiärer Schutzstatus, ernsthafter Schaden, Rückkehr, Gefahr",
+    "use_concept_lookup": true,
+    "concepts": [
+      "subsidiärer Schutzstatus",
+      "ernsthafter Schaden",
+      "Rückkehrrecht",
+      "Asylrecht",
+      "Menschenrechte"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und Schutzstatus",
+      "Menschenrechte und Rückkehr",
+      "Europäisches Recht und Schutzmaßnahmen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

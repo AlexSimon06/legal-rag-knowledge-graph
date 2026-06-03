@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde der Antragsgegnerin wird der Beschluss des Verwaltungsgerichts Stuttgart vom [DATE] [REF] geändert. Der Antrag des Antragstellers auf Wiederherstellung der aufschiebenden Wirkung seines Widerspruchs gegen die Verfügung der Antragsgegnerin vom [DATE] wird abgelehnt. Der Antragsteller trägt die Kosten des Verfahrens in beiden Rechtszügen. Der Streitwert für das Beschwerdeverfahren wird auf 0, EUR festgesetzt. Gründe 0\nZu Unrecht hat das Verwaltungsgericht dem Antrag des Antragstellers auf Wiederherstellung der aufschiebenden Wirkung seines Widerspruchs vom [DATE] gegen die Ziff. 0 der Verfügung der Antragsgegnerin vom [DATE] entsprochen, mit der ihm unter Anordnung der sofortigen Vollziehung das Betreiben eines Gewerbes mit der Tätigkeit „Pizzaservice“ untersagt wurde. 0\nDer auf die Wiederherstellung der aufschiebenden Wirkung gerichtete Antrag nach [REF] ist schon nicht statthaft, da dem Widerspruch des Antragstellers von vornherein keine aufschiebende Wirkung nach [REF] zukam. 0\nDer Antragsteller hat gegen die ihm am [DATE] durch Niederlegung wirksam zugestellte Verfügung wie das Verwaltungsgericht im Einzelnen zutreffend ausgeführt hat nicht innerhalb der Frist des [REF] Widerspruch eingelegt und diesen auch nicht innerhalb der zweiwöchigen Wiedereinsetzungsfrist des [REF] nachgeholt. Damit ist die Verfügung der Antragsgegnerin vom [DATE] ihm gegenüber jedenfalls bestandskräftig geworden . Ein solcher Widerspruch vermag indes mangels Anfechtbarkeit des verspätet angefochtenen Bescheids von vornherein keine aufschiebende Wirkung nach [REF] mehr auszulösen , so dass eine solche im Falle des [REF] auch nicht auf einen Antrag nach [REF] wiederhergestellt werden kann. Dies gilt jedenfalls dann, wenn wie hier an der Verfristung kein vernünftiger Zweifel bestehen kann bzw. diese offensichtlich ist und auch eine Wiedereinsetzung offensichtlich nicht in Betracht kommt . Die aufschiebende Wirkung soll die Schaffung irreparabler Tatsachen verhindern, die sich aus der sofortigen Vollziehung des angefochtenen Verwaltungsakts ergeben können; dadurch soll die Möglichkeit offengehalten werden, dass dem Rechtsschutzsuchenden durch die beantragte Aufhebung des Verwaltungsakts wirksamer Rechtsschutz zuteil wird . Kommt die Gewährung von Rechtsschutz wegen eindeutiger Verfristung des an sich statthaften Rechtsmittels jedoch nicht mehr in Betracht, besteht auch für den Eintritt der aufschiebenden Wirkung kein hinreichender Anlass mehr. Die aufschiebende Wirkung soll nur für eine Übergangszeit bis zu einer etwaigen Aufhebung des Verwaltungsakts im Rechtsbehelfsverfahren dessen insofern vorzeitige Vollziehung ausschließen . Dem entsprechend stellt [REF] nunmehr klar, dass eine aufschiebende Wirkung des Widerspruchs mit dessen Unanfechtbarkeit endet. Unanfechtbar gewordene Verwaltungsakte können indes nach allgemeinen verwaltungsvollstreckungsrechtlichen Grundsätzen ohne weiteres vollstreckt werden . Vorläufiger Rechtsschutz kommt insofern nur mehr nach Maßgabe des [REF] in Betracht . 0\nSoweit das Verwaltungsgericht dennoch vorläufigen Rechtsschutz mit Rücksicht darauf gewährt hat, dass die Widerspruchsbehörde nach der von ihm nicht geteilten ständigen Rechtsprechung des Bundesverwaltungsgerichts auch außerhalb eines Wiedereinsetzungsverfahrens bzw. Wiederaufgreifens des Verfahrens einen verfristeten Widerspruch sachlich bescheiden dürfe und insofern „eine sichere Prognose nicht möglich“ sei, „dass der Widerspruch und ein sich anschließendes Klageverfahren auch in der Sache erfolglos bleiben muss“ , vermag dies eine Wiederherstellung der aufschiebenden Wirkung unabhängig von den vom Verwaltungsgericht aufgezeigten, möglicherweise eine Sachentscheidung nahe legenden Gründen nicht zu rechtfertigen; denn diese Möglichkeit beseitigt die Unanfechtbarkeit des verspätet angefochtenen Bescheides so lange nicht, wie eine Sachentscheidung von der Widerspruchsbehörde tatsächlich nicht getroffen ist . Dies gilt jedenfalls dann, wenn auf eine solche wie hier kein Rechtsanspruch besteht . 0\nDanach war die angefochtene Entscheidung auf die Beschwerde der Antragsgegnerin abzuändern und der Antrag des Antragstellers auf Wiederherstellung der aufschiebenden Wirkung seines Widerspruchs abzulehnen. 0\nDie Kostenentscheidung folgt aus [REF] , die Streitwertfestsetzung beruht auf [REF] . Der festgesetzte Betrag entspricht der Hälfte des im Hauptsacheverfahren maßgeblichen Streitwerts . 0\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Streitwert im Eilverfahren (hälftiger Hauptsachestreitwert) und verweist auf [REF], äußert sich jedoch nicht ausdrücklich zur Herabsetzung des Auffangstreitwerts oder zur ständigen Rspr. des VGH BW."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDieser Befund wird durch eine systematisch-teleologische Auslegung der Richtlinie [DATE] /0/EG bestätigt. Denn die Erstreckung der Anerkennungspflicht auch auf Inhaber ausländischer Fahrerlaubnisse, gegenüber denen die nationalen Behörden vor der Ausstellung einer Fahrerlaubnis gem. [REF] /EG Maßnahmen im Sinne des [REF] /EG getroffen hatten, beruht auf dem Umstand, dass die Mindestvoraussetzungen für die Ausstellung von Fahrerlaubnissen in [REF] ) und es Aufgabe des Ausstellermitgliedstaats ist, zu prüfen, ob die im Unionsrecht aufgestellten Mindestvoraussetzungen erfüllt sind. Unter diesen Umständen ist der Besitz eines von einem Mitgliedstaat ausgestellten Führerscheins als Nachweis dafür anzusehen, dass der Inhaber dieses Führerscheins am Tag der Erteilung des Führerscheins diese Voraussetzungen erfüllte, so dass die anderen Mitgliedstaaten nicht befugt sind, die Beachtung der in dieser Richtlinie aufgestellten Ausstellungsvoraussetzungen zu überprüfen, sondern ggfs. trotz eigener Zweifel an der Wiedererlangung der Fahreignung bzw. ungeachtet strengerer nationaler Erteilungsvoraussetzungen zur gegenseitigen Anerkennung „ohne jede Formalität“ verpflichtet sind . Eine solche Situation liegt bei der „Erneuerung“ eines zuvor im Sinne des [REF] /EG „entzogenen“ Führerscheins jedoch gerade nicht vor, da [REF] als Mindestvoraussetzung für die Erneuerung von Führerscheinen der Klassen AM, A, A0, A0, B, B0 und BE nur das in Art. 0 Abs. 0 UA 0 b) der Richtlinie genannte Wohnsitzerfordernis benennt und eine „Erneuerung“ daher ggfs. wie derzeit etwa nach deutschem Recht ohne jegliche Sachprüfung erfolgen kann. Die „Erneuerung“ einer Fahrerlaubnis bietet daher gerade keine Gewähr dafür, dass deren Inhaber die harmonisierten Mindestanforderungen des [REF] /EG erfüllt. Eine Gleichsetzung der „Erneuerung“ einer Fahrerlaubnis mit deren „Ausstellung“ im Sinne des Art. 0 Abs. 0, Art. 0 Abs. [REF] /EG ist daher auch aus systematisch-teleologischen Gründen nicht geboten. Dies gälte auch dann, wenn wofür etwa die in den Bestimmungen zum EG-Muster-Führerschein getroffene Unterscheidung zwischen dem „Ablaufdatum“ und dem „Ablaufdatum nach Klassen“ spricht die „Erneuerung eines Führerscheins bei Ablauf der Geltungsdauer“ unionsrechtlich nicht nur als Verlängerung der Geltungsdauer des Führerscheindokuments, sondern als Verlängerung der Geltungsdauer der Fahrerlaubnis verstanden werden müsste , da [REF] /EG keine allgemeine Pflicht zur Anerkennung fahrerlaubnisrechtlicher Sachentscheidungen begründet, sondern wie zuvor dargelegt nur für die „Ausstellung eines Führerscheins“ unter Anwendung der harmonisierten Mindestvoraussetzungen des [REF] /EG Geltung beansprucht. Maßgebliches Kriterium für die Anerkennung ausländischer Entscheidungen ist daher, ob der nach [REF] /EG zuständige Mitgliedsstaat im Rahmen der Sachentscheidung zur Prüfung verpflichtet ist, ob der Bewerber im Zeitpunkt der Sachentscheidung sämtliche der in [REF] geregelten Mindestanforderungen erfüllt . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der relevanten rechtlichen Konzepte und Themen.",
+    "bm25_query": "Anerkennungspflicht ausländischer Fahrerlaubnisse",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Fahrerlaubnis",
+      "Anerkennungspflicht",
+      "Erneuerung von Führerscheinen",
+      "Mindestvoraussetzungen",
+      "Unionsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Fahrerlaubnisrecht",
+      "EU-Recht und Anerkennung von Führerscheinen",
+      "Verwaltungsrecht und Fahrerlaubnis"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

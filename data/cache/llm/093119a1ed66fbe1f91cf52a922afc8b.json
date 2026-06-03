@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSelbst wenn man die Erfolgsaussichten der in der Hauptsache erhobenen Klage als offen einstufen würde, führt eine Folgenabwägung gerade vor dem Hintergrund der aktuell exponentiell steigenden Infektionszahlen zu einem Überwiegen des Gesundheitsschutzes für dritte Personen gegenüber dem Interesse des Antragstellers, von einer vorübergehenden Quarantäne/Isolation verschont zu bleiben. Andernfalls würde ein wesentlicher Baustein bei der Bekämpfung und Eindämmung der Pandemie herausgebrochen, wenn sich Kontaktpersonen der Kategorie I als mögliche infektiöse Person weiter ungehindert unter die Bevölkerung mischen und so die Weiterverbreitung des Virus fördern könnten .\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Aus den mit der Beschwerde dargelegten Gründen, die das Oberverwaltungsgericht nur prüft , ergibt sich nicht, dass das Verwaltungsgericht den Antrag auf Erlass einer einstweiligen Anordnung zu Unrecht abgelehnt hat. Die Voraussetzungen für den Erlass einer einstweiligen Anordnung sind schon deshalb nicht erfüllt, weil der Antragsteller einen Anordnungsgrund nicht glaubhaft gemacht hat. Er erstrebt mit seinem Begehren auf Verpflichtung des Antragsgegners auf Anerkennung seines Diplomstudiums der Sozialwissenschaften als Erste Staatsprüfung für das Lehramt an Schulen mit den Fächern Sozialwissenschaften und Geschichte eine Vorwegnahme der Hauptsache. Eine derartige Vorwegnahme in der Hauptsache kommt nur ausnahmsweise dann in Betracht, wenn glaubhaft gemacht ist, dass dem Antragsteller ohne den Erlass der beantragten einstweiligen Anordnung schlechthin unzumutbare Nachteile drohen, die durch die Entscheidung in der Hauptsache nicht mehr beseitigt werden können, und wenn ein Obsiegen im Hauptsacheverfahren überwiegend wahrscheinlich ist . Der Antragsteller hat demgegenüber nicht glaubhaft gemacht, dass ihm ohne die beantragte einstweilige Anordnung schlechthin unzumutbare Nachteile drohen. Er verweist lediglich darauf, dass ein \"Anerkennungsbescheid\" spätestens bis zum 0. [DATE] vorliegen müsse, damit er das Referendariat am 0. [DATE] beginnen könne. Anhaltspunkte dafür, dass es dem Antragsteller schlechthin unzumutbar ist, das Referendariat zu einem späteren Zeitpunkt, etwa zum Beginn des Schuljahres [DATE] / [DATE] , also in etwa einem halben Jahr, zu beginnen, sind weder vorgetragen noch sonst ersichtlich. Der bloße Wunsch, das Referendariat möglichst bald beginnen zu können, rechtfertigt keine Vorwegnahme der Hauptsache.Der Antragsteller trägt die Kosten des Beschwerdeverfahrens .Der Streitwert wird auch für das Beschwerdeverfahren auf 0 € festgesetzt .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft einstweilige Anordnung zur Anerkennung eines Diploms/Referendariat; keine Quarantäne/COVID/Infektionsschutz und keine spezifische Folgenabwägung. Für die Query nicht einschlägig."
+  }
+}

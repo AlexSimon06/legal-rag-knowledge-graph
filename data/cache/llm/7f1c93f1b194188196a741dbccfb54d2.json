@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZum anderen bemängelt die Klägerin, dass das Verwaltungsgericht nicht der Frage nachgegangen sei, wie es sich auf das Betretungsrecht auswirke, dass der S0. weg ohne Rücksprache mit ihr oder der Voreigentümerin als Wanderweg ausgewiesen worden sei. Auch hierzu bestand indes kein erkennbarer Anlass. Die Kennzeichnung von Wanderwegen ist in § 0 LG NRW geregelt. Weder die Vorschrift noch sonstige Erwägungen der Klägerin geben etwas dafür her, dass private Wege nach ihrer Kennzeichnung als Wanderweg nicht mehr von der Betretungsbefugnis nach § 0 Abs. 0 Satz 0 LG NRW umfasst sein sollten, sondern zu ihrem Betreten einer gesonderten und von der Zustimmung des Eigentümers abhängigen Gestattung bedürften. Zwar mag die Kennzeichnung unter Umständen zu einem erhöhten Aufkommen an Wanderern, gegebenenfalls auch ortsfremden, führen. Daraus resultiert für sich genommen aber keine Überschreitung der \"Jedermann\"-Nutzung zur Erholung, wie sie § 0 Abs. 0 Satz 0 LG NRW nach den vorgehenden Ausführungen voraussetzt. Insoweit werden die dem Betretungsrecht unterliegenden Flächen durch ihre Ausweisung als Wanderweg auch nicht ‑ wie die Klägerin meint ‑ quasi einem bestimmten öffentlichen Zweck gewidmet. Die Verfügungsbefugnis des Eigentümers, vom Betretensrecht erfasste Wege und Pfade zu beseitigen und die Flächen einer anderweiten Nutzung zugänglich zu machen,\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Betretungsrecht Wanderweg Kennzeichnung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Betretungsrecht",
+      "Wanderweg",
+      "Kennzeichnung von Wegen",
+      "Eigentümerrechte",
+      "Öffentliches Wegerecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Wegerecht und Betretungsrecht",
+      "Verwaltungsrecht und Eigentumsrechte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

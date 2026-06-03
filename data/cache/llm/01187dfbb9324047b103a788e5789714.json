@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEin Streit der Betriebsparteien darüber, ob der Betriebsrat in einer bestimmten Angelegenheit ein Mitbestimmungsrecht hat, kann mit einem Feststellungsantrag zur gerichtlichen Entscheidung gestellt werden, wenn entweder ein Konflikt dieses Inhalts aktuell besteht oder aber aufgrund der betrieblichen Verhältnisse zumindest jederzeit entstehen kann . Der Antrag muss dabei hinreichend bestimmt sein. [REF] ist auf das Beschlussverfahren und die in ihm gestellten Anträge entsprechend anwendbar. Der jeweilige Streitgegenstand muss so konkret umschrieben werden, dass der Umfang der Rechtskraftwirkung für die Beteiligten nicht zweifelhaft ist. Der in Anspruch genommene Beteiligte muss daher bei einer dem Antrag stattgebenden Entscheidung eindeutig erkennen können, was von ihm verlangt wird. Besteht Streit über das Bestehen und den Inhalt eines Beteiligungsrechts hinsichtlich eines betrieblichen Vorgangs, muss dieser deshalb so genau bezeichnet werden, dass mit der Entscheidung über den Antrag feststeht, für welche Maßnahmen oder Vorgänge das Mitbestimmungsrecht bejaht oder verneint worden ist. Enthält der Antrag Rechtsbegriffe, ist dies unter Bestimmtheitsgesichtspunkten nur ausreichend, wenn sich aus dem Vorbringen der Beteiligten ergibt, welche tatsächlichen und in ihrer rechtlichen Beurteilung zwischen ihnen umstrittenen Sachverhalte von dem im Antrag verwandten Begriff umfasst sind . Das für den Feststellungsantrag nach [REF] erforderliche Feststellungsinteresse der Arbeitnehmervertretung folgt in aller Regel daraus, dass der Arbeitgeber das Bestehen eines Mitbestimmungsrechts in Abrede stellt und deshalb davon absieht, eine mitbestimmte Regelung zu treffen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt Mitbestimmungsrechte des Betriebsrats und Feststellungsanträge, daher sind alle Tools relevant.",
+    "bm25_query": "Mitbestimmungsrecht Betriebsrat Feststellungsantrag",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Mitbestimmungsrecht",
+      "Betriebsrat",
+      "Feststellungsantrag",
+      "Betriebsverfassungsgesetz",
+      "Rechtskraftwirkung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Betriebsverfassungsrecht",
+      "Mitbestimmung im Betrieb",
+      "Rechtsstreitigkeiten im Arbeitsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

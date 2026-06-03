@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch war nicht zu berücksichtigen, ob und inwieweit der Kläger im Zeitpunkt der Entscheidung des Gerichts seine Steuerverbindlichkeiten bereits abgebaut hatte. Es kam allein darauf an, dass der Kläger sich in dem für die Beurteilung maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung,\n\nFall-Text (gekürzt):\nTenor Die Beschwerden der Antragstellerin gegen die Versagung vorläufigen Rechtsschutzes und die Ablehnung ihres Prozesskostenhilfegesuchs für das erstinstanzliche Verfahren des vorläufigen Rechtsschutzes durch den Beschluss des Verwaltungsgerichts Gelsenkirchen vom [DATE] werden zurückgewiesen. Die Antragstellerin trägt die Kosten der Beschwerdeverfahren. Außergerichtliche Kosten der Beteiligten im Verfahren über die Beschwerde gegen die Ablehnung des Prozesskostenhilfegesuchs werden nicht erstattet. Der Streitwert wird auch für das Beschwerdeverfahren des vorläufigen Rechtsschutzes auf 0 EUR festgesetzt.\nDie Beschwerde der Antragstellerin gegen die Versagung vorläufigen Rechtsschutzes hat keinen Erfolg. Das Verwaltungsgericht hat den sinngemäßen Antrag,\nunter Bezugnahme auf die Ausführungen in dem angefochtenen Bescheid im Wesentlichen mit der Begründung abgelehnt, der auf § 0 Abs. 0 i. V. m. § 0 Abs. 0 Satz 0 Nr. 0 GastG gestützte Widerruf der Gaststättenerlaubnis sowie die Untersagung des weiteren Betriebs der Gaststätte gemäß § 0 GastG i. V. m. § 0 Abs. 0 GewO seien offensichtlich rechtmäßig. Die Antragstellerin sei im gaststättenrechtlichen Sinne unzuverlässig, weil sie über einen langen Zeitraum hinweg in erheblichem Umfang ihre öffentlich-rechtlichen Zahlungs und Erklärungspflichten verletzt habe. Eine Prognose künftig ordnungsgemäßen Verhaltens sei nicht gerechtfertigt, auch nicht unter Berücksichtigung ihrer Ankündigung, mit Hilfe eines Steuerberaters ihren Verpflichtungen nunmehr nachkommen zu wollen.\nDiese Einschätzung wird durch das innerhalb der am [DATE] abgelaufenen Beschwerdebegründungsfrist gemäß § 0 Abs. 0 Satz 0 VwGO eingegangene Beschwerdevorbringen, auf dessen Prüfung der Senat gemäß § 0 Abs. 0 Satz 0 VwGO beschränkt ist, nicht durchgreifend in Frage gestellt.\nIn ihrer Beschwerdeschrift vom [DATE] kündigt die Antragstellerin im Wesentlichen nur an, die Beschwerde noch begründen zu wollen. Das ist innerhalb der Beschwerdebegründungsfrist nicht geschehen. Soweit sie in der Beschwerdeschrift ankündigt darlegen zu wollen, dass sämtliche steuerlichen Rückstände bedient worden seien und in der angenommenen Höhe nie bestanden hätten, weil sie maßgeblich auf Schätzungen basiert hätten, führt dies nicht zum Erfolg der Beschwerde. In dem für die Beurteilung der gaststättenrechtlichen Zuverlässigkeit maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung beliefen sich die Zahlungsrückstände der Antragstellerin allein gegenüber dem Finanzamt E. auf einen nach Art und Zuschnitt ihres Gewerbebetriebes erheblichen Betrag von über 0 EUR. Wie bereits das Verwaltungsgericht zutreffend ausgeführt hat, ist es für die Beurteilung der gaststättenrechtlichen Zuverlässigkeit ohne Belang, ob die Steuerschulden auf Schätzungen der Besteuerungsgrundlagen beruhen. Maßgeblich ist allein, in welcher Höhe die Antragstellerin Steuern nicht gezahlt hat, die sie bereits deshalb von Rechts wegen hätte zahlen müssen, weil die ergangenen Steuerbescheide vollziehbar waren.\nDie Beschwerde der Antragstellerin gegen die Ablehnung ihres Prozesskostenhilfegesuchs ist unbegründet. Das Verwaltungsgericht hat der im erstinstanzlichen Verfahren des vorläufigen Rechtsschutzes beabsichtigen Rechtsverfolgung zutreffend eine hinreichende Aussicht auf Erfolg abgesprochen . Soweit die Antragstellerin auf der Grundlage ihrer Beschwerdeschrift im Verfahren des vorläufigen Rechtsschutzes einen anderen Rechtsstandpunkt einnimmt, ergibt sich die Unbegründetheit dieses Standpunkts aus den vorstehenden Erwägungen. Ergänzend nimmt der Senat gemäß § 0 Abs. 0 Satz 0 VwGO Bezug auf die zutreffenden Gründe der angegriffenen Entscheidung sowie die darin in Bezug genommene Begründung des angefochtenen Bescheides.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Maßgeblich ist der Zeitpunkt des Erlasses der Ordnungsverfügung; spätere Tilgung von Steuerschulden unbeachtlich. Entscheidung behandelt genau diese Rechtsfrage und ist daher direkt einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine Reise zu einem Konzert gebucht, aber das Konzert wurde aufgrund von Covid-19 abgesagt. Ich habe die Agentur kontaktiert und um eine Erstattung gebeten, doch sie bieten mir nur einen Gutschein an. Ich möchte mein Geld zurück und weiß nicht, ob ich das verlangen kann.\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Die Kosten des Rechtstreits tragen die Kläger. Das Urteil ist vorläufig vollstreckbar. Den Klägern wird nachgelassen, die Vollstreckung durch den Beklagten durch Sicherheitsleistung in Höhe von 0 % des aufgrund des Urteils vollstreckbaren Betrages abzuwenden, wenn nicht der Beklagte zuvor Sicherheit in Höhe von 0 % des jeweils zu vollstreckenden Betrages leistet.\nDie Kläger sind Eigentümer und Bewohner des Grundstücks mit Reiheneigenheim T-Straße 0 in X. Der Beklagte ist Eigentümer und Bewohner des Nachbargrundstücks mit Reiheneigenheim T-Straße 0 in X.\nDie beiden Häuser sind Teil einer Reihe von Eigenheimen, zu der noch das Haus T-Straße 0 gehört und die sich sämtlich auf dem Flurstück G befinden. Diese Häuser sind von der Straße T-Straße über einen kleinen etwa 0 m langen auf den Grundstücken befindlichen Fußweg zu erreichen, der direkt vor den Häusern herführt. Neben dem Fußweg führt ein ebenfalls zu den Grundstücken gehörender befestigter Fahrweg entlang. Im Baulastenverzeichnis der Stadt X ist zu Gunsten des Grundstücks der Kläger und zu Lasten des Grundstücks des Beklagten eine Zuwegungsbaulast eingetragen. Zur besseren Verdeutlichung der örtlichen Gegebenheiten wird auf den Auszug aus dem Planungsrechts und Liegenschaftskataster verwiesen.\nden Beklagten zu verurteilen, zu dulden, dass die Kläger die über das Grundstück T-Straße 0 in X führende Zufahrt zu den Grundstücken T-Straße 0 0 im Rahmen des gesetzlichen Notwegerechts als Zufahrt zu dem Grundstück T-Straße 0 in X zu nutzen,\ndem Beklagten anzudrohen, dass für jeden Fall der Zuwiderhandlung ein Ordnungsgeld bis zur Höhe von 0 € oder Ordnungshaft bis zu 0 Monaten festgesetzt wird und\nHinsichtlich des weiteren Sach und Streitstandes wird auf den vorgetragenen Inhalt der zwischen den Parteien gewechselten Schriftsätze und der zur Akte gereichten Unterlagen verwiesen.\nZunächst steht den Klägern ein solcher Anspruch entgegen ihrer Auffassung nicht aus der zu Gunsten ihres Grundstücks und zu Lasten des Grundstücks des Beklagten eingetragenen Baulast i.V.m. [REF] zu.\nDenn unabhängig davon, dass diese Baulast, wie aus der dem Auszug aus dem Planungsrechts und Liegenschaftskataster beigefügten Zeichnung und den dort eingezeichneten Pfeilen erkennbar ist, nur den vor den Häusern herführenden Fußweg, nicht aber die hier streitige Zufahrt betrifft, wirken eine solche Baulast und auch die bauordnungsrechtliche Vorschrift nur im Verhältnis zwischen dem Beklagten und der Stadt. Eine Baulast vermittelt dem Eigentümer des begünstigten Grundstücks keine subjektiven Rechte. Sie dient vielmehr dem öffentlichen Interesse, bauordnungswidrige Zustände zu verhindern und verschafft dem Eigentümer kein Recht auf Nutzung des belasteten Grundstücks.\nVoraussetzung für ein solches Notwegerecht ist, dass dem klägerischen Grundstück die zur ordnungsgemäßen Benutzung notwendige Verbindung mit einem öffentlichen Weg fehlt. Eine solche Verbindung liegt hier aber in dem etwa 0 m langen Fußweg, der von der öffentlichen Straße zu den Reihenhäusern T-Straße 0 0 führt.\nDas führt zwar dazu, dass das klägerische Grundstück nicht direkt mit dem PKW angefahren werden kann, sondern die Kläger gehalten sind, ihr Fahrzeug auf den an der T-Straße befindlichen Parkplätzen abzustellen und die restliche Strecke bis zu ihrer Hauseingangstür zu Fuß zurück legen müssen. Dies ist den Klägern jedoch zuzumuten. Es mag vielleicht bequemer für die Kläger sein, ihr Fahrzeug direkt vor der Haustür abstellen zu können, um diese schneller zu erreichen und auch Einkaufstüten u.ä. nicht bis dorthin tragen zu müssen. An die Voraussetzungen des gesetzlichen Notwegerechts sind jedoch strenge Anforderungen zu stellen: Gesichtspunkte der Bequemlichkeit und Zweckmäßigkeit, wie sie hier ausschließlich vorliegen, genügen nicht. Die Möglichkeit, das Fahrzeug auf seinem Grundstück abstellen zu können, gehört damit nicht zu einer ordnungsgemäßen Nutzung zu Wohnzwecken, solange es in benachbarten Straßen abgestellt werden kann .\nAuch die klägerseits angeführte Entscheidung des BGH vom [DATE] führt hier zu keiner anderen rechtlichen Beurteilung. Denn dieser Entscheidung liegt ein vollkommen anderer Sachverhalt zu Grunde. Das dortige Grundstück war, anders als das Hiesige, nur über einen Fuß und Radweg zu erreichen, der von einem öffentlichen Parkplatz zu dem Grundstück führte. Das Grundstück konnte somit über die vorhandene städtische Fläche überhaupt nicht mit dem PKW angefahren werden. In diesem Punkt unterscheidet sich der dieser Entscheidung grundlegend von den hiesigen Verhältnissen, die es den Klägern, wie oben bereits ausgeführt, erlauben, ihren PKW in direkter Nachbarschaft zu ihrem Grundstück abzustellen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Nachbar-/Wegerecht (Baulast, Notwegerecht); kein Bezug zu Reiserecht, Konzertabsage, Covid-19-Gutscheinen oder Erstattungsansprüchen."
+  }
+}

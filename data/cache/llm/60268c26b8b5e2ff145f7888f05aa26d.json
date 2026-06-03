@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch im Übrigen erschließt sich nicht, dass das Verwaltungsgericht, das den Kläger zweimal persönlich angehört hat und auf dessen Ausführungen vor dem Bundesamt zurückgreifen konnte, den Sachverhalt nicht ausreichend aufgeklärt hätte bzw. hier eine Überraschungsentscheidung vorliegen könnte. Das Recht auf rechtliches Gehör begründet keine Pflicht des Gerichts, die Beteiligten vorab auf seine Rechtsauffassung oder die mögliche Würdigung des Sachverhalts hinzuweisen, weil sich die tatsächliche und rechtliche Einschätzung regelmäßig erst aufgrund der abschließenden Entscheidungsfindung nach Schluss der mündlichen Verhandlung ergibt. Eine gerichtliche Hinweispflicht ‒ zur Vermeidung einer Überraschungsentscheidung ‒ besteht nur dann, wenn auch ein gewissenhafter und kundiger Prozessbeteiligter nach dem bisherigen Prozessverlauf nicht mit einer bestimmten Bewertung seines Sachvortrags durch das Verwaltungsgericht zu rechnen braucht.\n\nFall-Text (gekürzt):\nSo kann die Klägerin und Beschwerdeführerin mit ihrer Rüge, das Finanzgericht habe seine Sachaufklärungspflicht verletzt und angebotene Beweise zu Unrecht nicht erhoben, schon deshalb nicht gehört werden, weil die insoweit einschlägige Norm des [REF] eine Verfahrensvorschrift ist, auf deren Einhaltung die Prozessbeteiligten ausdrücklich oder durch Unterlassen einer Rüge verzichten können . Aus dem insoweit maßgeblichen Sitzungsprotokoll ergibt sich nicht, dass das Übergehen von Beweisanträgen gerügt worden ist, obwohl das Gericht darauf hingewiesen hat, dass es \"beabsichtige, sein Urteil ohne weiteren Termin zu fällen\"; vielmehr hat die Klägerin lediglich weiteren Sachvortrag angekündigt. Die Klägerin hat auch nicht vorgetragen, dass in der mündlichen Verhandlung vor dem FG die Protokollierung einer entsprechenden Rüge verlangt und im Falle der Weigerung des Gerichts, die Protokollierung vorzunehmen eine Protokollberichtigung beantragt worden ist . Unbeschadet davon lässt die Beschwerdebegründung nicht erkennen, weshalb sich dem FG auf der Grundlage seines materiell-rechtlichen Standpunktes eine weitere Sachverhaltsaufklärung auch ohne entsprechende Beweisanträge hätte aufdrängen müssen .\nDie Klägerin macht auch zu Unrecht geltend, das FG habe eine Überraschungsentscheidung erlassen und dadurch ihren Anspruch auf rechtliches Gehör verletzt . Eine solche Überraschungsentscheidung liegt vor, wenn das FG sein Urteil auf einen bis dahin nicht erörterten rechtlichen oder tatsächlichen Gesichtspunkt stützt und damit dem Rechtsstreit eine Wendung gibt, mit der auch ein gewissenhafter und kundiger Prozessbeteiligter selbst unter Berücksichtigung der Vielzahl vertretbarer Auffassungen nach dem bisherigen Verlauf der Verhandlung nicht rechnen musste . Danach liegt im Streitfall keine Überraschungsentscheidung vor; denn die Frage des fehlenden Nachweises der Einkünfteerzielungsabsicht hinsichtlich des Objekts X ist vom FG nicht erst mit dem Endurteil in das Verfahren eingebracht worden, sondern war zum einen schon Gegenstand der gerichtlichen Verfügung vom [DATE] , mit der das Gericht die Klägerin gemäß [REF] aufgefordert hat, \"die Vermietungsabsicht glaubhaft zu machen\" und wurde zum anderen ausführlich in der mündlichen Verhandlung thematisiert.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Konkret zu Überraschungsentscheidung und rechtlichem Gehör; definiert Maßstab (gewissenhafter/kundiger Beteiligter) und behandelt Sachaufklärungspflicht/Rüge. Damit einschlägig zur Query."
+  }
+}

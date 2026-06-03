@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Vertrag für das Fitnessstudio läuft bald aus, aber ich will nicht mehr hingehen. Muss ich trotzdem weiter zahlen?\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde der Antragsgegnerin wird der dem Antragsteller einstweiligen Rechtsschutz gewährende Beschluss des SG Detmold vom [DATE] aufgehoben, nachdem das SG der Beschwerde nicht abgeholfen hat . Der Antrag des Antragstellers, im Wege der einstweiligen Anordnung festzustellen, daß er berechtigt war, die Mitgliedschaft zur Antragsgegnerin zum [DATE] zu kündigen, wird zurückgewiesen. Kosten haben die Beteiligten einander in beiden Rechtszügen nicht zu erstatten.\nZu Unrecht hat das SG im Wege der Anordnung festgestellt, daß der Antragsteller berechtigt gewesen sei, die Mitgliedschaft bei der Antragsgegnerin zum [DATE] zu kündigen.\nMit dem SG und dem Gesetzeswortlaut geht der Senat davon aus, daß der Erlaß einer solchen Regelungsanordnung voraussetzt, daß ihr Erlaß zur Abwendung wesentlicher Nachteile nötig erscheint . Davon kann schwerlich die Rede sein, wenn darum gestritten wird, ob die Mitgliedschaft für einen Zeitraum von lediglich fünf weiteren Monaten bei einem Beitragssatz von 0 statt 0 vH bei dem einen Träger der gesetzlichen Krankenversicherung aufrechterhalten bleibt statt bei einem anderen fortgeführt zu werden.\nDer Erlaß einer Regelungsanordnung ist allerdings auch nach der Rechtsprechung des erkennenden Senats grds jedenfalls dann geboten, wenn das vom Antragsteller angegriffene Verwaltungshandeln offensichtlich rechtswidrig ist. Das dies anzunehmen wäre, hat auch das SG nicht dargelegt. Es geht lediglich davon aus, daß richtig sei, was das LSG Sachsen-Anhalt mit bei zugelassener Revision rechtskräftigem Urteil vom [DATE] zu [REF] in der hier nicht maßgeblichen Fassung des Gesetzes vom [DATE] festgestellt hat, daß nämlich eine Beitragserhöhung, die zu einer Kündigung der Mitgliedschaft berechtigt, auch dann vorliegen kann, wenn eine Krankenkasse, die durch den Zusammenschluß zweier bisher selbständiger Krankenkassen entstanden ist, ihren Beitrag erstmals festsetzt. Diese Auffassung teilt auch der erkennende Senat jedenfalls im Hinblick auf [REF] in der hier maßgeblichen Fassung des Gesetzes vom [DATE] . Das bedeutet aber noch nicht, daß die gegenteilige Sicht des Bundesversicherungsamtes und der Antragsgegnerin offensichtlich falsch ist. Nachdem die Streitfrage allein auf der Grundlage des Gesetzes womöglich logisch/semantisch nicht eindeutig zu klären ist, stellen Bundesversicherungsamt und Antragsgegnerin vielmehr lediglich das Interesse der nach einem Zusammenschluß von Kassen entstandenen neuen Solidargemeinschaft in den Vordergrund, während der erkennende Senat jedenfalls bei der hier gebotene summarischen Betrachtung dem Individualinteresse der Versicherten, die vor dem Zusammenschluß zu einem günstigeren Beitragssatz versichert waren, wohl eher den Vorzug zu geben geneigt wäre gestützt auf die Materialien zum o.a. Gesetz vom [DATE] , während das Bundesversicherungsamt Materialien zum GSG [DATE] in Bezug nimmt aus einer Zeit, als es das streitige Sonderkündigungsrecht noch gar nicht gab.\nDennoch: selbst wenn man mit dem SG davon ausginge, daß schon ein hoher Grad an Wahrscheinlichkeit des Obsiegens in der Hauptsache zum Erlaß einer Regelungsanordnung ausreichend ist, so kann hier das Vorliegen eines solchen Maßes an Wahrscheinlichkeit nicht angenommen werden, zumal noch zu klären wäre, ob die weiteren Voraussetzungen der Wirksamkeit der Sonderkündigung gegeben sind, wie der rechtzeitige Nachweis der Mitgliedschaft bei der anderen Kasse durch eine Mitgliedsbescheinigung .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Sonderkündigungsrecht in der gesetzlichen Krankenversicherung und einstweiligen Rechtsschutz, nicht privatrechtliche Fitnessstudioverträge."
+  }
+}

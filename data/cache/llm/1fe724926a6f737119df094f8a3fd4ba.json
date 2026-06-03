@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\nTenor 0. Dem Antragsteller wird Prozesskostenhilfe bewilligt und Rechtsanwalt X. in N. beigeordnet. 0. Die aufschiebende Wirkung der Klage [REF] .A gegen die Abschiebungsandrohung im Bescheid des Bundesamtes für Migration und Flüchtlinge vom [DATE] wird angeordnet. 0. Die Antragsgegnerin trägt die Kosten des Verfahrens, für das Gerichtskosten nicht erhoben werden.\nDer Antrag ist zulässig. Insbesondere ist die Frist des [REF] eingehalten, wonach Anträge nach [REF] gegen die Abschiebungsandrohung innerhalb von einer Woche nach Bekanntgabe zu stellen sind.\nNach [REF] kann das Gericht in der Hauptsache auf Antrag die aufschiebende Wirkung der Klage im Fall des hier einschlägigen [REF] ganz oder teilweise anordnen. Das Gericht trifft dabei eine eigene Ermessensentscheidung. Es hat bei der Entscheidung über die Anordnung der aufschiebenden Wirkung zwischen dem sich aus der Regelung des [REF] ergebenden öffentlichen Interesse an der sofortigen Vollziehung des ablehnenden Bescheides und dem Interesse des jeweiligen Antragstellers an der aufschiebenden Wirkung seines Rechtsbehelfs abzuwägen. Bei dieser Abwägung sind die Erfolgsaussichten des Hauptsacheverfahrens zu berücksichtigen. Ergibt die im Rahmen des Verfahrens nach [REF] allein erforderliche summarische Prüfung, dass der Rechtsbehelf voraussichtlich erfolglos sein wird, tritt das Interesse des Antragstellers regelmäßig zurück. Erweist sich der Bescheid bei dieser Prüfung dagegen als rechtswidrig, besteht kein Interesse an dessen sofortiger Vollziehung. Ist der Ausgang des Hauptsacheverfahrens nicht hinreichend absehbar, verbleibt es bei einer allgemeinen Interessenabwägung.\nNach summarischer Prüfung der Sach und Rechtslage sind die Erfolgsaussichten der Klage gegen den Bescheid des Bundesamtes vom [DATE] als offen anzusehen.\nDer Antragsteller hat unter Ziffer 0 seiner Antragsbegründung die Verletzung mehrerer Mitwirkungsrechte gerügt, u.a. die Tatsache, dass das persönliche Gespräch i.S.v. Art. 0, I Dublin-III-VO lediglich 0 Minuten gedauert hat und dass ihm die vorgeschriebenen Merkblätter der Dublin-III-VO nicht ausgehändigt worden sind. Die Antragsgegnerin hat sich zu den substantiiert geltend gemachten Rechtsverstößen nicht geäußert. Die Entscheidung über die Frage, ob es sich im vorliegenden Einzelfall um relevante Verfahrensmängel handelt, die zur Aufhebung des Bescheides führen müssen oder solche, die im Ergebnis unwesentlich sind,\nAngesichts der vorgetragenen Verfahrensmängel ist es dem Antragsteller jedenfalls derzeit nicht zumutbar, nach Österreich abgeschoben zu werden. Dass dem gegenüber das öffentliche Interesse an einer sofortigen Abschiebung des Antragstellers nach Österreich überwiegendes Gewicht haben könnte, ist derzeit nicht zu erkennen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Eilrechtsschutz gegen Abschiebungsandrohung (§80 Abs. 5) im Asyl/Dublin-Kontext; nicht §123 VwGO mangels Verwaltungsakts und ohne Thema der vorherigen behördlichen Antragstellung/Beschäftigungsduldung."
+  }
+}

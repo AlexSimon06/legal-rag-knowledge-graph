@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas Arbeitsgericht Koblenz Auswärtige Kammern Neuwied hat die Bewilligung der Prozesskostenhilfe vom [DATE] unter Berücksichtigung von [REF] zur Recht aufgehoben. Hiernach kann das Gericht die Bewilligung der Prozesskostenhilfe aufheben, wenn die Partei die Erklärung nach [REF] nicht abgegeben hat. Gemäß [REF] hat sich die Partei auf Verlangen des Gerichts darüber zu erklären, ob eine Änderung der persönlichen und wirtschaftlichen Verhältnisse eingetreten ist. 0 Im vorliegenden Fall hat das Arbeitsgericht den Kläger mehrfach erfolglos aufgefordert, mitzuteilen, ob eine wesentliche Änderung seiner persönlichen und wirtschaftlichen Verhältnisse eingetreten ist. Die Aufforderungsschreiben wurden zurecht an den Prozessbevollmächtigten des Klägers gerichtet, da dieser ursprünglich auch die Prozesskostenhilfe für den Kläger beantragt hatte . Der vom Prozessbevollmächtigten des Klägers erhobene Einwand, er stehe in keinerlei Kontakt mehr zum Kläger, dieser sei offensichtlich unbekannt verzogen, ändert nichts am Vorliegen der Vorraussetzungen im Sinne des [REF] . Dass der Kläger derzeit für seinen Prozessbevollmächtigten nicht erreichbar ist, bildet einen Umstand in die Risiko-Sphäre des Klägers und entbindet ihn nicht von der Verpflichtung zur Abgabe einer Erklärung nach [REF] . Hinzu kommt im vorliegenden Fall, dass das Arbeitsgericht jedenfalls im Rahmen des Abhilfeverfahrens dem Prozessbevollmächtigten des Klägers die derzeitige Meldeanschrift des Klägers mitgeteilt hat. Sollten dennoch die Schreiben des Gerichts den Kläger unter der gemeldeten Anschrift nicht erreicht haben, geht dies zur Lasten des Klägers, weil er unter der gemeldeten Anschrift nicht erreichbar ist.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Prozesskostenhilfe Aufhebung Arbeitsgericht Koblenz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Prozesskostenhilfe",
+      "Änderung der persönlichen Verhältnisse",
+      "Erklärungspflicht",
+      "Prozessbevollmächtigter",
+      "Meldeanschrift"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Prozesskostenhilfe und Verfahrensrecht",
+      "Zivilprozessrecht und Erreichbarkeit der Parteien"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

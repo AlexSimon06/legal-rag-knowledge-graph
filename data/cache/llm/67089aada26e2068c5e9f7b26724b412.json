@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Kläger ist nicht verpflichtet, 0 € aufgrund des am [DATE] unterzeichneten Formulars an die Beklagte zu zahlen. Es kann letztendlich offen bleiben, ob zwischen den Parteien durch die Rücksendung des streitgegenständlichen Formulars ein Vertrag zustande gekommen ist. Ein etwaiger Vertrag ist jedenfalls nichtig gem. [REF] , da der Kläger den Vertrag durch Schreiben vom [DATE] wirksam angefochten hat. Es liegt ein Anfechtungsgrund gem. [REF] vor. Der Kläger wurde durch arglistige Täuschung zur Unterzeichnung des streitgegenständlichen Formulars bestimmt. Die Übersendung des Formulars im [DATE] durch die Beklagte erfüllt den Tatbestand der arglistigen Täuschung, da aus dem Formular nicht hinreichend hervor geht, dass es sich um ein Angebot auf Abschluss eines kostenpflichtigen Vertrags handelt. Die Form des Formulars erweckt den Eindruck, dass es sich bei der angepriesenen Eintragung um eine amtliche Eintragung handle. Dies ergibt sich zum einem aus der Überschrift „Gewerbeauskunft-Zentrale.de Erfassung gewerblicher Einträge-“. Diese Begriffe erwecken den Eindruck, dass hier Daten von einer Behörde gesammelt werden. zum anderen enthielt das Formular unmittelbar unter der Überschrift den Hinweis „Schreiben ist Ihnen schon am [DATE] per Post zugesandt worden!“. Für die Rückantwort war unten auf dem Formular eine Frist gesetzt. Auch dies erweckt den Eindruck, dass eine Verpflichtung des Adressaten bestünde, die erforderlichen Daten mitzuteilen. Auch der Umstand, dass bereits einige Daten voreingetragen sind, lässt den Eindruck entstehen, dass hier hoheitlich Daten erfasst wurden, die zu ergänzen sind, wie der Adressat durch das Formular ja auch aufgefordert wird . Dass es sich bei dem Schreiben um ein Angebot auf den Abschluss eines kostenpflichtigen Vertrages handelt, geht aus dem Schreiben nicht ausreichend deutlich hervor. Das von der Beklagten erwünschte Entgelt wird in dem kleingedruckten Text auf der rechten Seite des Formulars genannt, und zwar an einer Stelle, an der ein durchschnittlicher Betrachter des Lesens bereits müde ist. Einem durchschnittlichen Leser wird durch diese Gestaltung des Schreibens die Rechtsverbindlichkeit, die mit der Rücksendung des unterzeichneten Formulars einhergeht, verschleiert. Dies erfüllt den Tatbestand der Täuschung. Die Beklagte handelte dabei auch arglistig, da die Art der Gestaltung des Schreibens ersichtlich den Sinn hat, Adressaten zum Abschluss eines Vertrages zu bewegen, den sie bei Kenntnis sämtlicher Umstände gar nicht abschließen würden. Die arglistige Täuschung war auch ursächlich für den Vertragsschluss .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt Anfechtung und arglistige Täuschung im Vertragsrecht.",
+    "bm25_query": "Anfechtung arglistige Täuschung Vertrag",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Anfechtung",
+      "arglistige Täuschung",
+      "Vertragsrecht",
+      "Nichtigkeit von Verträgen",
+      "Täuschung im Rechtsverkehr"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Vertragsrecht und Anfechtung",
+      "Täuschung im Vertragsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe ein Grundstück, das an das meines Nachbarn grenzt, und er hat jetzt einen Zaun errichtet, der über die Grundstücksgrenze hinausgeht. Ich habe ihm gesagt, dass es so nicht rechtens ist, aber er ignoriert meine Warnungen. Jetzt frage ich mich, ob ich rechtlich dagegen vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Das Verwaltungsgericht Mainz erklärt sich gemäß [REF] für örtlich unzuständig. Der Rechtsstreit wird gemäß [REF] an das örtlich zuständige Verwaltungsgericht Neustadt a. d. Weinstraße verwiesen. Gründe\nGemäß [REF] ist die örtliche Unzuständigkeit des Verwaltungsgerichts Mainz auszusprechen und der Rechtsstreit an das örtlich zuständige Verwaltungsgericht Neustadt a. d. Weinstraße zu verweisen.\nEine Zuständigkeit des Verwaltungsgerichts Mainz nach [REF] ist nicht gegeben. Danach ist für Streitigkeiten, die sich auf unbewegliches Vermögen oder ein ortsgebundenes Recht oder Rechtsverhältnis beziehen, nur das Verwaltungsgericht örtlich zuständig, in dessen Bezirk das Vermögen oder der Ort liegen. 0 Diese Voraussetzungen sind vorliegend jedoch nicht erfüllt, denn die Frage der Rechtmäßigkeit der seitens des Beklagten erhobenen Verwaltungsgebühren und Auslagen stellt sich nicht als Streitigkeit dar, die sich auf ein ortsgebundenes Rechtsverhältnis im Sinne des [REF] bezieht. Entscheidend für die Zuordnung zum Gerichtsstand des [REF] ist der Ortsbezug des Streits, also die notwendige Anbindung des strittigen Rechts an einen bestimmten Ort. Zweck dieser Regelung ist es, in Streitigkeiten, die einen spezifischen örtlichen Bezug aufweisen, das Gericht entscheiden zu lassen, das über die beste Ortskundigkeit oder die beste Möglichkeit, sich diese zu verschaffen, verfügt. Hierauf kommt es bei der vorliegend isoliert im Streit befindlichen Frage der Rechtmäßigkeit der für den Erlass des Bescheides vom [DATE] erhobenen Verwaltungsgebühren und Auslagen jedoch nicht an.\nDie Beurteilung, ob die Gebührenforderung dem Grunde und der Höhe nach gerechtfertigt ist, richtet sich einerseits danach, ob nach den rechtlichen Vorgaben eine Gebührenerhebung vom Ansatz her überhaupt zulässig ist und gegebenenfalls andererseits danach, welcher Personal und Zeitaufwand für den Erlass des Bescheides in Ansatz gebracht werden kann. Beide Gesichtspunkte sind unabhängig von den besonderen örtlichen Gegebenheiten des Sanierungsgrundstücks zu beurteilen, denn sie betreffen nicht die Sanierungsmaßnahmen als solche. Aus diesem Grunde fehlt es an dem für den Gerichtsstand der belegenen Sache nach [REF] erforderlichen spezifischen örtlichen Bezug.\nSoweit das Verwaltungsgericht Dessau demgegenüber annimmt, dass eine Gebühr als Entgelt für eine behördliche Leistung im Rahmen eines ortsgebundenen Rechtsverhältnisses das rechtliche Schicksal des Rechtsverhältnisses selbst teilt, vermag die Kammer dem in dieser Allgemeinheit nicht zu folgen . Denn in dem dort entschiedenen Fall ging es um Gebühren für eine amtliche Vermessung, bei deren Berechnung es auch auf die Flurstücksfläche sowie den Bodenwert und damit gerade auf die örtlichen Besonderheiten ankam. Nach alldem ist der Rechtsstreit an das nach § 0 Nr. 0 Satz 0, Nr. 0 VWGO örtlich zuständige Verwaltungsgericht Neustadt a. d. Weinstraße zu verweisen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zur örtlichen Zuständigkeit im Verwaltungsrecht (Gebührenstreit). Keine Aussage zu zivilrechtlichen Nachbarstreitigkeiten oder Grenzüberbau/Zaun. Für die Query nicht einschlägig."
+  }
+}

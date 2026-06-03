@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einem Monat hatte ich eine Polizeikontrolle, bei der meine Drogen gefunden wurden. Die Polizei hat alles beschlagnahmt und ich muss jetzt vor Gericht. Ich mache mir Sorgen, dass ich eine hohe Strafe oder sogar eine Haftstrafe bekomme.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragstellers gegen den Beschluss des Verwaltungsgerichts Gelsenkirchen vom 0. [DATE] wird zurückgewiesen. Der Antragsteller trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0 Euro festgesetzt.\nDie Beschwerde ist unbegründet. Die gemäß § 0 Abs. 0 Satz 0 VwGO auf die dargelegten Gründe beschränkte Überprüfung des angefochtenen Beschlusses führt zu keinem für den Antragsteller günstigeren Ergebnis.\nDer Antragsteller wendet sich gegen die Annahme des Verwaltungsgerichts, er sei zum Führen von Kraftfahrzeugen ungeeignet, weil er jedenfalls gelegentlich Cannabis konsumiere und nicht zwischen Konsum und Führen eines Kraftfahrzeugs getrennt habe . Seine diesbezüglichen Einwände greifen allerdings nicht durch. Er behauptet, in seinem Leben nur einmalig, nämlich zeitnah vor der Polizeikontrolle am 0. [DATE] einen Cannabisjoint geraucht zu haben. Seine Angabe bei der Polizeikontrolle, dass sein Konsum zwei Tage zurückliege, sei falsch gewesen. Bei den in seinem Fahrzeug gefundenen Haschisch-Rauchutensilien handele es sich ausschließlich um Blättchen, wie sie zum Drehen von normalen Zigaretten und von Cannabiszigaretten benutzt würden und die von namentlich benannten Bekannten am Wochenende vor der Kontrolle in seinem Auto verloren worden seien. Aus diesem Vorbringen ergibt sich für den Senat nicht, dass die Annahme, der Antragsteller sei gelegentlicher Cannabiskonsument, unzutreffend ist. Wie das Verwaltungsgericht bereits ausgeführt hat, ist der Vortrag einmaligen Probierkonsums so unsubstanziiert, dass auf ein tatsächliches Ereignis nicht geschlossen werden kann.\nvgl. OVG Rh.-Pf., Beschluss vom 0. [DATE] ‑ 0 B 0/0 ‑, NZV [DATE] , 0; OVG Schl.‑H., Urteil vom 0. [DATE] ‑ 0 LB 0/0 ‑, juris, Rn. 0, und Beschluss vom 0. [DATE] ‑ 0 MB 0/0 ‑, NordÖR [DATE] , 0; VGH Bad.‑Württ., Urteil vom 0. [DATE] ‑ 0 S 0/0 ‑, Blutalkohol 0 , 0,\nin ständiger Spruchpraxis davon aus, dass die Verkehrsteilnahme unter dem Einfluss des Betäubungsmittels es grundsätzlich rechtfertigt, auf eine mehr als einmalige Cannabisaufnahme zu schließen, wenn der auffällig gewordene Fahrerlaubnisinhaber ‑ wie hier der Antragsteller ‑ einen solchen Konsum zwar geltend macht, dessen Umstände aber nicht konkret und glaubhaft darlegt.\nDiese Rechtsprechung beruht auf der Überlegung, dass es ausgesprochen unwahrscheinlich ist, wenn ein mit den Wirkungen der Droge noch unerfahrener Erstkonsument zum einen bereits wenige Stunden nach dem Konsum wieder ein Kraftfahrzeug führt und er zum anderen dann auch noch trotz der geringen Dichte der polizeilichen Verkehrsüberwachung in eine Verkehrskontrolle gerät. Dies wiederum berechtigt zu der Erwartung, dass er sich ausdrücklich auf einen ‑ für ihn günstigen ‑ Erstkonsum beruft und zu den Einzelheiten der fraglichen Drogeneinnahme glaubhaft erklärt. Tut er es ‑ wie hier der Antragsteller ‑ wider Erwarten nicht, erscheint es zulässig, hieraus für ihn nachteilige Schlüsse zu ziehen.\nHier fehlt es an jeglicher Darlegung dazu, wie es wenige Stunden vor der Polizeikontrolle zu dem vom Antragsteller behaupteten Erstkonsum gekommen sein soll. Seine Ausführungen beschränken sich auf die schlichte Behauptung, einige Stunden vor der Kontrolle mit einem Bekannten erstmalig eine Marihuanazigarette geraucht zu haben. Im Beschwerdeverfahren hat er Zeugen ausschließlich zu den von ihm behaupteten Ereignissen am Wochenende vor der Polizeikontrolle benannt, an dem diese Personen im Fahrzeug des Antragstellers übernachtet und die im Fahrzeug gefundenen Blättchen verloren haben sollen.\nVor diesem Hintergrund war der Antragsgegner nicht gehalten, die vom Antragsteller geforderte medizinische Untersuchung zu veranlassen. Es stand dem Antragsgegner worauf schon das Verwaltungsgericht hingewiesen hat auch kein Ermessen hinsichtlich der Entziehung der Fahrerlaubnis zu. Für die vom Antragsteller geltend gemachte Unverhältnismäßigkeit der Fahrerlaubnisentziehung liegen mit Blick auf die erheblichen Gefahren, die mit einer Teilnahme drogenbedingt ungeeigneter Fahrerlaubnisinhaber am motorisierten Straßenverkehr verbunden sind, keine Anhaltspunkte vor.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Entscheidung zur Entziehung der Fahrerlaubnis wegen Cannabiskonsums (Verwaltungsrecht). Die Query fragt nach strafrechtlichen Folgen/Strafe für Drogenbesitz. Keine direkte Antwort auf diese Frage."
+  }
+}

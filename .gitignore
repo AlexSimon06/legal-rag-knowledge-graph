@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets & local config
+.env
+.env.local
+.env.*.local
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Cursor / KI-Spuren
+.cursor/
+.specstory/
+.cursorrules
+.cursorignore
+AGENTS.md
+*.code-workspace
+
+# Modell-/Daten-Caches
+.cache/
+.mplcache/
+
+# Pipeline-Outputs (werden im Container regeneriert)
+data/raw/
+data/collection.tsv
+data/refmap.tsv
+data/queries/
+data/qrels/
+data/processed/bm25/
+data/processed/graph_csv/
+data/processed/retrieval_runs/
+data/processed/evaluation/
+data/processed/run_history/
+data/processed/firetests/
+data/processed/analysis/
+data/processed/scaling/
+data/processed/judge/
+data/processed/semantics/*.npz
+# LLM-Cache wird für die Abgabe mit versioniert; andere Cache-Artefakte nicht.
+data/cache/*
+!data/cache/llm/
+!data/cache/llm/**
+
+# Mitgelieferte LLM-Artefakte NICHT ignorieren (klein, deterministisch):
+!data/processed/semantics/concepts.jsonl
+!data/processed/semantics/concept_clusters.jsonl
+!data/processed/semantics/parents.jsonl
+!data/processed/semantics/parents_merged.jsonl
+
+# Neo4j lokal
+*.db
+*.log

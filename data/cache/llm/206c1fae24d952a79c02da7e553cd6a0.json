@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Hauptantrag hinsichtlich des Regelungsthemas \"Betriebsvereinbarung zum betrieblichen Eingliederungsmanagement\" sowie der dieses Thema noch einmal klarstellend aufnehmende und um das weitere Regelungsthema \"Betriebsvereinbarung zur Durchführung einer psychischen und physischen Gefährdungsbeurteilung gemäß [REF] \" ergänzte Hilfsantrag sind hinsichtlich eben dieser beiden Themen begründet. Hierüber besteht in der Sache kein Streit. Unabhängig davon umfasst das Mitbestimmungsrecht aus [REF] zum einen Regelungen zur Ausgestaltung des Verfahrens zum betrieblichen Eingliederungsmanagement , zum anderen Regelungen zur Ausgestaltung des Verfahrens zur Durchführung einer Gefährdungsbeurteilung gemäß [REF] ; in beiden Fällen ist bei Nichteinigung der Betriebsparteien die Einigungsstelle nach [REF] zuständig.\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Die Kosten des Rechtsstreits trägt die Klägerin. Das Urteil ist vorläufig vollstreckbar. Die Berufung ist nicht zugelassen.\nDie Klägerin steht gegen die Beklagte kein Anspruch auf Zahlung weiterer 0 € gemäß des zwischen den Parteien bestehen Rechtsschutzversicherungsvertrages in Verbindung mit [REF] zu.\nDie Klägerin hat keinen weiteren Anspruch auf Erbringung von Versicherungsleistungen aufgrund des zwischen den Parteien bestehenden Rechtsschutzversicherungsvertrages. Die Beklagte hat durch die vorprozessuale Zahlung von 0 € an die Klägerin ihre Versicherungsleistungen in vollem Umfang erbracht. Weitere Zahlungen schuldet sie nicht.\nDie Grundlage für die zutreffende Berechnung von Rechtsanwaltskosten im vorliegenden Fall der Überprüfung einer Betriebskostenabrechnung ist der sich aus der Abrechnung ergebende Nachforderungsbetrag in Höhe von 0 € als Gegenstandswert.\nDer Gegenstandswert beläuft sich entgegen der Auffassung der Klägerin nicht auf 0 €. Denn auch wenn es darum ging, dass der Prozessbevollmächtigte der Klägerin sämtliche Betriebskostenpositionen, die insgesamt 0 € ausmachten, überprüfte, war dieser Gesamtbetrag für die Bemessung des Gegenstandswertes nicht relevant, sondern stellte lediglich einen Rechnungsposten dar. Eigentlicher Streitgegenstand blieb die Abwehr der Nachzahlungspflicht der Klägerin unter Berücksichtigung der geleisteten Vorauszahlungen . Darauf richtete sich bei verständiger Würdigung der Gegenstand des zwischen der Klägerin und ihrem Prozessbevollmächtigten geschlossenen anwaltlichen Vertrages. So würde sich der Streitwert eines Rechtsstreits, in dem die Klägerin von ihren Vermietern auf Zahlung des sich aus der Betriebskostenabrechnung ergebenden Nachzahlungsbetrags in Anspruch genommen würde, auch nach dem Nachforderungsbetrag aus der Betriebskostenabrechnung ergeben. Auch dann hätte der Prozessbevollmächtigte der Klägerin im Falle der Rechtsverteidigung sämtliche Betriebskostenpositionen auf ihre Berechtigung hin überprüfen müssen.\nEtwas anderes ergibt sich auch aus der erteilten Deckungszusage vom [DATE] nicht. Hierin wurde nur allgemein eine Deckungszusage zur Interessenwahrnehmung hinsichtlich der Nebenkostenabrechnung erteilt, ohne dass ein bestimmter Gegenstandswert genannt wurde. Auch unter Berücksichtigung der Anfrage vom [DATE] kann nicht von einer Deckungszusage für einen Gegenstandswert in Höhe von 0 € ausgegangen werden. Zum einem war dem Schreiben des Prozessbevollmächtigten der Klägerin die Nebenkostenabrechnung für das Jahr [DATE] , aus der sich der Nachzahlungsbetrag für die Beklagte ergab, beigefügt. Zum anderen wird in dem Schreiben selbst ausgeführt, dass nur hinsichtlich der Höhe der Heizkosten, Wasserkosten und Straßenreinigungskosten, die sich auf insgesamt 0 € belaufen, Unregelmäßigkeiten festgestellt worden sind.\nEine Terminsgebühr gemäß RVG VV Nr. 0 ist nicht angefallen. Zwar ergibt sich aus der Vorbemerkung 0 Abs. 0 RVG VV, dass eine Terminsgebühr auch entstehen kann, wenn an auf die Vermeidung oder Erledigung des Verfahrens gerichteten Besprechungen auch ohne Beteiligung des Gerichts mitgewirkt wurde. Und Voraussetzung ist insoweit nicht, dass der Anspruch, der Gegenstand der Besprechung war, bereits bei Gericht anhängig gemacht worden ist . Voraussetzung hierfür ist aber, dass ein unbedingter Klageauftrag erteilt worden ist . Dies ist hier nicht der Fall. Der von der Klägerin vorgelegten Vollmacht vom [DATE] ist zwar die Erteilung zur Prozessführung zu entnehmen. Sie enthält aber genauso die Beauftragung mit der Vertretung bei außergerichtlichen Verhandlungen aller Art. Der Auftrag zur Prozessführung ist daher nur für den Fall erteilt worden, dass die außergerichtliche Beilegung gescheitert ist. Ferner war im Schreiben des Prozessbevollmächtigten der Klägerin vom [DATE] nur von einer außergerichtlichen Überprüfung und teilweisen Zurückweisung die Rede. Der in Rede stehende Termin ist schließlich ausweislich der von der Klägerin vorgelegten Unterlagen bereits am [DATE] durchgeführt worden, so dass der Prozessbevollmächtigte der Klägerin in seinem Schreiben am [DATE] auf die etwaige Notwendigkeit eines Prozesses hätte eingehen können.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall zu Rechtsschutzversicherung, Gegenstandswert und Terminsgebühr bei Prüfung einer Betriebskostenabrechnung; kein Bezug zu Mitbestimmungsrecht, BEM, Gefährdungsbeurteilung oder Einigungsstelle."
+  }
+}

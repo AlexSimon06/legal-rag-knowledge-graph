@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAnspruchsgrundlage für diesen Anspruch ist [REF] . Diese Vorschrift findet auf die Verwaltungstätigkeit des Beklagten in Niedersachsen Anwendung. 0 Anders als in anderen Bundesländern, u.a. auch Bremen und Hamburg, ist die Landesrundfunkanstalt in Niedersachsen nicht von dem Anwendungsbereich des Verwaltungsverfahrensgesetzes ausgenommen. Soweit der Beklagte für seine Argumentation u.a. auf die Rechtsprechung des VGH Baden-Württemberg verweist , ist dieser Hinweis unbehelflich, weil die Rechtslage nach dortigem Landesrecht insofern eine andere ist als die Landesrundfunkanstalt vom Anwendungsbereich des Verwaltungsverfahrensgesetzes ausdrücklich ausgenommen ist. In Niedersachsen gibt es einen derartigen Ausschluss nicht, so dass es bei der Grundnorm des [REF] wVfG bleibt. Danach gilt u.a. für die öffentlich-rechtliche Verwaltungstätigkeit der der Aufsicht des Landes unterstehenden Anstalten das Verwaltungsverfahrensgesetz . Im Bereich des Rundfunkgebührenrechts unterliegt der Beklagte einer derartigen Aufsicht, denn er nimmt in diesem Bereich eine hoheitliche Aufgabe mit der Befugnis wahr, in die Rechte der Rundfunkempfänger einzugreifen. In diesem Bereich der dualen Rundfunkordnung kann sich der Beklagte nicht auf sein Grundrecht der Freiheit der Berichterstattung aus [REF] berufen, das Anlass für die Herausnahme seiner Tätigkeit aus dem Anwendungsbereich einiger Verwaltungsverfahrensgesetze gewesen ist. Denn er wird hier, wie die anderen in [REF] wVfG genannten Körperschaften hoheitlich tätig. Hieraus ergibt sich, dass entgegen der Auffassung des Beklagten auch Sinn und Zweck der in anderen Ländern geltenden Regelung, Rundfunkanstalten aus dem Anwendungsbereich des Verwaltungsverfahrensgesetzes herauszunehmen, nicht dafür herangezogen werden können, dies müsse in Niedersachsen auch ohne entsprechende gesetzliche Regelung im Wege der Auslegung zum selben Ergebnis führen. Da der Beklagte im Gebührenrecht hoheitlich tätig wird und nicht im Rahmen der Freiheit der Berichterstattung, spricht der Sinn und Zweck, der hinter den abweichenden Länderregelungen steht, gerade gegen eine Herausnahme der Verwaltungstätigkeit der Rundfunkanstalten aus dem Anwendungsbereich des Verwaltungsverfahrensgesetzes . Folgerichtig und der Argumentation des Beklagten entgegengesetzt hat das OVG Münster die nordrhein-westfälische Regelung in [REF] , wonach dieses Gesetz nicht für Tätigkeiten der Landesrundfunkanstalt gilt, im Bereich der Heranziehung zu Rundfunkgebühren einschränkend dahin ausgelegt, dass sie hier nicht gilt .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anwendung des Verwaltungsverfahrensgesetzes auf Rundfunkanstalten in Niedersachsen.",
+    "bm25_query": "Verwaltungsverfahrensgesetz Rundfunkanstalt Niedersachsen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Verwaltungsverfahrensgesetz",
+      "Rundfunkgebührenrecht",
+      "Öffentlich-rechtliche Verwaltung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Rundfunkrecht",
+      "Verwaltungsverfahren",
+      "Rundfunkrecht und Gebührenordnung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

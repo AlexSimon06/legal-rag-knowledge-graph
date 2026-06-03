@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDavon zu unterscheiden ist die Frage der Berechnung der Höhe des besoldungsrechtlichen Ausgleichs im Falle einer Störung der Altersteilzeit, die nach Maßgabe des § 0a ATZV dann gegeben ist, wenn die Altersteilzeit mit ungleichmäßiger Verteilung der Arbeitszeit vorzeitig endet, was hier unstreitig der Fall ist. Im Rahmen des besoldungsrechtlichen Ausgleichs kommt es aber nicht darauf an, ob die Krankzeiten \"en bloc\" mehr als sechs Monate andauerten, sondern es ist nach der eindeutigen Regelung des § 0a Satz 0 ATZV darauf abzustellen, ob die Zeiten ohne Dienstleistung \"insgesamt\" also über den gesamten Zeitraum der Arbeitsphase hinweg betrachtet sechs Monate überschreiten. Es kommt auch nicht darauf an, ob dem Kläger noch Urlaubstage zustanden; dies wirkt sich nach der eindeutigen Regelung der ATZV im Rahmen des besoldungsrechtlichen Ausgleichs nicht aus. Ob dem Kläger ein Anspruch aus [REF] /EG des Europäischen Parlaments und des Rates vom [DATE] über bestimmte Aspekte der Arbeitszeitgestaltung auf Abgeltung nicht genommenen Urlaubs zusteht,\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Besoldungsrecht und Altersteilzeit.",
+    "bm25_query": "Besoldungsrechtlicher Ausgleich Altersteilzeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Altersteilzeit",
+      "Besoldungsrecht",
+      "Krankheitszeiten",
+      "Urlaubsanspruch",
+      "Arbeitszeitgestaltung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Besoldungsrecht und Altersteilzeit",
+      "Urlaubsrecht und Abgeltung",
+      "Arbeitsrecht und Krankheitszeiten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

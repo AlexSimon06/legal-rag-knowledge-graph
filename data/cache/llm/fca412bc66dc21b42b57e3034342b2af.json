@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Gesetz beschränkt diesen Vorrang nicht auf solche Anlagen, welche der Wegeunterhaltspflichtige selbst herstellt, sondern lässt eine Ausführung unter seiner Beteiligung genügen, wenn sich die Ausführung des Vorhabens noch als seinen eigenen Aufgaben dienend darstellt. Das Gesetz erkennt mit dieser Wendung den tatsächlichen Befund an, dass die Wegeunterhaltspflichtigen besondere Anlagen, die ihren Aufgaben dienen, nicht stets selbst herstellen, sondern sich hierfür unterschiedlicher Gestaltungen namentlich gesellschaftsrechtlicher Art bedienen. Diese verbreitete und rechtlich zulässige Möglichkeit wahrzunehmen, soll den Gemeinden und anderen Wegeunterhaltspflichtigen nicht dadurch erschwert werden, dass bei Wahrnehmung einer solchen Möglichkeit stets der Vorrang ihrer Anlage vor der Telekommunikationslinie verloren geht . Dem Wegebaulastträger soll es demnach unbenommen bleiben, sich bei der Festlegung der für die Ausführung eines Vorhabens bzw. einer staatlichen Aufgabe der aus seiner Sicht geeigneten juristischen Konstruktion zu bedienen . Er ist daher auch nicht auf bestimmte, insbesondere auf privatrechtliche Gesellschaftsformen beschränkt, sondern kann sich bei der Ausführung späterer besonderer Anlagen auch juristischer Personen des öffentlichen Rechts bedienen, ohne allein deshalb einer Privilegierung nach [REF] verlustig zu gehen .\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Zulassung der Berufung wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird für das Zulassungsverfahren auf 0 Euro festgesetzt.\nDas Zulassungsvorbringen, auf das die Prüfung durch den Senat beschränkt ist, führt nicht zu ernstlichen Zweifeln an der Richtigkeit des erstinstanzlichen Urteils i. S. v. § 0 Abs. 0 Nr. 0 VwGO. Es vermag nicht die entscheidungstragende Annahme des Verwaltungsgerichts in Frage zu stellen, die Klage auf Vornahme dienstrechtlicher Maßnahmen gegenüber dem Mitarbeiter des Jugendamtes der Stadt N. , Herrn T. T0. , sei wegen fehlenden Rechtsschutzinteresses unzulässig. Weder die nach dem materiellen Recht unter Berücksichtigung auch der Rechtsprechung des EuGH zu beurteilende Frage, inwieweit auch Väter von nichtehelichen Kindern ein Umgangsrecht beanspruchen können, noch der Umgang des besagten Mitarbeiters der Beklagten mit dieser Frage in Anbetracht des Vorliegens einer bloßen Unterbrin-gung der Tochter des Klägers zur Pflege vermögen dem Kläger einen Rechtsanspruch gegen die Beklagte auf ein dienstrechtliches Einschreiten gegen Herrn T0. und sei es auch nur im Wege der \"Abmahnung\" zu verschaffen. Rechte und Pflichten in dem öffentlichen Beschäftigungsverhältnis bestehen nur zwischen dem Mitarbeiter auf der einen und seinem Dienstherrn auf der anderen Seite. Außen-stehenden Dritten, und dazu gehört der Kläger als Privatperson, steht kein Recht zu, die aus diesem Dienst und Treueverhältnis resultierenden Rechte und Pflichten einzufordern und wie hier gewollt den Dienstherrn zu verpflichten, bestimmte Maßnahmen zu ergreifen. Eine außerhalb des öffentlichen Dienstverhältnisses bestehende Person hat keinen Rechtsanspruch darauf, dass der Dienstherr in einer bestimmten Art und Weise seine Dienstherrenfunktion wahrnimmt.\nFür die Einräumung eines Umgangsrechts an sich sind die Familiengerichte zuständig und nicht die Jugendämter und die deren Vorgehen kontrollierenden Verwaltungsgerichte. Wenn sich das Verwaltungsgericht hier nicht mit der Frage eines Umgangsrechts des Klägers mit seiner Tochter und mit der Handhabung dieser Problematik durch den Mitarbeiter der Beklagten auseinandergesetzt hat, ist das deshalb nicht zu beanstanden.\nVor dem Hintergrund der vorstehenden Ausführungen kommt auch eine Berufungszulassung nach [REF] wegen grundsätzlicher Bedeutung der Rechtssache nicht in Betracht, denn das vom Kläger angeschnittene und ohnehin nicht in konkrete Fragen gekleidete Problem der Erteilung einer Umgangsgenehmigung stellt sich im vorliegenden Verfahren nicht.\nDieser Beschluss ist gem. [REF] und hinsichtlich der Streitwertfestsetzung nach [REF] unanfechtbar. Das Urteil des Verwaltungsgerichts ist nunmehr rechtskräftig .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu dienstrechtlichen Maßnahmen/Jugendamt und Umgangsrecht; die Query behandelt Vorrang von Straßenbaulastträger-Anlagen vor TK-Leitungen. Kein thematischer Bezug."
+  }
+}

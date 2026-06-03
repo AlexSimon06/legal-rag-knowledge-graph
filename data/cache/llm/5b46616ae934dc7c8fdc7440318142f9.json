@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNach der bereits erwähnten Rechtsprechung des Europäischen Gerichtshofs und der ihr folgenden Rechtsprechung des Bundesverwaltungsgerichts sind schwere Straftaten i.S.d. [REF] vor allem terroristische Handlungen, die durch ihre Gewalt gegenüber der Zivilbevölkerung gekennzeichnet sind, auch wenn mit ihnen vorgeblich politische Ziele verfolgt werden. Allerdings rechtfertigt allein der Umstand, dass eine Person einer Organisation angehört, die wie hier die PKK wegen ihrer Beteiligung an terroristischen Handlungen in der sog. EU-Terrorliste aufgeführt ist, und sie den von dieser Organisation geführten bewaffneten Kampf aktiv unterstützt, nicht automatisch die Annahme eines Ausschlussgrundes nach dieser Vorschrift. Es bedarf vielmehr in jedem Einzelfall einer Würdigung der genauen tatsächlichen Umstände, um zu ermitteln, ob die von der Organisation begangenen Handlungen schwere nichtpolitische Straftaten im Sinne des Ausschlussgrundes sind und ob der betreffenden Person eine individuelle Verantwortung für die Verwirklichung dieser Handlungen zugerechnet werden kann. Erforderlich ist danach eine dem in der Vorschrift verlangten Beweisniveau der Annahme aus schwerwiegenden Gründen genügende Zurechnung eines Teils der Verantwortung für Handlungen, die von der Organisation im Zeitraum der Mitgliedschaft begangen wurden. Eine solche individuelle Verantwortung für die Verwirklichung der Handlungen der Organisation ist anhand sowohl objektiver als auch subjektiver Kriterien zu ermitteln. Dabei ist die tatsächliche Rolle der betreffenden Person bei der Verwirklichung der fraglichen Handlungen, ihre Position innerhalb der Organisation, der Grad der Kenntnis, die sie von diesen Handlungen hatte oder haben musste, sowie etwaige Pressionen oder andere verhaltensbeeinflussende Faktoren zu berücksichtigen. Erfasst wird mithin sowohl der Täter als auch der Anstifter einer schweren nichtpolitischen Straftat. Auch der in sonstiger Weise Beteiligte ist für eine schwere nichtpolitische Straftat verantwortlich, wenn er eine strafrechtlich relevante Beihilfe begangen hat. Allerdings muss auch im Fall der Beihilfe der Tatbeitrag nach seinem Gewicht dem einer schweren nichtpolitischen Straftat im Sinne dieser Vorschrift entsprechen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "schwere Straftaten, terroristische Handlungen, individuelle Verantwortung, Ausschlussgrund",
+    "use_concept_lookup": true,
+    "concepts": [
+      "schwere Straftaten",
+      "terroristische Handlungen",
+      "Ausschlussgrund",
+      "individuelle Verantwortung",
+      "Beihilfe"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Europäisches Recht und Terrorismus",
+      "Strafrecht und individuelle Verantwortung",
+      "Asylrecht und Ausschlussgründe"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

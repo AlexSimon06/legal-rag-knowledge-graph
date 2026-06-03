@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNunmehr hat der EuGH in der KHS-Entscheidung seine Schlussfolgerung im Schultz-Hoff-Urteil, dass eine nationale Bestimmung, mit der ein Übertragungszeitraum festgelegt wird, nicht das Erlöschen des Anspruchs des Arbeitnehmers auf bezahlten Jahresurlaub vorsehen kann, wenn der Arbeitnehmer nicht tatsächlich die Möglichkeit hatte, diesen Anspruch auszuüben, ausdrücklich „nuanciert“ . Er hat erkannt, dass Art. 0 Abs. 0 der Arbeitszeitrichtlinie dahin auszulegen ist, dass er einzelstaatlichen Rechtsvorschriften oder Gepflogenheiten nicht entgegensteht, die die Möglichkeit für einen während mehrerer Bezugszeiträume in Folge arbeitsunfähigen Arbeitnehmer, Ansprüche auf bezahlten Jahresurlaub anzusammeln, dadurch einschränken, dass sie einen Übertragungszeitraum von 0 Monaten vorsehen, nach dessen Ablauf der Anspruch auf bezahlten Urlaub erlischt . Angesichts dieser geänderten Rechtsprechung des EuGH ist die Frage in Rechtsprechung und Literatur unterschiedlich beantwortet worden, ob auch nach der „nuancierten“ Rechtsprechung des EuGH an einer zeitlich nicht begrenzten Ansammlung von Urlaubsansprüchen bei lang andauernder Arbeitsunfähigkeit festzuhalten sei. Erörtert wurde, ob aufgrund der Erkenntnis des EuGH in der KHS-Entscheidung, dass die Arbeitszeitrichtlinie nur einen Übertragungszeitraum verlangt, der die Dauer des Bezugzeitraums deutlich überschreitet , und ein Übertragungszeitraum von 0 Monaten diese Voraussetzung bei einem Bezugszeitraum von einem Jahr erfüllt, § 0 Abs. 0 Satz 0 BUrlG unionsrechtskonform so ausgelegt werden kann oder muss, dass diese Vorschrift auch die Mindesturlaubsansprüche bei lang andauernder Arbeitsunfähigkeit begrenzt. Diskutiert wurde auch, ob der Wortlaut des § 0 Abs. 0 Satz 0 BUrlG aufgrund der Bindung der Gerichte an Recht und Gesetz einer richtlinienkonformen Rechtsfortbildung und zeitlichen Begrenzung der gesetzlichen Urlaubsansprüche bei Dauererkrankung des Arbeitnehmers entgegensteht . Letzteres ist nicht der Fall. Eine modifizierte unionsrechtskonforme Auslegung von § 0 Abs. 0 Satz 0 BUrlG ist nach der modifizierten Rechtsprechung des EuGH in der KHS-Entscheidung geboten.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu EuGH-Rechtsprechung und Urlaubsansprüchen.",
+    "bm25_query": "EuGH KHS-Entscheidung Urlaubsansprüche Arbeitsunfähigkeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Urlaubsanspruch",
+      "Arbeitsunfähigkeit",
+      "EuGH-Rechtsprechung",
+      "BUrlG",
+      "Übertragungszeitraum"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Europäisches Arbeitsrecht",
+      "Urlaubsrecht und Arbeitsunfähigkeit",
+      "Rechtsfortbildung im Arbeitsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

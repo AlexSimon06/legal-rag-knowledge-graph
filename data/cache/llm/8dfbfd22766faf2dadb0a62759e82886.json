@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDiese Einschätzung beruht auf der Auswertung der dem Gericht zu der Situation anerkannter Schutzberechtigter in Bulgarien aktuell vorliegenden Erkenntnisquellen , denen das Folgende entnommen werden kann:\n\nFall-Text (gekürzt):\nDie Beschwerde hat keinen Erfolg. Die auf die dargelegten Gründe beschränkte Überprüfung im Rahmen des Beschwerdeverfahrens führt nicht zu einer Abänderung der Entscheidung des Verwaltungsgerichts, welches mit dem angefochtenen Beschluss die aufschiebende Wirkung der erstinstanzlich erhobenen Klage der Antragstellerin gegen die Entlassungsverfügung der Bezirksregierung E. vom 0. März [DATE] und deren Widerspruchsbescheid vom [DATE] wiederhergestellt hat.\nDie Beschwerde stützt sich allein darauf, dass entgegen der Annahme des Verwaltungsgerichts die Übernahme der Antragstellerin in das Beamtenverhältnis auf Probe in Kenntnis der angeborenen und nach dem Vortrag der Antragstellerin bereits im Kleinkindalter mit Erfolg behandelten Hüftdysplasie kein Präjudiz in Bezug auf eine spätere gesundheitliche Eignung der Antragstellerin begründen könne. Die Antragstellerin sei bereits vor ihrer Berufung in das Beamtenverhältnis auf Probe auf das Erfordernis einer erneuten amtsärztlichen Untersuchung vor Berufung in das Beamtenverhältnis auf Lebenszeit hingewiesen worden. Ihr seien daher die Vorbehalte bekannt gewesen. Diese Vorbehalte erlaubten es nach dem Urteil des VGH Baden-Württemberg vom [DATE] , einen Beamten nach Ablauf der Probezeit zu entlassen, auch wenn er in Kenntnis gesundheitlicher Bedenken in das Beamtenverhältnis auf Probe übernommen worden sei und sich der Gesundheitszustand während der Probezeit nicht geändert habe.\nMit diesem Vorbringen wird die zutreffende Argumentation des Verwaltungsgerichts im angefochtenen Beschluss nicht entkräftet. Der der Antragstellerin vor ihrer Berufung in das Beamtenverhältnis auf Probe schriftlich erteilte Hinweis, dass vor einer Berufung in das Beamtenverhältnis auf Lebenszeit wegen der amtsärztlich festgestellten Hüftgelenksfehlbildung eine erneute Untersuchung erforderlich werde, erlaubt nicht die von der Beschwerde gezogenen Schlüsse.\nNach dem vor Übernahme der Antragstellerin in das Beamtenverhältnis auf Probe bekannt gewordenen Gesundheitszustand war, worauf der angefochtene Beschluss zutreffend hinweist, mit einer weiteren Besserung oder Genesung ersichtlich nicht zu rechnen. Die Probezeit konnte daher unter gesundheitlichen Aspekten von Anfang an nur der Beobachtung dienen, ob sich das Risiko der Verwirklichung gesundheitlicher Spätfolgen realisieren würde. Der Zweck der zweiten Untersuchung bestand darin festzustellen, ob sich der Gesundheitszustand der Antragstellerin während der Probezeit derart verschlechtert hatte, dass von einer gesundheitlichen Eignung für die Übernahme in das Beamtenverhältnis auf Lebenszeit nicht mehr ausgegangen werden konnte. Eine derartige Verschlechterung ist bei der Nachuntersuchung nicht festgestellt worden.\nNach dem konkreten Krankheitsbild geht auch der Hinweis der Beschwerde auf das Urteil des VGH Baden-Württemberg fehl. Danach kann einem Beamten auf Probe, der unter Bedenken hinsichtlich seiner gesundheitlichen Eignung in das Beamtenverhältnis auf Probe berufen wird, möglicherweise die spätere Übernahme in das Beamtenverhältnis auf Lebenszeit trotz unverändertem Gesundheitszustand versagt werden, wenn die ursprünglichen Zweifel an der gesundheitlichen Eignung auf Gründen beruhten, die von dem Beamten beeinflussbar sind und der Beamte ausdrücklich darauf hingewiesen worden ist, er möge die Probezeit zu einer positiven Beeinflussung nutzen, z.B. durch Gewichtsreduktion. Abgesehen davon, dass insoweit ein konkreter, verhaltensbezogener Hinweis erfolgen muss, der nicht allein in dem bloßen Hinweis auf eine später erforderlich werdende erneute Untersuchung gesehen werden kann, liegt bei der Antragstellerin auch kein Krankheitsbild vor, welches von ihr positiv beeinflussbar ist.\nDie den Beschluss selbstständig tragenden Erwägungen zur mangelhaften Begründung der Anordnung der sofortigen Vollziehung [REF] greift die Beschwerde nicht an; sie wiederholt insoweit lediglich die vom Verwaltungsgericht als nicht ausreichend erachtete Begründung.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beamtenrechtliche Frage zur gesundheitlichen Eignung und Entlassung aus dem Probebeamtenverhältnis; keine Bezüge zu Schutzberechtigten in Bulgarien oder Asyl-/Aufenthaltsrecht."
+  }
+}

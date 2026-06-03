@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Kläger legte dagegen am [DATE] Widerspruch ein. Zu dessen Begründung trug er vor, der Standort befinde sich in einem Mischgebiet, das durch Fremdwerbeanlagen zulässig genutzt werden könne. Eine Ortsbildbeeinträchtigung sei nicht zu befürchten. Die Werbetafel sei nicht überdimensioniert, sondern orientiere sich ihrem Maß nach an der Bestandsbebauung. Ein generalisierender Fremdwerbeausschluss durch Satzung sei nach der Rechtsprechung des Bundesverwaltungsgerichts unzulässig. Die Satzung nehme keine Binnendifferenzierung vor und überziehe nach der BauNVO inhomogene Gebietstypen mit einem großflächigen Fremdwerbeausschluss. Im Satzungsgebiet befänden sich Fremdwerbeanlagen im Euroformat . Unter Verweis auf das Urteil des OVG Nordrhein-Westfalen vom [DATE] [REF] führte der Kläger aus, es bedürfe einer konkreten Verkehrsgefährdung, um einen Verstoß gegen § 0 LBO anzunehmen. Daran fehle es vorliegend. Es gebe am Vorhabenstandort keinen Unfallschwerpunkt und die Werbetafel verdecke den freien Blick nicht. Die Straßenführung sei gerade und übersichtlich. Die Werbetafel wirke auch nicht verunstaltend im Sinne der Rechtsprechung des VGH Baden-Württemberg . Die ... in Sinsheim sei eine modern geprägte Durchgangsstraße, in der eine Plakatanschlagtafel normal wirke. Es fehle an einer besonders schutzwerten näheren Umgebung.0\n\nFall-Text (gekürzt):\nDas Amtsgericht hat die Eintragungsanträge im Hinblick auf die für beide Dienstbarkeiten als Rechtsinhalt vorgesehenen wechselseitigen Verzicht auf Unterhaltungs und Erhaltungsansprüche im Ergebnis zu Recht beanstandet. Dabei bedarf die Frage, ob und inwieweit neben den [REF] „dingliche“ Vereinbarungen über Instandsetzungspflichten im weitesten Sinne zulässig und eintragungsfähig sind , keiner Entscheidung. Denn die vorliegende Vereinbarung kann als dinglicher Rechtsinhalt schon deshalb nicht eingetragen werden, weil sie keinen greifbaren rechtlichen Inhalt hat.\nDie Vereinbarung, dass keine Unterhaltungspflicht nach [REF] besteht, ist inhaltsleer, da eine Verpflichtung nach [REF] nur bestehen kann, wenn eine solche positiv vereinbart wird. Von daher geht die Eintragungsbewilligung möglicherweise von einem falschen Verständnis des Verhältnisses zwischen [REF] einerseits und [REF] andererseits aus. Gesetzliche Leistungspflichten im Rahmen des sog. Begleitschuldverhältnisses einer Dienstbarkeit werden nur durch [REF] und grundsätzlich nur für den Dienstbarkeitsberechtigten begründet. Diese Verpflichtung beschränkt sich auf das Integritätsinteresse des Eigentümers hinsichtlich seines Grundeigentums und umfasst von daher lediglich Maßnahmen zur Vermeidung von Beeinträchtigungen, die Wahrung der Verkehrssicherungspflicht sowie ggf. die Erhaltung\neines optisch einwandfreien Zustands der Anlage . Den Eigentümer treffen in diesem Zusammenhang auch dann keine primären Unterhaltungspflichten i.w.S. gegenüber dem Berechtigten, wenn er zur Mitbenutzung der Anlage berechtigt ist. Vielmehr wird sein Anspruch aus [REF] in diesem Fall umfangs-, i.d.R. also kostenmäßig auf den Nutzungsanteil des Dienstbarkeitsberechtigten beschränkt .\nEine reine Vereinbarung über einen Ausschluss jeglicher Unterhaltungspflicht könnte danach im Ausgangspunkt nur im Anwendungsbereich des § 0 S. 0 BGB eintragungsfähig sein, also als Verzicht der Grundstückseigentümer auf eine ihrem Integritätsinteresse Rechnung tragende Unterhaltungspflicht. Nicht eintragungsfähig ist demgegenüber ein Verzicht der Dienstbarkeitsberechtigten auf eine Unterhaltungspflicht der Grundstückseigentümer, weil diese ohnehin nach § 0 S. 0 BGB nur besteht, wenn sie positiv gesondert vereinbart ist. Der Rechtsinhalt des gesetzlichen Schuldverhältnisses zur Dienstbarkeit, der sich ohnehin bereits aus der gesetzlichen Vorschrift ergibt, kann nicht Gegenstand einer Vereinbarung der Beteiligten sein, die im Wege der Bezugnahme erneut als Inhalt des dinglichen Rechts im Grundbuch eingetragen wird. Die Beteiligten werden zu erwägen haben, ob eine solche notwendig einseitige Verzichtsvereinbarung überhaupt ihren Vorstellungen entspricht. Dabei wird zu berücksichtigen sein, dass die dem Integritätsinteresse der Grundstückseigentümer Rechnung tragende Unterhaltungspflicht wie bereits ausgeführt auch die Verkehrssicherungspflicht in Ansehung des Luftschutzstollens umfasst. Bei einer Mitbenutzung durch die Grundstückseigentümer trifft diese Pflicht im Außenverhältnis gegenüber Dritten sowohl diese als auch die Dienstbarkeitsberechtigten. Nach dem gegenwärtigen Sachstand erscheint dem Senat zweifelhaft, ob die Grundstückseigentümer in ihrem Innenverhältnis zu den Dienstbarkeitsberechtigten durch einen Erlass der Rechte nach § 0 S. 0 BGB auch auf deren Beteiligung an erforderlichen Maßnahmen zur Wahrung der Verkehrssicherungspflicht verzichten, die Grundstückseigentümer diese als im wirtschaftlichen Ergebnis allein übernehmen wollen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Zivilrechtliche Grundbuch-/Dienstbarkeitsfragen (Unterhaltungspflichten, BGB). Keine Aussage zu Baurecht, Werbeanlagen, Ortsbild oder Verkehrssicherung nach LBO. Daher für die Query nicht einschlägig."
+  }
+}

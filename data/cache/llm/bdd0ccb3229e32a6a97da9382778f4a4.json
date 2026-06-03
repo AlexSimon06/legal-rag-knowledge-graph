@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nGrundsätzliche Bedeutung im Sinne dieser Vorschrift kommt einer Rechtssache zu, wenn die für ihre Beurteilung des Streitfalls maßgebliche Rechtsfrage das abstrakte Interesse der Allgemeinheit an einer einheitlichen Entwicklung und Handhabung des Rechts berührt. Dies ist nur der Fall, wenn die für bedeutsam gehaltene Rechtsfrage im Allgemeininteresse klärungsbedürftig und im Streitfall klärbar ist .\n\"0. Setzt der Vorsteuerabzug nach [REF] zwingend voraus, dass auf den Rechnungen selbst ein Lieferdatum angegeben ist oder genügt es, wenn sich das Datum der Lieferung aus anderen Unterlagen der Buchführung wie etwa der Barquittung vom Liefertag oder dem Folgetag ergibt? 0. Ist der Vorsteuerabzug zu gewähren, wenn das Finanzamt nicht alles unternommen hat, um zu verhindern, dass ein Lieferant, der bereits wegen mehrfacher Steuerhinterziehung verurteilt ist, erneut eine Steuerhinterziehung begeht, indem er Lieferungen an einen gutgläubigen anderen Unternehmer ausführt, dann aber untertaucht und damit eine sonst mögliche Korrektur der Rechnung Ergänzung des Lieferdatums nicht mehr möglich ist? 0. Führt der Umstand, dass das Finanzamt Fehler dabei gemacht hat, eine weitere Steuerhinterziehung eines bereits wegen mehrfacher Steuerhinterziehung verurteilten Steuerpflichtigen, der Umsätze und Einkünfte aus Lieferungen an einen gutgläubigen anderen Unternehmer nicht versteuert, sondern untertaucht und damit eine sonst mögliche Korrektur der Rechnung Ergänzung des Lieferdatums nicht mehr möglich ist, bei dem gutgläubigen anderen Unternehmer zu einer Reduzierung der an ihn für den Vertrauensschutz zu stellenden Forderungen?\"\nAlle drei Fragen können in dem vom Kläger angestrebten Revisionsverfahren nicht geklärt werden, weil sie von Tatsachen ausgehen, die das Finanzgericht in seinem Urteil nicht festgestellt hat. In einem solchen Fall scheidet aber eine Zulassung der Revision nach [REF] aus .\nHinsichtlich der ersten Frage hat das FG nicht festgestellt, dass sich im Streitfall \"das Datum der Lieferung aus anderen Unterlagen der Buchführung wie etwa der Barquittung vom Liefertag oder dem Folgetag ergibt\". Es hat vielmehr u.a. zutreffend ausgeführt, aus den Barzahlungsquittungen ergebe sich nicht der Lieferzeitpunkt, sondern lediglich der Zahlungszeitpunkt .\nIm Übrigen hat der BFH bereits geklärt, dass in einer Rechnung der Zeitpunkt der Lieferung außer in den Fällen des [REF] auch dann zwingend anzugeben ist, wenn er mit dem Ausstellungsdatum der Rechnung identisch ist .\nAus vorstehenden Gründen kann die Revision auch nicht gemäß [REF] zugelassen werden. Eine Fortbildung des Rechts auf der Grundlage eines vom FG nicht festgestellten Sachverhalts ist nicht möglich.\nSoweit der Kläger eine Zulassung der Revision zur Fortbildung des Rechts deshalb für notwendig hält, weil trotz der Entscheidung des BFH in BFHE 0, 0, BStBl II [DATE] , 0 \"fraglich\" sei, \"ob die neue Fassung des [REF] mit der EG-Richtlinie zu vereinbaren\" sei, hat er keine neuen Gesichtspunkte vorgebracht, die der BFH in diesem Urteil nicht schon berücksichtigt hat .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidet direkt zur Zulassung wegen grundsätzlicher Bedeutung: Anforderungen (Allgemeininteresse, Klärungsbedürftigkeit/-fähigkeit) und Ablehnung mangels Tatsachenfeststellungen sowie bereits geklärter Rechtslage."
+  }
+}

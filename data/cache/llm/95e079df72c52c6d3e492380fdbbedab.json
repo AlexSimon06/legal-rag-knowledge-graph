@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIm Rahmen einer Vorlage an den Unterausschuss Personal sowie den Haushalts und Finanzausschuss des Landtags Nordrhein-Westfalen vom [DATE] hat der Finanzminister anlässlich der Anhörung der Sachverständigen zu einzelnen, von diesen angesprochenen Aspekten Stellung genommen . Hinsichtlich der von den kommunalen Spitzenverbänden geltend gemachten Rechtsfehlerhaftigkeit der Gesetzesbegründung bezüglich der Verminderung der linearen Erhöhung der Bezüge um jeweils 0 Prozentpunkte auch für kommunale Beamte ist darin klargestellt worden, dass die Begründung zum Gesetzentwurf ausdrücklich die gesetzliche Grundlage in § 0a Abs. 0 Satz 0 ÜBesG NRW benenne. Im Hinblick auf die Verfassungsmäßigkeit der Alimentation von Beamten und Richtern könnten die Darlegungen der Vereinigung der Verwaltungsrichterinnen und Verwaltungsrichter des Landes Nordrhein-Westfalen nicht überzeugen, da die Verletzung des Kernbereichs der Alimentation darin nicht schlüssig begründet werde. Insbesondere werde übersehen, dass für die Angemessenheit der Besoldungsentwicklung nicht ein bestimmtes Jahr als fixer Ausgangspunkt genommen werden könne. Der Entscheidung des Bundesverfassungsgerichts vom 0. [DATE] zur Professorenbesoldung in Hessen [REF] , in deren Rahmen die dortige A-Besoldung als Vergleichsmaßstab herangezogen werde, könne entnommen werden, dass deren Höhe keinen verfassungsrechtlichen Bedenken begegne. Ungeachtet dessen sei der herangezogene Vergleichsmaßstab unzutreffend, da die zur Bestimmung der Entwicklung der allgemeinen wirtschaftlichen Verhältnisse herangezogene Entwicklung der Gehälter in Gesamtdeutschland auch die nach der Wiedervereinigung in den ersten Jahren sehr hohen Gehaltssteigerungen in Ostdeutschland einbeziehe, wohingegen für die Besoldungsentwicklung nur die Besoldung für Nordrhein-Westfalen berücksichtigt werde. Unter Berücksichtigung der landesspezifischen Zahlen ergebe sich vielmehr, dass die Besoldung im Rahmen der 0-jährigen Betrachtung am Beispiel der Endstufe von A 0 ÜBesG NRW nur 0 Prozent hinter der allgemeinen Entwicklung der Gehälter in Nordrhein-Westfalen zurückliege. Der Vergleich der Steigerungen von Gehalt und Besoldung belege auch, dass die Steigerungen seit [DATE] in Nordrhein-Westfalen in etwa gleich oft zum Vorteil der Besoldung wie zum Vorteil der Gehälter ausgefallen seien. Ferner weise auch die im Anhörungstermin von der Vereinigung vorgelegte Neuberechnung zur Gehaltssteigerung in Nordrhein-Westfalen insoweit Fehler auf, als sie nicht die Gehaltssteigerungen je Arbeitnehmer, sondern die Steigerung der Summe aller Gehälter in Nordrhein-Westfalen berücksichtige; in der Mehrzahl der Jahre, in denen die Anzahl der Beschäftigten größer als im Vorjahr gewesen sei, sei die Steigerung der Summe aller Gehälter jedoch größer als die Gehaltssteigerung je Arbeitnehmer gewesen. Abschließend werde im Übrigen zur Ergänzung der Gesetzesbegründung ausdrücklich auf die Begründung zum Entwurf des BesVersAnpG [DATE] / [DATE] NRW sowie den angenommenen Entschließungsantrag der Fraktion der SPD und der Fraktion BÜNDNIS 0/DIE GRÜNEN Bezug genommen, soweit die darin enthaltenen rechtlichen Bewertungen, Würdigungen, Auffassungen und Darlegungen nicht im Widerspruch zu den Entscheidungsgründen des Urteils des VerfGH VerfGH 0/0 stünden .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Beamtenbesoldung und Verfassungsmäßigkeit.",
+    "bm25_query": "Beamtenbesoldung Verfassungsmäßigkeit Nordrhein-Westfalen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Alimentation",
+      "Beamtenbesoldung",
+      "Verfassungsmäßigkeit",
+      "Gesetzesbegründung",
+      "Bundesverfassungsgericht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Beamtenrecht und Besoldung",
+      "Verfassungsrecht und Alimentation",
+      "Haushaltsrecht und Finanzen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

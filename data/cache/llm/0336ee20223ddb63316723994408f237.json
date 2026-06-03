@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nUnter Zugrundelegen der im Rahmen der Mitwirkungspflicht des Klägers nach [REF] angeführten Umstände kann ein inlandsbezogenes Abschiebungsverbot nicht festgestellt werden. Es kann nicht davon ausgegangen werden, dass im Hinblick auf den Schutz der familiären Bindungen des Klägers gemäß [REF] und [REF] seine Ausreise rechtlich unmöglich im Sinne des [REF] ist oder bezogen auf [REF] die Beklagte verpflichtet ist, dem Kläger trotz Vorliegens von Ausweisungsgründen eine Aufenthaltserlaubnis zu erteilen. 0 Dabei ist zu beachten, dass der grundrechtliche Schutz der Familie unmittelbar keinen Anspruch auf einen Aufenthalt im Bundesgebiet gewährt. Die Ausländerbehörde hat jedoch bei aufenthaltsrechtlichen Entscheidungen die familiären Bindungen des Ausländers an Personen, die sich berechtigterweise im Bundesgebiet aufhalten, u.a. bei Ermessensentscheidungen, pflichtgemäß, d. h. entsprechend dem Gewicht dieser Bindungen, in ihren Erwägungen zur Geltung zu bringen. Dieser verfassungsrechtlichen Pflicht des Staates zum Schutz der Familie entspricht ein Anspruch des Trägers des Grundrechts aus [REF] , dass die zuständigen Behörden und Gerichte bei der Entscheidung über den Aufenthalt seine Bindungen an im Bundesgebiet berechtigterweise lebende Familienangehörige angemessen berücksichtigen . Für die ausländerrechtlichen Schutzwirkungen aus [REF] ist die tatsächliche Verbundenheit zwischen den Familienmitgliedern entscheidend, wobei eine Betrachtung des Einzelfalles geboten ist. Der grundrechtliche Schutz des [REF] erfasst auch die familiären Bindungen des volljährigen Kindes zu seinen Eltern. Allerdings wird eine familiäre Gemeinschaft zwischen erwachsenen Kindern und ihren Eltern im Regelfall als Begegnungsgemeinschaft geführt; in diesen Fällen ist die Versagung einer Aufenthaltserlaubnis unbedenklich. Weitergehende Schutzwirkungen ergeben sich aus [REF] nur dann, wenn ein Familienmitglied auf die Lebenshilfe des anderen Familienmitglieds angewiesen ist und sich diese Hilfe allein im Bundesgebiet erbringen lässt. Nur unter diesen Voraussetzungen erfüllt die Familie im Kern die Funktion einer Beistandsgemeinschaft. Kann der Beistand nur im Bundesgebiet erbracht werden, weil einem beteiligten Familienmitglied ein Verlassen der Bundesrepublik nicht zumutbar ist, so drängt die Pflicht des Staates, die Familie zu schützen, im Regelfall einwanderungspolitische Belange zurück. Nach der Rechtsprechung des Bundesverfassungsgerichts verliert die grundrechtlich geschützte Beistandsgemeinschaft ihre Funktion nicht dadurch, dass sie nicht als Hausgemeinschaft gelebt wird oder die Lebenshilfe auch durch Dritte etwa Pflegepersonal erbracht werden kann. Vielmehr besteht eine Beistandsgemeinschaft grundsätzlich so lange, als ein Familienmitglied auf Lebenshilfe angewiesen ist und ein anderes Familienmitglied diese Hilfe tatsächlich regelmäßig erbringt . 0 Der Kläger hat jedoch nicht substantiiert dargelegt, dass seine Mutter weiterhin auf seine Lebenshilfe angewiesen ist und er diese tatsächlich regelmäßig erbringt. Der Kläger hat in Erfüllung seiner Mitwirkungspflicht nach [REF] entsprechende ärztliche Bescheinigungen über den aktuellen gesundheitlichen Zustand seiner Mutter nicht beigebracht. In den Verwaltungsvorgängen der Beklagten finden sich lediglich eine ärztliche Bescheinigung des Arztes Dr. C. vom [DATE] sowie ein Bericht des sozialpsychiatrischen Dienstes des Gesundheitsamtes des Landkreises Cuxhaven vom [DATE] . Auch wenn in dem Bericht des Gesundheitsamtes des Landkreises Cuxhaven angeführt wird, dass bei der Mutter des Klägers eine chronische depressive Verstimmung vorliege und wegen der Schwere des Krankheitsbildes eher von einer schlechten Prognose auszugehen sei, kann nicht ohne Weiteres angenommen werden, dass die Erkrankung nach Ablauf von mehr als sieben Jahren in unveränderter Schwere fortbesteht. Dabei ist zu berücksichtigen, dass die Pflegebedürftigkeit und die Notwendigkeit der Überwachung der Mutter im Hinblick auf die im Jahr [DATE] festgestellte Suizidalität auf Grund einer schweren depressiven Episode ärztlich attestiert wurde, die im Zusammenhang mit dem Verlust naher Familienangehöriger infolge eines Verkehrsunfalls Ende [DATE] stand. Daneben ist festzustellen, dass der Kläger von [DATE] bis [DATE] mithin über einen Zeitraum etwa 0 0/0 Jahren die zunächst notwendige Pflege seiner Mutter auf Grund seiner Inhaftierung nicht erbringen konnte. Dies kann darauf hindeuten, dass die Pflegebedürftigkeit der Mutter des Klägers zwischenzeitlich entfallen ist oder der Pflegebedarf durch Dritte etwa den Ehemann oder andere Familienangehörigen sichergestellt worden ist. Der Kläger macht insoweit ohne nähere Begründung lediglich geltend, die Pflegebedürftigkeit oder Selbstmordgefahr seiner Mutter sei unverändert gegeben und die gesundheitlichen Leiden hätten sich eher verschlechtert. Diese Behauptung macht der Kläger aber nicht glaubhaft, etwa durch Vorlage einer ärztlichen Bescheinigung.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte der familiären Bindungen und Ausländerrecht.",
+    "bm25_query": "Abschiebungsverbot, familiäre Bindungen, Aufenthaltserlaubnis, Ausländerrecht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Aufenthaltsrecht",
+      "Abschiebungsverbot",
+      "familiäre Bindungen",
+      "Mitwirkungspflicht",
+      "Beistandsgemeinschaft"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Ausländerrecht und Aufenthaltsgenehmigung",
+      "Familienrecht und Schutz der Familie"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

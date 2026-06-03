@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach ständiger Rechtsprechung ist ein Verkehrsraum dann öffentlich, wenn er entweder ausdrücklich oder mit stillschweigender Duldung des Verfügungsberechtigten für jedermann oder aber zumindest für eine allgemein bestimmte größere Personengruppe zur Benutzung zugelassen ist und auch so benutzt wird. Erfasst werden demnach nicht nur Verkehrsflächen, die nach dem Wegerecht des Bundes und der Länder dem allgemeinen Straßenverkehr gewidmet sind, sondern auch solche, deren Benutzung durch eine nach allgemeinen Merkmalen bestimmte größere Personengruppe ohne Rücksicht auf die Eigentumsverhältnisse am Straßengrund oder auf eine verwaltungsrechtliche Widmung durch den Berechtigten ausdrücklich oder faktisch zugelassen wird . Dem Schutzzweck der Vorschrift entsprechend sind „öffentlich“ darüber hinaus aber auch diejenigen Verkehrsflächen, bei denen ohne Rücksicht auf eine förmliche Widmung und ungeachtet der Eigentumsverhältnisse allein auf Grund ausdrücklicher oder nur stillschweigender Duldung seitens des Verfügungsberechtigten die Benutzung durch jedermann oder jedenfalls durch bestimmte Gruppen von Verkehrsteilnehmern dauernd oder vorübergehend zugelassen wird und die von der Allgemeinheit zu diesem Zweck auch tatsächlich benutzt werden . Ausschlaggebend ist, ob der Benutzerkreis die für den öffentlichen Straßenverkehr charakteristische Anonymität aufweist, denn nur dann besteht eine die Verhaltensgebote des [REF] rechtfertigende Schutzbedürftigkeit der Unfallbeteiligten und Geschädigten .\n\nFall-Text (gekürzt):\nTenor Die Revision des Angeklagten gegen das Urteil des Amtsgerichts Waiblingen vom [DATE] wird als unbegründet verworfen, weil die Nachprüfung des Urteils aufgrund der Revisionsrechtfertigung keinen Rechtsfehler zum Nachteil des Angeklagten ergeben hat . Der Beschwerdeführer trägt die Kosten seines Rechtsmittels. Gründe 0\nEs ist revisionsrechtlich nicht zu beanstanden, dass der Tatrichter der Buchstabenkombination „A.C.A.B“ den Sinngehalt „all cops are bastards“ beigemessen hat. 0\nOb eine Äußerung als Kundgabe der Missachtung eines anderen anzusehen ist, hängt von deren durch Auslegung zu ermittelnden objektiven Sinngehalt ab . Dabei sind neben dem Empfängerhorizont die Gesamtheit aller Umstände zu berücksichtigen, zu denen auch der Sprachgebrauch bestimmter Bevölkerungsgruppen gehört . Erfahrungsgemäß wird die Abkürzung „A.C.A.B.“ von zahlreichen Jugendsubkulturen, aber auch in der rechten Szene, für die englischsprachige Parole „all cops are bastards“ verwendet. Zwar ist der Revision zuzugestehen, dass das Amtsgericht sich mit möglichen anderen Deutungen der Buchstabenkombination nicht auseinandergesetzt hat. Dies ist im zu entscheidenden Fall indes unschädlich. Denn mögliche andere Deutungen sind im vorliegenden Fall rein theoretischer Natur. Es ist fernliegend, dass der Verurteilte, der sich an der Tankstelle bereits selbst mit Getränken versorgt hatte, bei dem in einiger Entfernung einen Unfall aufnehmenden Polizeizeugen „Acht Cola, Acht Bier“ bestellen oder diesen auf die in der autonomen Szene gängige Abwandlung „Autonome Chaoten argumentieren besser“ hinweisen wollte. 0\nDie Zuordnung des Zeugen zu der verunglimpften Personengruppe ist nicht zweifelhaft, nachdem dieser aufgrund seiner Dienstuniform eindeutig als Polizeibeamter zu erkennen war. Schließlich wurde durch den gleichzeitig mit der Äußerung erfolgten Fingerzeig auf den Zeugen erkennbar, dass sich die fragliche Äußerung trotz der Benutzung eines Sammelbegriffes auf den Geschädigten bezog. 0\nEbenfalls allgemeinem Erfahrungswissen entspricht es, dass in der jugendlichen Subkultur der Begriff „cop“ eine gängige Bezeichnung für einen Polizeibeamten ist. 0\nDie Bezeichnung einer Person als „Bastard“ ist sowohl in der englischen, als auch in der deutschen Sprache eindeutig ehrverletzend. Losgelöst von der ursprünglichen Bedeutung als uneheliches Kind hat der Begriff nach wie vor einen eindeutig abwertenden Charakter und wird auch heute ausschließlich dazu benutzt, die Minderwertigkeit des so Bezeichneten zum Ausdruck zu bringen. Durch die Bezeichnung als „Bastard“ wurde der Zeuge daher in seinem sozialen Geltungsanspruch erheblich beeinträchtigt. 0\nAuch die weitere Überprüfung des Urteils aufgrund der Sachrüge deckt keinen Rechtsfehler zum Nachteil des Angeklagten auf. Insoweit wird auf die zutreffenden Ausführungen in der Zuschrift der Generalstaatsanwaltschaft Bezug genommen, denen der Senat sich anschließt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Beleidigung („A.C.A.B.“) gegenüber Polizeibeamten, nicht die Einordnung eines Verkehrsraums als öffentlich. Keine Aussage zur straßenverkehrsrechtlichen Öffentlichkeit."
+  }
+}

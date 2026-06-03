@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Feststellungsklage ist auch nicht gemäß [REF] gegenüber einer Gestaltungs oder Leistungsklage subsidiär. Das Gericht lässt offen, ob der Beschluss der Mitgliederversammlung vom [DATE] , der mangels besonderen Umsetzungsakts offenbar aus sich heraus Geltung beanspruchen soll, gegenüber dem Kläger die Merkmale eines Verwaltungsakts i. S. v. [REF] aufweist. Eine Feststellungsklage ist nicht subsidiär, wenn eine Umgehung der für Anfechtungs und Verpflichtungsklagen geltenden Bestimmungen über Fristen und Vorverfahren nicht droht oder die Feststellungsklage effektiveren Rechtsschutz bietet . Vorliegend stellt sich die sich unmittelbar auf den Beschluss beziehende Feststellungsklage als gleichermaßen effektiv dar wie eine Anfechtungsklage, wenn der Beschluss einen Verwaltungsakt darstellen würde. Es ist davon auszugehen, dass der Beklagte als öffentlich-rechtliche Körperschaft ein Feststellungsurteil beachtet. Auch droht keine Umgehung der Klagefrist des [REF] , da mangels Rechtsbehelfsbelehrung eine Anfechtungsklage innerhalb der Jahresfrist des [REF] möglich gewesen wäre. Die Feststellungsklage konnte daher zulässigerweise noch am [DATE] erhoben werden. Von einer Verwirkung des Klagerechts kann entgegen der Auffassung des Beklagten nicht ausgegangen werden. Die Verwirkung als Hauptanwendungsfall des Verbots widersprüchlichen Verhaltens bedeutet, dass ein Recht nicht mehr ausgeübt werden kann, wenn seit der Möglichkeit der Geltendmachung eine längere Zeit verstrichen ist und besondere Umstände hinzutreten, die die verspätete Geltendmachung als Verstoß gegen Treu und Glauben erscheinen lassen . Ersichtlich sind hier weder das Zeit noch das Umstandsmoment einer Verwirkung gegeben. Es kann insoweit nicht etwa auf den Beschluss vom [DATE] abgestellt werden. Dem Beschluss vom [DATE] ging nämlich eine erneute Sachbefassung in der Mitgliederversammlung voraus, so dass er wie ein erster Sachbeschluss anzusehen ist; handelte es sich um einen Verwaltungsakt, läge ein die Klagefrist neu eröffnender Zweitbescheid und nicht lediglich eine wiederholende Verfügung vor .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Konzepte, daher alle Tools aktivieren.",
+    "bm25_query": "Feststellungsklage, Verwaltungsakt, Anfechtungsklage, Verwirkung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Feststellungsklage",
+      "Verwaltungsakt",
+      "Anfechtungsklage",
+      "Verwirkung",
+      "Rechtsbehelfsbelehrung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Klagearten",
+      "Klagefristen und Verwirkung",
+      "Rechtsschutz und Klagearten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

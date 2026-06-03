@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch war am Samstag in einem Geschäft und habe aus Versehen einen Artikel im Wert von 20 Euro eingesteckt, ohne zu bezahlen. Der Detektiv hat mich erwischt und die Polizei gerufen. Nun wurde ich angezeigt und ich frage mich, was für Konsequenzen auf mich zukommen könnten.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Antragstellerin gegen den Beschluss der 0. Zivilkammer des Landgerichts Köln vom [DATE] 0 [REF] wird zurückgewiesen. Die Antragstellerin hat die Kosten des Beschwerdeverfahrens zu tragen. Die Rechtsbeschwerde wird zugelassen.\nDie zulässige Beschwerde, mit dem sich die Antragstellerin gegen die Ablehnung der von ihr beantragten Gestattungsanordnung in Bezug auf die acht Monate zuvor auf DVD erschienen Filme „Iron Man 0“ und „Plan B für die Liebe“ wendet, bleibt in der Sache ohne Erfolg. Verfahrensfehlerfrei und mit sorgfältig begründeten Erwägungen, denen der Senat beitritt, ist das Landgericht in dem angefochtenen Beschluss zu dem Ergebnis gelangt, dass hinsichtlich der genannten Filme die zum Erlass der begehrten Anordnung erforderliche Rechtsverletzung in gewerblichem Ausmaß nicht angenommen werden kann. Dabei muss es sich schon aus verfassungsrechtlichen Gründen um eine Rechtsverletzung von einigem Gewicht handeln . Nach der Rechtsprechung des Senats kann davon mehr als sechs Monate nach Beginn der Auswer­tung einer Film-DVD nur auf Grund besonderer, die Fortdauer der relevanten Verwertungsphase belegender Anhaltspunkte ausgegangen werden. Dem liegt eine die Interessen der Rechtsinhaber und der grundrechtlich geschützten Anschlussinhaber einbeziehende wirtschaftliche Betrachtung und die dem Senat in anderen Verfahren von Rechteinhabern vermittelte Erfahrung zu Grunde, dass bei Film-DVDs spätestens sechs Monate nach dem Erscheinen sowohl Erstvermarktung als auch Zweitvermarktung im Wesentlichen abgeschlossen sind.\nGegenteilige Anhaltspunkte hat das Landgericht hier nicht feststellen können. Insbesondere hat die Antragstellerin trotz des substantiierten richterlichen Hinweises vom [DATE] keine konkreten Absatzzahlen mitgeteilt, sondern sich wie im Beschluss des Landgerichts vom [DATE] richtig ausgeführt in der Beschwerdebegründung wiederum nur auf Angaben zur Plazierung der Filme in den Media-Control-Charts beschränkt. Es ist nicht zu beanstanden, dass die Kammer dies als unzureichend angesehen hat, zumal die von ihr ermittelten Amazon-Statistiken für den gleichen Zeitraum weit schlech­­tere Verkaufsränge ausweisen.\nDer Senat lässt gemäß [REF] , [REF] zur Sicherung einer einheitlichen Rechtsprechung die Rechtsbeschwerde zu, nachdem das Oberlandesgericht München entgegen der ständigen Rechtsprechung des Senats die Auffassung vertreten hat, das öffentliche Zugänglichmachen einer geschützten Datei in einer sogenannten Internet-Tauschbörse stelle ihrer Art nach stets eine Rechtsverletzung in gewerblichem Ausmaß dar, ohne dass es weiterer erschwerender Umstände bedürfe.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Urheberrechtliche Filesharing-Entscheidung (gewerbliches Ausmaß, Gestattungsanordnung), kein Bezug zu Ladendiebstahl/Strafrecht und den Folgen einer Anzeige wegen 20‑€-Artikels."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIn Anbetracht dieser Gegebenheiten unterscheidet sich die Arbeitssituation eines Wiedereinzugliedernden grundlegend von der Arbeitssituation eines voll dienstfähigen Beamten bei Wahrnehmung seiner Dienstaufgaben. Gegenstand der Tätigkeit des Wiedereinzugliedernden ist nicht die Ausfüllung seines Dienstpostens, zu der er wegen seiner Dienstunfähigkeit gar nicht in der Lage ist, sondern ein aliud . Die stundenweise Tätigkeit des dienstunfähigen Beamten ist als Form der Therapie im ausschließlichen oder jedenfalls überwiegenden Interesse des Beamten zu qualifizieren . Wegen ihres Rehabilitationscharakters und ihres variablen Inhalts unterliegt sie nicht den üblichen Anforderungen an die Diensterbringung auf dem Dienstposten, auch nicht unter Berücksichtigung einer krankheitsbedingten Absenkung dieser Anforderungen . Dass der Beamte in der Wiedereingliederungsphase tatsächlich Dienstaufgaben erfüllt, ändert nichts daran, dass diese Arbeitsleistungen ihrem Zweck und ihrer Natur nach insgesamt nicht dem dienstlichen Einsatz und sei es auch nur im Rahmen einer Teilzeitbeschäftigung gleichzustellen sind, der durch die Gewährung der Stellenzulage honoriert werden soll. Soweit das Verwaltungsgericht darauf hinweist, dass die Klägerin bei dieser Betrachtungsweise trotz geleisteter Arbeit besoldungsmäßig schlechter gestellt ist als ein Beamter, der wegen Krankheit vorübergehend gänzlich ausfällt, liegt dem zugrunde, dass die tatsächliche Erfüllung der maßgeblichen Aufgaben die allgemein üblichen und rechtlich vorgesehenen Unterbrechungen der Dienstzeit einschließt . Wie sich aus den entsprechenden rechtskräftigen Feststellungen des Verwaltungsgerichts in Bezug auf den der Wiedereingliederung vorangegangenen Zeitraum vom 0. April bis zum [DATE] ergibt, lagen die in Rede stehenden Arbeitsleistungen der Klägerin indes außerhalb der zeitlichen Grenzen eines lediglich vorübergehenden tatsächlichen Hinderungsgrunds. 0 bb) Für die Zeit nach ihrem tatsächlichen Wiederantritt zum vollschichtigen Dienst am Montag, den [DATE] , lagen bei der Klägerin die Voraussetzungen für die Gewährung der Polizeizulage vor. Insoweit wurde die Klägerin als Beamtin der Zollverwaltung in einem Bereich verwendet, in dem gemäß Bestimmung des Bundesministeriums der Finanzen typischerweise vollzugspolizeilich geprägte Tätigkeiten wahrgenommen werden, und bezog Dienstbezüge nach der Bundesbesoldungsordnung A. Entgegen der Ansicht der Beklagten hängt die Zulagenberechtigung darüber hinaus nicht davon ab, dass der einzelne Zollbeamte die in den maßgeblichen Dienstvorschriften festgelegten besonderen körperlichen, gesundheitlichen oder fachlichen Anforderungen an die Verwendung auf seinem Dienstposten in diesem Bereich erfüllt.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Wiedereingliederung von Beamten und deren Besoldung. Daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Wiedereingliederung Beamte Besoldung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Wiedereingliederung",
+      "Beamtenbesoldung",
+      "Dienstunfähigkeit",
+      "Polizeizulage"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Beamtenrecht und Wiedereingliederung",
+      "Besoldungsrecht",
+      "Rehabilitation von Beamten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

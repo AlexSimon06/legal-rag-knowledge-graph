@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nObgleich die in der klinischen Dokumentation unter den Ziffern 0, 0, 0, 0, 0, 0, 0 und 0 geführten Berichte zwar die Wirksamkeit des Wirkstoffs Oxilofrin betreffen, behandeln sie nach der vertretbaren Auffassung des Verwaltungsgerichts nur durchgeführte offene Anwendungsbeobachtungen, die den Anforderungen der Leitlinie zur Guten Klinischen Praxis oder den Anforderungen der Arzneimittelprüfrichtlinie an klinische Studien nicht genügen. Diese Bewertung hat die Klägerin mit ihrer Zulassungsbegründung nicht substantiiert in Frage gestellt. Auch die weiteren Studien 0 und 0 sind zum Beleg der Wirksamkeit nicht geeignet. Die Studie 0 erfasst nicht das von der Klägerin beanspruchte Anwendungsgebiet. Diese Indikation, nämlich die asympathikotone Orthostasestörung ist in bestimmten Belastungssituationen hier dem Stehtest durch einen deutlichen Blutdruckabfall bei gleichbleibender Herzschlagfrequenz charakterisiert. Dass die Studienergebnisse zur sympathikotonen Fehlregulation auf die von der Klägerin beanspruchten Indikationen übertragbar sind, hat die Klägerin bis zum Ablauf der Mängelbeseitigungsfrist nicht in einer näheren Aufarbeitung in dem nach [REF] anzufertigenden Sachverständigengutachten oder einer wissenschaftlich begründeten Erwiderung im Mängelbeseitigungsverfahren dargelegt. Zutreffend hat das Verwaltungsgericht daher darauf hingewiesen, dass die in der mündlichen Verhandlung vorgebrachten Argumente diese im Verwaltungsverfahren unterbliebenen Handlungen nicht ersetzen können. Mit weiteren Mängelbeseitigungsversuchen ist der pharmazeutische Unternehmer allerdings sowohl im weiteren Verwaltungsverfahren als auch im gerichtlichen Verfahren ausgeschlossen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte und Konzepte.",
+    "bm25_query": "Oxilofrin Wirksamkeit klinische Studien",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Gute Klinische Praxis",
+      "Arzneimittelprüfrichtlinie",
+      "Anwendungsbeobachtungen",
+      "Zulassungsbegründung",
+      "Mängelbeseitigungsfrist"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arzneimittelrecht und Zulassungsverfahren",
+      "Klinische Studien und Wirksamkeit",
+      "Verwaltungsrecht und Mängelverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

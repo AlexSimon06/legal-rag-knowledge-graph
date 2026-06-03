@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Fischotter zählt für dieses FFH-Gebiet zwar nicht zu den wertbestimmenden Arten nach Anhang II der FFH-Richtlinie, ist jedoch nach den obigen Feststellungen für den Lebensraumtyp 0 nach dem fachwissenschaftlichen Meinungsstand charakteristisch. Als charakteristische Arten eines Lebensraumtyps eines Natura [DATE] bzw. FFH-Gebiets, die unter dem Blickwinkel der Erhaltungsziele bedeutsam sind , kommen nicht nur die im Standard-Datenbogen als solche angesprochenen Arten in Betracht. Denn die FFH-Richtlinie hebt mit dem Begriff der charakteristischen Arten auf den fachwissenschaftlichen Meinungsstand darüber ab, welche Arten für einen Lebensraumtyp prägend sind. Deswegen sind bei der Erfassung der für die Erhaltungsziele oder den Schutzzweck eines FFH bzw. Natura [DATE] Gebiets maßgeblichen Bestandteile auch die nach dem Stand der Fachwissenschaft charakteristischen Arten, anhand derer die konkrete Ausprägung eines Lebensraums und dessen günstiger Erhaltungszustand in einem konkreten Gebiet und nicht nur ein Lebensraumtyp im Allgemeinen gekennzeichnet wird, einzubeziehen, selbst wenn diese im Standard-Datenbogen nicht gesondert als Erhaltungsziele benannt sind . Hier besteht am Steinhuder Meer eine Fischotterpopulation, die sukzessive unterschiedliche Teilbereiche des Steinhuder Meers aufsucht. Dies ist durch die in den Jahren [DATE] , [DATE] , [DATE] und [DATE] mittels Fotofallen aufgenommenen Fotos hinreichend belegt. Auch nach der Stellungnahme des NLWKN vom [DATE] an die Beklagte hält sich der Fischotter am Steinhuder Meer auf, ist die Ausbreitung des Fischotters im Bereich des Steinhuder Meers der Europäischen Kommission zu melden und die Arealgrenze dementsprechend nach Westen zu korrigieren. Es handelt sich aber um eine kleine Fischotterpopulation. Dies ist nach der von dem Kläger eingereichten, gut nachvollziehbaren und überzeugenden Stellungnahme des Diplombiologen und Diplomingenieurs I. von der Ökologischen Schutzstation Steinhuder Meer vom [DATE] daraus zu schließen, dass die Fischotter von den am Steinhuder Meer aufgestellten Fotofallen seit dem Jahr [DATE] nur unregelmäßig und teilweise mit mehrwöchigen Abständen aufgenommen worden sind. Es konnte jedoch für dieses Fischottervorkommen nach dessen weiteren Stellungnahme vom [DATE] der “Reproduktionsnachweis“ geführt werden, da Fotos von Jungtieren zuletzt am [DATE] am Westufer des Steinhuder Meers aufgenommen werden konnten. Dies spricht auch maßgeblich dagegen, dass es sich bei den Fischottern am Steinhuder Meer lediglich um durchziehende, dort nicht heimische Exemplare dieser Tierart handelt, wie dies von den Beigeladenen behauptet worden ist. Auch ist nach der Stellungnahme vom [DATE] eine stabile Bestandssituation bzw. eine weitere positive Entwicklung der Fischotterpopulation am Steinhuder Meer zu erwarten. Hierfür bietet das 0 km lange, 0 km breite und eine Fläche von 0 km² umfassende Steinhuder Meer gute Voraussetzungen, da Fischotter große Reviere mit einem Mindestareal von 0 km² bzw. für “Mutter-Jungen-Familien“ von ca. 0 km² benötigen “ Stand: [DATE] , Seite 0, unter www.nlwkn.niedersachsen.de, Naturschutz/Tier und Pflanzenartenschutz/Vollzugshinweise Arten und Lebensraumtypen/Fischotter), nährstoffreiche Seen, wie das Steinhuder Meer, wichtige Teillebensräume im Verbreitungsgebiet des Fischotters darstellen “, Stand: [DATE] , Seite 0, unter www.nlwkn.niedersachsen.de, Naturschutz/Tier und Pflanzenartenschutz/Voll-zugshinweise Arten und Lebensraumtypen) und daher das Steinhuder Meer “als hervorragender Fischotterlebensraum zu bewerten“ ist . Angesichts der erforderlichen Reviergrößen kann zudem bereits eine relativ kleine Fischotterpopulation bzw. eine einzelne Fischotterfamilie für ein Gebiet von der Größe des Steinhuder Meers möglicherweise prägend sein. Von diesen Sachverhaltsfeststellungen ausgehend kann im Rahmen der Vorprüfung nach § 0 Abs. 0 Satz 0 BNatSchG angenommen bzw. zumindest nicht offensichtlich ausgeschlossen werden, dass der Fischotter für den Lebensraumtyp 0 nicht nur im Allgemeinen, sondern auch konkret im Hinblick auf den anzustrebenden günstigen Erhaltungszustand des Lebensraumtyps 0 im FFH-Gebiet Steinhuder Meer zu den kennzeichnenden und damit im oben genannten Sinne charakteristischen Arten dieses Lebensraumtyps gehört. Die vollständige Klärung dieser schwierigen naturschutzfachlichen Frage hat jedoch nach dem oben Gesagten nicht in der Vorprüfung, sondern in der eigentlichen FFH-Verträglichkeitsprüfung nach [REF] zu erfolgen. 0 Der Annahme, dass der Fischotter eine in dem oben bezeichneten konkreten Sinne charakteristische Art eines wertbestimmenden Lebensraumtyps des Natura [DATE] und FFH-Gebiets Steinhuder Meer ist und er deshalb zu den für die Erhaltungsziele dieses Gebiets maßgeblichen Bestandteilen gehört, steht nicht entgegen, dass der Fischotter erst nach der Meldung des Steinhuder Meers mit seinen Randbereichen als FFH-Gebiet dort aufgetreten ist. Zwar müssen lediglich potentiell zukünftig einwandernde Anhang II-Arten von der FFH-Verträglichkeitsprüfung nicht erfasst werden , doch hat der Fischotter sich bereits seit dem Jahr [DATE] dort angesiedelt. Es würde dem anzustrebenden günstigen Erhaltungszustand des Natura [DATE] und FFH-Gebiets Steinhuder Meer widersprechen und zudem der Dynamik der Naturentwicklung nicht gerecht werden, wenn eine für dieses Gebiet nach dem Stand der Fachwissenschaft in dem Sinne charakteristische Art, dass sie für die konkrete Ausprägung eines für dieses Gebiet wertbestimmenden Lebensraumtyps und dessen günstigen Erhaltungszustand kennzeichnend ist, nicht berücksichtigt wird, weil sie erst nach der Gebietsmeldung dort aufgetreten ist. Es ergibt sich aus der natürlichen Entwicklung des nicht statischen, sondern sich ständig verändernden Zustands eines solchen Gebiets, dass einzelne Tier oder Pflanzenarten dort neu auftreten oder durch Umwelteinflüsse oder Wanderungsbewegungen wieder verschwinden. Tritt eine Anhang II-Art erstmals in einem FFH-Gebiet auf und ist sie für dieses Gebiet in dem oben bezeichneten konkreten Sinne charakteristisch, so trägt sie zu dem günstigen Erhaltungszustand dieses Gebiets maßgeblich bei, indem sie ihn durch die Vervollständigung des Spektrums der für einen wertbestimmenden Lebensraumtyp charakteristischen Arten verbessert. Folglich nimmt diese Art auch an dem Schutz dieses Gebiets durch die Vorschriften des Bundesnaturschutzgesetzes und der FFH-Richtlinie teil. Es kommt daher im vorliegenden Zusammenhang allein darauf an, dass die betreffende charakteristische Art zu dem Zeitpunkt der Vorprüfung nach [REF] in dem FFH-Gebiet vorhanden ist. Diese Voraussetzung ist hier für den bereits seit dem Jahr [DATE] am Steinhuder Meer lebenden Fischotter gegeben.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage ist komplex und erfordert eine umfassende Analyse von Fachbegriffen und Themen.",
+    "bm25_query": "Fischotter FFH-Gebiet Steinhuder Meer",
+    "use_concept_lookup": true,
+    "concepts": [
+      "FFH-Richtlinie",
+      "charakteristische Arten",
+      "Lebensraumtyp",
+      "Erhaltungsziele",
+      "Naturschutzgesetz"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Naturschutzrecht und FFH-Richtlinie",
+      "Arten- und Lebensraumschutz",
+      "Ökologische Schutzstationen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

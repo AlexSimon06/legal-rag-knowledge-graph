@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor drei Monaten habe ich Asyl beantragt und bekam vor einer Woche einen Bescheid über die Ablehnung. Die Begründung war, dass ich angeblich kein ausreichendes Risiko in meinem Heimatland habe. Ich habe jedoch große Angst vor einer Rückkehr und möchte gegen diesen Bescheid Widerspruch einlegen. Ich weiß nur nicht, wie lange ich dafür Zeit habe.\n\nFall-Text (gekürzt):\nTenor Die aufschiebende Wirkung der Klage der Antragstellerin gegen den Bescheid der Antragsgegnerin vom [DATE] wird angeordnet. Die Antragsgegnerin trägt die Kosten des Verfahrens. Gerichtskosten werden nicht erhoben. Gründe\nGemäß [REF] hat die Klage gegen Entscheidungen nach diesem Gesetz nur in den Fällen des § 0 Abs. 0 sowie der §§ 0 b und 0 c AsylG aufschiebende Wirkung. Da einer der genannten Fälle hier nicht vorliegt, hat die Anfechtungsklage gegen die Anordnung erkennungsdienstlicher Maßnahmen durch Bescheid der Antragsgegnerin vom [DATE] keine aufschiebende Wirkung. Das Gericht kann gemäß [REF] die aufschiebende Wirkung der Klage anordnen, wenn ernsthafte Zweifel an der Rechtmäßigkeit des angegriffenen Verwaltungsaktes bestehen. So liegt der Fall hier.\nDie Antragsgegnerin hat die Anordnung erkennungsdienstlicher Maßnahmen auf [REF] gestützt. Nach § 0 Abs. 0 S. 0, S. 0 0. HS. AsylG ist die Identität eines Ausländers, der um Asyl nachsucht, durch erkennungsdienstliche Maßnahmen zu sichern. Für die Anordnung erkennungsdienstlicher Maßnahmen setzt der Tatbestand des [REF] voraus, dass es sich um einen Ausländer handelt, der um Asyl nachsucht. Das Asylgesetz und damit [REF] findet im Falle der Antragstellerin aber keine Anwendung mehr, weil ihr Asylverfahren durch den bestandskräftigen Bescheid der Antragsgegner vom [DATE] , mit dem ihr die Flüchtlingseigenschaft zuerkannt worden ist, längst abgeschlossen ist.\nUnabhängig davon ist die Identität der Antragstellerin ganz wahrscheinlich schon gesichert. Denn nach ihrem unwidersprochen gebliebenem Vorbringen im gerichtlichen Verfahren sei zum Zeitpunkt des Abschlusses ihres Asylverfahrens ihre Identität mehrfach gesichert wurde, nämlich zum einen durch ihren Heimatpass, zum anderen durch erkennungsdienstliche Behandlungen der deutschen Auslandsvertretung sowie der zuständigen Ausländerbehörde bei Erteilung der Aufenthaltserlaubnis nach [REF] . Aus den beigezogenen Verwaltungsvorgängen der Antragsgegnerin ergibt sich zudem, dass die Antragstellerin der Antragsgegnerin am [DATE] Ihre Aufenthaltserlaubnis mit der Asylantragstellung übersandt hat. ; daraus lässt sich die vorherige Datenerhebung durch die Ausländerbehörde der Stadt Halle entnehmen. Der Zweck der Regelung des [REF] , die Identität des Asylsuchenden für das Asylverfahren, insbesondere für die Asylanerkennung oder Ablehnung bzw. für aufenthaltsbeendende Maßnahmen zu sichern und Mehrfachanträge unter jeweils anderen Personenangaben, die Wiedereinreise nach Ablehnung und das Verschweigen eines bereits früheren gestellten Asylantrages, aufzudecken konnte danach im Falle der Antragstellerin gar nicht mehr erfüllt werden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt aufschiebende Wirkung und erkennungsdienstliche Maßnahmen nach AsylG, nicht Fristen für Widerspruch/Klage gegen einen Asylablehnungsbescheid."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nTenor Die Revision des Angeklagten gegen das Urteil des Landgerichts Hannover vom [DATE] wird als unbegründet verworfen. Der Beschwerdeführer hat die Kosten seines Rechtsmittels zu tragen. Gründe\nDas Landgericht hat den Angeklagten wegen schweren Bandendiebstahls und Hehlerei zu einer Gesamtfreiheitsstrafe von zwei Jahren und neun Monaten verurteilt. Die hiergegen gerichtete, auf verfahrens und materiellrechtliche Beanstandungen gestützte Revision des Angeklagten ist aus den Gründen der Antragsschrift des Generalbundesanwalts unbegründet im Sinne des [REF] .\nDer ausdrücklichen Erwähnung bedarf nur die Rüge, [REF] sei verletzt, weil ein Observationsprotokoll nicht nach [REF] verlesen werden könne. Hierzu hat der Generalbundesanwalt Folgendes ausgeführt: \"Die Verfahrensrüge einer Verletzung des [REF] ist unbegründet. Polizeiliche Observationsberichte können grundsätzlich gemäß [REF] verlesen werden. Der hiergegen von der Revision unter Berufung auf Teile des Schrifttums vertretenen gegenteiligen Rechtsauffassung ist nicht zu folgen : 0. Aus dem Wortlaut des [REF] ergibt sich weder, dass Observationsberichte im Speziellen von einer Verlesung ausgenommen sein sollen, noch wie die Revision behauptet dass Ermittlungshandlungen im Sinne der Vorschrift ausschließlich 'Routinemaßnahmen' betreffen. 0. Den Gesetzesmaterialien ist eine dahingehende Einschränkung gleichfalls nicht zu entnehmen. Ziel der Einführung der Vorschrift war es 'zu einer Entlastung der Strafverfolgungsbehörden und der Hauptverhandlung' beizutragen. Soweit es im unmittelbaren Anschluss daran heißt die 'Strafverfolgungsbehörden erstellen im Rahmen der Ermittlungen Protokolle und Vermerke über Routinevorgänge', drückt dies zwar ein Motiv des Gesetzgebers aus, nicht aber eine inhaltliche Eingrenzung. Dies belegt insbesondere die sich kurz darauf anschließende Passage der Gesetzesbegründung, wonach es sich bei den Schriftstücken, deren Verlesung [REF] gestattet, 'meist' um routinemäßig erstellte Protokolle handelt. Diese Relativierung zeigt, dass der Gesetzgeber auch außerhalb der Routine liegende Vorgänge vom Anwendungsbereich der Vorschrift nicht ausschließen wollte . Unabhängig davon werden aber auch Observationsberichte zu solchen nach [REF] verlesbaren 'Routinevorgängen' gerechnet . Hierfür spricht, dass sie hinsichtlich der Relevanz von Beobachtungsvorgängen vergleichbar sind mit Durchsuchungsberichten , bei denen es etwa auf die konkrete Lage eines Beweismittels in einer Wohnung oder das Verhalten der bei der Durchsuchung anwesenden Personen maßgeblich ankommen kann, oder Festnahmeberichten , für die hinsichtlich der Beobachtung äußerer Umstände Vergleichbares gilt. Dennoch stellen solche Berichte nach der Gesetzesbegründung ausdrücklich Beispiele für verlesbare Ermittlungsvermerke i.S.d. [REF] dar . Für Observationsprotokolle kann daher nichts anderes gelten. 0. Systematische Gründe für einen Ausschluss von Observationsberichten aus dem Anwendungsbereich des [REF] sind nicht ersichtlich. Im Gegenteil werden etwa von [REF] auch Behörden und Ärzteerklärungen erfasst, die keine Routinevorgänge betreffen. 0. Schließlich spricht auch die teleologische Auslegung des [REF] gegen einen Ausschluss von Observationsberichten aus dem Anwendungsbereich der Vorschrift. Als Erwägung für die Verlesung von Protokollen und Erklärungen der Strafverfolgungsbehörden führen die Gesetzesmaterialien an, dass etwa ein Polizeibeamter 'in der Hauptverhandlung ohnehin in der Regel kaum mehr bekunden [könne] als das, was in dem Protokoll bereits schriftlich festgelegt' sei . Dies trifft auf polizeiliche Observationsprotokolle aber gleichfalls zu. Kleine Details wie etwa Zeitangaben zu für sich gesehen wenig eindrücklichen einzelnen Beobachtungsvorgängen, die erst nachträglich in einem größeren Zusammenhang Bedeutung gewinnen können, werden in der zeitnahen Verschriftung oft zuverlässiger bekundet werden als nach oft langer Zeit in der Hauptverhandlung aus dem Gedächtnis. Ob im konkreten Fall die alleinige Verlesung eines Observationsberichts zur Wahrheitsfindung ausreicht oder ob ggf. darüber hinaus die Vernehmung der Observationsbeamten erforderlich ist, ist keine Frage der Zulässigkeit der Beweiserhebung nach [REF] , sondern eine Frage der Aufklärungspflicht nach [REF] . Eine Beweiserhebung wird nicht deshalb unzulässig, weil sie im Einzelfall zur Aufklärung nicht ausreicht . Hält die Verteidigung die Verlesung eines Observationsberichts für unzureichend, steht es ihr in der Hauptverhandlung frei, einen Beweisantrag auf Vernehmung der Observationsbeamten bzw. des Observationsführers zu stellen und im Falle der Antragsablehnung dies in der Revision zu rügen oder im Falle einer unterbliebenen Beweisantragstellung insoweit zumindest die Aufklärungsrüge zu erheben. Beides ist nicht geschehen.\"\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Entscheidung zur Verlesbarkeit polizeilicher Observationsberichte im Prozess; keine Aussage zur Rechtmäßigkeit/Anfechtung einer Wohnungsdurchsuchung oder zu Betroffenenrechten danach."
+  }
+}

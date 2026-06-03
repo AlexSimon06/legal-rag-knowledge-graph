@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch lebe seit zwei Jahren mit meinem Lebenspartner zusammen und wir möchten jetzt unser Kind adoptieren. Das Jugendamt hat uns jedoch gesagt, dass es schwierig werden könnte, da mein Partner nicht der leibliche Vater ist und wir nicht verheiratet sind. Wir wissen nicht, wie wir die Adoption trotz dieser Hürden durchsetzen können.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Anordnung der aufschiebenden Wirkung der gleichzeitig erhobenen Klage [REF] wird abgelehnt. Der Antragsteller trägt die Kosten des Verfahrens. Der Antrag auf Bewilligung von Prozeßkostenhilfe wird abgelehnt. Gründe\nDer Rechtsschutzantrag des Antragstellers hat keinen Erfolg. Die im Verfahren auf Gewährung vorläufigen Rechtsschutzes gebotene summarische Prüfung der Sach und Rechtslage läßt mit hinreichender Sicherheit erkennen, daß die angefochtenen Verfügungen der Antragsgegnerin vom [DATE] und [DATE] sowie der hierzu ergangene Widerspruchsbescheid vom [DATE] rechtmäßig sind. Zur Begründung kann zunächst auf die zutreffende Begründung im Widerspruchsbescheid Bezug genommen werden, [REF] . 0 Nach [REF] ist dem ausländischen Ehegatten eines Deutschen nach Maßgabe des [REF] eine Aufenthaltserlaubnis zu erteilen. Ein Anspruch auf Erteilung einer Aufenthaltserlaubnis nach [REF] besteht jedoch nur, wenn mit dem im Bundesgebiet lebenden deutschen Staatsangehörigen tatsächlich eine eheliche Lebensgemeinschaft noch besteht oder die Wiederaufnahme der ehelichen Lebensgemeinschaft zu erwarten ist . Eine eheliche Lebensgemeinschaft ist dann anzunehmen, wenn die Ehegatten erkennbar in einer dauerhaften, durch enge Verbundenheit und gegenseitigen Beistand geprägten Beziehung zusammenleben oder zusammenleben wollen . Ein solches Zusammenleben in einer Beistandsgemeinschaft setzt eine Verbindung zwischen den Eheleuten voraus, die in ihrer Intensität über die in einer Beziehung zwischen Freunden in einer reinen Begegnungsgemeinschaft hinausgeht, was in der Regel eine häusliche Gemeinschaft in einer gemeinsamen Wohnung voraussetzt . Dabei ist jedoch darauf zu achten, dass die nach [REF] erforderliche Lebensgemeinschaft nicht zwingend in einer ständigen häuslichen Gemeinschaft gelebt werden zu braucht, dass sie aber über eine bloße Begegnungsgemeinschaft hinausgehen muss . Es muss ein gemeinsamer Lebensmittelpunkt bestehen, der ein eheliches Zusammenleben erst ermöglicht. Ein vorübergehendes Getrenntleben der Eheleute bzw. das Innehaben zweier Wohnungen schließt die Annahme einer ehelichen Lebensgemeinschaft daher nicht von vornherein aus und ist unschädlich, wenn es nicht auf dem gemeinsamen Entschluss der Beendigung der ehelichen Lebensgemeinschaft, sondern auf plausiblen, insbesondere beruflichen, gesundheitlichen oder ähnlichen sachlichen Gründen beruht, die das Fortbestehen der ehelichen Lebensgemeinschaft nicht in Zweifel ziehen .\nNach diesen Grundsätzen kann sich der Antragsteller im vorliegenden Fall nicht auf eine im Sinne von [REF] schützenswerte Ehe berufen. Entscheidend ist nach Auffassung der Kammer, daß zum Zeitpunkt der angefochtenen Verfügung eine eheliche Lebensgemeinschaft zwischen dem Antragsteller und seiner Ehefrau, A. , nicht mehr bestand und auch zum jetzigen Zeitpunkt nicht mehr besteht. Daran läßt sogar die von nachgereichte schriftliche Erklärung der Ehefrau des Antragstellers keine Zweifel aufkommen. In dieser bestätigt Frau A. vielmehr, daß sie zunächst gerade keine Lebensgemeinschaft mit dem Antragsteller eingehen möchte.\nDas Vorbringen des Antragstellers im Verfahren auf Gewährung vorläufigen Rechtsschutzes rechtfertigt keine andere Entscheidung. Nachdem die eheliche Lebensgemeinschaft mit seiner Ehefrau nicht mehr besteht, sind die Voraussetzungen für die Erteilung einer Aufenthaltserlaubnis entfallen. Denn eine eheliche Lebensgemeinschaft ist Kernbestandteil eines aus [REF] folgenden Rechts auf Erteilung einer Aufenthaltserlaubnis .\nFür den Fall, daß die Eheleute tatsächlich beabsichtigen, ihre Ehe fortzuführen, ist es ihnen angesichts der Vorgeschichte ohne weiteres zuzumuten, dies zunächst in der Türkei zu tun.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Ausländerrecht (Aufenthaltserlaubnis bei ehelicher Lebensgemeinschaft), nicht Adoption durch unverheiratete Partner oder Stiefkindadoption."
+  }
+}

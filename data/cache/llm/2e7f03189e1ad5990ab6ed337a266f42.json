@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Klägerin verletzt ihre Pflicht zur Mitwirkung bei der Sachverhaltsermittlung in erheblicher Weise, wenn sie ihre finanzielle und wirtschaftliche Situation, obgleich sie dazu wiederholt aufgefordert wurde, nicht darlegt. Ihre Einkommens und Vermögensverhältnisse stellen tatsächliche Umstände dar, die allein in ihrer Wissens und Einflusssphäre liegen, so dass die Folgen der entsprechenden Kenntnislücken des beklagten Hauptzollamtes zu ihren Lasten gehen. Es ist nicht ermessensfehlerhaft, wenn das beklagte Hauptzollamt einen Billigkeitserlass wegen persönlicher Unbilligkeit ablehnt, weil der Steuerschuldner seine Einkommens und Vermögensverhältnisse so wie hier nicht hinreichend dargelegt hat .\n\nFall-Text (gekürzt):\nTenor Der Antrag des Klägers auf Bewilligung von Prozesskostenhilfe für das Nichtzulassungsbeschwerdeverfahren und auf Beiordnung von Rechtsanwalt Dr. Z. wird abgelehnt. Gründe\nDie Voraussetzungen für die Bewilligung von Prozesskostenhilfe nach [REF] liegen nicht vor. Nach dieser Norm erhält eine Partei kraft Amtes auf Antrag Prozesskostenhilfe, wenn die Kosten aus der verwalteten Vermögensmasse nicht aufgebracht werden können und den am Gegenstand des Rechtsstreits Beteiligten nicht zuzumuten ist, die Kosten aufzubringen.\nDer Insolvenzverwalter hat die Voraussetzungen für die Bewilligung darzulegen und auf Verlangen des Gerichts glaubhaft zu machen . Dies gilt auch für die Umstände, derentwegen den wirtschaftlich beteiligten Gläubigern eine Prozessfinanzierung nicht zumutbar ist. Aus dem Wortlaut und der Stellung der Vorschrift des [REF] im Gesamtzusammenhang des Prozesskostenhilferechts ergibt sich eindeutig, dass die allgemeine Regel, dass jede Partei ihre Aufwendungen für die Prozessführung grundsätzlich selbst zu tragen hat und Prozesskostenhilfe nur erhält, wenn sie die dafür geltenden besonderen Voraussetzungen darlegt und auf Verlangen des Gerichts glaubhaft macht. Für die Voraussetzung der Unzumutbarkeit der Kostenaufbringung für die am Gegenstand des Rechtsstreits wirtschaftlich Beteiligten enthält das Gesetz keine abweichende Regelung. Die Vorschrift des [REF] ist auch für das Insolvenzverfahren keinesfalls darauf gerichtet, die Gewährung von Prozesskostenhilfe an Parteien kraft Amtes zur Regel und die Versagung zu einer besonderer Begründung bedürftigen Ausnahme zu machen .\nDer Kläger hat die Voraussetzungen des [REF] für die Gewährung von Prozesskostenhilfe nicht hinreichend dargelegt. Ausweislich der Prozesskostenhilfe versagenden Entscheidung des Landgerichts vom [DATE] ist bei einem erfolgreichen Einzug der Klageforderung eine Insolvenzquote in Höhe von 0 v.H. zu erwarten und die Möglichkeit einer Mittelaufbringung durch die Gläubiger nicht zweifelhaft. Bei dieser Sachlage bedürfte es jedenfalls einer näheren Darlegung, warum im Streitfall den Gläubigern eine Mittelaufbringung nicht zumutbar ist. Kayser Gehrlein Vill Fischer Grupp\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft PKH für Insolvenzverwalter und Darlegungslast zu finanziellen Verhältnissen; die Query zielt auf Billigkeitserlass im Steuerrecht (Hauptzollamt). Nur allgemeine Parallelen, nicht einschlägig."
+  }
+}

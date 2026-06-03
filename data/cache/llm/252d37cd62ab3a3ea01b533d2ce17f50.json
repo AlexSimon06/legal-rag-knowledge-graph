@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMir wurde kürzlich ein iPhone als neuwertig verkauft, aber nach einer Woche funktionierte der Bildschirm nicht mehr einwandfrei. Der Verkäufer meint, es könne sich nur um einen Bedienfehler handeln, und lehnt es ab, mir mein Geld zurückzugeben. Dabei habe ich das Gefühl, dass ich getäuscht wurde.\n\nFall-Text (gekürzt):\nDie Klägerin wird darauf hingewiesen, dass der Senat nach Beratung erwägt, die Berufung durch Beschluss gemäß [REF] zurückzuweisen, weil sie offensichtlich keine Aussicht auf Erfolg hat und auch die weiteren Voraussetzungen gemäß § 0 Abs. 0 Nr. 0 0 ZPO vorliegen.\nDas Landgericht hat die Klage zu Recht mit der Begründung abgewiesen, der von der Klägerin erklärte Widerruf sei verfristet. Die der Klägerin mit dem Darlehensvertrag vom [DATE] erteilte Widerrufsbelehrung ist ordnungsgemäß und hat die zweiwöchige Widerrufsfrist in Gang gesetzt.\nDie Widerrufsbelehrung ist entgegen der Auffassung der Klägerin nicht deshalb zu beanstanden, weil sie den Lauf der Frist daran knüpft, dass „mir … eine Vertragsurkunde, mein schriftlicher Vertragsantrag oder eine Abschrift der Vertragsurkunde oder meines Vertragsantrages“ zur Verfügung gestellt werden. Wie das Landgericht zutreffend ausgeführt hat, unterscheidet sich die Formulierung vom Wortlaut des § 0 Abs. 0 Satz 0 in der maßgeblichen Fassung vom [DATE] nur dadurch, dass hier der „schriftliche Antrag des Verbrauchers“ in „mein schriftlicher Antrag“ umformuliert worden ist. Das lässt aber in der Sache keinen Zweifel daran aufkommen, dass es um die Vertragserklärung des Verbrauchers geht. Die gesamte Widerrufsbelehrung ist nicht in der Weise formuliert, dass der Verbraucher in der dritten Person genannt wird, sondern in der „Ich-Form“. So heißt es unter „Widerrufsrecht“: „Ich bin an meine Willenserklärung … nicht mehr gebunden, wenn ich …“ und unter „Fristablauf“: Der Lauf der Frist .. beginnt einen Tag, nachdem mir …“. Diese Formulierung in der „Ich-Form“ ändert nichts an der Deutlichkeit; sie führt im Gegenteil eher noch zur Klarstellung, indem sie jeglichen denkbaren Fragen vorbeugt, wer mit „Verbraucher“ gemeint ist. Ist die Widerrufsbelehrung aber in der „Ich-Form“ abgefasst, ist es folgerichtig und in keiner Weise irreführend, die Formulierung „schriftlicher Antrag des Verbrauchers“ in „mein schriftlicher Antrag“ zu ändern. Etwas Anderes folgt auch nicht aus dem von der Klägerin zitierten Urteil des Bundesgerichtshofs vom [DATE] [REF] . Der Bundesgerichtshof hatte nicht über einen vergleichbaren, sondern einen in einem entscheidenden Punkt anderen Wortlaut einer Widerrufsbelehrung zu entscheiden. Dort wurde der Lauf der Frist davon abhängig gemacht, dass „eine Vertragsurkunde, der schriftliche Darlehensantrag oder eine Abschrift der Vertragsurkunde oder des Darlehensantrages“ zur Verfügung gestellt wurde. Dort war anders als in [REF] a.F. und anders als im vorliegenden Fall in keiner Weise, weder durch den Zusatz „des Verbrauchers“ noch durch die Verwendung der Ich-Form und die Konkretisierung „mein“ erkennbar, dass der Darlehensantrag des Verbrauchers gemeint war und der Zugang des mit der Widerrufsbelehrung versehenen Darlehensangebots der Bank die Frist nicht in Gang setzte.\nDie Widerrufsbelehrung ist auch nicht deshalb irreführend, weil der Lauf der Frist von der Zurverfügungstellung eines „Exemplars dieser Widerrufsbelehrung“ abhängig gemacht wird. Soweit die Klägerin meint, diese Formulierung an Stelle der Formulierung „dieser Widerrufsbelehrung“ lasse den unrichtigen Schluss des Verbrauchers zu, dass auch dann eine 0-Wochen-Frist gelte, wenn die Aushändigung der Belehrung erst nach Vertragsschluss erfolge, kann ihr nicht gefolgt werden. Dass mit der Formulierung „ein Exemplar dieser Widerrufsbelehrung“ die bei Vertragsschluss erteilte Widerrufsbelehrung gemeint ist, ergibt sich ohne Weiteres schon daraus, dass der Verbraucher auf dem Formular der Widerrufsbelehrung selbst die Zurverfügungstellung der Widerrufsbelehrung mit den Worten bestätigt: „Ein Exemplar der Widerrufsbelehrung ist mir zur Verfügung gestellt worden.“.\nDem Rechtsstreit kommt keine grundsätzliche Bedeutung zu; es handelt sich vielmehr um einen Streit, dessen Tragweite sich im konkreten Einzelfall erschöpft. Auch die Fortbildung des Rechts oder die Sicherung einer einheitlichen Rechtsprechung erfordern keine Entscheidung des Berufungsgerichts durch Urteil. Eine mündliche Verhandlung ist nicht geboten.\nDie Klägerin erhält Gelegenheit, zu vorstehenden Hinweisen binnen drei Wochen ab Zustellung des Beschlusses Stellung zu nehmen. Die Frist kann nur unter den Voraussetzungen des [REF] oder mit Zustimmung des Gegners verlängert werden. Auf die Möglichkeit einer kostensparenden Rücknahme der Berufung wird hingewiesen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft Widerrufsbelehrung und Frist bei Darlehensvertrag; keine Aussage zu Sachmängeln, Gewährleistung oder Täuschung beim Warenkauf (iPhone). Daher für die Query nicht einschlägig."
+  }
+}

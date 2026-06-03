@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\n„Nach den in [REF] enthaltenen Vorgaben für die herkömmliche Kapazitätsberechnung würden sich in etwa 0 Studienplätze ergeben . Zumindest von dieser Zahl ist im Rahmen der vorläufigen Betrachtung auszugehen, weil wie oben dargelegt über einen Modellstudiengang grundsätzlich nicht Studienplätze verringert werden sollen. Darüber hinaus hat der Senat in seinem o.a. Beschluss bereits eine Erhöhung auf 0 Studierende für zulässig erachtet. In die Überlegungen einzustellen ist zudem, dass ab Wintersemester [DATE] / [DATE] auf die in der ZZ-VO ausgewiesenen 0 Plätze ein Zuschlag von rd. 0 Plätzen , insgesamt mithin auf rd. 0 Plätze erfolgt war und dieser Zuschlag erst mit der Beschwerdeentscheidung des Senats wieder entfiel, ohne dass in der Zwischenzeit erkennbar ein gravierender Ausbildungsmangel deutlich geworden war, der nicht über verstärkte Bemühungen der Hochschule aufzufangen war. Das spricht dafür, dass eine deutlich darunter liegende Aufstockung um 0 Plätze, auf insgesamt 0, noch als zumutbar anzusehen ist. Auf die Berechnungsvariante des OVG Nordrhein Westfalen kann im vorliegenden Fall nicht zurückgegriffen werden. Das OVG NW hat bezogen auf den dortigen Aachener Modellstudiengang mangels Vorliegens der an sich erforderlichen normativen Regelung eine Berechnung nach den Vorgaben der Kapazitätsverordnung zum vorklinischen Studienabschnitt zugrunde gelegt. Eine Kapazitätsberechnung nach der Lehre würde aber aufgrund der personellen Ausstattung der Antragsgegnerin zu einer ersichtlich nicht zu realisierenden Zulassungszahl von rd. 0 Studierenden führen\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Kapazitätsberechnung im Hochschulbereich, daher sind relevante rechtliche Konzepte und Themen wichtig.",
+    "bm25_query": "Kapazitätsberechnung Studienplätze Hochschulrecht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kapazitätsverordnung",
+      "Studienplatzkapazität",
+      "Hochschulrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Hochschulrecht und Studienplatzkapazität",
+      "Kapazitätsberechnung im Hochschulwesen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

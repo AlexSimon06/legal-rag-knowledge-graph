@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas beantragte Vorhaben unterfällt nicht dem Tatbestand des [REF] M-V. Nach Abs. 0 Satz 0 der Norm ist das vereinfachte Baugenehmigungsverfahren allein dann anzuwenden, wenn Wohngebäude [a)], sonstigen baulichen Anlagen, die keine Gebäude sind [b)], Nebengebäude und Nebenanlagen zu Bauvorhaben nach den Buchstaben a und b [c)], wobei Sonderbauten ausgenommen sind, den Gegenstand des Bauantrages bilden. Bei dem beantragten Vorhaben handelt es sich um ein Gebäude, da es eine selbstständig benutzbare, überdeckte bauliche Anlagen darstellt, die von Menschen betreten werden kann und geeignet oder bestimmt ist, dem Schutz von Menschen, Tieren oder Sachen zu dienen, vgl. [REF] M-V. Allerdings stellt das Vorhaben kein Wohngebäude dar. Der Begriff ist in [REF] M-V legaldefiniert. Danach sind Wohngebäude Gebäude, die nur Wohnungen und die zugehörigen Garagen und Nebenräume enthalten, darüber hinaus allenfalls Räume für die Berufsausübung freiberuflich oder in ähnlicher Art Tätiger, denen gegenüber die Wohnungen überwiegen müssen. Erfasst werden sowohl Gebäude, in denen sich Wohnungen zum „Dauerwohnen“ befinden, als auch solche, die allein die Möglichkeit zeitweiligen Wohnens, wie Ferien oder Wochenendhäuser, bieten . Der Kläger hat in den Bauvorlagen angegeben, dass das Erdgeschoss drei Bootsliegeplätze und das Dachgeschoss Räumlichkeiten zur Unterbringung von Gerätschaften und sonstige Abstellräume beherbergen soll. Eine dauerhafte oder auch nur zeitweilige Wohnnutzung ist nicht vorgetragen oder beantragt worden. Zudem ist nicht erkennbar, dass das Vorhaben ein Nebengebäude oder eine anlage zu einem Wohngebäude darstellt, zumal sich die nächstgelegenen Wohnbebauung ca. 0 m entfernt befindet. 0 Dabei ist es unschädlich, dass der Kläger beantragte das vereinfachte Baugenehmigungsverfahren gem. [REF] M-V durchzuführen und die Behörde dies zunächst auch tat. Die Fiktionswirkung des [REF] M-V konnte daher nicht eintreten. Für die Anwendung der Norm kommt es allein darauf an, dass die objektiven Voraussetzungen des [REF] vorliegen. Danach ist das vereinfachte Genehmigungsverfahren nur dann möglich und vorgeschrieben, wenn es sich um ein Wohngebäude handelt, eine sonstige bauliche Anlage, die kein Gebäude ist oder ein Nebengebäude oder eine Nebenanlage zu Bauvorhaben der eben genannten Art. Es kommt im Hinblick auf den Eintritt der Fiktionswirkung nach [REF] M-V nicht darauf an, ob der Kläger sein Vorhaben so beurteilt, dass das vereinfachte Genehmigungsverfahren aus seiner Sicht in Betracht kommt. Anderenfalls könnte er nämlich die Fiktionswirkung und die eingeschränkte baurechtliche Überprüfung im Hinblick auf bauordnungsrechtliche Fragen gem. [REF] M-V allein dadurch herbeiführen, dass er einen derartigen Antrag stellt. Dies ist nicht Sinn und Zweck der verschieden ausgestalteten Genehmigungsverfahren der Landesbauordnung. Vielmehr ist es Sache der Baugenehmigungsbehörden objektiv zu beurteilen, ob und nach welchen Verfahrensvorschriften das jeweilige Vorhaben verfahrensrechtlich zu beurteilen ist. Eine andere Auslegung der Vorschriften im Sinne des Antragstellers würde im Ergebnis zu einer Wahlfreiheit der Genehmigungsverfahren unabhängig von den normierten Voraussetzungen führen. Eine solche Wahlfreiheit, wie sie teilweise in anderen Bundesländern gewährt wird, hat der Gesetzgeber in Mecklenburg-Vorpommern den Bauherrn nicht eingeräumt .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anwendung des vereinfachten Baugenehmigungsverfahrens in M-V und die Definition von Wohngebäuden.",
+    "bm25_query": "Baugenehmigungsverfahren Wohngebäude Mecklenburg-Vorpommern",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Baugenehmigungsverfahren",
+      "Wohngebäude",
+      "Baurecht",
+      "Bauordnung",
+      "Fiktionswirkung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bauordnungsrecht",
+      "Baugenehmigung",
+      "Wohnungsbau"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

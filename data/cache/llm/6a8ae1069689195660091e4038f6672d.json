@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach ständiger Rechtsprechung ist ein Sachvortrag zur Begründung eines Anspruchs dann schlüssig, wenn die Partei Tatsachen vorträgt, die in Verbindung mit einem Rechtssatz geeignet und erforderlich sind, das geltend gemachte Recht als in der Person der Partei entstanden erscheinen zu lassen . Die Angabe näherer Einzelheiten ist nicht erforderlich, soweit diese für die Rechtsfolgen nicht von Bedeutung sind. Das Gericht muss nur in die Lage versetzt werden, aufgrund des tatsächlichen Vorbringens der Partei zu entscheiden, ob die gesetzlichen Voraussetzungen für das Bestehen des geltend gemachten Rechts vorliegen . 0\n\nFall-Text (gekürzt):\nDie Klägerin rügt ohne Erfolg, der Senat habe mit den Ausführungen in Randnummer 0 seines Urteils vom [DATE] die Anforderungen an substantiierten Sachvortrag der Klägerin überspannt und damit ihren Anspruch auf rechtliches Gehör verletzt.\nDer Senat hat an dieser Stelle seines Urteils ausgeführt: Die Revision macht erfolglos geltend, das Berufungsgericht habe die Anforderungen an einen schlüssigen Sachvortrag der Klägerin zum Einsatz einer Bildfiltersoftware überspannt. Bei der Zumutbarkeit von Überwachungsmaßnahmen des Betreibers einer Internetplattform handelt es sich um eine anspruchsbegründende Voraussetzung, deren tatsächliche Grundlage regelmäßig der Anspruchsteller darzulegen hat . Die Beklagte hat eingewandt, sie könne eine Begrenzung der angezeigten Lichtbilder nur insoweit bewirken, als sie bestimmte Suchbegriffe sperre und dadurch verhindere, dass die Anfrage an die Suchmaschine Google weitergeleitet werde. Auf die technischen Abläufe der Crawlersuche, die vom Suchdienst Google technisch generierten Ergebnisse, die Indexierung der Inhalte und die nicht bild-, sondern textgesteuerten Bildersuchprozesse selbst könne sie keinen Einfluss nehmen. Unter diesen Umständen hätte es näherer Darlegungen der Klägerin bedurft, in welcher Weise die Beklagte durch den Einsatz einer Bilderkennungssoftware den Zugriff auf bestimmte auf den Servern von Google gespeicherte Vorschaubilder hätte unterbinden können. Dass die von der Klägerin angeführte Bilderkennungssoftware auf diese technischen Gegebenheiten zugeschnitten ist, ist nicht ersichtlich und macht auch die Revision nicht geltend.\nDie Klägerin beruft sich vergeblich darauf, ihr Vorbringen im Schriftsatz vom [DATE] zum Einsatz einer Bildfiltersoftware habe entgegen der Ansicht des Senats den nach der höchstrichterlichen Rechtsprechung zu stellenden Anforderungen an schlüssigen Sachvortrag entsprochen.\nDie Klägerin hat in ihrem Schriftsatz vom [DATE] zwar vorgetragen und unter Beweis durch Einholung eines Sachverständigengutachtens gestellt, dass es mittlerweile marktgängige Bilderkennungssoftware gebe, die die technische Möglichkeit einer einzelfallbezogenen Filterung von Suchergebnissen vor Wiedergabe in einer Vorschaubildanzeige biete. Sie hat aber nicht dargelegt, in welcher Weise die Beklagte durch den Einsatz einer solchen Bilderkennungssoftware den Zugriff auf bestimmte auf den Servern von Google gespeicherte Vorschaubilder hätte unterbinden können. Eines solchen Vortrags hätte es jedoch im Hinblick auf die vom Berufungsgericht festgestellten und von der Beklagten vorgetragenen Umstände des Streitfalls bedurft.\nNach den Feststellungen des Berufungsgerichts führt die Beklagte die Bilderrecherche nicht selbst durch, sondern eröffnet den Nutzern ihres Internetportals lediglich die Möglichkeit, auf den Internetsuchdienst von Google zuzugreifen. Dazu hat sie auf ihrer Webseite einen Link zu Google gesetzt, so dass bei Eingabe eines Suchbegriffs in die Suchmaske der Beklagten, die von Google zu diesem Begriff indexierten Vorschaubilder abgerufen und auf der Webseite der Beklagten in Ergebnislisten angezeigt werden . Die Beklagte hat dazu vorgetragen, sie könne eine Begrenzung der angezeigten Lichtbilder nur insoweit bewirken, als sie bestimmte Suchbegriffe sperre und dadurch verhindere, dass die Anfrage an die Suchmaschine Google weitergeleitet werde. Auf die technischen Abläufe der Crawlersuche, die vom Suchdienst Google technisch generierten Ergebnisse, die Indexierung der Inhalte und die nicht bild-, sondern textgesteuerten Bildersuchprozesse selbst könne sie keinen Einfluss nehmen. Das Berufungsgericht hat ohne Rechtsfehler angenommen, dass es unter diesen Umständen näherer Darlegungen der Klägerin dazu bedurft hätte, in welcher Weise die Beklagte die Bilderkennungssoftware in ihr Internetangebot integrieren konnte . Dazu hat die Klägerin in ihrem Schriftsatz vom [DATE] nichts vorgetragen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidet zur Anforderung an schlüssigen/substantiierten Sachvortrag und konkretisiert, wann nähere Darlegungen erforderlich sind (Bildfiltersoftware/Google). Damit direkt einschlägig."
+  }
+}

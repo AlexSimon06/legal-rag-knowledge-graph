@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDabei kann im Ergebnis offen bleiben, ob die vorliegend aus der analogen Anwendung des [REF] von der Beklagten hergeleitete Entgeltberechnungsmethode ihrerseits den Anforderungen an eine rechtskonforme Auswahlentscheidung genügt.\n\nFall-Text (gekürzt):\nRechtsanwalt ... hat unter dem [DATE] und unter dem [DATE] darum ersucht, ihm die Gerichtsakten zur Einsichtnahme zu übersenden. Dies ist geschehen. Die Akten wurden zurückgegeben. Der Urkundsbeamte der Geschäftsstelle hat gegenüber Rechtsanwalt ... persönlich 0 DM Auslagen in Rechnung gestellt. Rechtsanwalt ... hat zunächst beantragt, „die Kosten niederzuschlagen, da die Beklagte bedürftig“ sei, hilfsweise Beschwerde eingelegt, für den Fall, dass sich die Kostenrechnung gegen ihn selbst richte. 0\nDer Rechtsbehelf ist nicht begründet. Rechtsanwalt ... schuldet die Auslagen persönlich nach [REF] i.V.m. Kostenverzeichnis-Nr. 0 jeweils a.F. Der Auslagenansatz gegenüber dem Rechtsanwalt persönlich, der die Versendung von Akten beantragt hat, ist auch mit höherrangigem Recht vereinbar .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Auslagenpflicht des Rechtsanwalts für Aktenversand; die Query zielt auf Entgeltberechnung aus analoger Norm und Anforderungen an eine rechtskonforme Auswahlentscheidung. Kein Bezug."
+  }
+}

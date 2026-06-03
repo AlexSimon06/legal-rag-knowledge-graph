@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDabei hat der Verfügungskläger glaubhaft gemacht, dass er bei einer Vielzahl von Banken Anfragen gestellt hat, darunter auch S-Banken , andere T und mehrere privaten Banken. Räumlich hat sich der Verfügungskläger bei den Anfragen nicht auf ein bestimmtes Gebiet beschränkt, sondern bei Banken deutschlandweit Anträge auf Eröffnung eines Girokontos gestellt, die alle abgelehnt worden sind. Dabei wurden zum Teil auch Anträge mit der Begründung abgelehnt, dass die jeweilige Bank nur für Privatpersonen Girokonten eröffnet, sodass diese für die Anfrage des Verfügungsklägers als ungeeignet angesehen werden konnten. Da der Verfügungskläger sich bei den gestellten Anfragen aber nicht nur auf solche Banken beschränkte und damit nicht nur untaugliche Eröffnungsanträge gestellt hat, ist davon auszugehen, dass er der Darlegungslast hinsichtlich des Versuches der alternativen Kontoeröffnung bis zu einer rechtskräftigen Entscheidung in der Hauptsache ausreichend nachgekommen ist. Dem steht auch nicht die Entscheidung des Verwaltungsgerichts Arnsberg vom [DATE] entgegen , da hier insbesondere auf die räumliche Streubreite der Kontoeröffnungsanfragen abgestellt worden ist. Dem ist der Verfügungskläger, wie bereits dargestellt, hinreichend nachgekommen.\n\nFall-Text (gekürzt):\nTenor Der Antrag des Klägers auf Bewilligung von Prozesskostenhilfe für das Nichtzulassungsbeschwerdeverfahren und auf Beiordnung von Rechtsanwalt Dr. Z. wird abgelehnt. Gründe\nDie Voraussetzungen für die Bewilligung von Prozesskostenhilfe nach [REF] liegen nicht vor. Nach dieser Norm erhält eine Partei kraft Amtes auf Antrag Prozesskostenhilfe, wenn die Kosten aus der verwalteten Vermögensmasse nicht aufgebracht werden können und den am Gegenstand des Rechtsstreits Beteiligten nicht zuzumuten ist, die Kosten aufzubringen.\nDer Insolvenzverwalter hat die Voraussetzungen für die Bewilligung darzulegen und auf Verlangen des Gerichts glaubhaft zu machen . Dies gilt auch für die Umstände, derentwegen den wirtschaftlich beteiligten Gläubigern eine Prozessfinanzierung nicht zumutbar ist. Aus dem Wortlaut und der Stellung der Vorschrift des [REF] im Gesamtzusammenhang des Prozesskostenhilferechts ergibt sich eindeutig, dass die allgemeine Regel, dass jede Partei ihre Aufwendungen für die Prozessführung grundsätzlich selbst zu tragen hat und Prozesskostenhilfe nur erhält, wenn sie die dafür geltenden besonderen Voraussetzungen darlegt und auf Verlangen des Gerichts glaubhaft macht. Für die Voraussetzung der Unzumutbarkeit der Kostenaufbringung für die am Gegenstand des Rechtsstreits wirtschaftlich Beteiligten enthält das Gesetz keine abweichende Regelung. Die Vorschrift des [REF] ist auch für das Insolvenzverfahren keinesfalls darauf gerichtet, die Gewährung von Prozesskostenhilfe an Parteien kraft Amtes zur Regel und die Versagung zu einer besonderer Begründung bedürftigen Ausnahme zu machen .\nDer Kläger hat die Voraussetzungen des [REF] für die Gewährung von Prozesskostenhilfe nicht hinreichend dargelegt. Ausweislich der Prozesskostenhilfe versagenden Entscheidung des Landgerichts vom [DATE] ist bei einem erfolgreichen Einzug der Klageforderung eine Insolvenzquote in Höhe von 0 v.H. zu erwarten und die Möglichkeit einer Mittelaufbringung durch die Gläubiger nicht zweifelhaft. Bei dieser Sachlage bedürfte es jedenfalls einer näheren Darlegung, warum im Streitfall den Gläubigern eine Mittelaufbringung nicht zumutbar ist. Kayser Gehrlein Vill Fischer Grupp\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss betrifft Prozesskostenhilfe/§116 ZPO im Insolvenzkontext, nicht Nachweise alternativer Kontoeröffnungen oder einstweiligen Rechtsschutz zur Girokontoeröffnung."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNach ständiger Rechtsprechung des Bundesverfassungsgerichts gebietet Art. 0 Abs. 0 i.V.m. Art. 0 Abs. 0, Art. 0 Abs. 0 GG zwar keine vollständige Gleichstellung Unbemittelter mit Bemittelten, sondern nur eine weitgehende Angleichung. Verfassungsrechtlich unbedenklich ist es danach, die Gewährung von Prozesskostenhilfe davon abhängig zu machen, dass die beabsichtigte Rechtsverfolgung oder Rechtsverteidigung hinreichende Aussicht auf Erfolg hat und nicht mutwillig erscheint. Die Prüfung der Erfolgsaussichten darf jedoch nicht dazu dienen, die Rechtsverfolgung oder Rechtsverteidigung selbst in das summarische Verfahren der Prozesskostenhilfe zu verlagern und dieses an die Stelle des Hauptsacheverfahrens treten zu lassen mit der Folge, dass die vorverlagerte Entscheidung auch den weiteren Rechtsweg abschneidet. Das Prozesskostenhilfeverfahren will den Rechtsschutz nämlich nicht selbst bieten, sondern erst zugänglich machen . An die Voraussetzung der hinreichenden Erfolgsaussicht dürfen daher keine überspannten Anforderungen gestellt werden. Sie liegt bereits dann vor, wenn der von dem Antragsteller vertretene Rechtsstandpunkt zumindest vertretbar erscheint und in tatsächlicher Hinsicht die Möglichkeit einer Beweisführung besteht . Rechtswidrige und vorsätzliche Handlungen des Arbeitnehmers, die sich unmittelbar gegen das Vermögen des Arbeitgebers richten, können zwar auch dann ein wichtiger Grund zur außerordentlichen Kündigung gemäß [REF] sein, wenn die Pflichtverletzung Sachen von nur geringem Wert betrifft oder nur zu einem geringfügigen, möglicherweise gar keinem Schaden geführt hat. Das Gesetz kennt allerdings auch im Zusammenhang mit strafbaren Handlungen des Arbeitnehmers keine absoluten Kündigungsgründe. Es bedarf stets einer umfassenden, auf den Einzelfall bezogenen Prüfung und Interessenabwägung dahingehend, ob dem Kündigenden die Fortsetzung des Arbeitsverhältnisses trotz der eingetretenen Vertrauensstörung zumindest bis zum Ablauf der Kündigungsfrist zumutbar ist oder nicht .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Prozesskostenhilfe und Kündigungsgründen.",
+    "bm25_query": "Prozesskostenhilfe, Erfolgsaussichten, Kündigungsgründe",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Prozesskostenhilfe",
+      "Erfolgsaussichten",
+      "außerordentliche Kündigung",
+      "Vertrauensstörung",
+      "Interessenabwägung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Prozessrecht und Kostenhilfe",
+      "Arbeitsrecht und Kündigung",
+      "Verfassungsrecht und Gleichstellung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

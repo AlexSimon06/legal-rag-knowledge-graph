@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZunächst bestehen für den Senat keine Zweifel daran, dass der Beklagte die angefochtenen Bescheide ausweislich des in den Akten jeweils vermerkten Postauflieferungsdatums am [DATE] und am [DATE] zur Post gegeben hatte. Der Vertreter des Beklagten hat das hierzu praktizierte Verfahren in der mündlichen Verhandlung entsprechend der übergebenen Verfahrensbeschreibung der GEZ erläutert, die auch vom Beitragsservice weiter angewandt werde. Danach erstellt der Beitragsservice jeden Monat im Rahmen der Zahlungsüberwachung einen Druckbestand mit Gebührenbescheiden. Dieser wird in mehrere Dateien aufgeteilt und mit Hilfe einer sicheren Datenfernübertragung an einen zertifizierten externen Druckdienstleister zur Weiterbearbeitung übermittelt. Der Druckdienstleister druckt und kuvertiert die Gebührenbescheide und führt die DV-Freimachung gemäß den Anforderungen der Deutschen Post durch. Zu diesem Zweck werden die Entgeltabrechnungsdaten den Druckdaten pro Brief beigefügt. Bei der DV-Freimachung werden die Briefe mit einem DMC versehen, welcher neben den Abrechnungsdaten auch kundenindividuelle Informationen zur eindeutigen Zuordnung zum jeweiligen Teilnehmerkonto enthält. Der DMC und die weiteren Angaben werden oberhalb der Anschrift im Brieffenster gedruckt. Die produzierten und kuvertierten Bescheide werden als fertiger Brief auf einem Auslageband transportiert. Ein oberhalb des Bandes angebrachter Barcodescanner liest den DMC pro Brief aus dem Brieffenster aus und übermittelt das Datum der Erfassung an das Auftragsmanagement zur abschließenden Vollständigkeitsprüfung. Fehlbearbeitungen im Rahmen der Kuvertierung werden in ein Reject-Fach ausgesteuert. Die fertigen Briefe werden am Ende des Auslagebandes gesammelt und manuell in nach der postalischen Leitregion vorsortierte Briefbehälter eingestellt. Die Briefbehälter ihrerseits werden am gleichen Tag an den im Haus des Druckdienstleisters eingesetzten Postmitarbeiter zur Kontrolle der Entgeltsicherung und Postauflieferung übergeben. Nach erfolgreicher Kontrolle erfolgt eine Abholung durch die Post oder Einlieferung durch den Druckdienstleister im Briefzentrum der Post. Nach Abschluss des Auftrages werden durch die Sendungsverfolgung des Auftragsmanagements die Briefe ermittelt, für die eine Makulaturbehandlung durchgeführt werden muss. Dazu werden die fehlenden Briefe einem neuen Auftrag zugeordnet und zeitnah dem Reprint-Prozess zugeführt. Die Makulaturbehandlung wird solange durchgeführt, bis alle Briefe produziert und postaufgeliefert wurden. Werden die produzierten Briefe nicht am selben Tag der Deutschen Post übergeben, so vermerkt der Druckdienstleister die tatsächlichen Übergabedaten in den Auftragsdaten pro Brief. Nach Abschluss von Auftrag und Vollständigkeitsprüfung werden die vom Druckdienstleister erfassten Daten an den Beitragsservice übermittelt und die plausibilisierten Daten mit Hilfe eines automatisierten Verfahrens im Teilnehmerkonto vermerkt. Die übermittelten Daten werden anschließend vom Beitragsservice nochmals auf Vollständigkeit überprüft. Entsprechend diesem Druck-, Kuvertierungs und Postauflieferungsverfahren wurde auch mit den streitgegenständlichen Bescheiden verfahren. Aufgrund der geschilderten Kontroll-, Sicherungs und Nachsteuerungsvorkehrungen im Produktions und Postauflieferungsverfahren hat der Senat keine Zweifel daran, dass auch die streitgegenständlichen Bescheide entsprechend den an den Beitragsservice übermittelten Daten am [DATE] und am [DATE] produziert, kuvertiert, freigemacht und an die Post zur Weiterbeförderung übergeben wurden. Soweit der Kläger zu dem vom Beitragsservice praktizierten Verfahren in dem nachgelassenen Schriftsatz vom [DATE] unter Nr. 0 noch Ausführungen gemacht hat, halten sich diese nicht innerhalb des nach [REF] eingeräumten Nachschubrechts, denn in der mündlichen Verhandlung wurde den Beteiligten ein Recht zur Stellungnahme nur noch zu der vom Kläger mit Schriftsatz vom [DATE] aufgeworfenen Frage der Vorabentscheidung nach [REF] und Aussetzung des Verfahrens gewährt. Die nicht vom Schriftsatzrecht umfassten Ausführungen sind bei der Entscheidung im Grundsatz nicht mehr zu berücksichtigen . Die Ausführungen unter Nr. 0 des Schriftsatzes vom [DATE] geben dem Senat aber auch inhaltlich keinen Anlass, die mündliche Verhandlung wiederzueröffnen. Denn mit seinem diesbezüglichen Vortrag stellt der Kläger die Anwendung und die Funktionsweise des vom Beitragsservice praktizierten maschinellen Verfahrens nicht in Abrede, sondern zieht aus diesem Verfahren lediglich den rechtlichen von der Rechtsauffassung des Senats abweichenden Schluss, dass ein tatsächlicher Postausgang beim Beitragsservice auch mit diesem Verfahren nicht nachgewiesen werden könne. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der Verfahren und rechtlichen Aspekte.",
+    "bm25_query": "Postauflieferung Bescheide Verfahren Beitragsservice",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Postauflieferung",
+      "Bescheidverfahren",
+      "Datenfernübertragung",
+      "Makulaturbehandlung",
+      "Zahlungsüberwachung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Bescheide",
+      "Postrecht und Zustellung",
+      "Datenschutz und Datenverarbeitung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

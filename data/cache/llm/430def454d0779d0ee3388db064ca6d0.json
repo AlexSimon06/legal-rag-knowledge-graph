@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nGemäß [REF] erhält ein Beteiligter, der nach seinen persönlichen und wirtschaftlichen Verhältnissen die Kosten der Prozessführung nicht, nur zum Teil oder nur in Raten aufbringen kann, auf Antrag Prozesskostenhilfe, wenn die beabsichtigte Rechtsverfolgung hinreichende Aussicht auf Erfolg bietet und nicht mutwillig erscheint.\nDiese Voraussetzungen liegen nach summarischer Prüfung nicht vor. Das Sozialgericht hat zu Recht eine hinreichende Erfolgsaussicht verneint. Zur Begründung wird auf die zutreffenden Ausführungen des SG im angefochtenen Beschluss verwiesen, die sich der Senat nach Prüfung zu eigen macht .\nEine andere Beurteilung ergibt sich auch nicht unter Berücksichtigung der Beschwerdebegründung. Eine klärungsbedürftige Rechtsfrage, die die Gewährung von Prozesskostenhilfe rechtfertigt , liegt zur Überzeugung des Senats nicht vor. Die hier aufgeworfene Rechtsfrage kann mit Hilfe der bereits vorhandenen Rechtsprechung des Bundessozialgerichts geklärt werden. Hinsichtlich der Höhe der Regelleistung von Alleinstehenden hat das BSG in mehreren Entscheidungen entschieden, dass keine verfassungsrechtlichen Bedenken bestehen . Liegt zu einer Rechtsfrage bereits höchstrichterliche Rechtsprechung vor, so ist die Klärungsbedürftigkeit regelmäßig zu verneinen .\nDer Entscheidung des Senats steht nicht entgegen, dass beim Bundesverfassungsgericht zur Frage der Höhe der Regelleistungen Verfahren anhängig sind. Zum einen betreffen diese die Höhe der Regelleistung bzw. des Sozialgeldes von Kindern, die vorliegend nicht streitig ist. Soweit der Kläger auf eine Vorlage des Hessischen Landessozialgerichts verweist, betrifft dieses Verfahren ebenfalls nicht die Höhe der Regelleistung für alleinstehende Hilfebedürftige. Aber selbst wenn inzwischen ein Verfahren beim Bundesverfassungsgericht bezüglich der Höhe der Regelleistung von Alleinstehenden anhängig sein sollte, wie vom Kläger im Schriftsatz vom [DATE] behauptet, rechtfertigt dies keine andere Beurteilung. Die Höhe der Regelleistung für Alleinstehende hält der Senat in Übereinstimmung mit der Rechtsprechung des BSG weiterhin für verfassungsgemäß. Dies gilt im Ergebnis auch für den Anpassungsmechanismus nach [REF] . Zwar hat das BSG im Urteil vom [DATE] ausgeführt, dass die vom Gesetzgeber gewählte Anknüpfung der Anpassung an die Änderung des aktuellen Rentenwertes sachwidrig ist; diese Auffassung wird in der Literatur geteilt . Hieraus folgt jedoch nicht die Verfassungswidrigkeit der Vorschrift. Das BSG hat in seiner Entscheidung darauf hingewiesen, dass ein Anspruch auf einen bestimmten Mechanismus oder zeitlichen Turnus der Anpassung aus [REF] nicht abgeleitet werden kann und der Anpassungsmechanismus in [REF] vom Gesetzgeber selbst vorgegeben worden ist. Insofern muss ihm auch hierbei der bei der Festsetzung der Höhe der Regelleistungen zustehende Gestaltungsspielraum eingeräumt werden.\nUnter Berücksichtigung dieser Gesichtspunkte kann zur Überzeugung des Senats erst dann von einer Verfassungswidrigkeit ausgegangen werden, wenn die vom Gesetzgeber vorgesehene Anpassung der Regelleistung insgesamt auf die Dauer gesehen unter das von [REF] es geforderte existenzsichernde Niveau absinken würde . Eine solche Absenkung liegt unter Berücksichtigung der erfolgten Anpassungen nicht vor. Einen Grundsatz, dass mit der Anpassung ein voller Inflationsausgleich zu erfolgen hat, gibt es nicht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft PKH und Regelleistungen im Sozialrecht; keine Aussagen zur Streitwertfestsetzung oder zum Auffangstreitwert im vorläufigen Rechtsschutz, kein Bezug zum VGH Baden-Württemberg."
+  }
+}

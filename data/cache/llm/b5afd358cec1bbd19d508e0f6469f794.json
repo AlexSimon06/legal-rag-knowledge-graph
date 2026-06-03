@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Regelung des § 0 Abs. 0 VO 0 ist wirksam. Sie verstößt entgegen der Auffassung der Klägerin nicht gegen das auch für Tarifverträge geltende Gebot der Bestimmtheit und Normenklarheit. 0 Das letztlich aus dem Rechtsstaatsprinzip abgeleitete Gebot der Bestimmtheit und Normenklarheit verlangt grundsätzlich, dass der Normgeber die von ihm erlassenen Regelungen so bestimmt fasst, dass die Rechtsunterworfenen in zumutbarer Weise feststellen können, ob die tatsächlichen Voraussetzungen für die in der Rechtsnorm ausgesprochene Rechtsfolge vorliegen . Dies gilt grundsätzlich auch für tarifvertragliche Regelungen. Allerdings haben die Tarifvertragsparteien bei der technischen Umsetzung der von ihnen verfolgten Zwecke regelmäßig einen weiten Gestaltungsspielraum. Daher ist ihnen insbesondere auch die Verwendung unbestimmter Rechtsbegriffe nicht verwehrt. Gerichte dürfen diese nicht etwa wegen mangelnder Justiziabilität unangewendet lassen. Vielmehr ist es ihre Aufgabe, erforderlichenfalls unbestimmte Rechtsbegriffe im Wege der Auslegung zu konkretisieren. Lediglich in ganz besonderen Ausnahmefällen dürfen Gerichte tarifliche Regelungen wegen mangelnder Bestimmtheit und des darauf beruhenden Verstoßes gegen rechtsstaatliche Grundsätze für unwirksam erachten .Nach ständiger Rechtsprechung des BAG folgt die Auslegung des normativen Teils eines Tarifvertrags den für die Auslegung von Gesetzen geltenden Regeln. Danach ist zunächst vom Tarifwortlaut auszugehen, wobei der maßgebliche Sinn der Erklärung zu erforschen ist, ohne am Buchstaben zu haften. Bei nicht eindeutigem Tarifwortlaut ist der wirkliche Wille der Tarifvertragsparteien mit zu berücksichtigen, soweit er in den tariflichen Normen seinen Niederschlag gefunden hat. Abzustellen ist stets auf den tariflichen Gesamtzusammenhang, weil dieser Anhaltspunkte für den wirklichen Willen der Tarifvertragsparteien liefert und nur so Sinn und Zweck der Tarifnorm zutreffend ermittelt werden können. Lässt dies zweifelsfreie Auslegungsergebnisse nicht zu, dann können die Gerichte für Arbeitssachen ohne Bindung an eine Reihenfolge weitere Kriterien wie die Entstehungsgeschichte des Tarifvertrags, gegebenenfalls auch die praktische Tarifübung ergänzend hinzuziehen. Auch die Praktikabilität denkbarer Auslegungsergebnisse ist zu berücksichtigen. Im Zweifel gebührt derjenigen Tarifauslegung der Vorzug, die zu einer vernünftigen, sachgerechten, zweckorientierten und praktisch brauchbaren Regelung führt . 0 Unter Zugrundelegung dieser Maßstäbe ist die Regelung des § 0 Abs. 0 VO 0 hinreichend bestimmt. Sie ist dahingehend auszulegen, dass die Beklagte bei Vorliegen eines sachlichen Grundes die Anpassungsautomatik des § 0 Abs. 0 VO 0 durch gemeinsamen Beschluss von Vorstand und Aufsichtsrat nach vorheriger Anhörung der betriebsverfassungsrechtlichen Gremien nach billigem Ermessen abändern kann. Der Klägerin ist zuzugeben, dass durch die doppelte Verwendung von unbestimmten Rechtsbegriffen für die Betroffenen nicht vorhersehbar ist, bei welchen konkreten Voraussetzungen eine Abweichung von der Regelanpassung nach Abs. 0 erfolgen kann. Dies führt jedoch nicht zur Unbestimmtheit der Regelung. Vielmehr ist eben grundsätzlich jeder Grund, nicht zwingend ein wirtschaftlicher Grund, aufgrund dessen der Vorstand und der Aufsichtsrat gemeinsam eine Anpassung im Ausmaß der gesetzlichen Rentenanpassung nicht für vertretbar halten, grundsätzlich geeignet, eine abweichende Anpassungsentscheidung zu rechtfertigen. Hier ist zu berücksichtigen, dass § 0 VO 0 eine zulässige tarifvertragliche Abweichung der gesetzlichen Anpassungsprüfpflicht für laufende Leistungen aus betrieblicher Altersversorgung gem. [REF] enthält. Den Tarifvertragsparteien steht für eine von [REF] abweichende Regelung ein denkbar weiter Spielraum zur Verfügung. Insbesondere können sie auch vorsehen, dass eine Anpassung gar nicht stattfindet . Daher ist aus Sicht des Gerichts auch nicht zur Bestimmtheit der Norm notwendig, dass in ihr selbst angelegt ist, aus welchen konkreten Gründen ggfs. eine Anpassung unterlassen oder abgeändert werden kann. Dass die Inanspruchnahme der Ausnahmeregelung durch die Arbeitgeberin nicht willkürlich bzw. ohne sachlichen Grund erfolgen darf und sich das Ergebnis im Rahmen billigen Ermessens halten muss, ist durch die Formulierung „vertretbar“ im Wortlaut angelegt und gerichtlich überprüfbar.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse von Normen und Auslegungen.",
+    "bm25_query": "§ 0 Abs. 0 VO 0 Wirksamkeit Bestimmtheit Normenklarheit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bestimmtheitsgebot",
+      "Tarifvertrag",
+      "Rechtsstaatsprinzip",
+      "Auslegung von Normen",
+      "Gestaltungsspielraum der Tarifvertragsparteien"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Tarifrecht und Normenklarheit",
+      "Rechtsstaatlichkeit im Tarifrecht",
+      "Auslegung von Tarifverträgen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

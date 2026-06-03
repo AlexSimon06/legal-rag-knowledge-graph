@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe von einem Bekannten gehört, dass man bei Fahrerflucht ganz schlimm bestraft wird. Stimmt das?\n\nFall-Text (gekürzt):\nTenor Das angefochtene Urteil wird mit den zugrundeliegenden Feststellungen aufgehoben. Im Umfang der Aufhebung wird die Sache zur erneuten Verhandlung und Entscheidung auch über die Kosten der Revision an eine andere Abteilung des Amtsgerichts Recklinghausen zurückverwiesen.\nDas Amtsgericht Jugendschöffengericht Recklinghausen hat den Angeklagten im angefochtenen Urteil wegen gefährlicher Körperverletzung und Diebstahls zu einer Jugendstrafe von sechs Monaten verurteilt, deren Vollstreckung zur Bewährung ausgesetzt worden ist. Gegen dieses Urteil hat der Angeklagte Revision eingelegt, mit der er neben der materiellen Rüge die Rüge der Verletzung formellen Rechts erhoben hat. Diese hat er auf die Verletzung von [REF] gestützt. Die Generalstaatsanwaltschaft hat beantragt, das angefochtene Urteil aufzuheben.\nDie Anklage der Staatsanwaltschaft Bochum vom [DATE] legt dem Angeklagten, der bereits strafrechtlich u. a. auch wegen gefährlicher Körperverletzung in Erscheinung getreten ist, eine gemeinschaftliche gefährliche Körperverletzung zur Last. Im Eröffnungsbeschluss wurde das Verfahren [REF] StA Bochum, in dem dem Angeklagten ein Diebstahl in einem besonders schweren Fall vorgeworfen wurde, einbezogen. Der Verteidiger des Angeklagten hatte am [DATE] beantragt, als Pflichtverteidiger beigeordnet zu werden. Das Amtsgericht teilte darauf mit Telefax vom [DATE] mit, dass die Beiordnung als Pflichtverteidiger \"zur Zeit nicht in Betracht kommt\".\nIm angefochtenen Urteil ist der Angeklagte dann zu einer Jugendstrafe von sechs Monaten, deren Vollstreckung zur Bewährung ausgesetzt worden ist, verurteilt worden. Mit Beschluss vom [DATE] wurde die Pflichtverteidigerbestellung des Wahlanwalts, der an der Hauptverhandlung nicht teilgenommen hatte, abgelehnt. Die Ablehnung wurde wie folgt begründet:\n\"Die Revision hat mit der formellen Rüge eines Verstoßes gegen [REF] vorläufig Erfolg, da dem Angeklagten als Heranwachsenden vom Amtsgericht gemäß [REF] , 0 Abs. 0 StPO ein Pflichtverteidiger hätte beigeordnet werden müssen. Dieses hat im Jugendgerichtsverfahren gemäß\n[REF] . Demnach ist die Beiordnung eines Pflichtverteidigers grundsätzlich auch im Jugendstrafrecht dann erforderlich, wenn eine Freiheitsstrafe von mindestens einem Jahr zu erwarten ist. Bereits hiernach hätte ein Pflichtverteidiger beigeordnet werden müssen, da nach den schwerwiegenden Tatvorwürfen gegen den Angeklagten und der durch das Gericht in den Urteilsgründen festgestellten erheblichen kriminellen Energie sowie seinen Vorbelastungen und der hohen Rückfallgeschwindigkeit nach Verbüßung eines Jugendarrestes durchaus auch eine Freiheitsstrafe von einem Jahr in Betracht kam, zumal der strafmildernde Gesichtspunkt der Benennung seines Mittäters bzgl. des Einbruchdiebstahls vor der Hauptverhandlung nicht absehbar war. Hinzu kommt, dass der Angeklagte nach den Urteilsgründen im Tatzeitraum Selbstmordabsichten geäußert und in der Hauptverhandlung angegeben hat, sich in therapeutische Behandlung begeben zu wollen, mithin eine besondere Schutzbedürftigkeit dieses Angeklagten nahe lag.\nAufgrund der genannten Umstände kann dahinstehen, ob ein Pflichtverteidiger immer dann beizuordnen ist, wenn überhaupt eine Jugendstrafe in Betracht kommt, was nach der hiesigen obergerichtlichen Rechtsprechung zwar nicht so entschieden, jedoch als durchaus in Betracht kommend angesehen wird .\"\nDiesen Ausführungen tritt der Senat nach eigener Sachprüfung bei. Demgemäss hätte das Amtsgericht nicht ohne einen Verteidiger für den Angeklagten die Hauptverhandlung durchführen dürfen. Zwar ist der Angeklagte letztlich nur zu einer Jugendstrafe von sechs Monaten unter Strafaussetzung zur Bewährung verurteilt worden. Nach den Gesamtumständen kam aber, worauf die Revision zutreffend hinweist, auch eine höhere Strafe, die das Amtsgericht selbst als im Bereich von einem Jahr als möglich ansah, in Betracht. Bei dieser Straferwartung hätte aber\ndem Angeklagten ein Pflichtverteidiger beigeordnet werden müssen . Hinzu kommt, dass der Angeklagte offenbar psychisch belastet ist. Auch dies hätte dem Amtsgericht Veranlassung geben müssen, einen Pflichtverteidiger beizuordnen.\nDie Sach und Rechtslage macht es nicht erforderlich, abschließend zu der Frage Stellung zu nehmen, ob im Jugendgerichtsverfahren immer oder zumindest dann, wenn Jugendstrafe droht, ein Pflichtverteidiger beizuordnen ist\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Pflichtverteidiger im Jugendstrafverfahren (gefährliche KV/Diebstahl); kein Bezug zu Fahrerflucht (§142 StGB) oder deren Strafmaß."
+  }
+}

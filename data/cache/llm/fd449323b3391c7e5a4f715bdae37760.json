@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\nDer Kläger bringt zwar vor, das Finanzgericht habe nicht über seinen Antrag vom [DATE] entschieden, ihm gemäß [REF] Prozesskostenhilfe zu gewähren und den jetzigen Prozessbevollmächtigten beizuordnen, so dass ihm rechtliches Gehör verweigert worden sei . Dies trifft aber nicht zu. Das FG hat den PKH-Antrag des Klägers durch Beschluss vom [DATE] abgelehnt.\nDer Kläger rügt, das FG hätte nach der Zurückweisung des damaligen Prozessbevollmächtigten des Klägers das Verfahren bis zur Bestellung eines neuen Prozessbevollmächtigten aussetzen müssen.\nDie Zurückweisung eines Prozessbevollmächtigten ist kein Merkmal, das gemäß [REF] zur Aussetzung des Verfahrens führt. Ein Verfahrensmangel in Gestalt eines Verstoßes gegen [REF] kann schon aus diesem Grund nicht vorliegen.\nDas FG hat die mündliche Verhandlung am [DATE] , zu der der Kläger nach Zurückweisung seines Prozessbevollmächtigten mit Beschluss vom [DATE] ordnungsgemäß am [DATE] geladen war, unter Berücksichtigung des Antrags des Klägers vom [DATE] vertagt.\nDie Ablehnung eines Antrags auf Verlegung eines Termins zur mündlichen Verhandlung verletzt nur dann den Anspruch eines Beteiligten auf rechtliches Gehör, wenn erhebliche Gründe für eine Aufhebung oder Verlegung geltend gemacht worden sind . Eine schlüssige Rüge dieses Verfahrensmangels erfordert daher die Darlegung, dass zur Begründung des Verlegungsantrags derart erhebliche Gründe substantiiert vorgetragen und glaubhaft gemacht worden sind .\nDas FG hat dem Kläger unter Hinweis auf den ihm zugestellten Beschluss über die Zurückweisung des bisherigen Prozessbevollmächtigten aufgegeben, bis zum [DATE] mitzuteilen, ob er einen neuen Bevollmächtigten bestellen werde. Noch vor der Ladung des Klägers zum Termin der mündlichen Verhandlung hat das FG mit Beschluss vom [DATE] den Antrag des Klägers auf PKH als unbegründet zurückgewiesen.\nWelche erheblichen Gründe er für eine Verschiebung des Termins zur mündlichen Verhandlung durch das FG gegenüber dem FG geltend und glaubhaft gemacht hat, hat der Kläger nicht schlüssig dargelegt.\nSoweit der Kläger mit Schriftsatz vom [DATE] unter Hinweis auf ein gegen den Kläger ergangenes Strafurteil geltend macht, die tatsächlichen Feststellungen des FG seien unzutreffend, kann dieser Vortrag schon deshalb nicht berücksichtigt werden, weil der behauptete Verfahrensfehler erst nach Ablauf der Beschwerdebegründungsfrist geltend gemacht worden ist.\nAn der schlüssigen Darlegung eines Verfahrensfehlers fehlt es auch, soweit der Kläger behauptet, er sei ungeachtet eines strafrechtlichen Ermittlungsverfahrens nicht belehrt worden und das FG hätte seine Angaben daher nicht berücksichtigen dürfen. Denn im Besteuerungsverfahren besteht kein allgemeines gesetzliches Verwertungsverbot für Tatsachen, die unter Verletzung von Verfahrensvorschriften ermittelt worden sind, weshalb auch eine Verletzung der Belehrungspflicht des [REF] im Besteuerungsverfahren grundsätzlich zu keinem Verwertungsverbot führt .\nDie Behauptung, die im Tatbestand auf Seite 0 der Vorentscheidung wiedergegebenen Erklärungen des Klägers aus einer Vernehmung am [DATE] habe der Kläger nicht abgegeben, so dass das Urteil insoweit unrichtig sei, betrifft keinen im Verfahren der Nichtzulassungsbeschwerde geltend zu machenden Verfahrensfehler. Einwendungen gegen die Vollständigkeit und Richtigkeit des dem angefochtenen Urteil zugrunde liegenden Tatbestandes sind diese ausschließlich im eigenständigen Verfahren zur Berichtigung des Tatbestandes gemäß [REF] , das nur vom FG durchgeführt werden kann, zu prüfen und zu entscheiden .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft finanzgerichtliches Verfahren (PKH, Terminsverlegung, Verfahrensfehler), nicht verwaltungsgerichtlichen Eilrechtsschutz vor Abschiebung/§123 VwGO und Rechtsschutzinteresse. Unpassend."
+  }
+}

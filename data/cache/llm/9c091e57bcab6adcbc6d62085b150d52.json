@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nSoweit der Bundesgerichtshof mit seinen Beschlüssen vom [DATE] , Az.: [REF] , veröffentlicht in: NJW-RR [DATE] , 0, sowie vom [DATE] , Az.: [REF] , veröffentlicht in: JurBüro [DATE] , 0, ausgeführt hat, dass nach Einreichung einer Rechtsmittelbegründung dem Rechtsmittelgegner ein berechtigtes Interesse nicht abgesprochen werden könne, mit anwaltlicher Hilfe eine Zurückweisung des Rechtsmittels anzustreben und einen entsprechenden Antrag anzukündigen, weshalb von diesem Zeitpunkt an eine Verteidigung notwendig und selbst bei einem „verfrühten“ Zurückweisungsantrag mit dann erstattungsfähigen Kosten verbunden sei, steht das vorliegend der fehlenden Erstattungsfähigkeit nicht entgegen. Denn erkennbar stellt der Bundesgerichtshof nicht darauf ab, ob überhaupt eine Rechtsmittelbegründungsschrift existent ist oder bei dem Rechtsmittelgericht vorgelegt wird, sondern ob diese dem Rechtsmittelgegner vor einer abschließenden gerichtlichen Entscheidung über das Rechtsmittel zur Kenntnis gebracht worden ist. Denn nur, wenn dem Rechtsmittelgegner die durch den Rechtsmittelführer vorgebrachte Begründung inhaltlich bekannt wird, kann er sich überhaupt mit Inhalt und Umfang des Angriffs gegen die Entscheidung der vorhergehenden Instanz sachlich auseinandersetzen sowie das Verfahren mit einem entsprechenden Gegenantrag und dessen Begründung fördern. Der Klägerin war die durch die Beklagten bei Gericht eingereichte Berufungsbegründung und auch deren gleichzeitiges Gesuch um Wiedereinsetzung in den vorigen Stand vor der abschließenden Entscheidung des Berufungsgerichts nicht bekannt. Sie hat diese erstmalig mit dem die Instanz beendenden Beschluss vom [DATE] am [DATE] erhalten. Aus diesem Grunde konnte sie sich inhaltlich mit dem Vorbringen der Beklagten überhaupt nicht befassen, was sie folgerichtig auch nicht getan hat. Die Klägerin befand sich nach alledem in keiner anderen Situation als die Berufungsbeklagten in dem vom 0. Zivilsenat des Bundesgerichtshofs mit Beschluss vom [DATE] entschiedenen Fall. Ihr war bis zur Übersendung des Verwerfungsbeschlusses lediglich mitgeteilt worden, dass das Berufungsgericht wegen des fruchtlosen Ablaufs der Berufungsbegründungsfrist die Verwerfung des Rechtsmittels beabsichtigte. Die den Berufungsklägern insoweit gesetzte Frist zur Stellungnahme war noch nicht abgelaufen, als der Berufungsbeklagten der Verwerfungsbeschluss zugegangen ist. Der 0. Zivilsenat des Bundesgerichtshofs hat in seinem Beschluss vom [DATE] die vorgenannte Rechtsprechung des 0. Zivilsenats bekräftigt, indem er darauf hingewiesen hat, dass der von ihm entschiedene Fall anders gelagert war. III.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Erstattungsfähigkeit von Kosten im Rechtsmittelverfahren, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Rechtsmittelbegründung Erstattungsfähigkeit Kosten",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Rechtsmittel",
+      "Erstattungsfähigkeit",
+      "Berufungsbegründung",
+      "Gegenvorstellung",
+      "Prozesskosten"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Zivilprozessrecht",
+      "Rechtsmittelverfahren",
+      "Kostenrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

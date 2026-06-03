@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzten Monat war ich auf einem Parkplatz und habe beim Einparken ein anderes Auto touchiert. Ich habe schnell nachgesehen, ob jemand die Situation gesehen hat und bin dann weiter gefahren, weil ich dachte, es sei nichts passiert. Jetzt hat der Fahrer mich angezeigt wegen Fahrerflucht, obwohl ich nicht gemerkt habe, dass ich einen Schaden verursacht habe.\n\nFall-Text (gekürzt):\nTenor Die Beklagten werden als Gesamtschuldner verurteilt, an den Kläger 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszins seit dem [DATE] und 0 € nebst Zinsen in gleicher Höhe seit dem [DATE] zu zahlen. Die Beklagten haben die Kosten des Rechtsstreits zu tragen. Das Urteil ist vorläufig vollstreckbar gegen Sicherheitsleistung oder Hinterlegung in Höhe von 0 % des vollstreckten Betrages.\nAm [DATE] gegen [DATE] Uhr hielt der Pkw des Klägers, gesteuert vom Zeugen I, in X auf der C-Straße, Fahrtrichtung Westen, vor der für den Linksabbiegerverkehr geltenden rotzeigenden Lichtanlage, Einmündung S-straße.\nDer vom Beklagten zu 0) gesteuerte, bei der Beklagten zu 0) haftpflichtversicherte Pkw befand sich dahinter. Der Kläger behauptet, der Beklagte zu 0) sei mit dem von ihm gesteuerten Fahrzeug auf sein Fahrzeug aufgefahren und habe sich sodann mit seinem Fahrzeug entfernt.\nDer Kläger behauptet, einen dadurch entstandenen Nettoreparaturschaden in Höhe von 0 €, er begehrt außerdem geschätzte Kleinkosten zur Schadensverfolgung und Ersatz außergerichtliche anwaltliche Rechtsverfolgungskosten und beantragt, wie erkannt.\nWegen des weiteren Vorbringens und des Ergebnisses der Beweisaufnahme, es sind die Zeugen I, K, B und N vernommen worden, ferner hat der Sachverständige T ein schriftliches Gutachten erstellt, wird auf die gewechselten Schriftsätze, die Sitzungsniederschrift und jenes schriftliche Gutachten verwiesen.\nZur Überzeugung des amtierenden Richters ist erwiesen, dass der Beklagte zu 0) mit dem bei der Beklagten zu 0) Kfz-haftpflichtversicherten Pkw auf den verkehrsbedingt haltenden klägerischen Pkw aufrollte und dabei der geltend gemachte Schaden entstand.\nZum heckseitigen Aufprall haben sich überzeugend die Zeugen I, B und K geäußert. Die Folgerung des Zeugen N, schlafenderweise habe er einen Aufprall nicht miterlebt, er wäre sonst wohl aufgewacht, bleibt bloße Bewertung.\nDie Äußerung des informatorisch angehörten Beklagten zu 0), wenn er aufgerollt gewesen wäre, hätte er sich der Situation gestellt, das Fahrzeug sei schließlich haftpflichtversichert, deckt die Palette möglicher Beweggründe, nicht als Unfallverursacher erkannt zu werden, nicht völlig ab. So mag z.B. auch ein zu diesem Zeitpunkt alkoholisierter Fahrer seine Gründe haben, nicht als solcher in Erscheinung zu treten.\nDer Sachverständige schließlich hat Gründe, die gegen eine Kompatibilität und damit für fehlende Ursächlichkeit der Schäden am klägerischen Fahrzeug sprechen, nicht ausmachen können.\nHierzu hat der Sachverständige festgestellt, dass fiktive Nettoreparaturkosten in Höhe von 0 € anfallen. Außerdem geschätzte Kleinkosten zur Schadensbehebung in Höhe von 0 €.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Zivilfall zu Auffahrunfall und Haftung; erwähnt Wegfahren, klärt aber nicht die strafrechtlichen Voraussetzungen der Fahrerflucht/Schadenskenntnis, zudem anderer Sachverhalt (Ampel statt Parkplatz)."
+  }
+}

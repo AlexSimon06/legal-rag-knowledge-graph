@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Bestimmungen der GR-Charta sind durch [REF] verbindlicher Teil der europäischen Verträge und damit des Primärrechts geworden . Sie binden nach Art. 0 Abs. 0 Satz 0 GR-Charta neben den Organen, Einrichtungen und sonstigen Stellen der Union die Mitgliedstaaten, diese indes nur bei der Durchführung des Rechts der Union . Das Unionsrecht in diesem Sinne umfasst neben dem europäischen Primärrecht auch das Sekundärrecht, mithin das von den Organen der EU aufgrund von Kompetenzzuweisungen in den Verträgen erlassene Recht, insbesondere Rechtsakte nach [REF] V . Die hier maßgebliche Bestimmung des [REF] ist danach kein Unionsrecht im Sinne des Art. 0 Abs. 0 Satz 0 GR-Charta und auch nicht auf solches zurückzuführen. Denn anders als die europarechtlichen Abschiebungsverbote nach § 0 Abs. 0, 0 und 0 Satz 0 AufenthG, die auf die Richtlinie [DATE] /0/EG des Rates vom [DATE] über Mindestnormen für die Anerkennung und den Status von Drittstaatsangehörigen oder Staatenlosen als Flüchtlinge oder als Personen, die anderweitig internationalen Schutz benötigen, und über den Inhalt des zu gewährenden Schutzes zurückzuführen sind, handelt es sich bei der Bestimmung in [REF] um ein Abschiebungsverbot nach nationalem Recht . Bei der Anwendung und Auslegung dieser nationalen Bestimmung sind die deutschen Behörden daher nicht an die Bestimmungen der GR-Charta gebunden. Die von den Klägern gestellte Frage, ob es mit Art. 0 Abs. 0 GR-Charta vereinbar ist, im Rahmen des [REF] sich aus [REF] ergebende inlandsbezogene Vollstreckungshindernisse unberücksichtigt zu lassen, stellt sich daher von vorneherein nicht. Im Übrigen weist der Senat darauf hin, dass entgegen der Annahme der Kläger Art. 0 Abs. 0 GR-Charta keinen Vorrang des Kindeswohls statuiert. Die Bestimmung fordert vielmehr nur, dass bei allen Kinder betreffenden Maßnahmen öffentlicher Stellen das Wohl des Kindes eine vorrangige Erwägung sein muss. Das Wohlergehen des Kindes muss danach zwar bei jeder Maßnahme berücksichtigt werden, es bindet die staatlichen Stellen aber nicht derart, dass diesem stets der Vorrang eingeräumt werden müsste und nicht andere Gründe überwiegen könnten .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "GR-Charta, Unionsrecht, Abschiebungsverbot, Kindeswohl",
+    "use_concept_lookup": true,
+    "concepts": [
+      "GR-Charta",
+      "Unionsrecht",
+      "Abschiebungsverbot",
+      "Kindeswohl",
+      "Sekundärrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Europarecht und Grundrechte",
+      "Asylrecht und Abschiebung",
+      "Rechtsakte der EU"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGeht man nach alledem in diesem Verfahren davon aus, dass das veranlagte Objekt im hier zu überprüfenden Zeitraum eine Zweitwohnung im Sinne des § 0 ZWS war, ist es nicht überwiegend wahrscheinlich, dass die Heranziehung des Antragstellers zur Zweitwohnungsteuer für das Jahr [DATE] mit [REF] nicht vereinbar ist und die in den maßgeblichen Satzungsbestimmungen genannten erforderlichen Voraussetzungen nicht erfüllt sind. 0 Die Zweitwohnungsteuer ist als Aufwandsteuer im Sinne von [REF] eine Steuer auf die wirtschaftliche Leistungsfähigkeit, die in der Verwendung des Vermögens oder Einkommens für den persönlichen Lebensbedarf sichtbar wird. Neben der tatsächlichen Selbstnutzung ist es gerade der Leerstand der Zweitwohnung trotz rechtlich bestehender Nutzungsmöglichkeit, der regelmäßig auf die der Besteuerung zugrunde liegende Leistungsfähigkeit des Wohnungsinhabers schließen lässt . Für das Innehaben einer Zweitwohnung im Sinne von § 0 Abs. 0 ZWS kommt es nicht auf eine tatsächlich realisierte Eigennutzung an, sondern abzustellen ist konstitutiv allein auf die rechtlich bestehende Möglichkeit zur Selbstnutzung bzw. zur unentgeltlichen Nutzung durch Dritte, insbesondere also durch Angehörige. Es genügt, dass eine zeitweilige Eigennutzung während des Veranlagungszeitraums rechtlich offen gehalten und die Zweitwohnung damit hierfür vorgehalten wird . Ergibt die gebotene Würdigung der Umstände des Einzelfalls, dass der Berechtigte über eine rechtlich gesicherte Eigennutzungsmöglichkeit von mindestens zwei Monaten im Jahr verfügt, darf er so gestellt werden, als würde er eine Zweitwohnung zum Zwecke der persönlichen Lebensgestaltung ganzjährig vorhalten. Etwas anderes gilt nur dann, wenn objektiv nachprüfbare Umstände vorgetragen und nachgewiesen werden, die geeignet sind, die Vermutung für das Vorhalten der Zweitwohnung auch für Zwecke der persönlichen Lebensgestaltung zu widerlegen . Ein derartiger Umstand kann u.a. eine sich über einen längeren Zeitraum erstreckende „Nicht-Nutzung“ der Wohnung zu Wohnzwecken durch sich selbst und die eigene Familie sein . Erhobene Einwände kann die Gemeinde ihrerseits gegebenenfalls entkräften und dadurch die ursprüngliche tatsächliche Vermutung zugunsten des Steuertatbestandes wiederherstellen . Allein der mit einer Nicht-Nutzung durch den Zweitwohnungsinhaber selbst und ggf. seine Familienangehörigen verbundene Leerstand einer Wohnung ohne tatsächliche Vermietung stellt allerdings kein ausreichendes Indiz dafür dar, dass die Wohnung nicht auch für Zwecke der persönlichen Lebensgestaltung vorgehalten wird. Vielmehr betreibt derjenige, der eine Wohnung über einen längeren Zeitraum leer stehen lässt und nicht andere objektiv nachprüfbare Umstände belegt, einen besonderen Aufwand mit der Folge, dass die Heranziehung zur Zweitwohnungsteuer in diesem Fall gerechtfertigt ist. Die Entscheidung, eine Wohnung leer stehen zu lassen, ist der persönlichen Lebensführung zuzurechnen. Auch eine leer stehende Wohnung ist typischerweise mit einem Aufwand verbunden, der sich nicht nur in den auf der Wohnung liegenden öffentlichen Lasten niederschlägt. Dementsprechend betreibt der betreffende Wohnungsinhaber einen besonderen Aufwand, der Ausdruck besonderer finanzieller Leistungsfähigkeit ist . In diesem Zusammenhang ist auch zu berücksichtigen, dass eine reine Kapitalanlage nur dann vorliegt, wenn in dem Innehaben der Zweitwohnung die Absicht zum Tragen kommt, Einkünfte zu erzielen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte der Zweitwohnungsteuer.",
+    "bm25_query": "Zweitwohnungsteuer, wirtschaftliche Leistungsfähigkeit, Eigennutzung, Leerstand, Steuerrecht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Zweitwohnungsteuer",
+      "Eigennutzung",
+      "Leerstand",
+      "Steuerrecht",
+      "Wirtschaftliche Leistungsfähigkeit"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Steuerrecht und Zweitwohnungsteuer",
+      "Wohnungsrecht und Nutzung",
+      "Finanzrecht und Steuerpflicht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

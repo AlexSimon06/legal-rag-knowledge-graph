@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nErgänzend dazu hat der BFH in einem der drei genannten Verfahren zu einem sog. „Poolarbeitsplatz“ Folgendes ausgeführt:Müsse der Steuerpflichtige einen nicht unerheblichen Teil seiner beruflichen Tätigkeit im häuslichen Arbeitszimmer verrichten, weil er seinen Arbeitsplatz nur eingeschränkt nutzen könne, komme das Abzugsverbot des [REF] nach seinem Sinn und Zweck nicht zum Tragen. Denn auch in einem solchen Fall sei das häusliche Arbeitszimmer notwendig und der Steuerpflichtige könne sich diesen Aufwendungen nicht entziehen. Allerdings sei eine \"jederzeitige Zugriffsmöglichkeit\" auf den anderen Arbeitsplatz nicht zwingende Voraussetzung des beschränkten Werbungskostenabzugs. Dies folge schon aus dem Wortlaut des [REF] , der nicht auf eine \"jederzeitige Verfügbarkeit\" des anderen Arbeitsplatzes abstelle, sondern auf eine Verfügbarkeit \"für die betriebliche oder berufliche Tätigkeit\". Daher könne grundsätzlich auch ein Poolarbeitszimmer als ein anderer Arbeitsplatz i.S. des [REF] zur Verfügung stehen, wenn bei diesem nach den tatsächlichen Gegebenheiten insbesondere durch eine ausreichende Anzahl an Poolarbeitsplätzen, gegebenenfalls ergänzt durch arbeitgeberseitig organisierte dienstliche Nutzungseinteilungen, gewährleistet sei, dass der Arbeitnehmer seine beruflichen Tätigkeiten in dem konkret erforderlichen Umfang dort erledigen könne.Im vorliegenden Fall kommt der Senat unter Anwendung der vorgenannten Grundsätze und nach Würdigung aller Umstände des Einzelfalles zu dem Ergebnis, dass der Klägerin in erforderlichem Umfang ein Arbeitsplatz in den Räumlichkeiten ihres Arbeitgebers zur Verfügung gestanden hat. Die Dienstvereinbarung über die Einrichtung des Telearbeitsplatzes rechtfertigt weder nach ihrem unmittelbaren Wortlaut noch nach ihrem Sinn und Zweck die Annahme, dass die Klägerin am Dienstsitz ihres Arbeitgebers kein anderer Arbeitsplatz im vorgenannten Sinne zur Verfügung gestanden habe. Denn es war der Klägerin wie sie selbst eingeräumt hat nicht untersagt, ihren dienstlichen Arbeitsplatz auch zu den häuslichen Arbeitszeiten weiterhin zu nutzen. Das Fehlen eines solchen Nutzungsverbots hat der BFH auch in seinem Urteil in dem o.g. Verfahren mit dem Aktenzeichen [REF] für entscheidungserheblich erachtet. Die Nutzung des dienstlichen Arbeitsplatzes der Klägerin war auch nicht etwa deshalb eingeschränkt, weil ihr Arbeitgeber erklärt hat, dass die Arbeitsplätze der Telearbeiter/innen und der Teilzeitbeschäftigten im Bedarfsfall bzw. in Zeiten bestehender Raumnot von anderen Kolleginnen und Kollegen mitgenutzt würden. Daraus lässt sich nämlich nicht herleiten, dass der Arbeitsplatz der Klägerin auch dann einer anderen Kollegin bzw. einem anderen Kollegen zur Verfügung gestellt worden wäre, wenn ihn die Klägerin selbst hätte nutzen wollen. Die Klägerin kann sich auch nicht mit Erfolg darauf berufen, dass sie am häuslichen Arbeitsplatz außerhalb der Dienstzeiten arbeitet, also zu Zeiten, in denen eine reguläre Arbeit innerhalb der Behörde nicht möglich sein soll. Denn eine \"jederzeitige Zugriffsmöglichkeit\" auf den anderen Arbeitsplatz oder seine „jederzeitige Verfügbarkeit“ ist nicht erforderlich . Es reicht vielmehr aus, dass die Klägerin ihren Arbeitsplatz zu den üblichen Bürozeiten nutzen könnte, wenn sie dies wollte. Dies ist aus den oben dargelegten Gründen zur Überzeugung des Senats der Fall. Die Klägerin hat übrigens selbst eingeräumt, dass „die theoretische Möglichkeit der Nutzung des Arbeitsplatzes in der Behörde über die vereinbarten Zeiten hinaus gegeben sein möge“. Dass sie aus privaten Gründen ihren Arbeitsplatz im Verwaltungsgebäude ihres Arbeitgebers nicht nutzen kann, obwohl sie dies möglicher Weise möchte, ist steuerrechtlich unbeachtlich. 0 Dass die Klägerin Alleinerziehende ist, führt ebenfalls zu keinem anderen Ergebnis. Ihre Prozessbevollmächtigten haben zwar geltend gemacht, dass auch Alleinerziehende unter dem besonderen Schutz des [REF] stünden und dass es der Klägerin nur wegen ihrer Telearbeitszeit möglich sei, eine Vollzeitstelle zu besetzen und die ihr nach dem Grundgesetz zukommende Pflicht zur Erziehung ihres Kindes erfüllen zu können. [REF] habe sicherlich nicht die Versagung des Werbungskostenabzugs für alleinerziehende Mütter im Blick gehabt.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt spezifische steuerrechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "BFH Poolarbeitsplatz Werbungskostenabzug",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Poolarbeitsplatz",
+      "Werbungskostenabzug",
+      "Telearbeitsplatz",
+      "häusliches Arbeitszimmer",
+      "Steuerpflichtige"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Steuerrecht und Werbungskosten",
+      "Arbeitsrecht und Telearbeit",
+      "Beamtenrecht und Arbeitsplätze"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

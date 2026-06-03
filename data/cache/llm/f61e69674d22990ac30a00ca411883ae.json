@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor Die aufschiebende Wirkung des Widerspruchs des Antragstellers gegen die Verfügung des Landratsamts Breisgau-Hochschwarzwald vom [DATE] wird hinsichtlich deren Nummer 0 wieder hergestellt und deren Nummer 0 angeordnet.Der Antragsgegner trägt die Kosten des Verfahrens.Der Streitwert wird auf 0, EUR festgesetzt. Gründe 0\nDie Kammer legt den Antrag auf vorläufigen Rechtsschutz dahin aus, dass der Antragsteller hinsichtlich Nr. 0 der angefochtenen Verfügung die Wiederherstellung der aufschiebenden Wirkung seines Widerspruchs, hinsichtlich Nr. 0 der Verfügung die Anordnung der aufschiebenden Wirkung begehrt. 0\nEr ist auch begründet; denn das Interesse des Antragstellers an der aufschiebenden Wirkung seines Widerspruchs überwiegt das Interesse des Antragsgegners an der sofortigen Vollziehung der gewerberechtlichen Untersagung und an deren Vollstreckung im Wege der Festsetzung eines Zwangsgelds. 0\nDies folgt allerdings noch nicht daraus, dass, wie der Antragsteller geltend macht, die angefochtene Verfügung offensichtlich rechtswidrig wäre. Vielmehr geht die Kammer davon aus, dass die sich stellenden Rechtsfragen teilweise schwierig sind und der abschließenden Klärung in einem Hauptsacheverfahren bedürfen. 0\nZwar hat die Kammer in ihren bisher ergangenen einschlägigen Entscheidungen erkennen lassen, dass sie der Rechtauffassung des Antragstellers nach gegenwärtigem Stand der Literatur und Rechtsprechung letztlich wohl in keinem Punkt folgen wird . Wegen der Einzelheiten wird auf den Inhalt der den Beteiligten bekannten bzw. zugänglichen Entscheidungen verwiesen. 0\nAuch liegen bereits zahlreiche verwaltungsgerichtliche Entscheidungen vor, die die Rechtsauffassung der Kammer in der Begründung oder jedenfalls im Ergebnis teilen . 0\nMit hinreichender Gewissheit geklärt sind damit die vom Antragsteller umfassend aufgeworfenen und nachgewiesenen, auch vertieften Fragen jedoch nicht. Auch lässt sich dem Vergleichsvorschlag des 0. Senats des Verwaltungsgerichtshofs Baden-Württemberg im Beschwerdeverfahren zum Beschluss der Kammer vom [DATE] entnehmen, dass dieser von einem recht umfassenden, erheblichen Klärungsbedarf ausgeht. 0\nBei der somit unabhängig von den Erfolgsaussichten zu treffenden Abwägung zwischen dem öffentlichen Vollziehungsinteresse einerseits und dem Aufschiebungsinteresse des Antragstellers andererseits fällt ins Gewicht, dass das zuständige Ministerium für Finanzen und Wirtschaft Baden-Württemberg unter dem [DATE] für Fälle der vorliegenden Art den zuständigen Behörden seine Auffassung bekannt gemacht hat, dass im Regelfall von der Anordnung der sofortigen Vollziehung abgesehen werden soll. 0\nSoweit das Landratsamt demgegenüber das Vorliegen eines Ausnahmefalls geltend macht, vermag dies die Kammer nicht zu überzeugen. Es trifft zwar zu, dass der Stichtag [DATE] gerade deshalb gewählt worden ist, um einen Wettlauf der Betreiber von Spielhallen mit dem Gesetzgeber zum verfassungsrechtlich frühestmöglichen Zeitpunkt zu verhindern. Auch spricht viel dafür, dass es auch dem Antragsteller darum gegangen ist, dem Gesetzgeber zuvorzukommen. Die Frage ist aber gerade, ob dem schließlich bestimmten Stichtag nicht erhebliche verfassungsrechtliche Bedenken entgegen stehen und ob sich deshalb die Betreiber von Spielstätten auf gewerberechtlichen Erlaubnisse gem. [REF] berufen können, welche vor Inkrafttreten des geänderten Glücksspielstaatsvertrags zum [DATE] bzw. vor Inkrafttreten des Landesglücksspielgesetzes zum [DATE] erteilt worden sind. 0\nSchließlich ist für die Folgenabwägung auch erheblich, dass nach der erwähnten Erlasslage Mitbewerber des Antragstellers im Land in gleichgelagerten Fällen wohl nicht gehindert werden , vorerst Spielhallen weiter zu betreiben. 0\nDie Kostenentscheidung folgt aus [REF] . Die Festsetzung des Streitwerts beruht auf § 0 Abs. 0 Nr. 0 und [REF] . Sie geht von einem nach Nr. 0 Streitwertkatalog [DATE] erhöhten Hauptsachestreitwert aus und berücksichtigt durch dessen Halbierung die Vorläufigkeit des begehrten Rechtsschutzes.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Streitwertfestsetzung im vorläufigen Rechtsschutz (Halbierung nach Streitwertkatalog), erwähnt aber nicht den Auffangstreitwert oder die VGH-BW-Rechtsprechung zur Nichtherabsetzung."
+  }
+}

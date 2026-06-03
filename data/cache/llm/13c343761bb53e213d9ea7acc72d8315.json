@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Behörde darf jedoch nicht den gerichtlichen Aussetzungsbeschluss dadurch unterlaufen, dass sie einen vormaligen Verwaltungsakt durch einen inhaltsgleichen und im Wesentlichen identischen Verwaltungsakt ersetzt und diesen für sofort vollziehbar erklärt.\n\nFall-Text (gekürzt):\nHat die Verwaltungsbehörde die sofortige Vollziehung eines Verwaltungsaktes angeordnet oder ist ein Verwaltungsakt kraft Gesetzes sofort vollziehbar, so kann das Gericht der Hauptsache gemäß § 0 Abs. 0 Satz 0 der Verwaltungsgerichtsordnung die aufschiebende Wirkung des Rechtsmittels wiederherstellen beziehungsweise im Falle des gesetzlichen Wegfalls der aufschiebenden Wirkung diese anordnen. Dabei hat es in dem wegen der Eilbedürftigkeit nur summarischen Verfahren nicht unmittelbar die Rechtmäßigkeit des Verwaltungsaktes zu überprüfen, sondern zu untersuchen, ob das in der Regel öffentliche Interesse an dessen sofortiger Vollziehung das Interesse des Antragstellers an der Wiederherstellung bzw. Anordnung der aufschiebenden Wirkung seiner Klage überwiegt. Bei der vorzunehmenden Interessenabwägung sind die Erfolgsaussichten des Rechtsbehelfs mit zu berücksichtigen. Stellt sich heraus, dass der Rechtsbehelf aller Voraussicht nach keinen Erfolg haben wird und rechtfertigt der Sachverhalt, der die Rechtmäßigkeit des Verwaltungsaktes begründet, insgesamt oder in Teilaspekten zugleich auch dessen sofortige Vollziehung, so spricht dies für ein vorrangiges Vollzugsinteresse. Hat demgegenüber der Rechtsbehelf aller Voraussicht nach Erfolg, überwiegt regelmäßig das private Interesse an der Wiederherstellung bzw. Anordnung der aufschiebenden Wirkung.\nIn Anwendung dieser Grundsätze überwiegt im vorliegenden Fall das öffentliche Interesse an der sofortigen Vollziehung der Zwangsgeldfestsetzung vom [DATE] gegenüber dem privaten Interesse der Antragstellerin an der Anordnung der aufschiebenden Wirkung der Klage. Denn die Klage hat voraussichtlich in der Hauptsache keinen Erfolg, da die Ordnungsverfügung insgesamt rechtmäßig ist.\nNach §§ 0, 0 des Verwaltungsvollstreckungsgesetzes des Landes Nordrhein-Westfalen ‑ VwVG NRW ‑ ist Voraussetzung für die Festsetzung eines zuvor angedrohten Zwangsgeldes, dass der zwangsweise durchzusetzende Verwaltungsakt sofort vollziehbar bzw. unanfechtbar ist, § 0 Abs. 0 VwVG NRW, und dass die Verpflichtung aus dieser Grundverfügung innerhalb der Frist, die dafür in der Androhung bestimmt worden ist, nicht erfüllt worden ist, § 0 Satz 0 VwVG NRW.\nDie Ordnungsverfügung der Antragsgegnerin vom [DATE] ist seit dem [DATE] bestandskräftig. Die Antragstellerin ist ihrer Verpflichtung, das Grundstück „Am C. B. “, Gemarkung B. , Flur 0, Flurstück 0, mit einem mindestens 0 m hohen Bauzaun einzufrieden und gegen unbefugtes Betreten zu sichern, nicht nachgekommen.\nInsofern geht aus den Verwaltungsvorgängen der Antragsgegnerin hervor, dass bei einer Kontrolle am [DATE] festgestellt wurde, dass gegenüber dem Bahnhof die Einzäunung teilweise offen und im Bereich der Zufahrt zur Tiefgarage und zum rückwärtigen Grundstück die Einzäunung in großen Bereichen niedergerissen bzw. gar nicht mehr vorhanden war.\nSofern die Antragstellerin behauptet, die mit der Ordnungsverfügung vom [DATE] angeordneten Maßnahmen seien umgesetzt und der Rohbau vor dem Betreten durch unbefugte Dritte geschützt worden, vermag die Kammer dem nicht zu folgen. Die Antragstellerin räumt zunächst selbst ein, dass die Sicherungsmaßnahmen aufgrund von Vandalismus und Diebstählen immer wieder erschwert würden und das Grundstück von Unbefugten benutzt werde. Es obliegt jedoch der Antragstellerin, durch geeignete Sicherungsmaßnahmen dafür zu sorgen, dass das Grundstück nicht durch Unbefugte betreten wird und die Anforderungen der Ordnungsverfügung erfüllt werden. Die von der Antragstellerin im Eilverfahren eingereichten Fotos, auf denen ein um das Gebäude aufgestellter Zaun zu sehen ist, führen zu keinem anderen Ergebnis, da bereits aufgrund einer fehlenden Datierung nicht nachvollziehbar ist, zu welchem Zeitpunkt dieser Zustand bestanden haben soll. Im Übrigen zeigt auch der auf diesen Fotos dokumentierte Zustand leicht überwindbare Lücken im Zaun, einzelne Zaunelemente können offenkundig ohne Aufwand aus der „Verankerung“ herausgehoben werden.\nDie Höhe des Zwangsgeldes entspricht dem mit der Ordnungsverfügung vom [DATE] gemäß § 0 Abs. 0 VwVG NRW angedrohten Betrag von 0 € und ist nicht unverhältnismäßig.\nDie erneute Androhung eines Zwangsgeldes in Höhe von 0 € ist ebenfalls nicht zu beanstanden, da die Voraussetzungen des § 0 VwVG NRW vorliegen. Gemäß § 0 Abs. 0 VwVG NRW können Zwangsmittel so lange wiederholt werden, bis der Verwaltungsakt befolgt ist. Gegen die Verdoppelung des erneut angedrohten Zwangsgeldes gegenüber dem festgesetzten Betrag bestehen keine Bedenken. Die Behörde hat die Möglichkeit, den Druck stufenweise zu steigern und dabei den Betrag zu verdoppeln.\nDie Streitwertfestsetzung beruht auf [REF] tes . Der Streitwert im Verfahren auf Gewährung vorläufigen Rechtsschutzes beträgt regelmäßig die Hälfte des Streitwertes im Verfahren zur Hauptsache. Danach war hier als Streitwert ein Betrag von 0 € festzusetzen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Sofortvollzug und Eilrechtsschutz (§ 80 VwGO) sowie Zwangsgeld, aber nicht die Umgehung eines gerichtlichen Aussetzungsbeschlusses durch Erlass eines inhaltsgleichen Verwaltungsakts."
+  }
+}

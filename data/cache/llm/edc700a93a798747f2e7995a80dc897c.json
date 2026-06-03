@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Auto war auf einem Parkplatz, aber jetzt ist es beschädigt worden. Wer zahlt das?\n\nFall-Text (gekürzt):\nDie Berufung des Beklagten zu 0) gegen das Urteil der 0. Zivilkammer des Landgerichts Koblenz vom [DATE] wird zurückgewiesen. Die Kosten des Berufungsverfahrens hat die Klägerin zu tragen. Das Urteil ist vorläufig vollstreckbar. Der Beklagte zu 0) darf die Vollstreckung durch eine Sicherheitsleistung oder Hinterlegung in Höhe des aufgrund des Urteils gegen ihn vollstreckbaren Betrages abwenden, wenn nicht die Klägerin vor der Vollstreckung eine Sicherheit in Höhe des jeweils zu vollstreckenden Betrages leistet. Gründe I.\nDie Mitglieder der Klägerin sind Eigentümer eines Hausanwesens in B, welches sie von den Beklagten jeweils zu Wohnungseigentum erworben haben. Zu der Wohnungseigentumsanlage gehört unter anderem eine Tiefgarage, die im Gemeinschaftseigentum steht. Die Beklagte zu 0) führte die Bauarbeiten sowohl bezüglich des Hausanwesens als auch bezüglich der Tiefgarage aus und erbrachte auch Architektenleistungen im Hinblick auf die Planung und die Bauüberwachung.\nNach Fertigstellung des Hauses traten in der Tiefgarage Feuchtigkeitserscheinungen in Form von Durchfeuchtungen und Schimmelpilzbildungen auf. Die Parteien streiten in erster Linie über die Ursachen der Feuchtigkeitserscheinungen sowie die Kosten für deren Beseitigung.\nDie Klägerin machte mit ihrer Klage einen Vorschussanspruch bezüglich der Mängelbeseitigungskosten geltend. Nach Durchführung eines selbständigen Beweisverfahrens setzten die Mitglieder der Klägerin den Beklagten mit anwaltlichem Schreiben vom [DATE] eine Frist zur Nachbesserung verbunden mit der Androhung bei fruchtlosem Verstreichen der genannten Fristen die Mängelbeseitigung durch die Beklagten endgültig abzulehnen .\ndie Beklagten als Gesamtschuldner zu verurteilen, an sie 0 € nebst 0% Zinsen über dem jeweiligen Basiszinssatz des § 0 DÜG hieraus seit dem [DATE] zu zahlen.\nDas Landgericht hat nach Einholung eines erneuten Sachverständigengutachtens der Klage in Höhe eines Teilbetrages von 0 € nebst Zinsen stattgegeben. Hiergegen wendet sich der Beklagte zu 0) mit seiner Berufung.\nDer ausgeurteilte Kostenvorschuss habe den Mitgliedern der Klägerin rechtlich nicht mehr zugestanden, nachdem sie eine Frist zur Nachbesserung unter Ablehnungsandrohung gesetzt hatten. Damit sei ein Nachbesserungs sowie auch der Kostenvorschussanspruch untergegangen.\nDie ursprünglich als Vorschussklage bezeichnete Klage hätte bei verständiger Würdigung des Prozessvortrages der Klägerin dahingehend ausgelegt werden müssen, dass von den Beklagten Schadensersatz begehrt werde. Im Termin zur mündlichen Verhandlung vor dem Senat hat die Klägerin auf Hinweis ausdrücklich erklärt, dass sie ihren Klageanspruch nunmehr mit einem Anspruch auf Schadensersatz begründe und auf den Vorbehalt der Nachforderung etwaiger höherer Nachbesserungskosten verzichte.\nDie zulässige Berufung ist im Ergebnis nicht begründet. 0 Zwar ist dem Beklagten zu 0) insoweit zuzustimmen, als die Klage als Vorschussklage unbegründet war, da den Mitgliedern der Klägerin, nachdem sie die Beklagten unter Fristsetzung mit Ablehnungsandrohung zur Nachbesserung aufgefordert hatten, nach dem fruchtlosen Ablauf der gesetzten Frist ein Nachbesserungsanspruch und damit ein Anspruch auf Vorschuss für die Nachbesserungskosten nicht mehr zustand.\nDen Mitgliedern der Klägerin steht jedoch weiterhin ein Gewährleistungsanspruch in Form eines Schadensersatzanspruchs gemäß 0 BGB a. F. zu. Wie das Landgericht aufgrund seiner Beweisaufnahme zutreffend festgestellt hat, sind an der im Gemeinschaftseigentum stehenden Tiefgarage des Hausanwesens in B Mängel vorhanden, welche den Beklagten zurechenbar sind und die einen Gesamtmangelbeseitigungsaufwand von 0 € mit sich bringen. Zur Vermeidung von Wiederholungen wird auf die zutreffenden Ausführungen in den Entscheidungsgründen des landgerichtlichen Urteils Bezug genommen. Einwendungen hat der Beklagte zu 0) gegen diese Feststellungen des Landgerichts nicht erhoben. Er hat auch im Berufungsverfahren nicht in Abrede gestellt, wegen der vorhandenen Mängel zu Schadensersatz im Rahmen der Gewährleistung verpflichtet zu sein.\nDie von der Klägerin bei der Umstellung von Vorschuss auf Schadensersatz vorgenommene Klageänderung ist gemäß [REF] zulässig, da sie sachdienlich ist und auch auf Tatsachen gestützt werden kann, die ohnehin bei der Entscheidung über die Berufung nach [REF] zugrunde gelegt werden müssen.\nDa somit den Mitgliedern der Klägerin der ihnen zuerkannte Betrag als Schadensersatz zusteht, ist die Berufung im Ergebnis ohne Erfolg und zurückzuweisen. 0 Die Nebenentscheidungen beruhen auf [REF] . Die Klägerin hat die Kosten des Berufungsverfahrens zu tragen, da die Berufung des Beklagten zu 0) lediglich aufgrund der von der Klägerin im Berufungsrechtszug vorgenommenen Klageänderung ohne Erfolg geblieben ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Bauträger-/Gewährleistungsfall zu Mängeln einer Tiefgarage, nicht zur Haftung bei Beschädigung eines geparkten Autos. Beantwortet die Parkplatz-Haftungsfrage nicht."
+  }
+}

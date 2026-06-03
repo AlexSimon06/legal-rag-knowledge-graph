@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie konkrete Gefahr, jedenfalls unmenschlicher oder erniedrigender Behandlung unterworfen zu werden, resultiert dabei daraus, dass Christen häufig von iranischen Behörden und Sicherheitskräften drangsaliert, festgenommen, verhört, ohne Kontakte in Haft gehalten, misshandelt, gefoltert, angeklagt und verurteilt werden. „Outen“ als Christ ist in der derzeitigen Lage im Iran extrem gefährlich. Von einer sehr bedrohlichen Lage für konvertierte Christen im Iran ist auszugehen. Aufgrund dieser Erkenntnisse kommt der Hessische Verwaltungsgerichtshof im Lichte einer verfassungs und europakonformen Auslegung zu der Erkenntnis, dass muslimische Konvertiten, die einer evangelikalen oder freikirchlichen Gruppierung angehören, spätestens dann einer konkreten Gefahr für Leib oder Leben ausgesetzt sind, wenn sie sich im Iran zu ihrem christlichen Glauben bekennen und Kontakt zu einer solchen Gruppierung aufnehmen. Sie müssen dann mit Inhaftierung, körperlichen Übergriffen, Einschüchterungen und oder sonstigen erniedrigenden Maßnahmen durch iranische Sicherheitskräfte rechnen. Die Gefahrenmomente haben sich so verdichtet, dass von einer konkreten Gefahr für jeden einzelnen Konvertierten auszugehen ist. Denn gerade wenn bei christlichen Konvertiten entsprechende Maßnahmen gegen Angehöriger bestimmter Personengruppen mehr oder weniger regelmäßig angewandt werden, begründet dies ein allgemein wirkendes Abschiebungsverbot, so dass eine ernsthafte Gefahr anzunehmen ist . Demnach besteht im Fall einer ernsthaften Konversion ein Abschiebungsverbot .\n\nFall-Text (gekürzt):\nTenor Der Antrag des Klägers auf Zulassung der Berufung gegen das auf Grund der mündlichen Verhandlung vom [DATE] ergangene Urteil des Verwaltungsgerichts Arnsberg wird zurückgewiesen. Der Kläger trägt die Kosten des Antragsverfahrens, für das Gerichtskosten nicht erhoben werden.\n\"ob Personen, die unverfolgt den Iran verlassen haben, im Fall in der Öffentlichkeit und im Internet namentlicher Bekundungen gegen das Regime mit schweren Angriffen gegen das System und bestimmte politische und religiöse Persönlichkeiten sowie Aufforderungen, das Regime zu stürzen, trotz eindeutiger Verletzungen der Staatsschutzgesetze und deren Tatbestände deshalb trotz Erfassung als Straftäter nicht bestraft werden, weil objektiv trotz Verletzung zahlreicher Strafgesetze und Erfüllung der diesbezüglichen Tatbestände die Strafverfolgungsbehörden keine Maßnahmen ergreifen, weil sie erst dann Anklage erheben, wenn festgestellt wird, dass die betreffende Person eine objektive Gefahr für das Staatssystem darstellt\",\nsetzt voraus, dass der Kläger die angeführten Straftatbestände aus dem 0. Teil des islamischen Strafgesetzbuchs Irans durch seine exilpolitische Tätigkeit verwirklicht hat. Eine derartige Feststellung hat weder das Verwaltungsgericht getroffen noch ist dies im Einzelnen in der Antragsbegründung dargelegt. Eine substantiierte Darlegung i.S.d. [REF] wäre hier jedoch geboten gewesen, weil die bisherigen Erkenntnisse einer derartigen Annahme entgegenstehen. So setzen die genannten Straftatbestände die Gründung oder Führung einer Gruppe, die Mitgliedschaft in einer Gruppe bzw. Propaganda für eine Gruppe voraus, deren Aktivitäten unterhalb der Schwelle der \"mohareb\" auf die Beseitigung der staatlichen Ordnung im Iran abzielen. Die Beschränkung der Aktivitäten einer Gruppe auf die Veröffentlichung regimekritischer Propaganda reicht hierzu ebenso wenig aus wie das Vorhandensein entsprechender programmatisch-satzungsmäßiger Zielsetzungen.\nVgl. Deutsches Orient-Institut, Stellungnahmen vom [DATE] an das VG Dresden, vom [DATE] an das VG München, vom [DATE] an das Schleswig-Holsteinische Oberverwaltungsgericht und vom [DATE] an das VG Leipzig.\nDass das \"Komitee 0. September\", dem der Kläger als Mitglied angehören will, mehr als eine Plattform für die Verbreitung regimekritischer Stellungnahmen darstellt und diese hohen Anforderungen erfüllt, hat der Kläger weder im erstinstanzlichen Klageverfahren noch in der Antragsbegründung dargelegt.\nAbgesehen davon sind keine Referenzfälle bekannt oder benannt worden, in denen die genannten Straftatbestimmungen in der insoweit maßgeblichen iranischen Rechtspraxis,\ngegenüber iranischen Asylsuchenden Anwendung gefunden haben, die im Ausland in der üblichen Weise exilpolitisch aktiv gewesen und in den Iran abgeschoben worden sind.\nob Konvertiten im Iran seit [DATE] ihren angenommenen Glauben im privaten Bereich nicht mehr praktizieren können, nicht mehr mit Christen über ihren Glaubenswechsel sprechen können und einen christlichen Gottesdienst nicht mehr besuchen können,\nfehlt es an der nach [REF] erforderlichen Darlegung klärungsbedürftiger Erkenntnisse, die eine Verschärfung der bisherigen moderaten Situation nicht missionierender Konvertiten im Iran,\nzumindest ansatzweise belegen. Diese Darlegung kann nicht durch die schlichte Behauptung ersetzt werden, dass spätestens seit Herbst [DATE] eine entsprechende \"Gewissheit\" bestehe, die durch noch einzuholende Erkenntnisse bestätigt werde.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt vorwiegend Exilpolitik. Zu Konvertiten nur fehlende Belege für eine Verschärfung; keine Entscheidung über konkrete Gefahr oder ein Abschiebungsverbot für evangelikale/freikirchliche Konvertiten."
+  }
+}

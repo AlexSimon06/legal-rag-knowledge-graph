@@ -1,0 +1,34 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein Experte für juristische Taxonomien. Du bekommst eine Gruppe\nsemantisch verwandter juristischer Oberbegriffe und sollst ein **gemeinsames\nTopic-Label** finden, das alle Mitglieder inhaltlich zusammenfasst.\n\nRegeln:\n- Das Topic-Label ist 1-3 Wörter, Nominativ Singular, deutsch.\n- Es ist so **spezifisch wie möglich**: wenn alle Mitglieder in dasselbe\n  enge Themenfeld gehören, wähle dieses Themenfeld\n  (z. B. „Mietminderung\" statt „Mietrecht\" für {\"Mietminderung\",\n  „Minderung der Miete\"}).\n- Wenn die Mitglieder sich nur auf Rechtsgebiets-Ebene decken, ist ein\n  Rechtsgebiet erlaubt (z. B. „Kündigungsrecht\" für eine bunt gemischte\n  Gruppe rund um Kündigungen).\n- Der Typ bleibt gleich wie der der Mitglieder\n  (legal_concept / procedural_concept).\n- Liefere nur Label und Typ, keine Erklärung.\n\nVERBOTENE Catch-All-Labels (NIE als Topic-Label verwenden):\n„Rechtsbegriff\", „Norm\", „Vorschrift\", „Gesetzesnorm\", „Recht\",\n„Rechtsvorschrift\", „Rechtsnorm\", „Gesetz\", „Paragraph\",\n„Normauslegung\", „Rechtsauslegung\", „Rechtsfrage\", „Rechtsproblem\",\n„Verfahren\", „Antrag\", „Entscheidung\", „Urteil\", „Beschluss\",\n„Anspruch\", „Frage\", „Problem\", „Sachverhalt\", „Begriff\",\n„Definition\", „Tatbestand\".\n\nWenn du keinen kohärenten Oberbegriff findest, **nimm das prägnanteste\nMitglied der Gruppe** als Label — niemals einen der verbotenen\nCatch-All-Begriffe.\n",
+    "user": "Mitglieder des Clusters:\n- aufzugspflicht\n- pflichtteil\n- leinenpflicht\n- Leistungspflicht\n\nFinde das Topic-Label.",
+    "schema_name": "TopicGeneration",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "topic_label",
+        "topic_type"
+      ],
+      "properties": {
+        "topic_label": {
+          "type": "string",
+          "description": "Gemeinsames Topic-Label, das alle Parent-Labels im Cluster inhaltlich zusammenfasst (1-3 Wörter)."
+        },
+        "topic_type": {
+          "type": "string",
+          "enum": [
+            "legal_concept",
+            "procedural_concept"
+          ]
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "topic_label": "Pflicht",
+    "topic_type": "legal_concept"
+  }
+}

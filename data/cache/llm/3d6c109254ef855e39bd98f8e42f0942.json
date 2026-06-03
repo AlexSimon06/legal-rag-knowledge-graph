@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEr trägt vor, entgegen der Rechtsprechung des erkennenden Senats bestehe kein Vorrang der Absenkungsregelung nach [REF] gegenüber der Versagung gemäß [REF] . Dies ergebe sich aus dem Urteil des Bundessozialgerichts vom [DATE] im Verfahren B [REF] . Überdies sei von einem schlichten Meldeversäumnis nicht mehr auszugehen, wenn der Betroffene sich generell weigere, sich untersuchen zu lassen. Dann könne auf [REF] zurückgegriffen werden. So liege der Fall hier. Soweit der Antragsteller formale Fehler im Verwaltungsverfahren behaupte, sei festzustellen, dass gerade der angefochtene Entziehungsbescheid eine hinreichende und notwendige Ermessensausübung erkennen lasse. Es liege auch eine einzelfallbezogene hinreichende Rechtsfolgenbelehrung vor. Er habe nicht nur den Gesetzestext wiedergegeben, sondern dem Antragsteller konkret und zutreffend aufgezeigt, welche Rechtsfolgen ein Verstoß nach sich ziehen könne.\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde des Klägers wird der Beschluss des Sozialgerichts Gelsenkirchen vom [DATE] geändert. Dem Kläger wird Prozesskostenhilfe für die Durchführung des Klageverfahrens unter Beiordnung von Rechtsanwalt T aus I für die Zeit ab Antragstellung gewährt. Außergerichtliche Kosten sind im Beschwerdeverfahren nicht zu erstatten.\nDie Beschwerde des Klägers gegen den Beschluss des Sozialgerichts Gelsenkirchen vom [DATE] ist zulässig und begründet. Denn das SG hat seinen Antrag auf Bewilligung von Prozesskostenhilfe und Beiordnung seines Rechtsanwaltes für das sozialgerichtliche Klageverfahren zu Unrecht abgelehnt.\nProzesskostenhilfe wird nach [REF] nur gewährt, wenn die beabsichtigte Rechtsverfolgung oder Rechtsverteidigung hinreichende Aussicht auf Erfolg bietet und nicht mutwillig erscheint. Die Rechtsverfolgung des Klägers, der die Kosten seiner Rechtsverfolgung nicht aufbringen kann, bot hinreichende Aussicht auf Erfolg. Denn es war nicht von vornherein ausgeschlossen, dass seine gegen den Sanktionsbescheid vom [DATE] erhobene Anfechtungsklage Erfolg hätte haben können.\nZum einen bedarf der Sachverhalt weiterer Aufklärung. Das SG hat das Vorliegen der Voraussetzungen einer Klagerücknahme gemäß [REF] bejaht, weil der Kläger bis zum [DATE] das Klageverfahren nicht betrieben habe. Allerdings hat der Klägerbevollmächtigte mit Schriftsatz vom [DATE] das Klageverfahren weiter betrieben. Auf diesem Schriftsatz befindet sich in der Akte ein Stempel \"Bei der Geschäftsstelle eingegangen am [DATE] \". Wann es bei dem SG Gelsenkirchen in der Poststelle eingegangen ist, ist nicht vermerkt. Der Klägerbevollmächtigte hat zudem ein Faxprotokoll vorgelegt, wonach der Schriftsatz vom [DATE] noch am selben Tag dem SG Gelsenkirchen per Telefax übermittelt worden sei. Der Sachverhalt bedarf insoweit somit der weiteren Aufklärung.\nZum anderen ergeben sich Zweifel an der Rechtmäßigkeit des Sanktionsbescheides vom [DATE] aus der dem Kläger erteilten Rechtsfolgenbelehrung, jedenfallls bedarf der Sachverhalt aber der weiteren Aufklärung.\nDem Kläger wurden die Rechtsfolgen im Falle einer Sanktion in der Eingliederungsvereinbarung vom [DATE] erläutert. Die Rechtsfolgenbelehrung muss nach der Rechtsprechung des Bundessozialgerichts konkret, verständlich, richtig und vollständig sein . Das BSG hat mit Urteil vom [DATE] ferner entschieden, dass der Betreffende konkret über die Rechtsfolgen einer Pflichtverletzung belehrt werden muss . Eine Wiedergabe des Gesetzetextes, ohne die in Betracht kommenden Rechtsfolgen konkret deutlich zu machen, reicht danach nicht aus . Die Rechtsfolgenbelehrung in der Eingliederungsvereinbarung vom [DATE] dürfte nicht hinreichend konkret in diesem Sinne sein, weil sie alle Sanktionstatbestände und möglichen Rechtsfolgen aufführt.\nSoweit das SG auf ein Arbeitsangebot der Beklagten an den Kläger vom [DATE] Bezug nimmt, befindet sich ein solches Angebot weder in der Gerichts noch in der Verwaltungsakte. Das SG wird daher aufzuklären haben, ob dem Kläger ein solches Arbeitsangebot zugegangen oder bekannt gemacht worden ist, und ob dort eine eigene Rechtsfolgenbelehrung enthalten war, die den dargestellten Anforderungen des BSG entspricht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Teilrelevant: behandelt Sanktionsbescheid und Anforderungen an die Rechtsfolgenbelehrung. Klärt aber nicht Vorrang Absenkung vs. Versagung oder die Frage der Untersuchungsverweigerung."
+  }
+}

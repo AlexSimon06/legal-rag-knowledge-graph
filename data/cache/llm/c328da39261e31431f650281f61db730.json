@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine E-Mail bekommen, in der steht, ich habe gewonnen, aber ich muss vorher Geld überweisen. Ist das seriös?\n\nFall-Text (gekürzt):\nZwar liegt in der unverlangt eingesandten Werbe-E-mail des Beklagten vom [DATE] grundsätzlich ein unterlassungsrelevanter Eingriff in die Rechte des Klägers und Empängers am eingerichteten und ausgeübten Gewerbebetrieb . Eine konkludente Einwilligung des Empfängers liegt nicht vor; diese lässt sich insbesondere nicht durch ein potenzielles Interesse am Inhalt der E-mail ersetzen .\nIm vorliegenden Fall hat der Beklagte jedoch jegliche Wiederholungsgefahr unmittelbar ausgeräumt, indem er entgegen dem durch den Kläger in Bezug genommenen Fall des OLG Düsseldorf sofort eine strafbewehrte Unterlassungserklärung abgegeben hat. Auch aus dem Inhalt der streitbefangenen E-mail ergibt sich deutlich, dass es sich um eine \"einmalige Info-Werbung\" handelte, die keine Wiederholung erwarten ließ.\nUnter diesen Umständen bestand ein Unterlassungsanspruch der Zedentin nicht; dieser wäre es vielmehr zuzumuten gewesen, entweder abzuwarten oder zunächst selbst kurz an den Beklagten etwa durch eine Antwort-E-mail heranzutreten und um zukünftige Unterlassung zu bitten. Gerade im Hinblick darauf, dass es sich bei dem Absender um eine Rechtsanwaltskanzlei handelt, die sich der Rechtswidrigkeit ihres Tuns im Wiederholungsfall bei Widerspruch bewusst sein muß, hätte eine solche Kontaktaufnahme nahegelegen. Die sofortige Einschaltung eines Rechtsanwalts war weder erforderlich noch angemessen; die Klage war daher abzuweisen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft wettbewerbsrechtliche Unterlassungsansprüche wegen unerbetener Werbung, nicht die Seriosität von Gewinn-E-Mails mit Vorkasseforderung."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nGemäß [REF] ist der Streitwert in Verfahren vor den Gerichten der Verwaltungsgerichtsbarkeit über einen Antrag auf Erlass einer einstweiligen Anordnung, soweit nichts anderes bestimmt ist, nach der sich aus dem Antrag des Antragstellers für ihn ergebenden Bedeutung der Sache nach Ermessen zu bestimmen. Dem entspricht die auf Nrn. 0 und 0 des Streitwertkatalogs [DATE] zurück gehende Streitwertfestsetzung durch das Verwaltungsgericht, die mit der Praxis des Senats übereinstimmt. Verfahrensgegenstand war die vorläufige Neubescheidung im Hinblick auf die zahnärztliche Prüfung, hilfsweise die Wiederholung einzelner Prüfungsabschnitte. Dass diese Ansprüche auf die Behauptung von Fehlern in drei erfolglosen Prüfungsversuchen des Antragstellers gestützt worden sind, ist für die Streitwertbemessung im Verfahren des vorläufigen Rechtsschutzes unerheblich.\nDas Verfahren hat sich auf Grund übereinstimmender Erklärungen der Beteiligten in der Hauptsache erledigt. Für eine Berücksichtigung von über den Streitgegenstand hinausgehenden Inhalten eines Vergleichs ist im Rahmen von [REF] oder Nr. 0 der Anlage 0 zu [REF] nur Raum, wenn sich der Rechtsstreit durch Prozessvergleich erledigt hat. Das war hier nicht der Fall. Vielmehr war die Abgabe der Erledigungserklärungen Bestandteil eines vom Verwaltungsgericht vorgeschlagenen außergerichtlichen Vergleichs.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Regelt Streitwertfestsetzung im einstweiligen Rechtsschutz nach [REF]; bestätigt keine Herabsetzung des (Auffang‑)Streitwerts in Übereinstimmung mit der Senats/VGH‑Praxis."
+  }
+}

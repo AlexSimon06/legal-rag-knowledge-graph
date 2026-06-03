@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDen Wert der durch den Gebrauch des Kraftfahrzeugs gezogenen Nutzungen schätzt der Senat nach der Methode des linearen Wertschwundes entsprechend [REF] auf insgesamt 0 €.\n\nFall-Text (gekürzt):\nTenor 0. Die Beschwerde des Beschwerdeführers gegen den Beschluss des Arbeitsgerichts Koblenz vom [DATE] [REF] wird auf Kosten des Beschwerdeführers als unzulässig verworfen. 0. Ein Rechtsmittel ist gegen diese Entscheidung nicht gegeben. Gründe I.\nDer Kläger, ein anerkannter schwerbehinderter Mensch mit einem Gdb von 0 %, hat sich im vorliegenden Kündigungsschutzverfahren gegen eine ordentliche Kündigung der Beklagten vom [DATE] zur Wehr gesetzt.\nDas Arbeitsgericht hat dem Kläger mit Beschluss vom [DATE] antragsgemäß Prozesskostenhilfe ohne Ratenzahlung bewilligt und ihm seinen Prozessbevollmächtigten beigeordnet.\nAuf Antrag des Prozessbevollmächtigten des Klägers hat das Arbeitsgericht mit Beschluss vom [DATE] den Gegenstandswert der anwaltlichen Tätigkeit des Prozessbevollmächtigten des Klägers auf 0 € festgesetzt.\nGegen diesen Beschluss hat der Prozessbevollmächtigte des Klägers mit Schriftsatz vom [DATE] form und fristgerecht \"Streitwertbeschwerde\" hilfsweise \"Dienst-/Fachaufsichtsbeschwerde\" eingelegt.\nNach Auffassung des Beschwerdeführers hätte das Arbeitsgericht den Gegenstandswert der anwaltlichen Tätigkeit angesichts des Umstandes, das der Kläger ein schwerbehinderter Mensch sei, auf 0 € festsetzen müssen. Wenn gleich die Streitwertbeschwerde mangels Erreichen eines Beschwerdewertes von 0, € unzulässig sei, sei das Arbeitsgericht jedoch auf seine Bedenken gegen die beabsichtigte Festsetzung in dem Festsetzungsbeschluss nicht eingegangen. Dies stelle eine inakzeptable Missachtung seiner Stellung als Organ der Rechtspflege dar.\nDas Arbeitsgericht hat der Beschwerde nicht abgeholfen, weil die Beschwerde bereits mangels Erreichen des Beschwerdewertes unzulässig sei und in der Sache eine höhere Festsetzung angesichts der kurzen Beschäftigungsdauer des Klägers bei der Beklagten auch nicht gerechtfertigt sei. II.\nBei dem Rechtsmittel des Beschwerdeführers hat es sich um eine Beschwerde gegen die Festsetzung des Gegenstandswertes der anwaltlichen Tätigkeit im Sinne von [REF] gehandelt. Wenngleich sie form und fristgerecht eingelegt wurde, ist das Rechtsmittel trotzdem unzulässig, weil der Wert des Beschwerdegegenstandes von 0, € vorliegend nicht überschritten wird. 0 Nach [REF] ist für die Zulässigkeit des Rechtsmittels ein Mindestbeschwerdewert erforderlich. Unter dem Wert des Beschwerdegegenstandes ist bei der Festsetzung des Wertes des Gegenstandes der anwaltlichen Tätigkeit die Differenz der Kosten zu verstehen, um die sich der Beschwerdeführer verbessern will .\nNach dem eigenen Vorbringen des Beschwerdeführers würden sich die Gebühren des Rechtsanwalts bei einem Vergleich des festgesetzten Gegenstandswertes mit einem Vergleich der Gebühren, die anfallen würden, bei dem vom Beschwerdeführer angenommenen Gegenstandswert um 0 € erhöhen. Diese Berechnung des Beschwerdeführers ist angesichts der reduzierten Gebühren, die der Beschwerdeführer im Rahmen seiner Beiordnung im PKH-Verfahren von der Staatskasse gem. [REF] ersetzt erhält, auch objektiv richtig ermittelt. Damit ist das Rechtsmittel unzulässig.\nSoweit der Beschwerdeführer gegen den Festsetzungsbeschluss einwendet, dieser sei auf seine Argumente im Rahmen der gewährten Anhörung überhaupt nicht eingegangen, ist dies zwar zutreffend. Abgesehen davon, dass das Arbeitsgericht in seiner Nichtabhilfeentscheidung hierzu inhaltlich Stellung genommen hat, führt dies nicht zur Zulässigkeit des Rechtsmittels. Dies könnte allenfalls eine Anhörungsrüge im Sinne von [REF] eröffnen . Für eine Entscheidung hierüber ist jedoch nicht das Beschwerdegericht, sondern allein das Ausgangsgericht zuständig.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsrechtliche Streitwert-/PKH-Entscheidung ohne Bezug zu Kfz-Nutzungsersatz oder linearer Wertminderung; beantwortet die Query nicht."
+  }
+}

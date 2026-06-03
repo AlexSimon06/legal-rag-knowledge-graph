@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch finde die Farbe, die mein Nachbar für sein Haus gewählt hat, schrecklich. Kann ich ihm da irgendwie etwas sagen?\n\nFall-Text (gekürzt):\nEntgegen der Auffassung des Berufungsgerichts besteht kein Grund für die Zulassung der Revision. Die Sache hat weder grundsätzliche Bedeutung noch liegt einer der weiteren in [REF] genannten Revisionszulassungsgründe vor. Die an die \"Vergleichbarkeit\" der zur Begründung eines Mieterhöhungsverlangens genannten Wohnungen zu stellenden Anforderungen sind in der höchstrichterlichen Rechtsprechung seit langem dahin geklärt, dass ein großzügiger Maßstab anzulegen ist und eine Übereinstimmung oder gar \"Identität\" in allen wesentlichen Wohnwertmerkmalen nicht zu fordern ist . Denn das Mieterhöhungsverlangen soll den Mieter lediglich in die Lage versetzen, der Berechtigung des Mieterhöhungsverlangens nachzugehen und diese zumindest ansatzweise nachzuvollziehen .\nDie Revision hat auch keine Aussicht auf Erfolg. Das Berufungsgericht hat zu Recht angenommen, dass das Mieterhöhungsverlangen der Klägerin vom [DATE] den in formeller Hinsicht zu stellenden Anforderungen genügt und materiell begründet ist.\nDie Revision zeigt einen Rechtsfehler der tatrichterlichen Würdigung der Vorinstanzen, dass die im Mieterhöhungsverlangen genannten Vergleichswohnungen mit der Wohnung der Beklagten \"vergleichbar\" sind, nicht auf. Insbesondere ist es aus Rechtsgründen nicht zu beanstanden, dass das Berufungsgericht dem Umstand keine entscheidende Bedeutung beigemessen hat, dass zur Wohnung der Beklagten neben den Räumen im zweiten Obergeschoss noch weitere zu Wohnzwecken nutzbare Räume im Dachgeschoss gehören, die nur über das Treppenhaus erreichbar sind. Diese Besonderheit der Wohnung der Beklagten ändert ersichtlich nichts daran, dass die Vergleichswohnungen, bei denen es sich ebenfalls um großzügig bemessene Altbauwohnungen vergleichbarer Lage handelt, einer ähnlichen und somit vergleichbaren Kategorie zuzurechnen sind. Soweit die Mansardenzimmer einen geringeren Wohnkomfort aufweisen, weil sie nicht so gut ausgestattet sind wie die Hauptwohnung und nur über das Treppenhaus erreichbar sind, mögen diese Nachteile einen gewissen Abschlag rechtfertigen, wie ihn der Sachverständige später in seinem Gutachten bezüglich dieses Teils der Wohnung vorgenommen hat. Dies hindert es indes nicht, die in dem Mieterhöhungsverlangen genannten Wohnungen als \"vergleichbar\" im Sinne des [REF] anzusehen. Denn die Angabe von Vergleichswohnungen im Mieterhöhungsverlangen dient nicht dem Nachweis der ortsüblichen Vergleichsmiete, sondern soll dem Mieter lediglich Hinweise auf die Berechtigung des Mieterhöhungsverlangens geben und ihn in die Lage versetzen, dieses zumindest ansatzweise nachzuvollziehen.\nOb es, wie das Berufungsgericht gemeint hat, zur formellen Wirksamkeit des Mieterhöhungsverlangens außerdem eines ausdrücklichen Hinweises der Klägerin bedurfte, dass die Vergleichswohnungen nicht über außerhalb der Wohnung liegende Mansardenzimmer verfügten, kann dahinstehen, da die Klägerin diese Umstände in dem Mieterhöhungsverlangen vom [DATE] , das das Berufungsgericht seiner Entscheidung zugrunde gelegt hat, mitgeteilt hat.\nEntgegen der Auffassung der Revision ist das Berufungsgericht bei der Mieterhöhung auch nicht von einer unzutreffenden Wohnfläche ausgegangen, weil es nicht die im ursprünglichen Mietvertrag genannte Wohnungsgröße zugrunde gelegt hat. Bereits das Amtsgericht hat darauf abgestellt, dass die Fläche später durch Ausbau vergrößert und neu vermessen wurde. Den im Anschluss daran gewechselten Schriftsätzen hat es eine verbindliche Festlegung der Wohnfläche entnommen. Ein Rechtsfehler dieser tatrichterlichen Würdigung ist nicht erkennbar; übergangenen entscheidungserheblichen Sachvortrag der Beklagten zeigt die Revision nicht auf.\nEs besteht Gelegenheit zur Stellungnahme binnen drei Wochen ab Zustellung dieses Beschlusses. Dr. Frellesen Dr. Milger Dr. Achilles Dr. Schneider Kosziol Hinweis: Das Revisionsverfahren ist durch Zurückweisungsbeschluss erledigt worden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Mieterhöhung und Vergleichswohnungen, nicht Nachbarrecht oder Einfluss auf Fassadenfarbe/ästhetische Beeinträchtigung durch Nachbarn."
+  }
+}

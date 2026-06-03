@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach einem Totalschaden an meinem Auto habe ich einen Mietwagen über die Versicherung gebucht. Jetzt will die Versicherung die Kosten nicht übernehmen und sagt, ich hätte nicht rechtzeitig einen Kostenvoranschlag einholen lassen. Ich habe den Unfall aber direkt gemeldet und die Abwicklung organisiert, wie kann ich die Versicherung überzeugen, die Kosten zu übernehmen?\n\nFall-Text (gekürzt):\nTenor Das Versäumnisurteil vom [DATE] wird aufgehoben. Die Klage wird abgewiesen. Der Kläger trägt die Kosten des Rechtsstreits. Das Urteil ist vorläufig vollstreckbar. Der Kläger darf die Vollstreckung durch Sicherheitsleistung in Höhe von 0 € abwenden, wenn nicht der Beklagte vor der Vollstreckung Sicher-heit in derselben Höhe leistet.\nDer Beklagte bot über das Internet Auktionshaus G0 einen Pkw Volvo 0 Diesel, Baujahr [DATE] , mit Getriebeschaden zum Verkauf an. Dabei gab der Beklagte einen Kilometerstand von 0 km an. Nach dem Angebot sollte das Auto als Bastlerfahrzeug ohne Garantie verkauft werden.\nBei Übergabe des Fahrzeugs wurde der Kaufvertrag schriftlich abgefaßt. Der Kaufpreis wurde wegen zusätzlicher Mängel auf 0 € herabgesetzt. Als Kilometerstand wurde in der Vereinbarung \"laut Tacho 0 km\" aufgenommen.\nIn der Folgezeit setzte der Kläger das Fahrzeug instand und verkaufte es am [DATE] zum Preise von 0 € unter Angabe einer Laufleistung von ca. 0 km. Dieser nächste Käufer fand heraus, dass der Volvo-Pkw bereits im Jahre [DATE] eine Laufleistung von 0 km aufgewiesen hatte. Der Kläger stimmte der Rückabwicklung des Kaufvertrages vom [DATE] zu und konnte das Fahrzeug wegen der weit höheren Laufleistung als bisher angenommen nur zu einem erheblich geringeren Preis verkaufen.\nDer Beklagte sei zum Schadensersatz verpflichtet, weil er als Gebrauchtwagenhändler für die falsch angegebene Laufleistung des Volvo-Pkws einstehen müsse. Bei der Angabe des Kilometerstands handele es sich um eine vereinbarte Beschaffenheit. Der Beklagte habe das Fehlen dieser Beschaffenheit zu vertreten.\nAm [DATE] ist gegen den Beklagten im schriftlichen Vorverfahren ein Versäumnisurteil ergangen, worin er verurteilt worden ist, an den Kläger 0 € nebst 0 % Zinsen über dem Basiszinssatz seit dem [DATE] zu zahlen.\nEr habe sich im November/ [DATE] durch Auszug aus der Ehewohnung von seiner Ehefrau getrennt. Die Zustellung der Klage und des Versäumnisurteils seien noch an die vormalige Adresse erfolgt, sodass er zunächst keine Kenntnis von dem Prozess gehabt habe.\nDurch den bei Übergabe des Fahrzeugs abgefaßten schriftlichen Kaufvertrags sei klargestellt, dass es sich bei dem Kilometerstand laut Tacho um den abgelesenen Kilometerstand gehandelt habe. Damit sei eine bestimmte Laufleistung des Fahrzeugs nicht vereinbart gewesen. Eine zu vertretende Pflichtverletzung sei ihm nicht vorzuwerfen.\nDie Zustellung der Klageschrift am [DATE] sowie des Versäumnisurteils vom [DATE] am [DATE] waren unwirksam. Der Beklagte hatte sich nach dem Auszug aus der Ehewohnung bereits am [DATE] umgemeldet und unter der neuen Anschrift seine Wohnung. Eine Ersatzzustellung unter der bisherigen Anschrift war unwirksam, weil er dort nicht mehr wohnte. Da durch die unwirksame Zustellung des Versäumnisurteils die Einspruchsfrist nicht zu laufen begonnen hat, konnte der Beklagte am [DATE] noch rechtzeitig Einspruch gegen das Versäumnisurteil einlegen.\nDer vom Beklagten an den Kläger verkaufte Volvo-Pkw wies keinen Sachmangel auf, den der Beklagte zu vertreten hat. Die Parteien haben zunächst über das Auktionshaus G0 einen Kaufvertrag über einen gebrauchten Volvo-Pkw geschlossen. Der Kaufpreis betrug 0 € und es handelte sich um ein Bastlerfahrzeug mit einem angegebenen Kilometerstand von 0. Bei Übergabe des Fahrzeugs haben die Parteien den Kaufvertrag abgeändert und schriftlich niedergelegt, dass der Kaufpreis 0 € beträgt. Zugleich ist in die schriftliche Vereinbarung aufgenommen worden, dass sich der Kilometerstand laut Tacho auf 0 km beläuft.\nDie Angabe in der schriftlichen Vereinbarung bei Übergabe des Fahrzeugs, dass die Laufleistung des Pkws laut Tacho 0 km beträgt, ist im vorliegenden Fall nicht als vereinbarte Beschaffenheit anzusehen, für die der Beklagte einzustehen hat.\nEin Privatmann, der ein 0 Jahre altes Fahrzeug ohne eingebautes Getriebe als Bastlerfahrzeug zum Preise von 0 € verkauft, will erkennbar durch die Angabe des Kilometerstandes \"laut Tacho\" nicht für die tatsächliche Laufleistung des Fahrzeugs einstehen. Jedenfalls hat es der Beklagte als Privatmann anders als ein Gebrauchtwagenhändler nicht zu vertreten, wenn er sich auf den angegebenen Tachometerstand und die Angabe des Vorbesitzers verläßt.\nDas Vorbringen des Klägers im Schriftsatz vom [DATE] ist, soweit es Angriffs und Verteidigungsmittel enthält, gemäß [REF] nicht mehr zu berücksichtigen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Gewährleistung beim Gebrauchtwagenkauf (Kilometerangabe 'laut Tacho') und Zustellungsfragen, nicht Mietwagenkosten/Versicherungsregulierung nach Totalschaden."
+  }
+}

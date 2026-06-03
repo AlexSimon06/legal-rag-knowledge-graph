@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nTenor Auf die Revision der Staatsanwaltschaft wird das Urteil des Landgerichts Magdeburg vom [DATE] im Strafausspruch mit den zugehörigen Feststellungen aufgehoben. Im Umfang der Aufhebung wird die Sache zu neuer Verhandlung und Entscheidung, auch über die Kosten des Rechtsmittels, an eine andere Strafkammer des Landgerichts zurückverwiesen. Von Rechts wegen Gründe\nDas Landgericht hat den Angeklagten wegen „unerlaubten Handeltreibens mit Betäubungsmitteln in nicht geringer Menge unter Beisichführen einer Schusswaffe“ zu einer Freiheitsstrafe von zwei Jahren und neun Monaten verurteilt und seine Unterbringung in einer Entziehungsanstalt angeordnet. Hiergegen wendet sich die Staatsanwaltschaft mit ihrer auf die Sachrüge gestützten, vom Generalbundesanwalt vertretenen Revision, mit der sie nur den Strafausspruch angreift. Die Revision hat Erfolg. I.\nEin „T. “ schlug dem Angeklagten vor, den Dachboden des von ihm bewohnten Einfamilienhauses zur Cannabisaufzucht zu nutzen. Der Angeklagte willigte ein, um seine Schulden zu reduzieren und seine Drogensucht finanzieren zu können. „T. “ brachte dem Angeklagten 0 kleine Hanfpflanzen, die er eigenständig aufziehen sollte. Er stellte ihm dafür 0 bis 0 € in Aussicht. Am [DATE] wurde das Haus des Angeklagten durchsucht, und die Pflanzen wurden sichergestellt. Die Pflanzenteile hatten ein Gewicht von 0 kg und einen Wirkstoffgehalt von 0 % Tetrahydrocannabinol entsprechend 0 g. Dem Angeklagten war klar, dass es sich angesichts der Anzahl der Pflanzen um eine erhebliche Menge Betäubungsmittel handelte. Im Eingangsbereich seines Hauses verwahrte er eine Schreckschusspistole, die mit fünf CS-Reizgaskartuschen geladen war, und direkt daneben weitere Munition, um sich vor Gefährdungen bei der Aufzucht und der sich im Anschluss ergebenden Geschäfte zu schützen. Ihm war bewusst, dass er jederzeit Zugriff auf die funktionstüchtige Schusswaffe hatte.\nDie Strafkammer hat das Verhalten des Angeklagten als unerlaubtes Handeltreiben mit Betäubungsmitteln in nicht geringer Menge unter Beisichführen einer Schusswaffe bewertet. Sie hat einen minder schweren Fall im Sinne von [REF] angenommen, weil die Schreckschusswaffe weniger gefährlich sei als eine scharfe Schusswaffe. Sie hat weiter zu Gunsten des Angeklagten u. a. gewertet, dass Cannabis lediglich eine weiche Droge ist und dass die nicht geringe Menge an THC lediglich um das Dreifache überschritten wurde.\nDas Rechtsmittel der Staatsanwaltschaft ist wirksam auf den Strafausspruch beschränkt. Zwar hat die Generalstaatsanwaltschaft in Naumburg die Revision ausdrücklich auf den Rechtsfolgenausspruch beschränkt. Gegenstand der Revisionsbegründung ist allerdings lediglich der Strafausspruch; zu der Anordnung der Unterbringung in einer Entziehungsanstalt verhält sie sich nicht. Unter Berücksichtigung von Nr. 0 Abs. 0 RiStBV ist dem zu entnehmen, dass die Unterbringungsanordnung nicht angegriffen werden soll. III.\nDer Generalbundesanwalt hat zwar zu Recht darauf hingewiesen, dass die Strafkammer für den angewendeten [REF] einen falschen Strafrahmen zugrunde gelegt hat . Dieser beträgt in der seit dem [DATE] geltenden Fassung des Gesetzes nicht sechs Monate bis fünf Jahre, sondern sechs Monate bis zehn Jahre Freiheitsstrafe. Auch hat das Landgericht die mögliche Sperrwirkung des Strafrahmens des unerlaubten Handeltreibens mit Betäubungsmitteln in nicht geringer Menge gemäß [REF] mit einer Mindeststrafe von einem Jahr nicht erkennbar bedacht. Dies allein ließe aber noch nicht besorgen, dass die verhängte Strafe zu Gunsten des Angeklagten von dem Fehler beeinflusst worden ist.\nDas Landgericht ist jedoch auch von einem zu geringen Schuldumfang ausgegangen, indem es beim Wirkstoffgehalt auf das lediglich Dreifache der nicht geringen Menge an Wirkstoffgehalt in den sichergestellten Cannabispflanzen abgestellt hat. Bei einem auf spätere Veräußerung zielenden Anbau von Cannabispflanzen ist für die Abgrenzung des Handeltreibens mit Betäubungsmitteln vom Handeltreiben mit Betäubungsmitteln in nicht geringer Menge die Menge maßgeblich, die mit der bereits begonnenen Aufzucht der Pflanzen letztlich erzielt und gewinnbringend veräußert werden soll . Entsprechend ist auch für den Schuldumfang bei der Strafzumessung die Menge an Wirkstoff maßgeblich, die mit dem Anbau letztlich erzielt und gewinnbringend veräußert werden soll. Fehlen Referenzwerte aus einem früheren Anbau, muss die zu erwartende Ertragsmenge gegebenenfalls mit sachverständiger Hilfe geschätzt werden . Hieran ist die neu zur Entscheidung berufene Strafkammer weder durch die Rechtskraft des Schuldspruchs noch durch die Bindungswirkung nicht aufgehobener Feststellungen gehindert. Sost-Scheible Roggenbuck Cierniak Feilcke Paul\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafrechtliche Revision zu BtM und Strafzumessung; kein Bezug zur Statthaftigkeit eines Feststellungsantrags oder zum Globalantrag."
+  }
+}

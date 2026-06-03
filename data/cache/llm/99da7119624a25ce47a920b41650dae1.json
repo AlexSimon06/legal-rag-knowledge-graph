@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas LG Frankfurt, einige Vertreter im Schrifttum sowie auch das OLG Frankfurt sind diesbezüglich anderer Auffassung . Alle Modalitäten, die die Art und Weise oder die Form der Stimmrechtsausübung betreffen, seien in die Einladungsbekanntmachung aufzunehmen, sofern sie von den gesetzlichen Regelungen abweichen. Hierzu gehörten beispielsweise Satzungsregelungen über die Person des Bevollmächtigten sowie über Formerleichterungen nach [REF] . Auch diejenigen Teilnahmevoraussetzungen, deren Fixierung die Satzung dem Einberufenden überlassen hat, müssten genannt werden. Begründet wird die Ansicht vor allem damit, dass unrichtige Angaben zur Bevollmächtigung potenziell geeignet seien, Aktionäre bzw. deren Stellvertreter von der Teilnahme an der Hauptversammlung abzuhalten, weil sie sich gegebenenfalls gehindert sehen könnten, die Vollmacht nach den Vorgaben der Ladungsmitteilung zu erteilen. Die Gegenansicht übersehe, dass die Einberufungsvorschriften zu Gunsten der Aktionäre bestünden. Auch in der Ladung zur Hauptversammlung zusätzlich angegebene Teilnahmebedingungen selbst wenn dazu keine rechtliche Verpflichtung bestehen sollte über die Ausübung des Stimmrechts bei Vollmachtserteilung müssten daher zum Schutz der Aktionärsrechte richtig sein und dürften die den Aktionären gesetzlich oder satzungsmäßig eingeräumten Rechte nicht verletzen. Die Norm des [REF] wolle eine bessere Unterrichtung der Aktionäre sicherstellen, dass Teilnahme und Teilhaberecht des Aktionärs stärken und für eine verbreitete Teilnahme sorgen. Wenn aber derartige Angaben zu Teilnahme und zur Ausübung des Stimmrechts durch Bevollmächtigte enthalten seien, so sei es nach dem Schutzzweck der Norm geboten, diese unter die Bedingungen des [REF] einzuordnen. Unzutreffende, mit Gesetz und Satzung nicht vereinbare Angaben, die Aktionäre gegebenenfalls hindern könnten, an der Versammlung und der Abstimmung teilzunehmen, verletzten daher den Schutzbereich der Norm des [REF] .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "LG Frankfurt Stimmrechtsausübung Einladungsbekanntmachung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Stimmrechtsausübung",
+      "Einladungsbekanntmachung",
+      "Vollmachtserteilung",
+      "Aktionärsrechte",
+      "Hauptversammlung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Aktienrecht und Hauptversammlung",
+      "Aktionärsrechte und Vollmachten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

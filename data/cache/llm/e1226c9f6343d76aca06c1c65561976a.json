@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nDie Nichtzulassungsbeschwerde ist unbegründet. Weder ist eine Entscheidung des Bundesfinanzhofs zur Sicherung einer einheitlichen Rechtsprechung erforderlich noch ist die vorsorglich herausgehobene Rechtsfrage grundsätzlich bedeutsam .\nDas angefochtene Urteil weicht nicht von der Rechtsprechung des BFH ab; es entspricht ihr vielmehr. Bei der Inanspruchnahme von Sonderabschreibungen nach § 0 Abs. 0, 0 des Fördergebietsgesetzes werden dem Steuerpflichtigen Wahlrechte dem Grunde und der Höhe nach eröffnet; die Ausübung dieser Wahlrechte ist nicht an eine Frist gebunden. Hat der Steuerpflichtige jedoch sein Wahlrecht in der Einkommensteuererklärung ausgeübt und ist er aufgrund dessen bestandskräftig zur Einkommensteuer veranlagt worden, so hat er sein Wahlrecht ausgenutzt. Er ist infolge der Bestandskraft des Bescheids an die getroffene Wahl gebunden . Das von den Klägern und Beschwerdeführern zitierte, zu Veranlagungswahlrechten ergangene Urteil des BFH vom [DATE] [REF] steht dazu nicht im Widerspruch, war dort wegen der Festsetzung unter dem Vorbehalt der Nachprüfung doch ein Ausüben oder Ändern der Wahlentscheidung noch möglich.\nWenn die Kläger überdies in Bezug auf Wahlrechte auf die Änderungsmöglichkeiten des [REF] verweisen, so ist diese Vorschrift unabhängig von den Ausführungen der Vorinstanz schon deshalb nicht einschlägig und die damit verbundene Rechtsfrage nicht klärbar, weil die Kläger ihre Wahländerung nicht vor Ablauf der Einspruchsfrist in Bezug auf den ursprünglichen Einkommensteuerbescheid für das Streitjahr erklärt haben .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt steuerliche Wahlrechte und Bestandskraft von Steuerbescheiden; keine Aussage zu Streitwert/Auffangstreitwert oder vorläufigem Rechtsschutz (VGH Baden-Württemberg)."
+  }
+}

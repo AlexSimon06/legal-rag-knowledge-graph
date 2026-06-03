@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Antrag ist statthaft. Auf Grund des Auslaufens der befristeten Aussetzung der sofortigen Vollziehung durch Verfügung der Antragsgegnerin vom [DATE] ist die angefochtene vorläufige Anordnung seit dem [DATE] wieder nach [REF] sofort vollziehbar. Mit Schreiben vom [DATE] hat die Antragsgegnerin auf diese Rechtslage lediglich hingewiesen. Entgegen der Ansicht des Antragstellers kann hierin nicht die erneute Anordnung der sofortigen Vollziehung gesehen werden. Die Aussetzung der sofortigen Vollziehung führt nicht zur Anordnung oder Wiederherstellung der aufschiebenden Wirkung des Rechtsbehelfs . Es unterliegt auch keinen rechtlichen Bedenken, dass die Behörde ihre Entscheidung, die sofortige Vollziehbarkeit eines Verwaltungsaktes auszusetzen, mit Bedingungen, Auflagen und Befristungen verbindet . 0 Die Antragsgegnerin hat die sofortige Vollziehung ihrer vorläufigen Anordnung vom [DATE] besonders angeordnet und das besondere Interesse an der Vollziehung in ausreichendem Maße und in nachvollziehbarer Weise schriftlich begründet . Die angeführte Begründung genügt den gesetzlichen Anforderungen, weil sie die fallbezogenen Gründe für die Anordnung der sofortigen Vollziehung in Bezug auf die vorläufige Anordnung angibt und es damit dem Antragsteller ermöglicht, seine Rechte wahrzunehmen. Dass hier die angeführten Gründe der Dringlichkeit, die den Erlass einer vorläufigen Anordnung nach [REF] geboten erscheinen lassen, mit denen, die die Anordnung der sofortigen Vollziehung nach [REF] rechtfertigen sollen, im Wesentlichen übereinstimmen, unterliegt keinen rechtlichen Bedenken. Ein Unternehmensflurbereinigungsverfahren zielt maßgeblich darauf ab, die mit der Realisierung des Unternehmens verbundenen Nachteile möglichst zu beseitigen oder gering zu halten . Dies bedingt zugleich eine beschleunigte Durchführung der Flurbereinigung. Deshalb kann die besondere Dringlichkeit, die zur Erreichung dieses Gesetzeszwecks erforderlich ist und die Anordnung der sofortigen Vollziehung rechtfertigt, durch die baldige Umsetzung des zugrunde liegenden Vorhabens etwa durch den Baubeginn begründet sein. Hinsichtlich der Begründung der Anordnung der sofortigen Vollziehung erachtet es der Senat deshalb in Fällen einer Flurbereinigung nach §§ 0 ff. FlurbG für ausreichend, wenn die Flurbereinigungsbehörde wie hier maßgeblich darauf abgestellt hat, dass die Baumaßnahme des Vorhabenträgers zeitnah bevorsteht .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Antrag statthaft sofortige Vollziehung Aussetzung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "sofortige Vollziehung",
+      "Aussetzung",
+      "vorläufige Anordnung",
+      "Flurbereinigung",
+      "Rechtsbehelf"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Vollziehung",
+      "Flurbereinigung und Verwaltungsakte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

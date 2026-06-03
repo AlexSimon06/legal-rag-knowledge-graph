@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie durch [REF] zum Ausdruck kommende verbindliche Wertentscheidung, die neben dem Schutz der Familie als Lebens und Erziehungsgemeinschaft das Recht der Kinder auf Gewährleistung elterlicher Pflege und Erziehung umfasst, gebietet für den gesamten Bereich des Ehe und Familie betreffenden privaten und öffentlichen Rechts einen besonderen Schutz durch die staatliche Ordnung . Wegen der ihm gegenüber dem Beamten und seiner Familie obliegenden Fürsorgepflicht muss der Dienstherr bei Auslegung und Anwendung dienstrechtlicher Regelungen auch dem darin enthaltenen Schutz von Ehe und Familie angemessen Rechnung tragen . 0\n\nFall-Text (gekürzt):\nDie Staatsanwaltschaft hat gegen den Angeklagten in dem vorliegenden Verfahren, W. E. M., am [DATE] und gegen dessen Ehefrau S. am [DATE] Anklage wegen Straftaten nach §§ 0, 0, 0, 0 StGB zum Nachteil der gemeinsamen Tochter Patricia M. erhoben.\nDer Angeklagte W. M. befindet sich in Untersuchungshaft. Mit Schriftsatz vom [DATE] beantragte der Verteidiger der Angeschuldigten S. M., dieser eine Besuchserlaubnis zum Besuch ihres Ehemannes zu erteilen. Die Staatsanwaltschaft hat diesem Antrag mit der Einschränkung, daß ein Vollzugsbeamter den Besuch überwacht und daß über beide Verfahren nicht gesprochen werden darf nicht widersprochen.\nMit Beschluß vom [DATE] hat der Vorsitzende der Strafkammer den Antrag auf Erteilung einer Besuchserlaubnis zurückgewiesen. Hiergegen richtet sich die Beschwerde vom 0. August [DATE] .\nDie Beschwerde ist gem. [REF] zulässig. Die Beschwerdebefugnis steht auch demjenigen Dritten zu, der durch die Entscheidung des Haftrichters nach [REF] betroffen ist, indem ihm die Erlaubnis zum Besuch eines Untersuchungsgefangenen verweigert wird .\nDer Ehefrau des Angeklagten W. M. kann im Hinblick auf [REF] nach den Umständen des vorliegenden Falles die beantragte Besuchserlaubnis nicht nach [REF] verweigert werden.\nBei der Erlaubnis von Besuchen für Ehegatten ist im Recht der Untersuchungshaft zu beachten, daß Ehe und Familie unter dem besonderen Schutz der staatlichen Ordnung stehen, und daß der in [REF] enthaltenen wertentscheidenden Norm im Haftvollzug besondere Bedeutung zukommt; daraus folgt, daß die\nerforderlichen, zumutbaren Anstrengungen unternommen werden müssen, um Besuche von Ehegatten in angemessenem Umfang zu ermöglichen . Vorliegend steht der beantragten Besuchserlaubnis nicht entgegen, daß auch die Antragstellerin und Beschwerdeführerin angeklagt ist, und daß sie in dem Verfahren gegen den Angeklagten W. M. als Zeugin in Betracht kommt. Die Besuchserlaubnis darf nur verweigert werden, wenn Anhaltspunkte dafür vorliegen, daß der Besuch zum unzulässigen Austausch von verdeckten Informationen mißbraucht und diese Gefahr mit den Mitteln der Besuchsüberwachung nicht ausgeräumt werden kann . Bevor ein Besuchsantrag der mitangeklagten Ehefrau wegen Verdunkelungsgefahr abgelehnt wird, ist zu prüfen, ob diese Gefahr nicht mit Maßnahmen der Besuchsüberwachung ausgeschlossen werden kann .\nDen Akten ist nichts dafür zu entnehmen, daß konkret Verdunkelungshandlungen und Absprachen zwischen den Ehegatten zu besorgen sind. Daran ändert auch die Anklageerhebung gegen die Beschwerdeführerin vom [DATE] nichts. Schon im Ermittlungsverfahren war den Eheleuten M. von dem AmtsgE.t Leverkusen bereits mehrfach eine Besuchserlaubnis erteilt worden, obwohl auch die Beschwerdeführerin mit einer Anklage gegen sich rechnen mußte und zudem schon zum damaligen Zeitpunkt als Zeugin in dem Verfahren gegen W. M. in Betracht kam. Aus diesem Grund hat auch die Staatsanwaltschaft der Erteilung der Besuchserlaubnis nicht widersprochen. Die Einschätzung in dem angefochtenen Beschluß, daß eine sinnvolle Überwachung des Besuchs in der JVA nicht möglich sei, teilt der Senat nicht. Das Gespräch kann von dem überwachenden Bediensteten der JVA jederzeit abgebrochen werden, wenn auch nur andeutungsweise die Sprache auf eine Anklage , auf eine GE.tsverhandlung oder auf Sexualdelikte an der gemeinsamen Tochter kommt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Art. 6 GG und besonderen Schutz von Ehe/Familie im Haftvollzug (Besuchserlaubnis), aber nicht die beamtenrechtliche Fürsorgepflicht des Dienstherrn; daher nur teilweise einschlägig."
+  }
+}

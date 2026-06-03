@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSelbst wenn man die Erfolgsaussichten der in der Hauptsache erhobenen Klage als offen einstufen würde, führt eine Folgenabwägung gerade vor dem Hintergrund der aktuell exponentiell steigenden Infektionszahlen zu einem Überwiegen des Gesundheitsschutzes für dritte Personen gegenüber dem Interesse des Antragstellers, von einer vorübergehenden Quarantäne/Isolation verschont zu bleiben. Andernfalls würde ein wesentlicher Baustein bei der Bekämpfung und Eindämmung der Pandemie herausgebrochen, wenn sich Kontaktpersonen der Kategorie I als mögliche infektiöse Person weiter ungehindert unter die Bevölkerung mischen und so die Weiterverbreitung des Virus fördern könnten .\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde des Konzernbetriebsrates wird der Beschluss des Arbeitsgerichts Dortmund vom [DATE] [REF] abgeändert. Zum Vorsitzenden einer Einigungsstelle betreffend den Arbeits und Gesundheitsschutz bezüglich der Schmutzwäsche auf den City-Night-Line-Zügen, den scharfkantigen Schreibtischen in den Dienstabteilen der Autozüge, der Mikrowellen in den Schlafwagen der Bauart 0 und der in den Wintermonaten vorkommenden Vereisungen von Übergängen und Trittstufen auf den Zügen wird der Vizepräsident des Landesarbeitsgerichts Dr. S0 bestellt. Die Anzahl der von jeder Seite zu benennenden Beisitzer wird auf drei festgesetzt.\nDenn entgegen der Ansicht des Arbeitsgerichts ist eine Einigungsstelle zu bestimmten Fragen des Arbeits und Gesundheitsschutzes einzurichten, weil keine offensichtliche Unzuständigkeit im Sinne des [REF] gegeben ist.\nOffensichtlich unzuständig ist eine Einigungsstelle allgemein immer nur dann, wenn bei fachkundiger Beurteilung durch das Gericht sofort erkennbar ist, dass in der fraglichen Angelegenheit ein Mitbestimmungsrecht der antragstellenden Arbeitnehmervertretung unter keinem rechtlichen Gesichtspunkt in Frage kommt . Durch die damit verbundene weitgehende Einschränkung der Zuständigkeitsprüfung wird das Bestellungsverfahren nicht mit der gegebenenfalls zeitraubenden Lösung schwieriger rechtlicher Probleme belastet, wodurch wiederum gewährleistet ist, dass den Betriebspartnern bei Meinungsverschiedenheiten möglichst rasch eine formal funktionsfähige Einigungsstelle zur Verfügung steht .\nNach Maßgabe dieser Grundsätze ist die Einigungsstelle hier zur Regelung bestimmter Fragen des Arbeits und Gesundheitsschutzes nicht offensichtlich unzuständig.\nDie Frage, ob sich der antragstellende Konzernbetriebsrat im Jahre [DATE] nach Maßgabe des [REF] wirksam konstituiert hat, erfordert neben der Würdigung komplexer tatsächlicher Umstände auch die Beantwortung schwieriger rechtlicher Fragestellungen . Hierüber kann in Kammerbesetzung z.B. im Rahmen eines entsprechenden Feststellungsbegehrens entschieden werden, nicht aber im Zuge einer Offensichtlichkeitsprüfung gemäß [REF] durch den Vorsitzenden allein. Der konkrete Fall macht dies auch besonders anschaulich.\nSo hat die Arbeitgeberin in ihrem ersten Schriftsatz vom [DATE] über 0 Seiten ausgeführt, warum es innerhalb des von der D0 AG geführten Konzerns keinen von ihr, der D0 A0 GmbH, als beherrschendem Unternehmen geführten \"Konzern im Konzern\" geben und deshalb eine offensichtliche Unzuständigkeit vorliegen soll. Die mit dieser Problemstellung verbundenen Fragen, ob die D0 A0 GmbH als konzernangehörige Gesellschaft ihrerseits gegenüber den Arbeitnehmern der D0 E0 R0 GmbH über wesentliche Entscheidungsbefugnisse in personellen, sozialen und wirtschaftlichen Angelegenheiten verfügt , sind komplex und rechtlich schwierig; sie können nicht im Verfahren nach [REF] einer Klärung zugeführt werden, worauf bezeichnenderweise auch die Arbeitgeberin selbst in ihrem Schriftsatz vom [DATE] auf Seite 0 unter 0. hingewiesen hat.\nWegen der durch [REF] vorgegebenen beschränkten Prüfungskompetenz wäre auch erst in der Einigungsstelle gegebenenfalls die schwierige Anschlussfrage zu klären, ob tatsächlich der antragstellende Konzernbetriebsrat, sollte er denn wirksam errichtet worden sein, nach [REF] zuständig ist, die aufgeworfenen Probleme des Arbeits und Gesundheitsschutzes mit der von ihm in Anspruch genommenen Arbeitgeberin zu klären.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsrechtliche Einigungsstelle/Mitbestimmung im Betrieb; keine Aussage zu Quarantäne, Infektionsschutz oder Folgenabwägung bei Pandemie-Maßnahmen."
+  }
+}

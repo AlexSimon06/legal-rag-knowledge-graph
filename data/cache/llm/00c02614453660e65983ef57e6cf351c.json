@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einem Monat hatte ich eine Polizeikontrolle, bei der meine Drogen gefunden wurden. Die Polizei hat alles beschlagnahmt und ich muss jetzt vor Gericht. Ich mache mir Sorgen, dass ich eine hohe Strafe oder sogar eine Haftstrafe bekomme.\n\nFall-Text (gekürzt):\nTenor 0. Die Revision der Staatsanwaltschaft gegen das Urteil des Landgerichts Dortmund vom [DATE] wird verworfen. 0. Die Staatskasse hat die Kosten des Rechtsmittels und die hierdurch dem Angeklagten entstandenen notwendigen Auslagen zu tragen. Von Rechts wegen Gründe\nDas Landgericht hat den Angeklagten wegen besonders schweren Raubes zu einer Freiheitsstrafe von drei Jahren und sechs Monaten verurteilt. Gegen das Urteil richtet sich die auf den Strafausspruch beschränkte, vom Generalbundesanwalt nicht vertretene Revision der Staatsanwaltschaft mit der Sachrüge. Sie hat keinen Erfolg. I.\nDas Rechtsmittel der Staatsanwaltschaft ist auf den Strafausspruch beschränkt. Dies ergibt sich zwar nicht aus dem Antrag der Revisionsführerin, mit dem sie die Aufhebung des Urteils insgesamt begehrt, aber unzweifelhaft aus der Begründung des Rechtsmittels, die sich ausschließlich mit der nach Ansicht der Staatsanwaltschaft zu milden Strafe befasst. Unter Berücksichtigung von Nr. 0 Abs. 0 RiStBV versteht der Senat das Revisionsvorbringen dahin, dass die Staatsanwaltschaft mit ihrem Rechtsmittel weder den Schuld noch den Maßregelausspruch angreifen will . Es liegt auch kein Fall vor, in dem eine Abhängigkeit der Strafhöhe vom Maßregelausspruch besteht . II.\nDas Rechtsmittel der Staatsanwaltschaft hat aus den vom Generalbundesanwalt in der Zuschrift vom [DATE] dargelegten Gründen keinen Erfolg. Der Strafausspruch weist weder einen den Angeklagten begünstigenden, noch einen ihn belastenden Rechtsfehler auf. Ergänzend zu den Ausführungen des Generalbundesanwalts bemerkt der Senat lediglich:\nDie Strafzumessung ist grundsätzlich Sache des Tatrichters. Es ist seine Aufgabe, auf der Grundlage des umfassenden Eindrucks, den er in der Hauptverhandlung von der Tat und der Persönlichkeit des Täters gewonnen hat, die wesentlichen entlastenden und belastenden Umstände festzustellen, sie zu bewerten und hierbei gegeneinander abzuwägen. Ein Eingriff des Revisionsgerichts in diese Einzelakte der Strafzumessung ist nur möglich, wenn die Strafzumessungserwägungen in sich fehlerhaft sind, wenn das Tatgericht gegen rechtlich anerkannte Strafzwecke verstößt oder wenn sich die verhängte Strafe nach oben oder unten von ihrer Bestimmung löst, gerechter Schuldausgleich zu sein. Dagegen ist eine ins Einzelne gehende Richtigkeitskontrolle ausgeschlossen . Das gilt auch insoweit, als die tatrichterliche Annahme oder Verneinung eines minder schweren Falles zur revisionsgerichtlichen Prüfung steht .\nDaran gemessen ist weder die Annahme des Landgerichts, es liege ein minder schwerer Fall vor, noch die Strafhöhe als durchgreifend rechtsfehlerhaft zu beanstanden. Dass die Strafkammer im Rahmen der Gesamtabwägung die im Urteil genannten Milderungsgründe ohne dabei die Tat des Angeklagten zu verharmlosen für so überwiegend hielt, dass es das Vorliegen eines minder schweren Falles bejahte, hält sich insbesondere bei Berücksichtigung des Zeitablaufs noch im Rahmen tatrichterlichen Ermessens. Soweit die Beschwerdeführerin in diesem Zusammenhang die Nennung zulässiger Strafschärfungsgründe wie etwa die Maskierung der Täter vermisst, gilt neben dem oben genannten begrenzten Überprüfungsmaßstab Folgendes: Eine erschöpfende Aufzählung aller in Betracht kommenden Erwägungen ist weder vorgeschrieben noch möglich. Daraus, dass ein für die Strafzumessung bedeutsamer Umstand nicht ausdrücklich angeführt worden ist, kann nicht ohne weiteres geschlossen werden, der Tatrichter habe ihn überhaupt nicht gesehen oder nicht gewertet . Was als wesentlicher Strafzumessungsgrund anzusehen ist, ist unter Berücksichtigung der Besonderheiten des Einzelfalls vom Tatrichter zu entscheiden . Sost-Scheible Roggenbuck Mutzbauer Bender Quentin\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung zur Strafzumessung/Revisionsmaßstab bei besonders schwerem Raub; keine Ausführungen zu Betäubungsmitteldelikten. Nur allgemeine Grundsätze, keine Hilfe zur Strafe bei Drogenfund."
+  }
+}

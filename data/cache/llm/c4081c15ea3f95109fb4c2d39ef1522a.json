@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAllein der Umstand, dass durch die Entscheidung über die Mittelzuteilung bzw. die Einräumung der Verfügungsbefugnis oder umgekehrt deren Entziehung die Wissenschaftsfreiheit des Hochschullehrers aus [REF] , Art. 0 Abs. 0 LV berührt ist, führt nicht dazu, dass diese Entscheidung Außenwirkung i.S. des [REF] VwVfG entfalten würde, sondern es handelt sich um eine bloße Organisationsmaßnahme .\n\nFall-Text (gekürzt):\nNach der Nichtannahme der Verfassungsbeschwerden der früheren Beschwerdeführerinnen zu 0) und zu 0) mit Teilbeschluss vom [DATE] und der Erledigung des Antrags auf Erlass einer einstweiligen Anordnung der früheren Beschwerdeführerin zu 0) ist hier über die Rechtssatzverfassungsbeschwerden der verbleibenden Beschwerdeführer zu entscheiden. Sie wenden sich als Prüfärzte im Verfahren um klinische Prüfungen von Medizinprodukten am Menschen gegen Vorschriften des Medizinproduktegesetzes , mit denen auch unionsrechtliche Vorgaben umgesetzt werden . An die Stelle der vormals erforderlichen Anzeige einer klinischen Prüfung eines Medizinproduktes am Menschen tritt danach eine staatliche Genehmigung aufgrund einer zustimmenden ethischen Bewertung von Forschungsvorhaben durch eine landesrechtlich bestimmte Ethikkommission. Die Prüfungsmaßstäbe für die Ethikkommissionen finden sich in [REF] über klinische Prüfungen von Medizinprodukten vom [DATE] . Die Beschwerdeführer rügen eine Verletzung der in [REF] garantierten Wissenschaftsfreiheit.\nNach [REF] muss der Rechtsweg vor Erhebung einer Verfassungsbeschwerde erschöpft sein. Dies dient insbesondere dazu, in einem Gerichtsverfahren eine Klärung von Tatsachen und einfachrechtlichen Fragen herbeizuführen, auf die das Bundesverfassungsgericht bei der Entscheidung der verfassungsrechtlichen Fragen angewiesen ist . Eine Verfassungsbeschwerde ist nur ausnahmsweise auch ohne Erschöpfung des fachgerichtlichen Rechtswegs zulässig, wenn die Anrufung der Fachgerichte unzumutbar ist, weil sie offensichtlich sinn und aussichtslos wäre .\nDas ist hier nicht der Fall. Die Beschwerdeführer haben die zuständigen Gerichte mit Blick auf die Genehmigung eines eigenen Forschungsvorhabens nicht angerufen. Dies ist auch nicht ausnahmsweise entbehrlich. Zwar werfen die Beschwerdeführer durchaus gewichtige verfassungsrechtliche Fragen auf. Die Freiheit der Forschung umfasst insbesondere die Freiheit zur Wahl der Fragestellung, der Grundsätze der Methodik, der Bewertung der Forschungsergebnisse und deren Verbreitung . Diese kann durch eine Genehmigungspflicht beeinträchtigt werden. Allerdings ist nicht nur konkret darzulegen, worin genau eine solche Beeinträchtigung liegen soll. Es ist fachrechtlich auch zu klären, wie weit die mit den in Rede stehenden Vorschriften normierte Genehmigungspflicht reicht und inwieweit verfassungsrechtlichen Anforderungen auch durch die gesetzliche Ausgestaltung eines Verfahrens in der Anwendung und Auslegung des einschlägigen Fachrechts Rechnung getragen werden kann. Mangels Anrufung der Gerichte ist fachgerichtlich auch nicht geklärt, nach welchen Kriterien die zuständigen Ethikkommissionen entscheiden und wie dabei insbesondere die von den Beschwerdeführern angeführte ärztliche Qualifikation und Kompetenz der Prüfärzte im Genehmigungsverfahren in Rechnung gestellt wird. Insoweit besteht gerade mit Blick auf die von den Beschwerdeführern aufgeworfene Frage des Umgangs mit der \"ärztlichen Vertretbarkeit\" fachrechtlicher Klärungsbedarf. Auch muss das Verhältnis zwischen der Entscheidung der Ethikkommission und der Genehmigung durch eine Bundesbehörde zunächst fachrechtlich bestimmt werden. Dies gilt auch für die Bedeutung des Unionsrechts in einem solchen Fall.\nEs kann insoweit offen bleiben, inwieweit die Verfassungsbeschwerden den Anforderungen an die Substantiierung der vorgebrachten Rügen genügen. So stellt sich durchaus die Frage, inwieweit die Beschwerdeführer selbst in ihrem Grundrecht auf Wissenschaftsfreiheit aus [REF] betroffen sind, da sie als Prüfärzte zwar im Rahmen klinischer Prüfungen tätig werden, selbst aber den Antrag auf Genehmigung nicht stellen müssen, denn dies obliegt dem Sponsor der Studie. Desgleichen bedarf es substantiierter Darlegungen dazu, inwieweit Prüfärzte in ihrem Grundrecht auf Wissenschaftsfreiheit verletzt sein können, wenn eine Genehmigung nicht an Fragestellung, Methode oder Inhalte von Forschung anknüpft, sondern an die Zulassung von Gegenständen der Forschung als Medizinprodukten für den Markt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BVerfG-Entscheidung zu Prüfärzten und Rechtswegerschöpfung bei Genehmigung klinischer Prüfungen; keine Aussage zu Außenwirkung/Organisationsmaßnahme oder Mittelzuteilung im Hochschulbereich."
+  }
+}

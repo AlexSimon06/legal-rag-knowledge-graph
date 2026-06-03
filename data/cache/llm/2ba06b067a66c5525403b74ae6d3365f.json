@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Begründung des Gesetzes zur Änderung des Gesetzes über den Entsorgungsverband Saar und des Saarländischen Abfallwirtschaftsgesetzes vom [DATE] spricht entgegen der Ansicht des Antragsgegners nicht eindeutig für eine Überlassungspflicht der Antragstellerin bezüglich des zur Verwertung geeigneten Teils des Restmülls. Bei der Beantwortung der Frage, inwieweit Erkenntnisse aus dem Gesetzgebungsverfahren Rückschlüsse auf die Auslegung eines Gesetzes erlauben, ist anerkannt, dass Gesetzesmaterialien mit Vorsicht, nur unterstützend und insgesamt nur insofern im Rahmen der Auslegung heranzuziehen sind, als sie auf einen objektiven Gesetzesinhalt schließen lassen. Der Wille des Gesetzgebers bzw. der am Gesetzgebungsverfahren Beteiligten kann bei der Interpretation nur insoweit berücksichtigt werden, als er auch im Gesetzestext seinen Niederschlag gefunden hat. Die Materialien dürfen nicht dazu verleiten, die subjektiven Vorstellungen der gesetzgebenden Instanzen mit dem objektiven Gesetzesinhalt gleichzusetzen., juris; sowie BVerfG, Urteil vom [DATE] [REF] u.a. , BVerfGE 0, 0, 0 m.w.N.) Die Änderung des EVSG im Jahr [DATE] diente vor allem dem Ziel, dass die saarländischen Städte und Gemeinden dem EVS künftig Bioabfälle anzudienen haben. Dies stellte eine Reaktion auf das Urteil des OVG des Saarlandes vom [DATE] [REF] dar, wonach die Verwertung von Bioabfällen nach der zuvor geltenden Gesetzeslage zu den Aufgaben der örtlichen Abfallentsorgung gehörte. In dem Gesetzentwurf ist hierzu unter „Problem und Ziele“ ausgeführt, die Gemeinden und Städte könnten in Eigenverantwortung die selbst eingesammelten, verwertbaren Bioabfälle einer vom EVS unabhängigen Verwertung zuführen, wenn sie aus dem EVS ausgeschieden seien. Sollten sich mehrere Kommunen zu diesem Schritt entschließen, müssten die im EVS verbleibenden Gemeinden einen jeweils immer höheren Fixkostenanteil für die bestehenden Anlagen schultern. Festzuhalten bleibt daher zunächst, dass der in den privaten Haushalten anfallende gemischte Siedlungsabfall jedenfalls nicht Hauptregelungsgegenstand der Novellierung des EVSG war. Die gemischten Siedlungsabfälle werden zwar an einer anderen Stelle des Gesetzentwurfs unter der Überschrift „Lösung“ erwähnt. Dort ist ausgeführt, mit der Neuregelung des § 0 Abs. 0 EVSG werde nunmehr ausdrücklich klargestellt, dass die von den ausgeschiedenen Gemeinden eingesammelten Abfälle, die in Anlagen im Sinne von § 0 Abs. 0 Nrn. 0 bis 0 gelagert, behandelt oder beseitigt werden, nicht unter die Ausnahmeregelung dieser Vorschrift fallen und dem EVS zu überlassen sind. Durch die Bündelung der Behandlung aller im Saarland anfallenden Abfälle aus privaten Haushaltungen erhalte der EVS damit Planungssicherheit im Hinblick auf die ihm zur Verfügung stehende Abfallmenge bzw. Bioabfallmenge. Auch aus diesen Formulierungen lässt sich jedoch nicht eindeutig ersehen, dass damit bezüglich der gemischten Siedlungsabfälle nicht nur Abfälle zur Beseitigung, sondern auch Abfälle zur Verwertung gemeint sind. Die Überlassungspflicht bezieht sich ausdrücklich auf die von den ausgeschiedenen Gemeinden eingesammelten Abfälle, die in Anlagen im Sinne von § 0 Abs. 0 Nrn. 0 bis 0 gelagert, behandelt oder beseitigt werden. Damit sind die Schritte auf dem Weg zur Beseitigung angesprochen. Es ist daher zweifelhaft, ob der Gesetzgeber die Möglichkeit einer Trennung der gemischten Siedlungsabfälle in einen verwertbaren und einen zu beseitigenden Teil überhaupt im Blick hatte. Selbst wenn man angesichts der uneingeschränkten Nennung der gemischten Siedlungsabfälle in dem Gesetzentwurf auf eine Absicht schließen wollte, eine vollumfängliche Überlassungspflicht der gemischten Siedlungsabfälle einschließlich des verwertbaren Anteils an den EVS regeln zu wollen, hat dies im Gesetzestext keinen Niederschlag gefunden, d.h. der Gesetzgeber hat ein derartiges Vorhaben nicht umgesetzt. Gegen eine insoweit bestehende Regelungsabsicht spricht im Übrigen, dass die gemischten Siedlungsabfälle später im Gesetzentwurf überhaupt nicht mehr erwähnt werden. Dort ist lediglich ausgeführt, dass die Andienungspflicht damit mit der Neufassung des § 0 Abs. 0 EVSG auch für Bioabfälle gilt, die in einer Anlage zur Behandlung von Bioabfällen behandelt werden . Damit ist erneut klargestellt, dass dies der eigentliche Regelungsgegenstand der Gesetzesänderung war.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Auslegung von Gesetzesmaterialien und deren Einfluss auf die Überlassungspflicht im Abfallrecht.",
+    "bm25_query": "Überlassungspflicht Abfallgesetz Saarland",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Überlassungspflicht",
+      "Abfallwirtschaftsgesetz",
+      "Entsorgungsverband Saar",
+      "Bioabfälle",
+      "Siedlungsabfälle"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Abfallrecht",
+      "Gesetzesauslegung",
+      "Umweltrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

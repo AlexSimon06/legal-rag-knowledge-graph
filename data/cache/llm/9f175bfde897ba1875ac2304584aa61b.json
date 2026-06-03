@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIm Arbeitsverhältnis mit einem weltlichen Arbeitgeber können die Arbeitsvertragsparteien ihre vertraglichen Absprachen dahingehend gestalten, dass sie einer Abänderung durch betriebliche Normen unterliegen. Eine solche Vereinbarung kann ausdrücklich oder bei entsprechenden Begleitumständen konkludent erfolgen und ist namentlich bei betrieblichen Einheitsregelungen und Gesamtzusagen möglich. Hiervon ist regelmäßig auszugehen, wenn der Vertragsgegenstand in Allgemeinen Geschäftsbedingungen enthalten ist und einen kollektiven Bezug hat. Mit deren Verwendung macht der Arbeitgeber für den Arbeitnehmer erkennbar deutlich, dass im Betrieb einheitliche Vertragsbedingungen gelten sollen. Im Anwendungsbereich des Betriebsverfassungsgesetzes stünde dem eine betriebsvereinbarungsfeste Gestaltung der Arbeitsbedingungen entgegen. Da Allgemeine Geschäftsbedingungen ebenso wie Bestimmungen in einer Betriebsvereinbarung auf eine Vereinheitlichung der Regelungsgegenstände gerichtet sind, kann aus Sicht eines verständigen und redlichen Arbeitnehmers nicht zweifelhaft sein, dass es sich bei den vom Arbeitgeber gestellten Arbeitsbedingungen um solche handelt, die einer, möglicherweise auch verschlechternden, Änderung durch Betriebsvereinbarung zugänglich sind. Insoweit ist es eine Besonderheit des weltlichen Arbeitsrechts, dass die Arbeitsbedingungen ua. auch durch normativ wirkende Betriebsvereinbarungen unmittelbar und zwingend dynamisch ausgestaltet werden. Etwas anderes gilt nur dann, wenn Arbeitgeber und Arbeitnehmer ausdrücklich Vertragsbedingungen vereinbaren, die unabhängig von einer für den Betrieb geltenden normativen Regelung Anwendung finden sollen .\n\nFall-Text (gekürzt):\nZutreffend hat das Finanzgericht das Verfahren zur Einkommensteuer [DATE] bis [DATE] bis zur rechtskräftigen Entscheidung über die gesonderte und einheitliche Feststellung der Einkünfte betreffend die Erbengemeinschaft X, an der die Klägerin und Beschwerdeführerin beteiligt ist, ausgesetzt.\nHängt die Entscheidung des Rechtsstreits ganz oder zum Teil von dem Bestehen oder Nichtbestehen eines Rechtsverhältnisses ab, das den Gegenstand eines anderen anhängigen Rechtsstreits bildet oder von einer Verwaltungsbehörde festzustellen ist, kann das Gericht nach [REF] anordnen, dass die Verhandlung bis zur Erledigung des anderen Rechtsstreits oder bis zur Entscheidung der Verwaltungsbehörde ausgesetzt wird.\nEin derart vorgreifliches Rechtsverhältnis liegt in der gesonderten und einheitlichen Feststellung der Einkünfte der Erbengemeinschaft aus Vermietung und Verpachtung vor.\nNach § 0 Abs. 0 Satz 0, [REF] werden einkommensteuerpflichtige Einkünfte gesondert und einheitlich festgestellt, wenn an den Einkünften mehrere Personen beteiligt und die Einkünfte diesen steuerlich zuzurechnen sind. Im Bereich der Einkünfte aus Vermietung und Verpachtung ist eine gesonderte und einheitliche Feststellung vorzunehmen, wenn mehrere Personen vorliegend die Erbengemeinschaft gemeinschaftlich den Tatbestand der Vermietung und Verpachtung verwirklichen und dadurch Einkünfte erzielen. Die Feststellungswirkung nach [REF] bezieht sich auf die gemeinschaftlich verwirklichten Tatbestandsmerkmale, nicht hingegen auf solche, die außerhalb der Beteiligung im Bereich der persönlichen Einkünfteerzielung liegen.\nBei der Einkünfteerzielungsabsicht hinsichtlich des geerbten Einfamilienhauses handelt es sich um eine gemeinschaftlich verwirklichte Besteuerungsgrundlage. Miterben erzielen gemeinschaftlich Einkünfte aus Vermietung und Verpachtung, solange die Erbengemeinschaft nicht auseinandergesetzt ist. Die Einkünfteerzielungsabsicht ist zunächst auf der Ebene der Personenmehrheit zu prüfen .\nDanach hat das FG zutreffend das Verfahren wegen der beim FG Münster anhängigen Klage gegen die gesonderte und einheitliche Feststellung bezüglich der Erbengemeinschaft X für die Jahre [DATE] und [DATE] ausgesetzt, da dort jeweils die Frage der Einkünfteerzielungsabsicht bezüglich des geerbten Einfamilienhauses streitig ist.\nSoweit die Kläger und Beschwerdeführer sich darauf berufen, im Verfahren [REF] sei zu den Streitjahren bereits ausführlich Stellung genommen worden, so dass nicht feststellbar sei, dass das Verfahren ruhe, kann dies der Beschwerde nicht zum Erfolg verhelfen, denn im Verfahren [REF] geht es um die Streitjahre [DATE] bis [DATE] , vorliegend um die Streitjahre [DATE] bis [DATE] .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Steuerrechtlicher Fall (gesonderte und einheitliche Feststellung, Aussetzung des Verfahrens); kein Bezug zu Arbeitsrecht, AGB oder betriebsvereinbarungsfester/-offener Vertragsgestaltung."
+  }
+}

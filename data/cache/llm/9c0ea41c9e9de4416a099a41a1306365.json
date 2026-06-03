@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Antrag ist zulässig und begründet. Die Rücknahme der Ernennung wird sich bei ihrer Überprüfung im Hauptsacheverfahren sehr wahrscheinlich als rechtswidrig erweisen . Im übrigen ist ein das private Interesse des Antragstellers, einstweilen in seinem Amt zu verbleiben, überwiegendes öffentliches Interesse, welches abweichend vom Regelfall des [REF] ausnahmsweise eine Anordnung der sofortigen Vollziehung rechtfertigte, nicht anzuerkennen . 0 Gemäß § 0 Abs. 0 Nr. 0 NBG ist eine Ernennung zurückzunehmen, wenn nicht bekannt war, dass der Ernannte ein Verbrechen oder Vergehen begangen hatte, dass ihn der Berufung in das Beamtenverhältnis unwürdig erscheinen lässt, und er deswegen rechtskräftig zu einer Strafe verurteilt war oder wird. Der Wortlaut der Bestimmung erfasst soweit man primär den Halbsatz in den Blick nimmt, der den einzelnen Ziffern des Absatzes 0 vorangestellt ist zwar im Grundsatz jede Art der Ernennung, also auch die Verleihung eines anderen Amtes mit anderem Endgrundgehalt z.B. wie hier durch Beförderung, vgl. §§ 0 Abs. 0 Nr. 0, 0 NBG, einschließlich ernennungsähnlicher Maßnahmen . Andererseits wird mit Rücksicht auf Sinn und Zweck der Bestimmung und andere gesetzliche Regelungen sowie der weiteren tatbestandlichen Voraussetzung, dass das begangene Verbrechen oder Vergehen den Beamten der Berufung in das Beamtenverhältnis unwürdig erscheinen lassen muss, eine einschränkende Auslegung des Begriffes der Ernennung jedenfalls für den Rücknahmetatbestand des § 0 Abs. 0 Nr. 0 NBG dergestalt für geboten erachtet, dass von ihm nur die in § 0 Abs. 0 Nr. 0 und Nr. 0 NBG erfassten Akte der Einstellung in das Beamtenverhältnis bzw. Umwandlung des bestehenden Beamtenverhältnis in ein solches anderer Art nach § 0 Abs. 0 Nrn. 0 bis 0 NBG erfasst werden . Welcher Rechtsauffassung der Vorrang zu geben ist, kann hier offen bleiben, weil die Rücknahme aus folgendem weiteren Grund sehr wahrscheinlich keinen Bestand haben wird. 0 Das Strafurteil gegen den Antragsteller war im maßgeblichen Zeitpunkt der letzten Verwaltungsentscheidung im Rechtsfolgenausspruch noch nicht rechtskräftig. Nach dem Wortlaut des § 0 Abs. 0 Nr. 0 NBG setzt die Rücknahme einer Ernennung die rechtskräftige Verurteilung des Ernannten zu einer Strafe voraus . Es begegnet daher ernstlichen Bedenken, für eine Rücknahme der Ernennung schon die Rechtskraft des Schuldspruchs ausreichen zu lassen. Dies gilt vor allem deshalb, weil der Dienstherr und die Gerichte bei der Beurteilung der Unwürdigkeit i.S.d. § 0 Abs. 0 Nr. 0 NBG an die tatsächlichen Feststellungen und die Subsumtion in dem rechtskräftigen Strafurteil gebunden sind . Dazu gehören auch die Merkmale der Strafzumessung. Im vorliegenden Fall wird das Strafgericht zu beurteilen haben, ob die vom Antragsteller geltend gemachte Persönlichkeitsstörung tatsächlich vorliegt und welches Gewicht ihr dann z.B. im Rahmen der Prüfung einer Strafmilderung gem. [REF] für die Strafzumessung zukommt. Davon wiederum hängt die Beurteilung ab, ob die Straftaten des Antragstellers ihn einer Berufung in das Beamtenverhältnis unwürdig erscheinen lassen. Es genügt nicht, wie die Antragsgegnerin anscheinend annimmt, dass der Antragsteller im Nachhinein betrachtet nicht befördert worden wäre. 0 Dem Antragsteller ist allerdings nicht darin zu folgen, dass die Antragsgegnerin die Frist von sechs Monaten überschritten habe, innerhalb der die Rücknahme erfolgen muss , nachdem die für die Ernennung zuständige Behörde von dem Grund zur Rücknahme Kenntnis erlangt hat. Diese Frist läuft nach zutreffender Auffassung des Antragsgegners nicht schon ab dem Zeitpunkt, in welchem der Antragsteller sein strafbares Verhalten eingeräumt hat, sondern mit Kenntniserlangung von einer rechtskräftigen strafrechtlichen Verurteilung, denn Letztere ist tatbestandliche Voraussetzung der Rücknahme gilt für die Rücknahme einer Ernennung der Regelfall des [REF] , wonach Widerspruch und Klage aufschiebende Wirkung haben, das private Aussetzungsinteresse des Beamten also regelmäßig nur bei Vorliegen eines besonderen öffentlichen Vollzugsinteresses i.S.d. [REF] zurückstehen muss. Sind danach die Folgen der aufschiebenden Wirkung der Klage gegen die Rücknahmeverfügung grundsätzlich hinzunehmen, so gilt das auch, soweit die aufschiebende Wirkung zu einer zeitlich begrenzten ungerechtfertigten Bereicherung des Beamten führt. Zwar geht die Antragsgegnerin zutreffend davon aus, dass haushaltsrechtliche Gesichtspunkte ein besonderes Vollziehungsinteresse begründen können. Dies gilt jedoch nicht schematisch, sondern bedarf einer sorgfältigen Prüfung der Umstände des Einzelfalls , insbesondere daraufhin, ob nach Eintritt der Unanfechtbarkeit der Maßnahme die bis dahin in Höhe des Unterschiedsbetrages zwischen den dem Beamten als Folge der Maßnahme tatsächlich zustehenden und ihm einstweilen weitergezahlten Bezügen entstandene Überzahlung erfolgreich zurückgefordert werden könnte. In diesem Sinne zeichnet sich eine Gefährdung des Landeshaushaltes gegenwärtig nicht konkret ab. Dem öffentlichen Interesse an einer „geordneten Personal und Haushaltswirtschaft des Landes Niedersachsen“ dient die Rücknahme als solche. Dieses Interesse trägt für sich genommen die sofortige Vollziehung nicht. Im übrigen würde sich die sofortige Vollziehung hier auf den Landeshaushalt nachteilig auswirken können, wenn die Antragsgegnerin, wie sie geltend macht, die einstweilen „blockierte“ Stelle des Antragstellers unverzüglich neu besetzen würde. Stellte sich etwa aus den Gründen zu im Hauptsacheverfahren heraus, dass die Rücknahme rechtswidrig ist, so verbliebe der Antragsteller bis zu einer möglichen disziplinarrechtlichen Rückstufung in seinem Amt, mit der Folge, dass eine bereits vollzogene Beförderung eines anderen Beamten zu einem Defizit an Haushaltsstellen führen könnte, das den Gesetzgeber unter Umständen zwänge, eine weitere Haushaltsstelle zu schaffen oder eine für andere Zwecke vorgesehene Planstelle verlagert werden müsste. Soweit die Antragsgegnerin schließlich über die Rücknahme hinaus gerade deren sofortiger Vollziehung eine general-präventive Wirkung auf andere Beamte zuschreibt, ist zu beachten, dass der Gesetzgeber sich nicht veranlasst gesehen hat, die Rücknahme einer Ernennung in den Tatbestand des § 0 Abs. 0 Nr. 0 NBG aufzunehmen. Auch das Disziplinarrecht sieht im Gegensatz zur Entfernung aus dem Dienst für die Rückstufung keine vorläufige Regelung vor. Daraus lässt sich schließen, dass der Wertung des Gesetzgebers einer general-präventiven Wirkung der sofortigen Vollziehung der Rücknahme einer Ernennung keine besondere Bedeutung beizumessen ist. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Rücknahme Ernennung Beamter NBG",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Rücknahme der Ernennung",
+      "Beamtenverhältnis",
+      "Strafurteil",
+      "öffentliche Interessen",
+      "Sofortige Vollziehung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Beamtenrecht und Rücknahme von Ernennungen",
+      "Verwaltungsrecht und Vollziehung",
+      "Strafrechtliche Auswirkungen auf Beamte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

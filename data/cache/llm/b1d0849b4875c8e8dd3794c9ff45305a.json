@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGemäß [REF] kann das Gericht gegenüber einer Partei, deren persönliche und wirtschaftliche Verhältnisse sich nach der Bewilligung von Prozesskostenhilfe maßgeblich verändert haben, innerhalb von 0 Jahren die Entscheidung über die zu leistenden Zahlungen ändern. 0 Der Partei obliegt es daher nach [REF] , sich auf Verlangen des Gerichts darüber zu erklären, ob eine Änderung der persönlichen und wirtschaftlichen Verhältnisse eingetreten ist. Im vorliegenden Fall wurden die entsprechenden Aufforderungen des Gerichts auch zu Recht an den Prozessbevollmächtigten des Klägers versandt. Nach der Rechtsprechung des Bundesarbeitsgerichts erstreckt sich der Umfang der Prozessvollmacht und damit auch die Zustellungsbevollmächtigung auf die nachträgliche Überprüfung der persönlichen und wirtschaftlichen Verhältnisse im Prozesskostenhilfeverfahren nach [REF] , wenn der Prozesskostenhilfeantrag wie hier bereits durch den Prozessbevollmächtigten gestellt wurde. Der Umstand, dass die Partei, der PKH bewilligt war, im vierjährigen Überprüfungszeitraum unter der gemeldeten Wohnanschrift postalisch nicht erreichbar ist, liegt in ihrer Sphäre. Dies entbindet sie nicht von der Abgabe der geforderten Erklärungen im Rahmen von [REF] . 0 Macht die Partei wie vorliegend Angaben zu ihren aktuellen persönlichen und wirtschaftlichen Verhältnissen, kann das Gericht sie im Rahmen seines Ermessens auffordern, zur Glaubhaftmachung der Angaben gemäß [REF] konkret bezeichnete Nachweise zu erbringen . Der entsprechenden Aufforderung durch das Arbeitsgericht und das Beschwerdegericht ist der Kläger entgegen seiner Verpflichtung aus [REF] nicht nachgekommen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der relevanten rechtlichen Konzepte und Themen.",
+    "bm25_query": "Prozesskostenhilfe, persönliche Verhältnisse, wirtschaftliche Verhältnisse, Gericht, Nachweise",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Prozesskostenhilfe",
+      "persönliche Verhältnisse",
+      "wirtschaftliche Verhältnisse",
+      "Zustellungsbevollmächtigung",
+      "Ermessensentscheidung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Prozesskostenhilfe und Verfahrensrecht",
+      "Zustellung im Zivilprozess",
+      "Rechtsprechung des Bundesarbeitsgerichts"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

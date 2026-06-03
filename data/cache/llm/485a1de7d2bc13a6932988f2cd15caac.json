@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nSoweit es um schädliche Umwelteinwirkungen in Form von Lärm durch die in der Ordnungsbehördlichen Verordnung zugelassenen Veranstaltungen geht, beurteilt sich dies nicht nach der TA Lärm, sondern nach dem o.g. Freizeitlärmerlass bzw. der Freizeitlärmrichtlinie der Bund/Länder-Arbeitsgemeinschaft für Immissionsschutz vom [DATE] .\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Beschwerdeverfahrens mit Ausnahme der außergerichtlichen Kosten der Beigeladenen, die diese selbst trägt. Der Streitwert wird auch für das Beschwerdeverfahren auf 0 Euro festgesetzt.\nDie mit der Beschwerde dargelegten Gründen, die der Senat gemäß [REF] allein zu prüfen hat, führen nicht zu einer Änderung des angefochtenen Beschlusses, mit welchem das Verwaltungsgericht den gegen die Baugenehmigung vom [DATE] gerichteten Eilantrag der Antragstellerin abgelehnt hat.\nEine an den Erfolgsaussichten der von der Antragstellerin erhobenen Anfechtungsklage orientierte Interessenabwägung lässt sich infolge der Eilbedürftigkeit der Entscheidung die streitgegenständliche Musikveranstaltung hat bereits begonnen im Rahmen der gebotenen summarischen Prüfung nicht treffen. Die Beantwortung der mit dem Beschwerdevortrag von der Antragstellerin aufgeworfenen Fragen nach dem räumlichen Geltungsbereich der Festsetzung des Sondergebiets mit der Zweckbestimmung Diskothek im Bebauungsplan Nr. 0 Teilbereich A und der Einhaltung des Gebots der Rücksichtnahme bedürfte einer weitergehenden Sachverhalts-aufklärung und einer vertieften Rechtsprüfung. Lässt sich wie hier bei summarischer Überprüfung eine Offensichtlichkeitsbeurteilung nicht treffen, kommt es entscheidend auf eine Abwägung zwischen den für eine sofortige Vollziehung sprechenden Interessen einerseits und dem Interesse des Betroffenen hier der Antragstellerin an einer Aussetzung der Vollziehung an. Der summarische Charakter des verwaltungsgerichtlichen Eilverfahrens folgt aus dem Wesen vorläufiger Rechtsschutzgewährung und steht zu [REF] nicht in Widerspruch.\nGeht es wie schwerpunktmäßig auch hier um eine mögliche Beeinträchtigung benachbarter Grundstücke durch Lärmimmissionen, kommt es maßgeblich auf deren Zumutbarkeit für den Nachbarn an. Die Beurteilung der Zumutbarkeit von Geräuschimmissionen richtet sich soweit vorhanden nach normativen Vorgaben oder technischen Regelwerken wie der TA Lärm oder der Freizeitlärmrichtlinie NRW. Beide Regelwerke können hier lediglich als Orientierungshilfen ohne strikte Bindungswirkung dienen und fließen daher als einer von mehreren Gesichtspunkten in die vorzunehmende Gesamtabwägung ein. Die äußere Grenze markiert der Grundrechtsschutz des [REF] .\nDavon ausgehend zeigt das Beschwerdevorbringen nicht auf und ist auch sonst nicht ersichtlich, dass das genehmigte Vorhaben die Antragstellerin unzumutbaren Geräuschimmissionen aussetzen würde.\nDie angegriffene Baugenehmigung beschränkt das Maß der gestatteten Geräuschimmissionen während der Veranstaltungszeiten in der Auflage Nr. 0 dergestalt, dass der für ein Industriegebiet maßgebliche Immissionsrichtwert für die Tages und Nachtzeit von 0 dB vgl. Nr. 0 a) der Freizeitlärmrichtlinie NRW bzw. Nr. 0 a) der TA Lärm an der Grenze zu dem Grundstück der Antragstellerin eingehalten werden muss. Die Baugenehmigung geht dabei über die bloße Richtwertfestschreibung hinaus, indem sie die Beigeladene verpflichtet, die beim Aufbau und Einpegeln ermittelten Höchstwerte fortlaufend zu überwachen und ggf. auf das zulässige Maß zu korrigieren. Dass nicht schon damit hinreichend sichergestellt wäre, dass die Antragstellerin keinen unzumutbaren Geräuschimmissionen ausgesetzt wird, ist bei summarischer Prüfung nicht feststellbar. Es ist nicht erkennbar, dass die Baugenehmigung einen Veranstaltungsbetrieb zulässt, bei dem die einschlägigen Immissionsrichtwerte von vornherein nicht einhaltbar wären. Dagegen spricht insbesondere nicht das von der Antragstellerin vorgelegte Messprotokoll dessen Aussagekraft unterstellt , wonach der Immissionsrichtwert von 0 dB heute morgen zu Beginn der Veranstaltung an verschiedenen Messpunkten um bis zu 0 dB überschritten worden sei. Die Antragsgegnerin hat auf diese Richtwertüberschreitung genehmigungsgemäß unmittelbar reagiert und zugesichert, ggf. ordnungsbehördlich einzuschreiten.\nIm Übrigen fällt im Rahmen der Gesamtabwägung ins Gewicht, dass die Veranstaltung bezogen auf das Kalenderjahr lediglich von kurzer Dauer ist und daher einem seltenen Ereignis im Sinne von Nr. 0 Abs. 0 der Freizeitlärmrichtlinie NRW bzw.\nNr. 0 der TA Lärm zumindest ähnlich ist. Seltene Ereignisse im Sinne der genannten Vorschriften gehen aber im Vergleich zu einem dauerhaften Normalbetrieb eines Grundstücks etwa als Veranstaltungsfläche für Musikkonzerte mit erhöhten Duldungspflichten der benachbarten Grundstückseigentümer einher. Ferner findet auf dem Grundstück der Antragstellerin keine Wohnnutzung, sondern eine gewerbliche Büronutzung statt, deren konkrete Störungsempfindlichkeit der Beschwerdevortrag nicht näher darlegt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Veranstaltungslärm und Freizeitlärmrichtlinie werden behandelt, jedoch nur als Orientierung neben TA Lärm. Keine Festlegung „nicht TA Lärm, sondern Freizeitlärm“. Zudem Baugenehmigung, nicht ordnungsbehördl. VO."
+  }
+}

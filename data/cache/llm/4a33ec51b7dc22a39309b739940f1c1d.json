@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuch die vom Kläger geltend gemachten Besonderheiten sind nicht zu berücksichtigen. Sie begründen keinen Anspruch auf der Grundlage der Öffnungsklausel in Teil A Ziffer 0 des Beschlusses des Erweiterten Bewertungsausschusses in seiner 0. Sitzung am [DATE] . Danach können die Partner der Gesamtverträge aus Gründen der Sicherstellung der vertragsärztlichen Versorgung abweichend vom Beschluss des Erweiterten Bewertungsausschusses zur Neuordnung der vertragsärztlichen Vergütung im Jahr [DATE] , Beschluss Teil F 0 im Einzelfall eine Praxisbesonderheit feststellen, obwohl die so vorgegebene Überschreitung nicht vorliegt. Eine solche Vereinbarung der Partner der Gesamtverträge gibt es nicht. Die Fallgestaltung des Klägers begründet nicht die Annahme, dass die Partner der Gesamtverträge ihren Gestaltungsspielraum in rechtswidriger Weise nicht genutzt haben. Die vom Kläger gegenüber der Beklagten geltend gemachten Besuchs und Visitentätigkeiten bei Versicherten zu Hause und in Pflegeheimen, die Versorgung von Patienten mit transurethralem oder suprapubischem Katheter und Leistungen zur Abklärung von Fertilitätsstörungen begründen keine Praxisbesonderheit mit Sicherstellungsfunktion. Der Kläger übersieht bereits, dass Besuchsleistungen bei Versicherten in Pflegeheimen und die Ziffer 0 [DATE] im streitigen Quartal keine RLV-relevanten Leistungen waren und daher nicht budgetiert vergütet wurden. Die Ziffer 0 EBM war zwar RLV-relevant, wurde jedoch vom Kläger nur 0mal abgerechnet und ihr Anteil an seinen budgetierten RLV-relevanten Leistungen betrug 0 EUR entsprechend 0 %. Die Ziffer 0 hat er 0mal mit einem Anteil von 0 EUR entsprechend 0 % abgerechnet. Die Ziffer 0 wurde 0mal für 0 EUR erbracht und machte einen Anteil von 0 % aus. Diese prozentualen Anteile an den budgetierten RLV-relevanten Anteilen begründen jeweils keinen sicherstellungsrelevanten Anteil am Leistungsgeschehen der Praxis des Klägers. Das BSG hat in seiner Entscheidung vom [DATE] , B [REF] R, zwar ausgeführt, dass ein Leistungsanteil am budgetierten Leistungsgeschehen der Praxis von 0 % ein sicherstellungsrelevanter Anteil sein könne. Diese Entscheidung ist jedoch zu dem Beschluss des Bewertungsausschusses vom [DATE] , Ziffer 0 ergangen. Dieser eröffnete die Möglichkeit, zur Sicherstellung einer ausreichenden medizinischen Versorgung und zur Zielerreichung der seinerzeit relevanten Steuerungsmaßnahmen im Honorarverteilungsvertrag Anpassungen des RLV im Sinne der seinerzeit geltenden Regelungen vorzunehmen. Die hier anzuwendenden Beschlüsse des Bewertungsausschusses stellen jedoch für die Anerkennung von Praxisbesonderheiten auf eine Überschreitung des Fallwertes im Vergleich zur Fachgruppe ab. Es kommt nicht darauf an, ob die geltend gemachten Praxisbesonderheiten einen bestimmten Anteil am budgetierten Leistungsgeschehen der Praxis ausmachen oder nicht. Auch die Öffnungsklausel in Teil A Ziffer 0 lässt nicht erkennen, dass die Partner der Gesamtverträge bei der Anerkennung von Praxisbesonderheiten im Einzelfall nicht mehr auf einen Vergleich mit der Fachgruppe abstellen durften. Daher kann sich der Kläger auch unter dem Gesichtspunkt der Sicherstellung der urologischen vertragsärztlichen Versorgung nicht darauf berufen, einzelne Leistungen häufiger als der Durchschnitt seiner Fachgruppe zu erbringen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anerkennung von Praxisbesonderheiten im Rahmen der vertragsärztlichen Vergütung.",
+    "bm25_query": "Praxisbesonderheiten vertragsärztliche Vergütung Öffnungsklausel",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Praxisbesonderheit",
+      "Vertragsärztliche Versorgung",
+      "Öffnungsklausel",
+      "Bewertungsausschuss",
+      "Sicherstellungsfunktion"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Gesundheitsrecht und Vergütung",
+      "Arztvergütung und Praxisbesonderheiten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

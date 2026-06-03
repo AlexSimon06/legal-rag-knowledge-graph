@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Tante hat mich in ihrem Testament enterbt, obwohl ich immer für sie gesorgt habe. Ich habe von einer Pflichtteilsforderung gehört und möchte wissen, ob ich trotzdem einen Anspruch auf einen Teil des Erbes habe, obwohl sie mich nicht erwähnt hat.\n\nFall-Text (gekürzt):\nTenor Der Beklagte wird verurteilt, an den Kläger 0 DM nebst 0 % Zinsen seit dem [DATE] zu zahlen. Im übrigen wird die Klage abgewiesen. Die Kosten des Rechtsstreits tragen zu 0 % der Kläger und zu 0 % der Beklagte. Das Urteil ist gegen Sicherheitsleistung in Höhe von 0 DM vorläufig vollstreckbar.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Kein erkennbarer Bezug zu Erbrecht/Pflichtteilsrecht; der Tenor (0 DM etc.) enthält keinen Sachverhalt zur Enterbung oder Pflichtteilsansprüchen. Daher nicht einschlägig."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNicht zu beanstanden ist, dass § 0 Abs. 0 AGS i.V.m. § 0 Abs. 0 AS neben den anschlusspflichtigen Grundstückseigentümern lediglich die Erbbauberechtigten, Wohnungseigentümer, Wohnungserbbauberechtigten, Nießbraucher und sonstigen dinglich Berechtigten als Gebührenpflichtige festlegt und dem Beklagten über die gesamtschuldnerische Gebührenpflicht mehrerer Pflichtiger ein Auswahlermessen einräumt . [REF] verpflichtet und berechtigt den Beklagten, den Gebührenpflichtigen in der Satzung zu bestimmen. Dieses Bestimmungsrecht wird für die Benutzungsgebühren durch [REF] nur insoweit eingeschränkt, als es dem Satzungsgeber im Regelfall verwehrt ist, solche Personen zu Gebühren heranzuziehen, die die öffentliche Einrichtung nicht in Anspruch nehmen. Der Beklagte betreibt die Abfallentsorgung als grundstücksbezogene öffentliche Einrichtung . Deren Benutzer ist unabhängig von der Frage des tatsächlichen Abfallbesitzes der jeweilige Grundstückseigentümer, weil er die Einrichtung zur Erfüllung des in § 0 Abs. 0 und 0 AS angeordneten Anschluss und Benutzungszwangs in Anspruch nimmt. Ob anstelle der Eigentümer und dinglich Berechtigten auch andere Personen, insbesondere Mieter und Familienangehörige, als Benutzer der öffentlichen Einrichtung und Gebührenpflichtige herangezogen werden, steht im weiten Gestaltungsermessen des Satzungsgebers . Hiervon hat der Beklagte mit der Beschränkung der Gebührenpflichtigen auf Eigentümer und dinglich Berechtigte fehlerfrei Gebrauch gemacht. Eine Ermessensreduzierung auf Null im Hinblick auf die Gebührenpflicht weiterer Personen besteht nicht. Vor allem ist die persönliche Verantwortlichkeit des Grundstückseigentümers bzw. dinglich Berechtigten für kommunale Abfallentsorgungsgebühren, die aus dem Verhalten anderer auf dem Grundstück lebender Personen resultiert, vereinbar mit [REF] , da das mit der abwälzbaren Belastung des Grundstückseigentümers verbundene „Ausfallrisiko\" durch rechtlich mögliche Vorkehrungen des Vermieters angemessen verringert werden kann . Der Gleichbehandlungsgrundsatz des [REF] verpflichtet den Beklagten nicht, die Auswahl der Abfallgebührenpflichtigen den Allgemeinen Geschäftsbedingungen der Gas und Stromlieferanten, Trinkwasserversorger oder Telefonunternehmen anzupassen. Denn bei diesen Bedingungen handelt es sich um privatrechtliche Regelungen, deren Urheber nicht der Beklagte als eine Gebietskörperschaft des öffentlichen Rechts ist. Der Beklagte durfte deshalb im Rahmen seiner Ermessensbetätigung berücksichtigen, dass Grundstückseigentümer, die ihr Haus vermieten, mittelbar für die Verursachung von Abfall durch ihre Mieter verantwortlich sind; dasselbe gilt für andere in den Haushalt aufgenommene Personen. Außerdem durfte der Beklagte Gründe der Verwaltungsvereinfachung in seine Ermessensentscheidung einbeziehen. Bei einer möglichen alleinigen Gebührenpflichtigkeit von Mietern bestünde für den Beklagten nämlich angesichts des eher häufigeren Wechsels des Mieters im Vergleich zum Grundstückseigentümer bzw. dinglich Berechtigten ein erhöhter Ermittlungs und Kontrollaufwand zur Feststellung des gebührenpflichtigen Personenkreises. Auch die Behandlung einer Mehrheit von Gebührenpflichtigen als Gesamtschuldner steht im satzungsgeberischen Ermessen des Beklagten; aus den vorstehenden Erwägungen ist ebenfalls nicht zu beanstanden, wenn die Abfallgebührensatzung zum einen bei Wohnungseigentümern keine Beschränkung der Gebührenpflicht auf den Umfang des Miteigentumsanteils normiert sowie zum anderen die Auswahl eines von mehreren Gebührenpflichtigen für dasselbe Grundstück zulässt und den finanziellen Ausgleich untereinander in die Verantwortung dieser Personenmehrheit legt.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Gebührenpflicht für Abfallentsorgung und die Ermessensspielräume des Beklagten.",
+    "bm25_query": "Abfallgebühren Gebührenpflicht Grundstückseigentümer Ermessensspielraum",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Abfallgebühren",
+      "Gebührenpflicht",
+      "Ermessensspielraum",
+      "Öffentliche Einrichtung",
+      "Gesamtschuldnerische Haftung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Abfallrecht",
+      "Kommunalrecht",
+      "Gebührenrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 0.5
+    }
+  }
+}

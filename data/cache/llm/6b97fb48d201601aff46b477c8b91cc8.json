@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch war nicht zu berücksichtigen, ob und inwieweit der Kläger im Zeitpunkt der Entscheidung des Gerichts seine Steuerverbindlichkeiten bereits abgebaut hatte. Es kam allein darauf an, dass der Kläger sich in dem für die Beurteilung maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung,\n\nFall-Text (gekürzt):\nTenor Der Antrag des Klägers auf Zulassung der Berufung gegen das aufgrund mündlicher Verhandlung vom [DATE] ergangene Urteil des Verwaltungsge-richts Minden wird abgelehnt. Der Kläger trägt die Kosten des Berufungszulassungsverfahrens. Der Streitwert wird auch für das Berufungszulassungsverfahren auf 0 Euro festgesetzt.\nDer auf die Zulassungsgründe gemäß § 0 Abs. 0 Nr. 0 VwGO , § 0 Abs. 0 Nr. 0 VwGO und § 0 Abs. 0 Nr. 0 VwGO gestütze Berufungszulassungsantrag des Klägers bleibt ohne Erfolg, weil die geltend gemachten Zulassungsgründe nicht hinreichend dargelegt sind bzw. in der Sache nicht vorliegen.\nDer Kläger trägt zum Zulassungsgrund ernstlicher Zweifel vor, das Verwaltungsgericht habe außer Acht gelassen, dass er kein Fahrzeug im öffentlichen Straßenverkehr unter Alkoholeinfluss geführt habe; insofern lägen die Voraussetzungen des § 0 Satz 0 Nr. 0 FeV, namentlich des Buchst. a, nicht vor. Es reiche nicht aus, dass er wie behauptet nach häuslichem Alkoholkonsum von der Polizei auf dem Sofa angetroffen worden sei. Mit diesen Darlegungen geht der Kläger daran vorbei, dass die Anordnung einer amtsärztlichen Untersuchung nicht auf der Annahme einer Trunkenheitsfahrt beruhte, sondern unter anderem auf einer sich aus mehreren Mitteilungen der Polizei ergebenden Suchtproblematik. Da im Falle der schon im Vorfeld der Begutachtungsanordnung im Raum stehenden und durch das amtsärztliche Gutachten bestätigten Alkoholabhängigkeit des Klägers dessen Fahrungeeignetheit feststeht , ohne dass es wie bei der Annahme von Alkoholmissbrauch auf das Unvermögen ankommt, das Führen von Fahrzeugen und einen die Fahrsicherheit beeinträchtigenden Alkoholkonsum hinreichend sicher zu trennen , vermag der Kläger keinen rechtlichen Mangel der Begutachtungsaufforderung darzutun. Auch die weitere Darlegung, das Gutachten selbst sei anzuzweifeln, weil ein Alkoholmissbrauch erst bei \"regelmäßigem hohem Alkoholkonsum mit Überschreitung hoher BAKWerte\" angenommen werden könne, liegt neben der Sache, weil in dem Gutachten der Amtsärztin lediglich die rein medizinische Frage der Alkoholabhängigkeit des Klägers geprüft und unter Auswertung diverser Entlassungsberichte überzeugend bejaht worden ist.\nHinsichtlich der vom Kläger im Sinne von § 0 Abs. 0 Nr. 0 VwGO als grundsätzlich klärungsbedürftig bezeichneten Frage, ob ein zu Unrecht gefordertes, aber gleichwohl erstelltes und der Fahrerlaubnisbehörde zugänglich gemachtes Fahreignungsgutachten verwertet werden darf, ist die vom Kläger vermisste Klärung bereits durch Entscheidungen des Bundesverwaltungsgerichts\nherbeigeführt worden. Neue rechtliche oder tatsächliche Aspekte, wegen derer die genannte Frage erneut aufgeworfen werden muss, sind vom Kläger nicht genannt worden. Ob sich an der grundsätzlichen Verwertbarkeit rechtswidrig angeordneter Gutachten dann etwas ändert, wenn der Rechtsfehler evident ist, muss nicht geklärt werden, weil der Kläger eine solche Evidenz nicht darlegt.\nDie vom Kläger angeführten Verfahrensmängel im Sinne von § 0 Abs. 0 Nr. 0 VwGO sind nicht ausreichend dargelegt. Der Kläger verdeutlicht zum einen nicht, inwieweit angesichts des eine aktuelle Alkoholabhängigkeit des Klägers eindeutig bejahenden amtsärztlichen Gutachtens noch ein weiterer Klärungsbedarf bestanden haben sollte. Zum anderen wird nicht ersichtlich, warum im Hinblick auf den Zeitablauf zwischen der Erstellung des amtsärztlichen Gutachtens bzw. dem Datum des letzten darin genannten Entlassungsberichts mit der Diagnose einer Alkoholabhängigkeit und dem Zeitpunkt der Entscheidung des Verwaltungsgerichts eine gerichtliche Beweiserhebung erforderlich geworden sein könnte. Denn maßgeblich für die gerichtliche Beurteilung ist der Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung und nicht etwa der Zeitpunkt der gerichtlichen Entscheidung.\nVgl. BVerwG, Urteil vom 0. [DATE] 0 C [DATE] , juris, Rn. 0 und Beschluss vom 0. [DATE] 0 B 0 [DATE] , juris, Rn. 0; OVG NRW, Beschlüsse vom 0. [DATE] 0 B 0/0 , juris, Rn. 0 f. und vom 0. [DATE] 0 A 0/0 .\nDie Ordnungsverfügung der Beklagten ist am 0. [DATE] und damit nur wenige Tage nach der Erstellung des amtsärztlichen Gutachtens erlassen worden, und auch der letzte im Gutachten genannte Entlassungsbericht lag zu diesem Zeitpunkt erst etwa fünf Monate zurück; daher sprach nichts für einen aktuellen weiteren Ermittlungsbedarf im erstinstanzlichen Klageverfahren.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Klarstellung: Maßgeblich ist der Zeitpunkt des Erlasses der Ordnungsverfügung, nicht der der gerichtlichen Entscheidung; spätere Entwicklungen (z.B. Schuldenabbau) bleiben unbeachtlich."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor In dem Insolvenzverfahren XXX wird das Entgelt des vorläufigen Sachwalters Rechtsanwalt B. B., X Straße, Köln wie folgt festgesetzt: Vergütung 0 EUR Auslagen, die der regulären Mehrwertsteuer von 0 % unterliegen 0 EUR Zwischensumme 0 EUR zuzüglich 0 % Mehrwertsteuer von 0 EUR 0 EUR Endbetrag\nDer Antragsteller wurde durch Beschluss vom [DATE] zum vorläufigen Sachwalter bestellt. Auf die Tätigkeit des vorläufigen Sachwalters finden nach [REF] die § [REF] entsprechende Anwendung. Nach [REF] gelten für die Vergütung des Sachwalters und damit auch entsprechend für die Vergütung des vorläufigen Sachwalters die Vorschriften der [REF] entsprechend. Auch dem vorläufigen Sachwalter steht gem. [REF] ein gesetzlicher Anspruch auf Vergütung für seine Tätigkeit zu. Denn er bekleidet kein Ehrenamt sondern wird auf Grund gerichtlicher Bestellung tätif. Die Vergütung des vorläufigen Sachwalters ist nach [REF] durch das Insolvenzgericht festzusetzen.\nNähere Einzelheiten zur Vergütung und deren Festsetzung regelt üblicherweise die InsVV, die auf der Grundlage der Verordnungsermächtigung in [REF] ergangen ist. Zum Vergütungsanspruch des vorläufigen Sachwalters, der durch das Gesetz zur weiteren Erleichterung der Sanierung von Unternehmen vom [DATE] , in Kraft getreten am [DATE] , in den § [REF] eingeführt worden ist, enthält das vorgenannte Gesetz keine Regelung. Die durch [REF] ergänzte InsVV sieht lediglich Bestimmungen zur Vergütung des ebenfalls durch das ESUG eingeführten vorläufigen Gläubigerausschusses vor. Offensichtlich hat der Gesetzgeber es übersehen, auch die Vergütung des vorläufigen Sachwalters einer besonderen Regelung in der InsVV zuzuführen.\nBis zu einer Klarstellung durch den Gesetzgeber bzw. einer Ergänzung der InsVV erscheint es sachgerecht, bezüglich der Vergütung des vorläufigen Sachwalters über die Verweisungskette der [REF] i.V.m. § 0 InsVV analog, der vorsieht, dass der Sachwalter im eröffneten Verfahren in der Regel 0% der für den Insolvenzverwalter bestimmten Vergütung erhält, als Regelvergütung des vorläufigen Sachwalters 0% der Regelvergütung des Sachwalters festzusetzen.\nGrundlage für die Berechnung der Vergütung auch des vorläufigen Sachwalters gemäß [REF] ist das Vermögen, auf das sich seine Tätigkeit während des Eröffnungsverfahren erstreckt hat. Dies beläuft sich nach den zutreffenden Feststellungen des Antragstellers auf 0 Euro. Auf dieser Berechnungsgrundlage errechnet sich eine fiktive Sachwaltervergütung nach §§ 0 Abs. 0, 0, 0 Abs. 0 InsVV in Höhe von 0 Euro.\nDie Regelvergütung des vorläufigen Insolvenzverwalters beträgt nach § 0 Abs. 0 S. 0 InsVV 0% der fiktiven Regelvergütung eines Insolvenzverwalters. Nach [REF] i.V.m. § 0 InsVV analog kann mangels entgegenstehender Bestimmungen zumindest bis zum Zeitpunkt einer Regelung durch den Gestz bzw. Verordnungsgeber von einer Regelvergütung des vorläufigen Sachwalters in Höhe von 0% der Sachwaltervergütung ausgegangen werden.\nJe nach Art, Dauer und Umfang der Tätigkeit des vorläufigen Insolvenzverwalters kann der Regelsatz überschritten oder ein geringerer Satz zugrunde gelegt werden .\nIm Hinblick auf Art, Dauer und Umfang der Tätigkeit des vorläufigen Insolvenzverwalters im vorliegenden Verfahren ist die Festsetzung einer Erhöhung des Regelsatzes auf 0 % gerechtfertigt. der Antragsteller hat in seinem Vergütungsantrag vom [DATE] im Einzelnen dargelegt, dass seine Tätigkeit als vorläufiger Sachwalter eine Erhöhung der Vergütung um 0% rechtfertigt. Wegen der Einzelheiten wird auf die bisher erstatteten Tätigkeitsberichte und den Vergütungsantrag vom [DATE] verwiesen.\nAnstelle der tatsächlich entstandenen Auslagen kann der vorläufige Insolvenzverwalter nach §§ 0, 0 Abs. 0 InsVV einen vergütungsabhängigen Pauschsatz fordern. Der Pauschsatz beträgt im ersten Jahr 0 vom Hundert, danach 0 vom Hundert der Regelvergütung, höchstend jedoch 0 EUR je angefangenen Monat der Tätigkeit. Er darf 0 vom Hundert der Regelvergütung nicht übersteigen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Vergütung des vorläufigen Sachwalters im Insolvenzverfahren (InsO/InsVV), nicht die Streitwertfestsetzung oder Herabsetzung des Auffangstreitwerts im verwaltungsgerichtlichen Eilrechtsschutz."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Rechtspflegerin ist zunächst zutreffend davon ausgegangen, dass bei Streitgenossen mit nur einem gemeinsamen Prozessbevollmächtigten als notwendige Kosten für den obsiegenden Streitgenossen grundsätzlich nur der seiner Beteiligung am Rechtsstreit entsprechende Bruchteil der Anwaltskosten festgesetzt werden kann, dessen Höhe sich nach dem Innenverhältnis der Streitgenossen und im Zweifel nach [REF] bestimmt . Allerdings hat der Bundesgerichtshof anerkannt, dass sich aus der gesetzlichen Verpflichtung eines Streitgenossen, die gesamten Prozesskosten endgültig zu tragen, eine auch für die Kostenfestsetzung maßgebliche anderweitige Bestimmung ergeben kann. Hat nämlich aufgrund der Regelungen für das Innenverhältnis der Streitgenossen einer von ihnen die gesamten Kosten des gemeinsamen Prozessbevollmächtigten zu tragen, sind dies die vom Gegner zu erstattenden Kosten . Die Erstattungspflicht umfasst auch die Erhöhungsgebühr für die gemeinsame Prozessführung nach Nr. 0 VV RVG, wie der Bundesgerichtshof für den Verkehrshaftpflichtprozess entschieden hat . Es ist nicht ersichtlich, weshalb für den Arzthaftungsprozess und den dort beteiligten Haftpflichtversicherer etwas anderes gelten soll. [REF] gilt hier in gleicher Weise . Soweit in der Literatur eine abweichende Auffassung vertreten wird , folgt der Senat dieser nicht. III.\n\nFall-Text (gekürzt):\nTenor Der Antrag der Klägerin auf Bestimmung des zuständigen Gerichts wird kostenpflichtig zurückgewiesen. Der Streitwert wird auf 0, EUR festgesetzt. Gründe I.\nDie inzwischen verstorbene Klägerin macht Schadensersatzansprüche geltend aufgrund behaupteter ärztlicher Behandlungsfehler in der ... Klinik der Beklagten zu 0 in S. und dem Krankenhaus des Beklagten zu 0 in T.. Der Beklagte zu 0 rügt im Hinblick auf seinen allgemeinen Gerichtsstand in Trier die örtliche Unzuständigkeit des Landgerichts Saarbrücken .\nDie Prozessbevollmächtigten der Klägerin haben mit Schriftsatz vom [DATE] beantragt, das Verfahren dem Oberlandesgericht Saarbrücken zur Entscheidung nach [REF] vorzulegen. Sie sind der Ansicht, die Beklagten seien notwendige Streitgenossen ohne gemeinsamen Gerichtsstand.\nDer Antrag auf Zuständigkeitsbestimmung gemäß [REF] ist zurückzuweisen, weil für den Rechtsstreit ein gemeinschaftlicher besonderer Gerichtsstand gemäß [REF] in Saarbrücken begründet ist.\nDas Saarländische Oberlandesgericht ist für die Entscheidung über den Antrag nach [REF] zuständig. Das zunächst höhere gemeinschaftliche Gericht im Sinne des [REF] wäre der Bundesgerichtshof, da die hier für eine Zuständigkeitsbestimmung in Betracht kommenden Gerichtsstände in den Bezirken verschiedener Oberlandesgerichte liegen. Das zum hiesigen Bezirk gehörende Landgericht Saarbrücken ist das zuerst mit der Sache befasste .\nDer Senat ist an einer Entscheidung über den Antrag nicht deshalb gehindert, weil die Klägerin verstorben ist. Es kann dahinstehen, inwieweit eine Zuständigkeitsbestimmung gemäß [REF] trotz Unterbrechung des Verfahrens nach [REF] möglich wäre . Die Klägerin war durch einen Prozessbevollmächtigten vertreten, so dass nach [REF] eine Unterbrechung nicht eingetreten ist. Aussetzungsanträge wurden bislang nicht gestellt.\nEine Zuständigkeitsbestimmung gemäß [REF] scheitert daran, dass für die Beklagten gemäß [REF] ein gemeinschaftlicher besonderer Gerichtsstand im Bezirk des Landgerichts Saarbrücken begründet ist.\nSchadensersatzansprüche wegen Körper und Gesundheitsverletzungen infolge ärztlicher Behandlungsfehler können aus den §§ 0 ff. BGB hergeleitet werden. Für ihre Geltendmachung ist demnach der besondere Gerichtsstand der unerlaubten Handlung nach [REF] begründet.\nAnzuknüpfen ist an den Ort, an welchem die unerlaubte Handlung begangen wurde. Dabei kann auf jeden Ort abgestellt werden, an dem auch nur eines der wesentlichen Tatbestandsmerkmale verwirklicht worden ist. Bei Begehungsdelikten ist dies sowohl der Ort, an dem der Täter gehandelt hat, als auch der Ort, an dem der Verletzungserfolg eingetreten ist . Letzterer liegt vorliegend bezüglich beider Beklagter in der zum Bezirk des Landgerichts Saarbrücken gehörenden Stadt F., wo die unter den Folgen der durchgeführten beziehungsweise unterlassenen Behandlungsmaßnahmen leidende Klägerin ihren Lebensmittelpunkt und Wohnsitz hatte .\nDas gemäß [REF] zuständige Landgericht Saarbrücken hat den Rechtsstreit gemäß [REF] unter allen in Betracht kommenden rechtlichen Gesichtspunkten zu entscheiden, weshalb der gemeinsame Gerichtsstand auch vertragsrechtliche Anspruchsgrundlagen betrifft .\nDa der Antrag wegen Nichtvorliegens der Voraussetzungen des [REF] zurückzuweisen ist, sind die Kosten nicht entsprechend der späteren Kostenentscheidung in der Hauptsache zu erstatten, sondern in entsprechender Anwendung des [REF] der mit dem Antrag unterliegenden klagenden Partei aufzuerlegen .\nDiese Entscheidung ist unanfechtbar, da das Oberlandesgericht an Stelle des Bundesgerichtshofs entscheidet und daher keine Entscheidung im ersten Rechtszug i. S. d. [REF] gegeben ist. Daher kann die Rechtsbeschwerde im Bestimmungsverfahren nicht zugelassen werden .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Entscheidung betrifft nur Gerichtsstandsbestimmung (§§ 36, 32 ZPO) im Arzthaftungsfall, nicht die Kostenfestsetzung/Erstattungsfähigkeit bei Streitgenossen mit gemeinsamem Anwalt."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\ng. Der Antragsteller kann auch nicht deshalb die Aufnahme am Standort Z... Straße erreichen, weil dort zwischenzeitlich ein Schüler abgemeldet worden ist. Denn die Schüler auf den Listenplätzen Nr. 0 und 0, die ebenfalls Widerspruch erhoben haben, würden dem Antragsteller vorgehen, weil ihr Schulweg zum Standort Z... Straße kürzer ist, als der des Antragstellers . III.\n\nFall-Text (gekürzt):\nDie zulässige Beschwerde gegen den Beschluss des Sozialgerichts Dortmund vom [DATE] , der das Sozialgericht nicht abgeholfen hat , ist nicht begründet. Das Sozialgericht hat die Beklagte zu Recht nicht verpflichtet, dem Kläger seine notwendigen außergerichtlichen Kosten für das erstinstanzliche Verfahren zu erstatten.\nDas Gericht entscheidet gemäß [REF] SGG auf Antrag durch Beschluss, ob und in welchem Umfang die Beteiligten einander Kosten zu erstatten haben, wenn das Verfahren anders als durch Urteil beendet wird. Vorliegend endete die Untätigkeitsklage des Klägers bei dem Sozialgericht Dortmund durch Erledigungserklärung vom [DATE] .\nDie danach von dem Sozialgericht zu treffende Entscheidung über die Kostentragungspflicht bei unstreitiger Erledigung hat allgemein auf der Grundlage billigen Ermessens unter Berücksichtigung des bisherigen Sach und Streitstandes zu erfolgen .\nEs entspricht nicht billigem Ermessen, die Beklagte mit den notwendigen außergerichtlichen Kosten des Klägers zu belasten. Denn die Untätigkeitsklage des Klägers vom [DATE] war unzulässig. Ist ein Antrag auf Vornahme eines Verwaltungsaktes ohne zureichenden Grund in angemessener Frist sachlich nicht beschieden worden, ist die Klage gemäß [REF] nicht vor Ablauf von sechs Monaten seit dem Antrag auf Vornahme des Verwaltungsaktes zulässig. Das Gleiche gilt gemäß [REF] , wenn über einen Widerspruch nicht entschieden worden ist, mit der Maßgabe, dass als angemessene Frist eine solche von drei Monaten gilt. Zulässigkeitsvoraussetzung der Untätigkeitsklage ist demnach, dass der Kläger im Falle des [REF] überhaupt Widerspruch eingelegt hat. Ein solcher ist gemäß [REF] schriftlich oder zur Niederschrift bei der Stelle einzureichen, die den Verwaltungsakt erlassen hat. Es ist anerkannt, dass die elektronische Übertragung einer Textdatei mit eingescannter Unterschrift auf ein Fax-Gerät dem Schriftformerfordernis entspricht . Dabei muss der Widerspruch so in den Machtbereich der zuständigen Behörde gelangen, dass der Empfänger unter normalen Umständen davon Kenntnis nehmen kann. Für die Beurteilung der Wirksamkeit der Übermittlung per Telefax ist auf die am Empfangsort erstellte körperliche Urkunde abzustellen. Ein Telefax ist deshalb erst zugegangen, wenn es beim Empfänger ausgedruckt wird . Für die Übermittlung durch Telefax gilt wie bei der Übersendung von Briefen, dass ein Absendenachweis keinen Beweis für den Zugang erbringt. Das Faxabsendeprotokoll beweist lediglich, dass die Verbindung zustande gekommen ist . Die Grundsätze des Anscheinsbeweises gelten für den Zugang allgemein nicht und werden speziell durch den OK-Vermerk im Sendebericht nicht begründet. Das glaubhaft gemachte oder bewiesene Absenden des Widerspruchsschreibens kehrt auch die materielle Beweislast für den Zugang des Widerspruchs, die der Widerspruchsführer trägt, nicht um .\nDer Kläger verweist für seine Behauptung, er habe am [DATE] gegen den Bescheid vom [DATE] Widerspruch eingelegt, auf die Kopie des Widerspruchs und des Faxsendeberichts mit der Fax-Nummer der ARGE sowie dem Übertragungsergebnis \"OK\". Die Beklagte verneint dem gegenüber die Existenz des Widerspruchsschreibens in der Verwaltungsakte. Da sich aus dem beigezogenen Verwaltungsvorgang der Zugang des Widerspruchsschreibens nicht ergibt, ist zu Lasten des Klägers davon auszugehen, dass nicht rechtzeitig Widerspruch eingelegt worden ist und damit die Untätigkeitsklage unzulässig gewesen ist.\nZu Recht hat das Sozialgericht darauf hingewiesen, dass der Zugang des Widerspruchs vom [DATE] auch nicht daraus gefolgert werden könne, dass die Beklagte die darin enthaltenen Einwendungen im Änderungsbescheid vom [DATE] berücksichtigt habe. Dies ist auch ohne Zugang des Widerspruchsschreibens vom [DATE] nachvollziehbar, weil diesbezüglich weitere Klageverfahren anhängig waren und die Beklagte im Hinblick auf die nicht korrekt eingegebene monatliche Rentenzahlung für alle bisher entschiedenen Bewilligungsabschnitte mit Änderungsbescheiden vom [DATE] Leistungen neu ausgewiesen hat.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Untätigkeitsklage/Kostenentscheidung im Sozialrecht und Fax-Zugang eines Widerspruchs. Kein Bezug zur Schulplatzvergabe oder Priorisierung nach Schulweg."
+  }
+}

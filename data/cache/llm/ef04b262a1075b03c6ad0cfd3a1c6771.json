@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nTenor Auf die Nichtzulassungsbeschwerde der Klägerin wird der Beschluss des 0. Zivilsenats des Oberlandesgerichts Celle vom [DATE] aufgehoben. Die Sache wird zur Verhandlung und Entscheidung, auch über die Kosten des Verfahrens der Nichtzulassungsbeschwerde, an das Berufungsgericht zurückverwiesen. Gegenstandswert: 0 € Gründe I.\nDie Klägerin war nach ihrer Behauptung Eigentümerin, jedenfalls Besitzerin eines Pferdes, das am [DATE] zusammen mit einem anderen Pferd auf ihrem Weidegrundstück graste. Der Beklagte ist Eigentümer des angrenzenden landwirtschaftlichen Grundstücks. Er stellte gegen [DATE] Uhr eine Bewässerungsanlage an, die einen halbkreisförmigen Schauerregen mit einem ca. 0 Meter langen Wasserstrahl auf eine Länge von 0 Metern auch auf die Weide der Klägerin schleuderte. Die Pferde gerieten in Panik. Bei dem Versuch, über den Zaun zu springen, verletzte sich das fragliche Pferd so schwer, dass es eingeschläfert werden musste.\nDas Landgericht hat die Klage abgewiesen. Das Oberlandesgericht hat die Berufung der Klägerin zurückgewiesen. Nach dem Ergebnis der Beweisaufnahme stehe fest, dass die Pferde nicht aufgrund eines Kontaktes mit dem Wasserstrahl in Panik geraten seien, sondern aufgrund der mit dem Einsatz der Bewässerungsanlage einhergehenden optischen und akustischen Reize. Diesen Reizen wären sie genauso ausgesetzt gewesen, wenn das Gerät einige Meter weiter im Feldinnern in Betrieb genommen worden wäre. Der Beklagte hafte auch nicht deshalb, weil er die Bewässerungsanlage auf seinem Feld grenznah in Betrieb genommen habe, ohne sich wegen denkbarer Gefahren zu vergewissern und Vorkehrungen dagegen zu treffen. II.\nDie Nichtzulassungsbeschwerde hat Erfolg und führt gemäß [REF] zur Aufhebung des angegriffenen Beschlusses und zur Zurückverweisung des Rechtsstreits an das Berufungsgericht.\n[REF] verpflichtet das Gericht, die Ausführungen der Prozessbeteiligten zur Kenntnis zu nehmen und in Erwägung zu ziehen. Das Gebot des rechtlichen Gehörs soll als Prozessgrundrecht sicherstellen, dass die Entscheidung frei von Verfahrensfehlern ergeht, welche ihren Grund in unterlassener Kenntnisnahme und Nichtberücksichtigung des Sachvortrags der Parteien haben. In diesem Sinne gebietet [REF] in Verbindung mit den Grundsätzen der Zivilprozessordnung die Berücksichtigung erheblicher Beweisanträge. Die Nichtberücksichtigung eines erheblichen Beweisangebots verstößt gegen [REF] , wenn sie im Prozessrecht keine Stütze findet .\nSo verhält es sich im Streitfall. Die Nichtzulassungsbeschwerde beanstandet zu Recht, das Berufungsgericht habe gehörswidrig nicht berücksichtigt, dass die Klägerin in der Stellungnahme vom [DATE] zum Hinweisbeschluss des Berufungsgerichts die Einholung eines hippologischen Sachverständigengutachtens für ihre Behauptung beantragt habe, dass ein Pferd in Panik gerate, wenn bei einem Knall ein massiver Wasserstrahl auf das Tier zufliege und in unmittelbarer Nähe auf den Boden prassele, jedoch nur erschrecke, wenn dies in 0 bis 0 Metern Entfernung geschehe. Das Berufungsgericht sei auf diesen Beweisantritt nicht eingegangen und habe damit gegen das Verbot der vorweggenommenen Beweiswürdigung verstoßen.\nEs kann nicht ausgeschlossen werden, dass das Berufungsgericht bei Berücksichtigung dieses Vorbringens zu einem anderen Ergebnis gelangt wäre. Wegen der deswegen erheblichen Verletzung des rechtlichen Gehörs ist die Sache zur Verhandlung und Entscheidung an das Berufungsgericht zurückzuverweisen. Bei der neuen Verhandlung wird das Berufungsgericht Gelegenheit haben, auch die Einwendungen des Beklagten zu berücksichtigen. Der erkennende Senat weist insoweit darauf hin, dass eine Pflichtverletzung des Beklagten schon deswegen in Betracht kommt, weil dessen Bewässerungsanlage den Wasserstrahl auf eine Länge von 0 Metern auf die Weide der Klägerin schleuderte und dadurch die Gefahr einer panischen Reaktion der Pferde auch dann bestanden haben kann, wenn der Wasserstrahl diese nicht unmittelbar getroffen hat. Galke Wellner Pauge Stöhr Oehler\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Zivilverfahren (Pferdeunfall, rechtliches Gehör/Beweisangebot). Kein Bezug zu polizeilicher Wohnungsdurchsuchung oder strafprozessualen Rechten. Daher nicht relevant."
+  }
+}

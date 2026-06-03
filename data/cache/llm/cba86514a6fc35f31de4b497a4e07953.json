@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nSo verhält es sich im vorliegenden Fall. Es ist nicht ersichtlich, dass die Klägerin oder andere Automatenaufsteller auf Grund der Spielgerätesteuer 0 % vom Spieleinsatz generell aus wirtschaftlichen Gründen nicht mehr in der Lage wären, ihren Beruf als Spielautomatenaufsteller auszuüben. Ein Steuersatz von 0 % bewegt sich jedenfalls nicht außerhalb des der Beklagten durch [REF] gewährleisteten Gestaltungsspielraums. So hat das OVG Münster einen Steuersatz von 0 % für zulässig gehalten, das VG Arnsberg sowie das Sächsisches Oberverwaltungsgericht 0 % bzw. Letzteres sogar 0 % nicht beanstandet. Der Steuersatz findet seine Rechtfertigung nicht nur in der Erwägung, zu Gunsten der Allgemeinheit Einnahmen zu erzielen, sondern auch darin, die Spielsucht einzudämmen. Glückspiele können ein krankhaftes Suchtverhalten bewirken. Die Vermeidung und Abwehr von Suchtgefahren ist ein überragend wichtiges Gemeinschaftsziel, da Spielsucht schwerwiegende Folgen nicht nur für die Betroffenen selbst, sondern auch für Familien und die Gemeinschaft haben kann . Vor diesem Hintergrund, insbesondere zur Wahrung des angesprochenen überragend wichtigen Gemeinschaftsziels kann nur dann eine „erdrosselnden“ Wirkung des Steuersatzes erwogen werden, wenn hinreichend verlässliche Anhaltspunkte dafür vorliegen, dass der in Rede stehende Steuersatz im Gebiet der Beklagten die Aufstellung von Spielgeräten in aller Regel und nicht nur in Ausnahmefällen wirtschaftlich unmöglich macht. So verhält es sich hier nicht. Die Klägerin hat zur Begründung der „erdrosselnden“ Wirkung des Steuersatzes lediglich vorgetragen, sie habe für den Zeitraum von [DATE] bis [DATE] eine Mehrbelastung von durchschnittlich 0 % und ein Konkurrenzunternehmen sogar in Höhe von durchschnittlich 0 % zu beklagen. Anhaltspunkte dafür, dass die dargelegte Mehrbelastung ein sicheres Zeichen dafür ist, dass die Ausübung des Berufs als Automatenaufsteller im Gebiet der Beklagten gefährdet ist, hat die Klägerin weder schriftsätzlich noch in der mündlichen Verhandlung angedeutet.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Steuersatz 0 % Spielautomatenaufsteller",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Spielgerätesteuer",
+      "Spielsucht",
+      "Automatenaufsteller",
+      "Steuerrecht",
+      "Gemeinschaftsziel"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Spielrecht und Steuergesetzgebung",
+      "Glücksspielrecht und Suchtprävention"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

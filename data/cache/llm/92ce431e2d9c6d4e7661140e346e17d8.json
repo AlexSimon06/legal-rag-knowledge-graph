@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZum einen haben die Kläger zu 0) und 0) für sich und ihre Kinder noch im [DATE] ausdrücklich an den unzutreffenden Personalien festgehalten; auch konnte der Beklagte erst im [DATE] nachweisen, dass es sich um türkische Staatsangehörige handelt. Zum anderen waren die Kläger zu 0) bis 0) im Zeitpunkt der Rücknahme der Einbürgerung ca. 0, 0 und 0 Jahre alt, befanden sich also noch nicht in einem Alter, in dem Kinder üblicherweise ein eigenes schutzwürdiges Vertrauen in den Bestand ihrer Staatsangehörigkeit entwickelt haben . Die Kläger zu 0) bis 0) waren noch minderjährig, unterlagen der Weisungsbefugnis ihrer Eltern und hätten mit ihnen wenn die Eltern das bestimmt hätten auch in die Türkei ausreisen müssen. Schon aus diesem Grund ist der vorliegende Fall nicht mit dem der Entscheidung des OVG Berlin-Brandenburg zugrundeliegenden Sachverhalt vergleichbar, in dem es um die Einbürgerung eines Volljährigen und deren Rücknahme nach 0 ½ Jahren ging. Es kann daher offen bleiben, ob der Auffassung des OVG Berlin-Brandenburg zu folgen ist, wonach die Frage, ob eine zeitnahe Rücknahme der Einbürgerung vorliegt, u.U. in Anlehnung an strafrechtliche Verjährungsbestimmungen oder die im Bundeszentralregistergesetz enthaltenen Fristen zu beantworten sei. Die in [REF] enthaltene Fristbestimmung von 0 Jahren ist im vorliegenden Fall schon deswegen unbeachtlich, weil [REF] sich nur auf den Anwendungsbereich der Einbürgerung deutscher Volkszugehöriger bezieht . Im Übrigen ergibt sich aus den o.a. internationalen Übereinkommen, dass während der Minderjährigkeit eines Kindes eine Rücknahme der Einbürgerung grundsätzlich möglich ist.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Rücknahme der Einbürgerung von Minderjährigen und deren rechtliche Aspekte.",
+    "bm25_query": "Rücknahme Einbürgerung Minderjährige",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Einbürgerung",
+      "Rücknahme der Einbürgerung",
+      "Minderjährigkeit",
+      "Staatsangehörigkeit",
+      "Schutzwürdiges Vertrauen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Staatsangehörigkeitsrecht",
+      "Einbürgerungsrecht",
+      "Minderjährigkeit und Rechtsschutz"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

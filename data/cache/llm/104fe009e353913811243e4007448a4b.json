@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch bin vor einigen Monaten aus der Wohnung ausgezogen und habe alle relevanten Unterlagen zur endgültigen Abrechnung meiner Mietkaution eingereicht. Nun sagt die Kaution ist nicht mehr rückzahlbar, weil ich angeblich Schäden in der Wohnung hinterlassen habe. Das stimmt aber nicht, ich habe alles in einem einwandfreien Zustand hinterlassen.\n\nFall-Text (gekürzt):\nTenor Die Beklagte wird verurteilt, an den Kläger 0 EUR nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Die Kosten des Rechtsstreits trägt die Beklagte. Das Urteil ist vorläufig vollstreckbar.\nDem Kläger steht gegenüber der Beklagten ein Anspruch auf Rückzahlung der Sonderkaution für etwaige Schäden aus der Anbringung einer Satellitenantenne in Höhe von 0 EUR zu.\nDer Rückzahlungsanspruch ist fällig. Die Sonderkaution wurde seitens der Beklagten nicht im Rahmen ihrer Zweckbindung in Anspruch genommen. Etwaige Schäden durch die Installation der Satellitenanlage hat die Beklagte nicht vorgetragen und scheinen damit nicht entstanden zu sein, so dass die Beklagte unmittelbar nach Beendigung des Mietverhältnisses zur Rückzahlung verpflichtet war.\nSoweit die Beklagte das Sonderkautionsguthaben mit anderen aus den Mietverhältnis heraus resultierenden Schadensersatzforderungen gemäß §§ 0 ff. BGB aufrechnen will, ist die Aufrechnung wegen eines Aufrechnungsverbotes ausgeschlossen.\nDas Aufrechnungsverbot folgt aus dem Umstand der Zweckbindung der Sonderkaution, die gerade für spezifische Schäden aus der Anbringung der Satellitenantenne dem Vermieter eine Absicherung und Befriedigungsmöglichkeit bieten soll. Diese Zweckbindung würde ausgehebelt werden, wenn die Sonderkaution vom Vermieter auch für Ansprüche außerhalb dieser Bindung verwendet werden dürfte. Weiterhin würde sich ein Verstoß gegen die Regelung des [REF] ergeben, wonach der Vermieter als Mietkaution maximal das dreifache der Nettomiete als Kautionsguthaben vom Mieter verlangen darf, um Ansprüche aus dem Mietverhältnis abzusichern. Dürfte der Vermieter sich zusätzlich zur Mietkaution auch aus der Sonderkaution für jegliche Schäden befriedigen, wäre der Vermieter entgegen der gesetzlichen Regelung übersichert. Aus diesen Gründen kann eine Sonderkaution nur im Rahmen ihrer Zweckbindung verwendet werden. Dies ergibt sich auch aus [REF] , wonach der Vermieter für die Wiederherstellung des Ursprungszustandes einer Wohnung nach baulichen Veränderungen durch den Mieter sich zwar eine zusätzliche Sicherheit geben lassen kann, diese Sicherheit aber allein im Rahmen ihrer Zweckbindung verwenden darf .\nDie Berufung gegen dieses Urteil wird nicht zugelassen, da die Rechtslage eindeutig ist und ihr keine besondere Bedeutung zukommt bzw. die Berufung nicht zur Rechtsfortbildung oder zur Sicherung einer einheitlichen Rechtsprechung erforderlich ist .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Rückzahlung einer zweckgebundenen Sonderkaution (Satellit). Grundsätze zu Fälligkeit und fehlendem Schadensnachweis relevant, aber nicht zur allgemeinen Mietkaution; daher nur teilweise."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "query_fraction": 0.2,
+  "doc_fraction": 0.2,
+  "num_cases": 26290,
+  "num_queries": {
+    "train": 19676,
+    "dev": 2460,
+    "test": 2460
+  },
+  "num_qrels": {
+    "train": 23173,
+    "dev": 2915,
+    "test": 2907
+  },
+  "num_relevant_doc_ids": 16716,
+  "num_distractor_doc_ids": 9574,
+  "num_passages_total": 3095383,
+  "num_passages_kept": 667617,
+  "source": "https://lavis.cs.hs-rm.de/storage/gerdalir/data"
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEin Nachbar hat ohne Genehmigung einen großen Wintergarten an sein Haus gebaut, der direkt an meiner Grundstücksgrenze steht. Er hat dadurch nicht nur meine Privatsphäre stark eingeschränkt, sondern es sieht auch nicht schön aus. Ich habe schon versucht, mit ihm zu reden, aber er zeigt kein Interesse.\n\nFall-Text (gekürzt):\nDabei versteht der Senat den von den Antragsgegnern gestellten Antrag dahingehend, daß sich die Rechtsbeschwerde insoweit gegen den die Entscheidung des Amtsgerichts bestätigenden Beschluß des Landgerichts richten soll, sie zur Beseitigung des Wintergartens verpflichtet worden sind. Im übrigen sind die Antragsgegner, nachdem bereits das Amtsgericht den Antrag auf Rückversetzung der Heizungsanlage zurückgewiesen hat, durch den Beschluß des Landgerichts in diesem Punkt nicht beschwert.\nOhne Rechtsfehler sind das Amtsgericht und das Landgericht übereinstimmend zu dem Ergebnis gelangt, daß die Antragstellerin von den Antragsgegnern die Beseitigung des von ihnen zur Gartenseite hin im Obergeschoß errichteten Wintergartens verlangen kann.\nBei der Errichtung des Wintergartens handelt es sich um eine bauliche Veränderung i.S.d. [REF] , die über die ordnungsgemäße Instandhaltung oder Instandsetzung des gemeinschaftlichen Eigentums hinausgeht. Zu baulichen Veränderungen gehören insbesondere Veränderungen an der äußeren Gestaltung des Gebäudes, also des architektonischen, ästhetischen Bildes des Bauwerks . Eine solche Veränderung an der äußeren Gestaltung des Gebäudes ist hier mit der Balkonverglasung in Form des Wintergartens vorgenommen worden .\nBauliche Veränderungen, die über die ordnungsgemäße Instandhaltung und Instandsetzung hinausgehen, sind grundsätzlich nur mit Zustimmung aller Wohnungseigentümer zulässig, [REF] . Die Zustimmung der Antragstellerin ist hier auch nicht nach [REF] entbehrlich. Dies ist dann der Fall, wenn aus der Maßnahme für den betroffenen Wohnungseigentümer i.S.v. [REF] kein Nachteil erwächst, der über das bei einem geordneten Zusammenleben unvermeidliche Maß hinausgeht. Das bedeutet, daß ein Wohnungseigentümer das ihm durch das Einstimmigkeitsprinzip eingeräumte Vetorecht nur dann nicht ausüben darf, wenn er daran kein verständiges Interesse hat, weil die Maßnahme, die er verhindern will, ihn nicht oder in nicht rechtserheblicher Weise beeinträchtigt . Hiervon kann im vorliegenden Fall jedoch nicht ausgegangen werden. Wie die vorgelegten Fotos dokumentieren, wird das äußere Bild des Wohnhauses durch die Anbringung des Wintergartens in ganz erheblicher Weise verändert. Die Maßnahme ist auch, wie sich aus den Fotos ebenfalls ergibt, jedenfalls von der Gartenseite her nicht zu übersehen. Als hinnehmbare Maßnahmen können allenfalls solche Änderungen in Betracht kommen, die die optische Gestaltung nur in geringem Maße verändern .\nDie Antragsgegner können sich auch nicht darauf berufen, das Beseitigungsverlangen der Antragstellerin verstoße gegen Treu und Glauben, [REF] . Das Landgericht hat zu Recht darauf hingewiesen, daß sie weder die Antragstellerin rechtzeitig unterrichtet noch die gerichtliche Unterlassungsverfügung in irgendeiner Weise beachtet haben. Angesichts des Umfangs der Änderung der äußeren Gestaltung des Gebäudes verstößt das Verlangen der Antragstellerin auch nicht gegen das Schikaneverbot des § 0 BGB. Das Verlangen der Antragstellerin stellt sich auch nicht schon deswegen als reine Schikane dar, weil sie ihrerseits im Wege einer vergleichsweisen Regelung bereit ist, den Wintergarten hinzunehmen, wenn ihr die Antragsgegner bei anderen, von ihr angestrebten Änderungen im Gemeinschaftsverhältnis entgegenkommen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung zur Beseitigung eines Wintergartens wegen unzulässiger baulicher Veränderung im WEG. Teilweise einschlägig, aber betrifft Wohnungseigentümer, nicht nachbarrechtlichen Grenzstreit."
+  }
+}

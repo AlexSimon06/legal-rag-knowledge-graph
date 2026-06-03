@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer vom Antragsteller gegen die Ausweisungsverfügung des Antragsgegners vom [DATE] vor dem Verwaltungsgericht Osnabrück [REF] erhobenen Klage kommt bereits kraft Gesetzes nach [REF] aufschiebende Wirkung zu, da kein Ausschlusstatbestand des [REF] einschlägig ist und der Antragsgegner nicht die sofortige Vollziehung nach [REF] angeordnet hat. Insoweit bedarf es der Anordnung oder Wiederherstellung der aufschiebenden Wirkung im gerichtlichen Verfahren nach [REF] nicht. 0 Die aufschiebende Wirkung erstreckt sich allerdings nicht auf die Sperrwirkung der Ausweisungsverfügung nach [REF] . Denn gemäß [REF] lässt eine Klage unbeschadet ihrer aufschiebenden Wirkung die Wirksamkeit der Ausweisung unberührt. Die Ausweisungsverfügung löst mithin unabhängig von der aufschiebenden Wirkung eines Rechtsbehelfs die in dieser angeordneten oder mit dieser verbundenen materiellen Rechtswirkungen und Rechtsfolgen, insbesondere die allgemeine Bindungs und Tatbestandswirkung, aber auch die Sperrwirkung des [REF] , tatsächlich aus . Die Sperrwirkung einer Ausweisungsverfügung kann daher grundsätzlich auch im Verfahren vorläufigen Rechtsschutzes nach [REF] nicht suspendiert werden . Die in der Rechtsprechung zur Gewährleistung effektiven Rechtsschutzes entwickelten Ausnahmen sind hier nicht einschlägig. Dies sind nur Fälle der Ablehnung der Erteilung oder Verlängerung einer Aufenthaltserlaubnis wegen eingetretener Sperrwirkung einer gleichzeitigen Ausweisung oder Abschiebung während des laufenden Rechtsmittelverfahrens , der gerichtlichen Wiederherstellung der aufschiebenden Wirkung eines Rechtsbehelfs gegen eine sofort vollziehbare Ausweisungsverfügung und eine damit verbundene Abschiebungsandrohung und der im Verfahren vorläufigen Rechtsschutzes verfolgten Vollzugsfolgenbeseitigung, wenn die mit der Abschiebung vollstreckte Ordnungsverfügung, mit der die Rechtmäßigkeit des Aufenthalts des Ausländers beendet wurde, offensichtlich rechtswidrig war . Ein solcher Fall liegt hier nicht vor. Die Verlängerung der dem Antragsteller zuletzt befristet bis zum [DATE] erteilten Aufenthaltserlaubnis ist durch Bescheid vom [DATE] und Widerspruchsbescheid vom [DATE] bestandskräftig abgelehnt worden. Die am [DATE] vom Antragsgegner erlassene Ausweisungsverfügung beendete mithin nicht einen rechtmäßigen Aufenthalt des Antragstellers. Dieser ist innerhalb der in der Ausweisungsverfügung gesetzten Frist freiwillig aus dem Bundesgebiet ausgereist. Der Antragsteller erstrebt keine dauerhafte Rückverlegung seines Wohnsitzes nach Deutschland. Er macht auch keinen Anspruch auf Erteilung einer Aufenthaltserlaubnis geltend, dem die Sperrwirkung entgegen stehen könnte. Er begehrt lediglich die Ermöglichung der erlaubnisfreien Einreise in und Durchreise durch das Bundesgebiet. 0 Der Antragsteller kann daher vorläufigen Rechtsschutz nur im einstweiligen Anordnungsverfahren nach [REF] , etwa gerichtet auf den Erlass einer den Antragsgegner zur vorläufigen Befristung der Sperrwirkung nach [REF] oder zur vorläufigen Erteilung einer Betretenserlaubnis nach [REF] verpflichtenden Regelungsanordnung, erlangen. Die in der obergerichtlichen Rechtsprechung vertretene Auffassung, das Erwirken einer derartigen einstweiligen Anordnung stelle keine sinnvolle Alternative zum vorläufigen Rechtsschutz nach [REF] dar , teilt der Senat für die vorliegende Fallgestaltung nicht. Unter Ausnutzung der vom Gesetzgeber in [REF] und [REF] eröffneten Entscheidungsspielräume kann die einstweilige Anordnung mit den beschriebenen möglichen Regelungsinhalten den nach [REF] gebotenen effektiven Rechtsschutz gewähren.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die aufschiebende Wirkung von Ausweisungsverfügungen und vorläufigen Rechtsschutz. Komplexe rechtliche Aspekte erfordern umfassende Recherche.",
+    "bm25_query": "Aufschiebende Wirkung Ausweisungsverfügung vorläufiger Rechtsschutz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Aufschiebende Wirkung",
+      "Ausweisungsverfügung",
+      "vorläufiger Rechtsschutz",
+      "Aufenthaltserlaubnis",
+      "Sperrwirkung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Ausweisung",
+      "Aufenthaltsrecht und Aufenthaltserlaubnis"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

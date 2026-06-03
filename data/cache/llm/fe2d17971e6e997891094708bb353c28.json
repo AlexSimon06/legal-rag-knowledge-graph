@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie durch [REF] zum Ausdruck kommende verbindliche Wertentscheidung, die neben dem Schutz der Familie als Lebens und Erziehungsgemeinschaft das Recht der Kinder auf Gewährleistung elterlicher Pflege und Erziehung umfasst, gebietet für den gesamten Bereich des Ehe und Familie betreffenden privaten und öffentlichen Rechts einen besonderen Schutz durch die staatliche Ordnung . Wegen der ihm gegenüber dem Beamten und seiner Familie obliegenden Fürsorgepflicht muss der Dienstherr bei Auslegung und Anwendung dienstrechtlicher Regelungen auch dem darin enthaltenen Schutz von Ehe und Familie angemessen Rechnung tragen . 0\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Der Antragsteller trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0, EUR festgesetzt.\nDie Beschwerde ist nicht begründet. Aus den von dem Antragsteller dargelegten, gemäß [REF] vom Senat nur zu prüfenden Gründen ergibt sich nicht, dass die Ablehnung des Aussetzungsantrags durch das Verwaltungsgericht zu Unrecht erfolgt ist.\nSoweit der Antragsteller geltend macht, durch die Abschiebung aus der Haft werde ihm die Chance der Bewährung genommen, und bei der Beurteilung seiner Rückfallgefahr werde ihm zu Unrecht die Beweislast für seine Resozialisierung überantwortet, ist ihm entgegenzuhalten, dass die bloße von ihm geltend gemachte Therapiewilligkeit für die zu der Frage einer Wiederholungsgefahr vorzunehmende Prognose unerheblich ist. Eine noch nicht abgeschlossene hier nicht einmal begonnene Therapiemaßnahme, deren endgültiger Erfolg naturgemäß aussteht, ist bereits prinzipiell ungeeignet, den Ausweisungszweck der Spezialprävention entfallen zu lassen.\nDasselbe gilt für die spezialpräventiven Gründe, die wie hier nach den Ausführungen des Verwaltungsgerichts die im Verfahren nach [REF] vorzunehmende Interessenabwägung zu Lasten des Antragstellers ausgehen lassen.\nVor dem Hintergrund, dass die Wiederholungsgefahr im Falle des Antragstellers nach wie vor gegeben und vom Antragsgegner zutreffend begründet worden ist, durfte das Verwaltungsgericht von einer fehlerfreien Ermessensausübung seitens des Antragsgegners ausgehen.\nSoweit der Antragsteller sich darauf beruft, aufgrund für ihn geltender europarechtlicher Sonderrechte komme nur eine Ermessensausweisung in Betracht, und die vom Verwaltungsgericht für rechtsfehlerfrei gehaltene, Ermessenserwägungen nachschiebende Verfügung des Antragsgegners vom [DATE] sei unzulässig, enthalte aber jedenfalls keine ausreichende Ermessensabwägung, ist ihm entgegenzuhalten, dass die Würdigung dieser Ermessensentscheidung durch das Verwaltungsgericht den rechtlichen Anforderungen entspricht.\nDer Antragsgegner hat insbesondere in angemessener Weise die Schwere der den Ausweisungsanlass bildenden Straftaten und die bestehende Wiederholungsgefahr gegen die familiäre Beziehung des Antragstellers zu seinem 0-jährigen deutschen, im Bundesgebiet lebenden Sohn abgewogen. In der höchstrichterlichen Rechtsprechung, der der Senat folgt, ist anerkannt, dass bei schwerwiegender Straffälligkeit, die hier zweifellos gegeben ist, der Schutz der Familie gemäß [REF] und [REF] einer Ausweisung grundsätzlich nicht entgegensteht.\nVgl. BVerwG, Urteil vom [DATE] 0 C [DATE] , Buchholz 0 [REF] [DATE] Nr. 0 = NVwZ [DATE] , 0 = InfAuslR [DATE] , 0; Senatsbeschlüsse vom [DATE] 0 B 0/0 , InfAuslR [DATE] , 0 = NVwZ-RR [DATE] , 0 = AuAS [DATE] , 0, vom [DATE] 0 B 0/0 , vom [DATE] [REF] , vom [DATE] [REF] , vom [DATE] 0 B 0/0 , vom [DATE] [REF] und vom [DATE] [REF] .\nDas Kindschaftsreformgesetz und die von dem Antragsteller in Bezug genommene neuere Rechtsprechung des Bundesverfassungsgerichts führen unter den hier gegebenen Umständen zu keinem weiteren Ausweisungsschutz.\nDer schließlich noch vorgebrachte Einwand des Antragstellers, das in den Akten seines Bevollmächtigten befindliche Exemplar der Ordnungsverfügung vom [DATE] sei nicht unterschrieben und daher nichtig, greift nicht durch. Auf der an den Adressaten versandten Ausfertigung des als Urschrift in den Verwaltungsakten bleibenden Verwaltungsaktes genügt die maschinenschriftliche Namenswiedergabe der handelnden Person wie hier des Kreisoberverwaltungsrates X. . Abgesehen davon kann eine fehlende Namenswiedergabe auf der Ausfertigung nachgeholt werden und es tritt keine Nichtigkeit ein.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Ausweisung und Abwägung mit Art. 6 GG (Familienschutz), jedoch keine Fürsorgepflicht des Dienstherrn oder dienstrechtliche Fragen. Daher nur teilrelevant."
+  }
+}

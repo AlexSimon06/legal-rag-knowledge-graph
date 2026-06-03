@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGemäß [REF] kann durch Vertrag eine Leistung an einen Dritten mit der Wirkung bedungen werden, dass der Dritte unmittelbar das Recht erwirbt, die Leistung zu fordern. In Ermangelung einer besonderen Bestimmung ist gemäß §0 Abs. 0 BGB aus den Umständen, insbesondere aus dem Zweck des Vertrages, zu entnehmen, ob der Dritte das Recht erwerben, ob das Recht des Dritten sofort oder nur unter bestimmten Voraussetzungen entstehen und ob den Vertragsschließenden die Befugnis vorbehalten sein soll, das Recht des Dritten ohne dessen Zustimmung aufzuheben oder zu ändern. 0 Ein solcher Vertrag zu Gunsten Dritter kommt dann in Betracht, wenn zwischen dem Kunden der Bank und der Bank bei der Kontoeröffnung vereinbart wird, dass ein Dritter, Gläubiger des Guthabens werden soll, also die Verfügungsmacht hierüber erlangen soll . Dabei kommt es auf die Vereinbarung zwischen diesem und der Bank an . Das kann durch eine ausdrückliche Vereinbarung erfolgen . Eine solche haben der Kläger und die Sparkasse L. jedoch nicht getroffen, jedenfalls ist eine solche nicht vorgetragen. 0 Liegt eine ausdrückliche Vereinbarung mit der Bank nicht vor, muss für die Bank aber zumindest erkennbar sein, dass der Kunde dem Dritten die Gläubigerstellung einrichten will . Hierfür reicht es allein nicht aus, dass das Konto auf den Namen eines Dritten angelegt worden ist . Konkrete Umstände, die dies für die Sparkasse L. hätten zu Tage treten lassen, sind nicht vorgetragen. 0 Gegen eine Zuwendung des Guthabens und die Begründung der Gläubigerstellung spricht, wenn der das Konto Eröffnende das Sparbuch einbehält . Denn wenn der Sparer trotz der Bezeichnung des Dritten als Berechtigten das Sparbuch oder das Zertifikat einbehält, lässt sich in der Regel daraus sein Wille entnehmen, selbst noch die Verfügungsbefugnis über das Sparguthaben zu behalten. Das gilt erst recht, wenn er sich wie hier vom Kontoinhaber entsprechende Vollmachten erteilen lässt, um auch gegenüber der Bank uneingeschränkt nach deren Geschäftsbedingungen agieren zu können. Legt ein naher Angehöriger also ein Sparbuch auf den Namen eines Kindes an, ohne wie hier das Sparbuch aus der Hand zu geben, so ist aus diesem Verhalten in der Regel zu schließen, dass der Zuwendende sich die Verfügung über das Sparguthaben vorbehalten will.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die rechtlichen Aspekte von Verträgen zugunsten Dritter und deren Bedingungen.",
+    "bm25_query": "Vertrag zugunsten Dritter Gläubigerstellung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Vertrag zugunsten Dritter",
+      "Gläubigerstellung",
+      "Kontoeröffnung",
+      "Verfügungsbefugnis",
+      "Sparbuch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Vertragsrecht und Dritte",
+      "Bankrecht und Kontoverträge",
+      "Zuwendungen und Verfügungsrechte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

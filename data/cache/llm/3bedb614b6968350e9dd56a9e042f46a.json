@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAußerdem ist dem Umstand Rechnung zu tragen, dass ein Lehrer die für seinen Beruf wesentlichen und prägenden Leistungen, nämlich das Unterrichten, regelmäßig nicht zu Hause, sondern in der Schule erbringt . Die Einrichtung eines Dienstzimmers, das von den Lehrern nicht zu privaten Zwecken zu nutzen wäre, würde nicht für einen gesamten Arbeitstag erfolgen. Denn die Aufgabe des Unterrichtens, für den das Schulgebäude zur Verfügung steht, nimmt nach den gesetzlichen Vorgaben den zeitlich überwiegenden Anteil der gesamten Tätigkeiten eines Lehrers ein, wohingegen die Tätigkeiten, die der Lehrer an seinem häuslichen Arbeitsplatz ausübt, einen demgegenüber zeitlich geringeren Anteil ausmachen. Der Kläger trägt zwar vor, dass die außerunterrichtlichen Aufgaben umfangreich sind und viel Zeit in Anspruch nehmen. Maßgeblich sind aber für den Senat die gesetzlichen Vorschriften über die Arbeitszeit von Lehrern. Die Arbeitszeit eines Lehrers bemisst sich nach der vom Landesgesetzgeber festgelegten Pflichtunterrichtstundenzahl. Die Pflichtunterrichtstundenzahl beträgt für Lehrkräfte an Gymnasien in Niedersachsen gemäß [REF] Lehr vom [DATE] 0 Unterrichtstunden in der Woche. Die außerunterrichtlichen Tätigkeiten machen zwar ebenfalls einen erheblichen Teil der Aufgaben eines Lehrers aus. Sie sind aber zeitlich nicht exakt messbar. Denn der Zeitaufwand für diese Tätigkeiten hängt von den individuellen Fächerkombinationen der Lehrer sowie den konkreten Unterrichtsverpflichtungen ab; außerdem spielen subjektive Faktoren wie die persönliche Befähigung und Berufs und Lebenserfahrung sowie selbst gestellte Anforderungen eine Rolle, genauso wie der äußere Faktor der Erhöhung oder Verminderung von Klassenstärken . Der Zeitaufwand für die außerunterrichtlichen Tätigkeiten kann deshalb nur grob pauschalierend geschätzt werden . Es unterliegt dem Gestaltungsspielraum des Dienstherrn, wie er das Verhältnis zwischen der Arbeitszeit für die Erledigung der Unterrichtsverpflichtung und derjenigen für die außerunterrichtliche Tätigkeit einschätzt . Ausgehend von der in [REF] Lehr festgelegten Regelstundenzahl für Gymnasiallehrer von 0 Unterrichtstunden und der regelmäßigen Arbeitszeit eines Beamten von maximal 0 Arbeitsstunden in der Woche gemäß § 0 Abs. 0 NBG a. F. bzw. § 0 Abs. 0 NBG n. F. geht der niedersächsische Gesetzgeber davon aus, dass die außerunterrichtlichen Tätigkeiten weniger als die Hälfte der Gesamttätigkeiten des Klägers umfassen, nämlich 0 Wochenarbeitsstunden. Diese pauschale Arbeitszeitregelung trägt auch dem Umstand Rechnung, dass es den Lehrern generell obliegt, ihre Gesamtarbeitszeit unter Berücksichtigung der längeren Jahresurlaubszeit an den Durchschnittswert anzupassen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere Aspekte des Lehrerberufs und der Arbeitszeitregelungen.",
+    "bm25_query": "Lehrer Arbeitszeit Unterrichtsverpflichtungen Niedersachsen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Pflichtunterrichtsstundenzahl",
+      "außerunterrichtliche Tätigkeiten",
+      "Beamtenrecht",
+      "Dienstherrn",
+      "Arbeitszeitregelung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Lehrrecht und Arbeitszeit",
+      "Beamtenrecht und Dienstverhältnisse",
+      "Schulrecht und Lehrerpflichten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

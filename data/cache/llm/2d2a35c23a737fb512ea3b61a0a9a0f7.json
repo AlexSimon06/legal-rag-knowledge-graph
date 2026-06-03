@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nJedoch hält die verfassungsrechtliche Fürsorgepflicht den Dienstherrn dazu an, Beihilfe für notwendige und angemessene Aufwendungen im Krankheitsfall nicht ohne Rücksicht auf die wirtschaftlichen Folgen für den Beamten auszuschließen. Er muss im Blick behalten, dass der amtsangemessene Lebensunterhalt des Beamten und seiner Familie nicht gefährdet werden darf. Demgegenüber werden die Aufwendungen für solche Arzneimittel , die entweder nicht den Voraussetzungen nach § 0 Abs. 0 Nr. 0 Satz 0 BVO NRW [DATE] unterfallen oder für die aufgrund des § 0 Abs. 0 Nr. 0 Satz 0 Buchstaben a oder b BVO NRW [DATE] ein Ausschlusstatbestand besteht, auch dann von der Beihilfefähigkeit ausgeschlossen, wenn die herkömmlichen beihilferechtlichen Voraussetzungen der Notwendigkeit und Angemessenheit erfüllt sind . Dies mag zwar die Erfüllung der Fürsorgepflicht gegenüber der großen Mehrzahl der Beamten nicht in Frage stellen. Unter Geltung des gegenwärtig praktizierten \"Mischsystems\" aus Beihilfe und darauf abgestimmter Eigenvorsorge kann der pauschale Ausschluss namentlich der nicht verschreibungspflichtigen Arzneimittel von der Beihilfegewährung aber in Einzelfällen die finanziellen Möglichkeiten des Beamten erheblich übersteigen. Solche Folgen können etwa bei chronischen Erkrankungen auftreten, wenn deren Behandlung die Einnahme nicht verschreibungspflichtiger Medikamente erfordert, um Nebenwirkungen verschreibungspflichtiger Medikamente zu verringern. Für derartige Fallgestaltungen muss der Dienstherr normative Vorkehrungen treffen, damit dem Beamten nicht erhebliche Aufwendungen verbleiben, die im Hinblick auf die Höhe der Alimentation nicht mehr zumutbar sind. Hieran ändert nichts, dass die fraglichen Ausschlussregelungen eingeführt worden sind, um eine Gleichbehandlung der Beihilfeberechtigten mit den gesetzlich Krankenversicherten zu erreichen. Denn die Sicherungssysteme \"gesetzliche Krankenversicherung\" und \"private Eigenvorsorge mit ergänzender Beihilfe\" weisen grundlegende Strukturunterschiede auf. Aus diesem Grund wird schon das Gebot der Gleichbehandlung gemäß Art. 0 Abs. 0 GG durch Unterschiede bei der Leistungsgewährung in aller Regel nicht verletzt. Erst recht vermag das Bestreben nach einer Angleichung der Systeme Eingriffe in den durch Art. 0 Abs. 0 GG geschützten Kernbereich der Fürsorgepflicht nicht zu rechtfertigen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Fürsorgepflicht und Beihilfe.",
+    "bm25_query": "Fürsorgepflicht Beihilfe Krankheitsfall Beamte",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Beihilfe",
+      "Fürsorgepflicht",
+      "Beamtenrecht",
+      "Krankheitsfall",
+      "Alimentation"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Beamtenrecht und Fürsorgepflicht",
+      "Beihilferecht und Krankheitskosten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

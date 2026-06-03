@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Verwaltungsgericht Freiburg ist örtlich zuständig. Nach [REF] ist im Beschlussverfahren das Gericht zuständig, in dessen Bezirk die Dienststelle liegt. Daraus folgt, dass bei der Verselbständigung einer Nebenstelle oder eines Teils einer Dienststelle nach [REF] in der Regel der Sitz der Nebenstelle oder des Teils der Dienststelle für die Bestimmung der örtlichen Zuständigkeit entscheidend ist. Neben der Zuständigkeit des Verwaltungsgerichts am Sitz der Nebenstelle oder des Dienststellenteils ist von der Zuständigkeit des Verwaltungsgerichts an dem Sitz der Dienststelle auszugehen. Bei einer örtlichen Zuständigkeit mehrerer Verwaltungsgerichte besteht ein Wahlrecht des jeweiligen Antragstellers, welches Gericht er anruft . Dieses Wahlrecht haben die Antragsteller im vorliegenden Verfahren dergestalt ausgeübt, dass sie das Verwaltungsgericht Freiburg angerufen haben.0\n\nFall-Text (gekürzt):\nGründe 0 Nach Auffassung der Kammer bestimmt sich die örtliche Zuständigkeit des Verwaltungsgerichts I. für den vorliegenden Rechtsstreit bereits aus [REF] . Nach dieser Vorschrift ist in Streitigkeiten, die sich auf unbewegliches Vermögen oder ein ortsgebundenes Recht oder Rechtsverhältnis beziehen, nur das Verwaltungsgericht örtlich zuständig, in dessen Bezirk das Vermögen oder der Ort liegt. Dabei sind unter einem „ortsgebundenen Recht“ im Sinne des [REF] subjektive Rechte, nicht Normen objektiven Rechts zu verstehen. Die örtliche Gerichtszuständigkeit bestimmt sich also im Gegensatz zur Auffassung des Beklagten nicht danach, ob Landes oder Ortsrecht aus dem Bezirk des erkennenden Gerichts für die Entscheidung maßgebend ist. Es ist nicht ungewöhnlich, dass Gerichte Rechtsnormen ermitteln, auslegen und anwenden müssen, die außerhalb ihres eigenen Gerichtsbezirks gelten, mag dies fremdes Ortsrecht, fremdes Landesrecht oder auch ausländisches Recht sein .\nVorliegend ist das Eigentumsrecht der Klägerin an ihrem im Bezirk des Verwaltungsgerichts I. gelegenen Grundstück C. 0 im hessischen D. betroffen. Soweit nun eine Gebühr das Entgelt für eine behördliche Leistung ist, die im Rahmen eines ortsgebundenen Rechtsverhältnisses erbracht wurde, teilt die Gebühr dessen rechtliches Schicksal . In ihrer Eigenschaft als Eigentümerin des im hessischen D. gelegenen Grundstücks hat die Klägerin den streitbefangenen Bescheid vom [DATE] für die Wasserver und Abwasserentsorgungsleistung des Beklagten mit Sitz im niedersächsischen J. erhalten und die Gebührenfestsetzung mit ihrer Klageschrift vom [DATE] angefochten. Unter Berücksichtigung des Zwecks der Regelung in [REF] , in Streitigkeiten, die einen spezifischen örtlichen Bezug aufweisen, das Gericht, das mit der besten Ortskundigkeit oder zumindest der besten Möglichkeit, sich diese Ortskundigkeit zu verschaffen, ausgestattet ist, entscheiden zu lassen, genügt für die Anwendbarkeit dieser Zuständigkeitsnorm, dass es für die Beurteilung der Sache auf die örtlichen Besonderheiten ankommt, wobei grundsätzlich auch eine mittelbare Beziehung des Rechtsstreits zu dem ortsgebundenen Recht oder Rechtsverhältnis ausreicht .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft örtliche Zuständigkeit nach § 52 VwGO bei unbeweglichem Vermögen/ortsgebundenem Recht (Gebühren für Grundstück), nicht Beschlussverfahren zur Dienststelle/Nebenstelle oder Wahlrecht."
+  }
+}

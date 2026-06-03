@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDa das berücksichtigungsfähige Nettoeinkommen damit 0 Euro beträgt , ist der Kläger in Gruppe 0 einzustufen. Nach der aufgrund des [REF] erlassenen Verordnung zur Festsetzung des Kostenbeiträge für Leistung und vorläufige Maßnahmen in der Kinder und Jugendhilfe ist nach § 0 bei Unterhaltspflichten der kostenbeitragspflichtigen Personen im gleichen Rang wie dem untergebrachten jungen Menschen, sofern der Kostenbeitragspflichtige nachweist, dass er seinen Unterhaltspflichten regelmäßig nachkommt, bei Zuordnung des maßgeblichen Einkommens zu einer der Einkommensgruppen 0 0 je Unterhaltspflicht um eine Stufe niedrigere Einkommensgruppe zuzuordnen und zu einem entsprechend niedrigeren Kostenbeitrag heranzuziehen. Der Kläger ist gegenüber den am N. geborenen Zwillingen O. und K. sowie dem am P. geborenen M. im gleichen Rang zum Unterhalt verpflichtet. Der untergebrachte junge Mensch ist insoweit ebenso wenig mitzuzählen wie I., da bei der Festsetzung des Kostenbeitrages für die Heimunterbringung von I. bereits die Beitragsstufe 0 gewählt worden ist, soweit eine zeitgleiche Heimunterbringung erfolgt ist. Die getrennt lebende Ehefrau ist nicht im gleichen Rang unterhaltsberechtigt wie die minderjährigen Kinder. Da bereits wegen zweier minderjähriger Söhne die Einkommensgruppe 0 erreicht wird, ist entsprechend der Regelung in [REF] vom [DATE] für den dritten minderjährigen Sohn eine zwei Stufen niedrigere Einkommensgruppe zugrunde zu legen . Anderenfalls würden Eltern mit mehreren unterhaltsberechtigten Kindern unverhältnismäßig benachteiligt werden. Demzufolge muss der Kläger für den Zeitraum von [DATE] bis [DATE] einen monatlichen Kostenbeitrag in Höhe von 0 Euro für die seinem Sohn F. gewährte Jugendhilfe in Form von Heimerziehung zahlen. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher werden alle Tools aktiviert.",
+    "bm25_query": "Nettoeinkommen, Kläger, Einkommensgruppe, Kostenbeitrag, Unterhaltspflichten",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kostenbeitrag",
+      "Unterhaltspflicht",
+      "Einkommensgruppe",
+      "Heimerziehung",
+      "Jugendhilfe"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Unterhaltsrecht",
+      "Jugendhilfe und Kostenbeiträge",
+      "Einkommensgruppen im Unterhaltsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

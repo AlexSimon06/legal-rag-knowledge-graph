@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Onkel, der vor Kurzem verstorben ist. Ich habe erfahren, dass er eine Erbengemeinschaft mit zwei weiteren Verwandten gebildet hat, die über den Verkauf seines Hauses streiten. Die anderen wollen das Haus schnell verkaufen, ich hingegen denke, wir sollten es behalten und vermieten. Wie gehe ich mit dem Streit um?\n\nFall-Text (gekürzt):\nMaßgeblich für die Bestimmung des Streitwerts ist das nach billigem Ermessen zu schätzende wirtschaftliche Interesse des Klägers an dem Widerruf. Dies besteht in der Differenz zwischen dem vertraglich vereinbarten effektiven Jahrenszins und den jeweils aktuellen Zinssätzen. Dies entspricht einem Zinsschaden bis zu 0 EUR.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Streitwertbestimmung bei Zinsdifferenzen/Widerruf, nicht Erbengemeinschaft, Nachlassverwaltung oder Entscheidung über Verkauf/Vermietung eines Nachlasshauses."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine Reise zu einem Konzert gebucht, aber das Konzert wurde aufgrund von Covid-19 abgesagt. Ich habe die Agentur kontaktiert und um eine Erstattung gebeten, doch sie bieten mir nur einen Gutschein an. Ich möchte mein Geld zurück und weiß nicht, ob ich das verlangen kann.\n\nFall-Text (gekürzt):\nTenor 0. Die aufschiebende Wirkung der Klage [REF] der Antragstellerin gegen die Ordnungsverfügung der Antragsgegnerin vom [DATE] wird wiederhergestellt. Die Kosten des Verfahrens trägt die Antragsgegnerin. 0. Der Wert des Streitgegenstandes wird auf 0, EUR festgesetzt.\nDie im Rahmen des [REF] vorzunehmende Interessenabwägung zwischen dem öffentlichen Interesse an der sofortigen Vollziehung der angeordneten Maßnahmen und dem Interesse der Antragstellerin, von der Vollziehung vorerst verschont zu bleiben, fällt zu Lasten der Antragsgegnerin aus. Dabei ist maßgeblich zu berücksichtigen, dass die Klage voraussichtlich Erfolg haben wird. Es spricht nämlich Überwiegendes dafür, dass die angegriffene Ordnungsverfügung vom [DATE] rechtswidrig ist und die Antragstellerin in ihren Rechten verletzt.\nDie Ordnungsverfügung lässt sich voraussichtlich nicht auf die allein in Betracht kommende Ermächtigungsgrundlage der [REF] stützen. Die Anwendung der genannten Vorschriften setzt die Ausübung eines Reisegewerbes voraus. Hieran fehlt es vorliegend. Ein Reisegewerbe betreibt gemäß [REF] , wer gewerbsmäßig ohne vorhergehende Bestellung außerhalb seiner gewerblichen Niederlassung oder ohne eine solche zu haben, u.a. Waren ankauft. Zwar finden die untersagten Ankäufe außerhalb der gewerblichen Niederlassung der Antragstellerin in Q. statt. Auch ist als Gewerbetreibende, die die besagten Ankäufe von Edelmetallen, edelmetallhaltigen Legierungen und Waren mit Edelmetallauflagen tätigt, die Antragstellerin und nicht die Betreiberin des P. Shops, Frau Q0. , anzusehen. Dies ergibt sich zum einen aus dem aktuellen Agenturvertrag vom [DATE] zwischen der Antragstellerin und Frau Q0. , demzufolge Frau Q0. Alt-Metalle im Namen und auf Rechnung der Antragstellerin ankauft . Dass Ankäuferin und Gewerbetreibende die Antragstellerin ist, folgt zum anderen aus den vorgelegten Kaufverträgen, ausweislich derer Käuferin der Edelmetalle die Antragstellerin ist. Jedoch finden die Ankäufe nicht ohne vorhergehende Bestellung im Sinne des [REF] statt. Dies ergibt sich aus Folgendem: Neben dem Erfordernis einer ambulanten Tätigkeit außerhalb oder ohne eigene Niederlassung muss der umherziehende Unternehmer außerdem \"ohne vorhergehende\nBestellung\" tätig werden, um ein Reisegewerbe zu betreiben. Dieses Tatbestandsmerkmal grenzt Titel II und III der Gewerbeordnung derart voneinander ab, dass beim stehenden Gewerbe der Kunde zum Händler kommt, während beim Reisegewerbe umgekehrt der Händler unangemeldet beim Kunden erscheint und Vertragsverhandlungen initiiert,\nHiernach ist vorliegend von einer Tätigkeit ohne vorhergehende Bestellung nicht auszugehen, da ganzjährig wie die von der Antragstellerin vorgelegten so genannten \"Agentur-Konto-Bewegungen\", die durchgängig den Zeitraum [DATE] bis [DATE] abdecken, belegen verkaufswillige Kunden den P. Shop, in dem die Antragstellerin tätig ist, aus eigenem Antrieb aufsuchen. Insofern fehlt es auch an einer mobilen Tätigkeit, die das Reisegewerbe kennzeichnet. Gewerbliche Betätigungen von festen Plätzen können nur dann \"reisend\" sein, wenn sie anders als hier für einen begrenzten Zeitraum erfolgen,\nDa die Antragstellerin ganzjährig und nicht nur an zwei Tagen im Jahr in den Räumlichkeiten des P. Shops Edelmetalle ankauft, greifen damit zugleich die Erwägungen der Antragsgegnerin nicht, Verbraucher müssten vor Straftaten wie Betrug und Hehlerei beim Ankauf von Edelmetallen \"im Wanderlager\" geschützt werden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Verwaltungsrechtliche Entscheidung zum Reisegewerbe (Edelmetallankauf). Keine Aussage zu Reiserecht/Konzertabsage oder Erstattungs- vs. Gutscheinansprüchen wegen Covid-19."
+  }
+}

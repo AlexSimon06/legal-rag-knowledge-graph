@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZwar setzt die Leistungserbringung nach [REF] eine vorherige Zusicherung voraus. Liegt sie vor, können Wohnungsbeschaffungskosten und Umzugskosten durch den bis zum Umzug örtlich zuständigen kommunalen Träger übernommen werden; eine Mietkaution kann bei vorheriger Zusicherung durch den am Ort der neuen Unterkunft zuständigen kommunalen Träger übernommen werden. Nach S 0 dieser Regelung soll die Zusicherung erteilt werden, wenn der Umzug durch den kommunalen Träger veranlasst oder aus anderen Gründen notwendig ist und wenn ohne die Zusicherung eine Unterkunft in einem angemessenen Zeitraum nicht gefunden werden kann. Die Zusicherung stellt einen der Bewilligung vorgeschalteten Verwaltungsakt iS von [REF] dar . Mit Abgabe der Zusicherung verpflichtet sich der Beklagte, einen Bescheid über die Übernahme der Wohnungsbeschaffungs und/oder Umzugskosten / Mietkaution in einer bestimmten Höhe zu erteilen. Hat der Leistungsberechtigte den Umzug jedoch bereits durchgeführt und die in [REF] aF benannten Aufwendungen getätigt, hat er seinen Bedarf insoweit selbst gedeckt und eine vorherige Zusicherung durch den Leistungsträger hat sich überholt. Vergleichbar einem Sachleistungsanspruch, der bereits durch den Leistungsberechtigten befriedigt worden ist, kann sich der Anspruch aus [REF] auf die Zusicherung dann in einen Kostenerstattungsanspruch umwandeln. Die Erstattung von Kosten bei Selbstbeschaffung unaufschiebbarer Sozialleistungen sowie im Falle rechtswidriger Leistungsablehnung ist Ausdruck eines allgemeinen Rechtsgedankens im Sozialrecht . Liegen die Voraussetzungen hierfür vor, kann das Begehren auch im Anwendungsbereich des SGB II zulässig auf Erstattung der Aufwendungen in Geld gerichtet werden .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Übernahme von Umzugskosten und Mietkaution im Sozialrecht, daher alle Tools aktivieren.",
+    "bm25_query": "Umzugskosten Mietkaution Zusicherung SGB II",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Umzugskosten",
+      "Mietkaution",
+      "Zusage Sozialleistungen",
+      "Kostenerstattungsanspruch",
+      "SGB II"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Umzugskosten",
+      "Sozialleistungen und Zusicherung",
+      "SGB II und Kostenübernahme"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

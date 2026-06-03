@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Rüge einer Verletzung der gerichtlichen Aufklärungspflicht aus [REF] erfordert die substantiierte Darlegung, welche Tatsachen auf der Grundlage der insoweit allein maßgeblichen materiell-rechtlichen Auffassung des Verwaltungsgerichts aufklärungsbedürftig waren, welche für erforderlich oder geeignet gehaltenen Aufklärungsmaßnahmen hierfür in Betracht kamen, welche tatsächlichen Feststellungen dabei voraussichtlich getroffen worden wären und inwiefern diese unter Zugrundelegung der materiell-rechtlichen Auffassung des Erstgerichts zu einer für den Rechtsmittelführer günstigeren Entscheidung hätten führen können. Weiterhin muss entweder dargelegt werden, dass bereits im Verfahren vor dem Verwaltungsgericht, insbesondere in der mündlichen Verhandlung, auf die Vornahme der Sachverhaltsaufklärung, deren Unterbleiben nunmehr gerügt wird, hingewirkt worden ist oder aufgrund welcher Anhaltspunkte sich dem Gericht die bezeichneten Ermittlungen auch ohne ein solches Hinwirken hätten aufdrängen müssen .\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Bewilligung von Prozeßkostenhilfe für das Antragsverfahren wird abgelehnt. Der Antrag auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Gelsenkirchen vom [DATE] wird abgelehnt. Der Kläger trägt die Kosten des Antragsverfahrens, für das Gerichtskosten nicht erhoben werden.\nDie Bewilligung von Prozeßkostenhilfe ist abzulehnen, weil die Rechtsverfolgung aus den nachstehenden Gründen keine hinreichende Aussicht auf Erfolg verspricht .\nSie scheitert bereits daran, daß die Antragsbegründung nicht in der erforderlichen Weise gemäß [REF] darlegt, daß in dem angegriffenen Urteil ein abstrakter Rechtssatz aufgestellt wird, der von einem vom Bundesverfassungsgericht in der zitierten Entscheidung aufgestellten Rechtssatz abweicht.\nUnabhängig davon ist [REF] hier nicht einschlägig. Die genannte Bestimmung ist restriktiv dahingehend auszulegen, daß mit der Divergenzrüge nicht geltend gemacht werden kann, das Verwaltungsgericht sei von Rechtssätzen des Bundesverfassungsgerichts zum Umfang der gerichtlichen Aufklärungspflicht darum geht es hier abgewichen. Im Gegensatz zur Verfahrensrevision führen nicht alle Verfahrensmängel in der ersten Instanz zur Zulassung der Berufung, sondern gemäß [REF] nur die in [REF] aufgeführten besonders schwerwiegenden Verfahrensfehler, zu denen die Verletzung der gerichtlichen Aufklärungspflicht gemäß [REF] gerade nicht gehört. Damit soll eine zu starke Inanspruchnahme der Oberverwaltungsgerichte vermieden und die durch das Asylverfahrensgesetz angestrebte Straffung der Asylstreitverfahren nicht gefährdet werden . [REF] ist deshalb einschränkend dahingehend auszulegen, daß die Abweichung des Verwaltungsgerichts von Rechtsgrundsätzen des Bundesverfassungsgerichts sowie der anderen in der Vorschrift genannten höherrangigen Gerichte zum Umfang der gerichtlichen Aufklärungspflicht die Zulassung der Berufung nicht rechtfertigt. Denn wenn nach dem Willen des Gesetzgebers die Rüge, das Gericht habe seine Aufklärungspflicht gemäß [REF] verletzt, nicht zur Zulassung der Berufung führen kann, so muß dies naturgemäß auch für die Rüge gelten, das Gericht habe den Sachverhalt nicht in einem Umfang aufgeklärt, wie es nach der Rechtsprechung jener Gerichte geboten gewesen wäre,\nSchließlich liegt im übrigen die vom Kläger behauptete Abweichung von der Entscheidung des Bundesverfassungsgerichts nicht vor. Das Bundesverfassungsgericht hat dort ausgeführt, es gehöre in der Regel zu den asylspezifischen Anforderungen an die gerichtliche Ermittlungstiefe, einem tatsächlichen oder vermeintlichen Widerspruch im Sachvortrag des Asylbewerbers, etwa durch dessen Befragung, im einzelnen nachzugehen. Ausweislich der Urteilsbegründung hätte das Verwaltungsgericht in Rahmen der mündlichen Verhandlung eben diese Befragung durchgeführt, um Widersprüche im Klägervortrag anzusprechen und den Sachverhalt weiter aufzuklären. Daran war es indes dadurch gehindert, daß der ordnungsgemäß zum Verhandlungstermin geladene Kläger nicht erschienen war; Gründe für sein Fernbleiben sind im übrigen auch im Zulassungsverfahren nicht genannt worden. Daß das Gericht in dieser Konstellation gehalten wäre, den Sachverhalt ungeachtet der fehlenden Mitwirkung des Asylbewerbers von Amts wegen weiter aufzuklären, ist weder der zitierten Entscheidung des Bundesverfassungsgerichts zu entnehmen noch sonst rechtlich geboten, zumal der Beschluß des Bundesverfassungsgerichts keinen Fall betraf, in dem die Kläger der mündlichen Verhandlung vor dem Verwaltungsgericht ferngeblieben waren.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt die gerichtliche Aufklärungspflicht im Asylverfahren, aber primär deren Untauglichkeit als Zulassungsgrund; konkrete Substantiierungsanforderungen der Aufklärungsrüge werden nicht dargelegt."
+  }
+}

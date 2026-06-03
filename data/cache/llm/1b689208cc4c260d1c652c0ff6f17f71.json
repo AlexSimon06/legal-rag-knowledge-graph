@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Die Kosten des Rechtsstreits trägt der Kläger. Das Urteil ist vorläufig vollstreckbar. Der Kläger kann die Vollstreckung gegen Sicherheitsleistung in Höhe von 0 % des zu vollstreckenden Betrages abwenden, wenn nicht der Beklagte vor der Vollstreckung Sicherheit in gleicher Höhe leistet.\nWegen einer Auseinandersetzung am [DATE] im Eiscafe des Klägers in Wülfrath wurde der Beklagte wegen gefährlicher Körperverletzung rechtskräftig zu einer Freiheitsstrafe, die zur Bewährung ausgesetzt wurde, verurteilt. Ferner wurde er verurteilt, an den Kläger Q ein Schmerzensgeld in Höhe von 0 € zu zahlen. Der Kläger war von dem Beklagten misshandelt und nicht unerheblich verletzt worden. Die gegen das Urteil des Amtsgerichts Mettmann vom [DATE] eingelegte Berufung wurde im Namen des Beklagten beschränkt auf die zur Entscheidung gestellten Adhäsionsanträge des Klägers, und zwar auf den Feststellungsantrag des Klägers hinsichtlich weiterer materieller und immaterieller Schäden, über den im Urteil des Amtsgerichts Mettmann vom [DATE] entschieden worden war. Das Landgericht Wuppertal hat in seinem Beschluss vom [DATE] von einer Entscheidung über den Adhäsionsantrag abgesehen, soweit dieser auf die Feststellung der Ersatzpflicht hinsichtlich weiterer materieller und immaterieller Schäden gerichtet ist.\nDer Kläger verlangt nunmehr Zahlung eines Schmerzensgeld in Höhe von 0 € zuzüglich Zinsen und vorgerichtlicher Rechtsverfolgungskosten. Er ist der Ansicht, dass auf Grund der Tätlichkeiten des Beklagten und der erlittenen Verletzungen ein Schmerzensgeld von 0 € gerechtfertigt sei.\nden Beklagten zu verurteilen, an ihn 0 € zuzüglich Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] sowie vorgerichtliche Anwaltskosten in Höhe von 0 € zuzüglich Zinsen in Höhe von 0 Prozentpunkten seit Rechtshängigkeit, dem [DATE] , zu zahlen.\nEr trägt vor, die Parteien hätten sich wechselseitig geschubst, aber nicht verletzt. Er bestreitet auch die behaupteten Verletzungen des Klägers und den behaupteten Heilungsverlauf.\nDer Kläger hat keinen Anspruch gegen den Beklagten auf Zahlung weiteren Schmerzensgeldes, denn über den Antrag auf Zahlung von Schmerzensgeld ist rechtskräftig im Adhäsionsverfahren im Strafverfahren gegen den Beklagten entschieden worden.\nDer Kläger hat am [DATE] u.a. den Antrag auf Zuerkennung eines angemessenen Schmerzensgeldes gestellt und beantragt festzustellen, dass der Täter verpflichtet sei, den ihm aus der Tat erwachsenen weiteren materiellen und immateriellen Schaden zu ersetzen. Im mündlichen Verhandlungstermin am [DATE] hat der Kläger nach Verlesen dieses Antrages ausdrücklich erklärt: „Ich möchte meinen Adhäsionsantrag vollumfänglich aufrechterhalten.“ Antragsgemäߠ wurde dann im Urteil vom [DATE] der Beklagte im Wege des Adhäsionsverfahrens zur Zahlung eines Schmerzensgeldes von 0 € verurteilt, ferner festgestellt, dass er verpflichtet ist, dem Kläger den aus der Tat erwachsenen weiteren materiellen und immateriellen Schaden zu ersetzen.\nGem. [REF] steht diese Entscheidung einem im bürgerlichen Rechtsstreit ergangenen Urteil gleich. Eine erneute Entscheidung über diesen Antrag ist nicht zulässig, denn der Beklagte ist schon zur Zahlung des Schmerzensgeldes verurteilt worden. Es sind auch keine neuen Umstände hinzugekommen, die eine andere Entscheidung rechtfertigen würden. Auch die psychische Belastung des Klägers durch die Handlungen des Beklagten ist bei der Bemessung des Schmerzensgeldes berücksichtigt worden. Die Höhe des Schmerzensgeldes ist nicht nur auf Grund der erlittenen körperlichen Verletzungen, sondern auch auf Grund der psychischen Beeinträchtigungen festgesetzt worden.\nEine erneute Entscheidung kann getroffen werden, wenn im Adhäsionsverfahren lediglich über den Grund und nicht auch über die Höhe entschieden wurde. Vorliegend liegt aber eine Entscheidung über die Höhe des Anspruchs vor, so dass ein weiterer Anspruch insoweit nicht geltend gemacht werden kann.\nHinsichtlich des Feststellungsantrages, der im Adhäsionsverfahren gestellt wurde, hat das Landgericht Wuppertal im Berufungsverfahren von einer Entscheidung abgesehen. Ein Feststellungsantrag ist aber im hiesigen Zivilverfahren nicht gestellt worden.\nEtwas anderes ergibt sich auch nicht aus der Entscheidung des Bundesgerichtshofes vom [DATE] AZ: x ZR xx/xx. Hier ist lediglich ausgeführt, dass dann, wenn dem Grunde nach entschieden wurde, vor dem Zivilgericht ein Rechtsstreit über die Höhe geführt und eine entsprechende Entscheidung darüber getroffen werden kann. Im hier zu entscheidenden Verfahren beim Amtsgericht Mettmann ist der Umfang der Bindungswirkung aber weiter deshalb, weil im Strafverfahren über die Höhe des Schmerzensgeldanspruches rechtskräftig entschieden wurde. Die Geltendmachung weiterer Ansprüche ist ausgeschlossen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Schmerzensgeld und Rechtskraft im Adhäsionsverfahren; der Feststellungsantrag bezieht sich nur auf weitere Schäden, nicht auf die Statthaftigkeit eines Globalantrags."
+  }
+}

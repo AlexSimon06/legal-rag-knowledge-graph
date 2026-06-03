@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Experte für verständliche Rechtssprache. Deine Aufgabe ist es,\njuristische Sachverhalte und Fragen so zu formulieren, wie ein normaler\nBürger ohne juristische Ausbildung sie stellen würde.\n\nRegeln:\n- Jede Query beschreibt eine realistische Situation oder Frage aus dem\n  deutschen Rechtsalltag.\n- KEINE juristischen Fachbegriffe (kein \"Anfechtung\", \"Verjährung\",\n  \"Schadensersatz\", \"Kündigungsschutz\", \"Unterlassungsanspruch\" etc.).\n  Stattdessen Alltagssprache verwenden.\n- Jede Query soll 1–3 Sätze lang sein.\n- Die Queries sollen thematisch breit gestreut sein: Miete, Arbeit,\n  Familie, Verkehr, Internet, Nachbarn, Erben, Polizei, Schule, Arzt,\n  Verträge, Geld, Behörden, Umwelt, Bau etc.\n- Keine Duplikate oder zu ähnliche Queries.\n- Antworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Generiere genau 10 juristische Laien-Queries auf Deutsch.\n\nBatch 10/10 — Themenblock: Gesundheit, Schule & Sonstiges (Arztfehler, Schulpflicht, Tierhaltung, Umwelt, Verein, Diskriminierung)\n\nDie Queries sollen klingen wie echte Fragen von normalen Bürgern, die\nein Rechtsproblem haben, aber keine Ahnung von Jura. Keine Paragraphen,\nkeine Fachbegriffe, nur Alltagsdeutsch.\n\nBeispiele für den gewünschten Stil:\n- \"Mein Vermieter will mich rauswerfen, obwohl ich immer pünktlich gezahlt habe. Kann der das einfach so?\"\n- \"Mein Chef hat mir von einem Tag auf den anderen gekündigt. Ich war seit 5 Jahren in der Firma.\"\n- \"Jemand ist mir hinten drauf gefahren und will jetzt nicht zahlen. Was kann ich tun?\"\n- \"Meine Nachbarin filmt mit einer Kamera in meinen Garten. Darf die das?\"\n",
+    "schema_name": "LaypersonQueries",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queries"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Die Laien-Query in Alltagsdeutsch (1–3 Sätze)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.9
+  },
+  "response": {
+    "queries": [
+      {
+        "text": "Ich habe das Gefühl, dass mein Arzt mir einen Fehler bei der Behandlung gemacht hat. Was kann ich jetzt tun?"
+      },
+      {
+        "text": "Mein Kind ist alt genug, um zur Schule zu gehen, aber die Anmeldung wird immer wieder abgelehnt. Was kann ich dagegen unternehmen?"
+      },
+      {
+        "text": "Darf ich meinen Hund einfach im Garten alleine lassen, oder gibt es da Regelungen, die ich beachten muss?"
+      },
+      {
+        "text": "Ein großer Baum von meinem Nachbarn steht kurz vor dem Umstürzen. Kann ich ihn dazu auffordern, etwas zu unternehmen?"
+      },
+      {
+        "text": "Ich fühle mich im Verein unfair behandelt, weil ich eine andere Meinung habe als die anderen. Was kann ich machen?"
+      },
+      {
+        "text": "Ich wurde bei der Arbeit wegen meines Aussehens benachteiligt. Was kann ich tun, um das zu ändern?"
+      },
+      {
+        "text": "Der Arzt hat mir eine Behandlung empfohlen, aber ich habe das Gefühl, dass es nicht nötig war. Darf ich einfach eine zweite Meinung einholen?"
+      },
+      {
+        "text": "Meine Tochter wird in der Schule gemobbt, und die Lehrerin hilft nicht. Was kann ich tun, um ihr zu helfen?"
+      },
+      {
+        "text": "Ich habe einen Fehler bei einem Umweltschutzprojekt entdeckt und möchte ihn melden. Wo kann ich das tun?"
+      },
+      {
+        "text": "Eine Nachbarin hat einen lauten Hund, der die ganze Nacht bellt. Kann ich da etwas gegen unternehmen?"
+      }
+    ]
+  }
+}

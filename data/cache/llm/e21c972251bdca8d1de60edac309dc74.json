@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDabei kann im Ergebnis offen bleiben, ob die vorliegend aus der analogen Anwendung des [REF] von der Beklagten hergeleitete Entgeltberechnungsmethode ihrerseits den Anforderungen an eine rechtskonforme Auswahlentscheidung genügt.\n\nFall-Text (gekürzt):\nDer Antrag auf Gewährung vorläufigen Rechtsschutzes wird abgelehnt, weil der Antragsteller bei der Antragsgegnerin nicht fristgerecht einen Antrag auf Zulassung zum Studium außerhalb der festgesetzten Zulassungszahlen gestellt hat. 0 Gemäß [REF] über die Vergabe von Studienplätzen durch die Hochschulen vom [DATE] , zuletzt geändert durch Verordnung vom [DATE] Hochschul-VergabeVO , muss ein Bewerber, der einen Studienplatz auf dem Gerichtswege außerhalb des Zulassungsverfahrens und der festgesetzten Zulassungszahl zu erreichen sucht, zuvor einen Aufnahmeantrag bei der Hochschule gestellt haben. Dieser Antrag muss dort innerhalb der jeweils geltenden Ausschlussfrist eingegangen sein, die für das Wintersemester gemäß [REF] bis einschließlich zum 0. Oktober eines jeden Jahres läuft. Der Antragsteller hat einen Antrag auf Zulassung außerhalb der festgesetzten Zulassungszahlen bei der Antragsgegnerin erst mit Schreiben vom [DATE] und damit nach Ablauf der Ausschlussfrist eingereicht.\nDer im vorliegenden sowie in einem Parallelverfahren unter Berufung auf Rechtsprechung des Bundesverfassungsgerichts und des Bayerischen Verwaltungsgerichtshofs geäußerten Auffassung des Prozessbevollmächtigten des Antragstellers, die Ausschlussfristen gemäß [REF] seien verfassungswidrig, folgt das Gericht nicht. In dem Verfahren des vorläufigen Rechtsschutzes, das der Entscheidung des Bundesverfassungsgerichts vom [DATE] zugrunde lag, hatte das Verwaltungsgericht für einen erst nach Vorlesungsbeginn bei Gericht eingereichten Antrag auf vorläufige Zulassung zum Studium einen Anordnungsgrund verneint. Das Bundesverfassungsgericht ordnete unter Vornahme einer Interessenabwägung die Einbeziehung der Beschwerdeführerin in das verwaltungsgerichtliche Vergabeverfahren an und führte zur Begründung aus, es werde im Hauptsacheverfahren zu klären sein, ob die Verneinung eines Anordnungsgrundes im Falle einer Antragstellung nach Vorlesungsbeginn mit [REF] vereinbar sei. Der Bayerische Verwaltungsgerichtshof rügte eine Bewerbungsfrist mit der Begründung, der Zeitraum zwischen der Veröffentlichung der Zulassungszahlen und dem Fristbeginn sei zu kurz gewesen . 0 Der vorliegende Fall liegt anders. Das beschließende Gericht verneint nicht das Vorliegen eines Anordnungsgrundes. Es nimmt vielmehr an, dass die Voraussetzungen eines Anordnungsanspruchs nicht vorliegen, weil der Antragsteller eine zwingende im Verordnungswege getroffene Fristenregelung nicht beachtet hat. Für eine Verfassungswidrigkeit dieser Fristenregelung sieht die Kammer keinen Anhaltspunkt . Insbesondere bestehen gegen die Anordnung von Ausschlussfristen keine grundsätzlichen verfassungsrechtlichen Bedenken. Stichtagsregelungen stellen zwar ein formales Kriterium dar, das mit gewissen Härten verbunden sein kann und den Betroffenen aus den verschiedensten Gründen fragwürdig erscheinen mag. Sie sind jedoch als gesetzestechnisches Instrument kaum zu entbehren und deshalb grundsätzlich nicht zu beanstanden. Allerdings muss sich die Wahl des Stichtages am gegebenen Sachverhalt orientieren und die Interessenlage der Betroffenen angemessen erfassen . Dieses Erfordernis ist in Bezug auf die Ausschlussfristen des [REF] gewahrt. Die Fristen betreffen Studienbewerberinnen und Studienbewerber, die einen Studienplatz auf dem Gerichtsweg außerhalb des Zulassungsverfahrens und der festgesetzten Zulassungszahl erlangen wollen. Der Verordnungsgeber erreicht mit der Frist das Ziel, diese Studienbewerber dazu anzuhalten, das für eine gerichtliche Geltendmachung ihres Begehrens notwendige Rechtsverhältnis zur Universität so frühzeitig zu begründen, dass ihnen ein ordnungsgemäßes Studium im gerade beginnenden Semester bei einer stattgebenden Entscheidung noch möglich ist. Dieses Ziel liegt sowohl im Interesse der Studienbewerber selbst als auch im Interesse der Universität an der Organisation eines ordnungsgemäßen Studienverlaufs. Demgegenüber belastet die Ausschlussfrist die Studienbewerber nicht über Gebühr, da ihnen nach erfolgloser Teilnahme am zentralen Vergabeverfahren regelmäßig so auch im Fall des Antragstellers genügend Zeit bleibt, um den Antrag auf Zulassung außerhalb der festgesetzten Zulassungszahlen rechtzeitig bei der Universität zu stellen. Eine Verletzung durch die Verfassung geschützter Rechte liegt in der Anordnung der Ausschlussfrist daher bei der im vorliegenden Verfahren nur möglichen summarischen Überprüfung nicht. Der Antragsteller hat auch nichts dazu vorgetragen, warum ihm eine rechtzeitige Antragstellung nicht möglich gewesen sein sollte, zumal der ablehnende Bescheid der ZVS bereits auf den [DATE] datiert.\nDie Kostenentscheidung folgt aus [REF] , die Streitwertfestsetzung aus den [REF] . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=JURE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Hochschulzulassungsfristen und Verfassungsmäßigkeit von Ausschlussfristen; Query zielt auf Entgeltberechnungsmethode und rechtskonforme Auswahlentscheidung. Keine inhaltliche Überschneidung."
+  }
+}

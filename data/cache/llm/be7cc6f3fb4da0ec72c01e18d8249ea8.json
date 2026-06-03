@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Schwiegervater hat ein Eigenheim, das er mir im Testament vermacht hat. Jetzt habe ich erfahren, dass er noch einige Schulden hat und Bankkredite laufen. Könnte ich zur Verantwortung gezogen werden, wenn ich das Erbe annehme?\n\nFall-Text (gekürzt):\nTenor 0. Die sofortige Beschwerde des Beteiligten zu 0. vom [DATE] gegen den Beschluss des Amtsgerichts Ribnitz-Damgarten Nachlassgericht vom [DATE] wird zurückgewiesen. 0. Die Kosten des Beschwerdeverfahrens trägt der Beteiligte zu 0. 0. Der Gegenstandswert des Beschwerdeverfahrens wird auf 0 € festgesetzt. Gründe I.\nDie Erblasserin verstarb am [DATE] . Sie hatte mit ihrem am [DATE] vorverstorbenen Ehemann O. H. L. F. ein gemeinschaftliches Testament errichtet, in dem sich die Ehegatten gegenseitig als Alleinerben einsetzten. Weitere Regelungen enthielt das Testament nicht.\nAm [DATE] wurde durch das Staatliche Notariat ein Erbschein erteilt, welcher in gesetzlicher Erbfolge die sechs Kinder der Erblasserin als Erben ausweist. Dabei handelt es sich um die Beteiligten zu 0. bis 0. und 0. sowie um die Großmutter des Beteiligten zu 0., Frau E. F. B. Die im Erbschein ausgewiesenen Erben sind ihrerseits bereits alle nachverstorben.\nDer Beteiligte zu 0. hat die Einziehung des vorbezeichneten Erbscheins beantragt. Er ist der Ansicht, dass für Frau E. B. ein Anerbenrecht aufgrund des [DATE] /0 geltenden Höferechts bestanden habe.\nMit dem angefochtenen Beschluss hat das Amtsgericht die Einziehung des Erbscheins abgelehnt und ausgeführt, dass dieser zutreffend die gesetzliche Erbfolge ausweise, da die Erblasserin eine letztwillige Verfügung für den hier in Rede stehenden Todesfall nicht getroffen habe. Für die Feststellungen eines Anerbenrechts sei das Nachlassgericht nicht zuständig. Wegen der weiteren Begründung des Beschlusses nimmt der Senat auf diesen Bezug.\nDer Beteiligte zu 0. hat gegen diesen Beschluss Beschwerde eingelegt und gerügt, dass vor Erlass des Beschlusses die Beteiligten nicht befragt worden seien. Das Amtsgericht hat dieser Beschwerde mit Beschluss vom [DATE] nicht abgeholfen. II.\nZu Recht hat das Amtsgericht eine Einziehung des Erbscheins abgelehnt, denn der Erbschein ist nicht unrichtig. Er weist zutreffend die gesetzlichen Erben als Erben der Erblasserin aus. 0 Soweit der Beteiligte zu 0. sich für die Unrichtigkeit des Erbscheins auf ein Anerbenrecht nach dem Höferecht beruft, ändert dies an der Richtigkeit des Erbscheins nichts. Dabei kann der Senat es offen lassen, ob ein solches Anerbenrecht überhaupt besteht und ob ein Höferecht Anwendung findet. Ein solches Recht nämlich ist lediglich geeignet, eine Sondererbfolge zu begründen, die dem hieraus Berechtigten ein Recht an bestimmten Gegenständen zuweist. Der Berechtigte aber bleibt Mitglied der Erbengemeinschaft und der zugewiesene Gegenstand Bestandteil des Nachlasses. Die Zuweisung des Gegenstandes findet schlussendlich im Rahmen der Erbauseinandersetzung Berücksichtigung. 0 Für diese Erbauseinandersetzung ist dann, wenn eine Zuweisung eines landwirtschaftlichen Betriebes nach landesrechtlichem Anerbengesetz erfolgt ist, das Landwirtschaftsgericht gem. § 0 HöfeVfO zuständig . Dieses stellt das Hoferbrecht fest und erteilt ggf. ein Hoffolgezeugnis. An der Erbfolge als solches, die durch das Nachlassgericht zu prüfen ist, ändert dies nichts.\nDie Kostenentscheidung folgt aus [REF] . Da der Senat keinerlei Anhaltspunkte hat, um den Wert des Nachlasses im Jahr [DATE] zu bestimmen, wird der Gegenstandswert gem. §§ 0, 0 Abs. 0, 0 Abs. 0 GNotKG festgesetzt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Erbrechtlicher Beschluss zu Erbschein/Anerbenrecht; keine Aussage zur Haftung des Erben für Nachlassschulden. Nur thematisch verwandt, beantwortet die Query nicht."
+  }
+}

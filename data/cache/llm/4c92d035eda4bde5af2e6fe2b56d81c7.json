@@ -1,0 +1,68 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Experte für verständliche Rechtssprache. Deine Aufgabe ist es,\njuristische Sachverhalte und Fragen so zu formulieren, wie ein normaler\nBürger ohne juristische Ausbildung sie stellen würde.\n\nRegeln:\n- Jede Query beschreibt eine realistische Situation oder Frage aus dem\n  deutschen Rechtsalltag.\n- KEINE juristischen Fachbegriffe (kein \"Anfechtung\", \"Verjährung\",\n  \"Schadensersatz\", \"Kündigungsschutz\", \"Unterlassungsanspruch\" etc.).\n  Stattdessen Alltagssprache verwenden.\n- Jede Query soll 1–3 Sätze lang sein.\n- Die Queries sollen thematisch breit gestreut sein: Miete, Arbeit,\n  Familie, Verkehr, Internet, Nachbarn, Erben, Polizei, Schule, Arzt,\n  Verträge, Geld, Behörden, Umwelt, Bau etc.\n- Keine Duplikate oder zu ähnliche Queries.\n- Antworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Generiere genau 10 juristische Laien-Queries auf Deutsch.\n\nBatch 3/10 — Themenblock: Familie & Kinder (Trennung, Sorgerecht, Unterhalt, Adoption, Erbschaft in der Familie)\n\nDie Queries sollen klingen wie echte Fragen von normalen Bürgern, die\nein Rechtsproblem haben, aber keine Ahnung von Jura. Keine Paragraphen,\nkeine Fachbegriffe, nur Alltagsdeutsch.\n\nBeispiele für den gewünschten Stil:\n- \"Mein Vermieter will mich rauswerfen, obwohl ich immer pünktlich gezahlt habe. Kann der das einfach so?\"\n- \"Mein Chef hat mir von einem Tag auf den anderen gekündigt. Ich war seit 5 Jahren in der Firma.\"\n- \"Jemand ist mir hinten drauf gefahren und will jetzt nicht zahlen. Was kann ich tun?\"\n- \"Meine Nachbarin filmt mit einer Kamera in meinen Garten. Darf die das?\"\n",
+    "schema_name": "LaypersonQueries",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "queries"
+      ],
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Die Laien-Query in Alltagsdeutsch (1–3 Sätze)."
+              }
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.9
+  },
+  "response": {
+    "queries": [
+      {
+        "text": "Ich habe mich von meinem Partner getrennt und wir haben ein Kind zusammen. Wie regeln wir, wer das Sorgerecht bekommt?"
+      },
+      {
+        "text": "Ich zahle immer Unterhalt für mein Kind, aber ich habe gerade meinen Job verloren. Was passiert jetzt?"
+      },
+      {
+        "text": "Meine Eltern wollen mich adoptieren, aber ich weiß nicht, was ich dafür tun muss. Gibt es da besondere Regeln?"
+      },
+      {
+        "text": "Ich habe das Gefühl, dass mein Bruder mir bei der Erbschaft unfair behandelt. Kann ich da irgendetwas machen?"
+      },
+      {
+        "text": "Meine Frau und ich denken über eine Trennung nach. Was passiert mit unserem gemeinsamen Haus?"
+      },
+      {
+        "text": "Ich habe das Gefühl, dass mein Ex-Partner nicht genug Zeit mit unserem Kind verbringt. Kann ich ihm das Sorgerecht entziehen?"
+      },
+      {
+        "text": "Ein Freund hat mir geraten, einen Vertrag für das Geld, das ich für die Kinderbetreuung bekomme, aufzusetzen. Brauche ich das wirklich?"
+      },
+      {
+        "text": "Ich habe gehört, dass ich auch als Stiefelternteil Anspruch auf irgendetwas habe, wenn mein Partner verstirbt. Stimmt das?"
+      },
+      {
+        "text": "Ich möchte sicherstellen, dass meine Kinder im Falle meines Todes gut versorgt sind. Wie kann ich das festlegen?"
+      },
+      {
+        "text": "Ich habe das Gefühl, dass ich zu viel Unterhalt zahlen muss. Kann ich das überprüfen lassen?"
+      }
+    ]
+  }
+}

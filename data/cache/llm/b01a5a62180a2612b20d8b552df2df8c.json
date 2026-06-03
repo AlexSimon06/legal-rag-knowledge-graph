@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZwischen den Parteien steht außer Streit, dass sich die Vergütung des Klägers nach den vertraglich in Bezug genommenen Regelungen der Arbeitsvertragsrichtlinien des Diakonischen Werkes der EKD bzw. der Diakonie Deutschland richtet. Bei diesen kirchlichen Arbeitsvertragsregelungen handelt es sich nicht um Tarifverträge im Sinne des Tarifvertragsgesetzes, weil sie nicht nach Maßgabe dieses Gesetzes zustande gekommen sind. Bei dem von einer Arbeitsrechtlichen Kommission geschaffenen kirchlichen Regelungswerk handelt es sich vielmehr um eine Allgemeine Geschäftsbedingung iSv. [REF] . Kirchliche Arbeitsvertragsregelungen und ihre Änderungen und Ergänzungen gelten nach [REF] als vom Arbeitgeber gestellt und unterliegen einer Inhaltskontrolle gemäß §§ 0 ff. BGB . Bei dieser Kontrolle ist als im Arbeitsrecht geltende Besonderheit jedoch angemessen zu berücksichtigen, dass das Verfahren des Dritten Weges mit paritätischer Besetzung der Arbeitsrechtlichen Kommission und Weisungsungebundenheit ihrer Mitglieder gewährleistet, dass die Arbeitgeberseite nicht einsichtig ihre Interessen durchsetzen kann. Die Berücksichtigung dieser Besonderheit bewirkt, dass so zustande gekommene kirchliche Arbeitsvertragsregelungen grundsätzlich wie Tarifverträge nur daraufhin zu untersuchen sind, ob sie gegen die Verfassung, gegen anderes höherrangiges zwingendes Recht oder die guten Sitten verstoßen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt spezifische rechtliche Konzepte, daher alle Tools aktivieren.",
+    "bm25_query": "Vergütung Kläger Arbeitsvertragsrichtlinien Diakonisches Werk",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Allgemeine Geschäftsbedingungen",
+      "Tarifverträge",
+      "Arbeitsrechtliche Kommission",
+      "Dritter Weg",
+      "Inhaltskontrolle"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arbeitsrecht und Vergütung",
+      "Kirchliches Arbeitsrecht",
+      "Allgemeine Geschäftsbedingungen im Arbeitsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

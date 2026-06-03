@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nOb sich der Kläger gegebenenfalls auch in diesem Verfahren durch seinen Steuerberater hat vertreten lassen wollen, ist unerheblich, weil die Ermächtigung zur Vertretung durch einen Steuerberater in [REF] nur für Abgabenangelegenheiten gilt.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Klägers wegen Nichtzulassung der Revision gegen das Urteil des Finanzgerichts Rheinland-Pfalz vom [DATE] [REF] wird als unzulässig verworfen. Die Kosten des Beschwerdeverfahrens hat der Kläger zu tragen. Tatbestand\nAufgrund Vermögensverfalls hat die Beklagte und Beschwerdegegnerin die Bestellung des Klägers und Beschwerdeführers als Steuerberater nach [REF] es widerrufen. Die Klage hatte keinen Erfolg. Die am [DATE] fristgerecht eingelegte Beschwerde wegen Nichtzulassung der Revision hat der Kläger auch nach antragsgemäßer Verlängerung der Begründungsfrist nicht begründet. Mit Schreiben vom [DATE] hat die Prozessbevollmächtigte des Klägers angezeigt, dass sie das Mandat niedergelegt habe. Auf den Hinweis der Geschäftsstelle des VII. Senats, dass die Kündigung eines Vollmachtsvertrags nach § 0 Abs. 0, [REF] erst durch die Anzeige der Bestellung eines anderen Prozessbevollmächtigten Wirksamkeit erlange, hat die Prozessbevollmächtigte geantwortet, als Steuerberater könne der Kläger selbst Prozessbevollmächtigter sein. Mit der Begründung, die Mandatsniederlegung sei für ihn unerwartet und überraschend gewesen, hat der Kläger mit Schreiben vom [DATE] beantragt, die Frist für die Begründung der Beschwerde bis zum [DATE] zu verlängern. Den Hinweis der Geschäftsstelle des beschließenden Senats auf den Ablauf der verlängerten Frist und der im Gesetz nicht vorgesehenen weiteren Verlängerung sowie auf [REF] hat der Kläger unbeantwortet gelassen. Entscheidungsgründe\nDie Beschwerde ist unzulässig, weil sie nicht innerhalb der Beschwerdebegründungsfrist begründet worden ist. Gründe, die eine Wiedereinsetzung in den vorigen Stand rechtfertigen würden , sind nicht vorgetragen worden und auch nicht ersichtlich. Auf den Fristablauf hat die Mandatsniederlegung, die für sich gesehen keinen Grund für eine Wiedereinsetzung in den vorigen Stand darstellt , keine Auswirkungen .\nEinen neuen Prozessbevollmächtigten hat der Kläger noch nicht bestellt, so dass die Kündigung des Vollmachtsvertrags noch nicht wirksam geworden ist. Zustellungen sind daher noch an den bisherigen Prozessbevollmächtigten zu richten . In seinem Schreiben vom [DATE] hat der Kläger mitgeteilt, dass er aufgrund der Schwere und Tragweite des Verfahrens eine Vertretung durch einen Prozessbevollmächtigten weiterhin für erforderlich halte und dass es ihm bisher nicht möglich gewesen sei, einen neuen Prozessbevollmächtigten zu kontaktieren. Damit hat er zu erkennen gegeben, von der Möglichkeit einer eigenen Vertretung keinen Gebrauch machen zu wollen. Selbst wenn sich der Kläger als Steuerberater selbst vertreten könnte und um Fristverlängerung gebeten hat, kann bei dieser Sachlage nicht davon ausgegangen werden, dass die Voraussetzungen des [REF] erfüllt sind.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Vertretung/Postulationsfähigkeit eines Steuerberaters im BFH-Verfahren, klärt aber die Beschränkung auf Abgabenangelegenheiten nicht; Entscheidung ergeht wegen Fristversäumnisses."
+  }
+}

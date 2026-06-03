@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Kläger wegen Nichtzulassung der Revision gegen das Urteil des Niedersächsischen Finanzgerichts vom [DATE] [REF] wird als unbegründet zurückgewiesen. Die Kosten des Beschwerdeverfahrens haben die Kläger zu tragen. Gründe\nEine Rechtssache hat grundsätzliche Bedeutung, wenn die für die Beurteilung des Streitfalls maßgebliche Rechtsfrage das Interesse der Allgemeinheit an der einheitlichen Entwicklung und Handhabung des Rechts berührt. Die Rechtsfrage muss klärungsbedürftig und in dem angestrebten Revisionsverfahren klärungsfähig sein .\nDaran fehlt es hier. Den Klägern geht es um die Klärung der Frage, ob das Finanzgericht einen arbeitsrechtlichen Vergleich, in dem eine vom Arbeitgeber zu leistende Zahlung vereinbart war, in vollem Umfang als steuerbare Entschädigung für entgangene oder entgehende Einnahmen oder nicht zumindest teilweise als nicht steuerbare Schadensersatzzahlung würdigen konnte. Die Kläger sind der Ansicht, das FG habe den Vergleich zu Unrecht dahin ausgelegt, dass dieser in vollem Umfang eine steuerbare Entschädigungsleistung enthalten habe.\nDie Auslegung und Prüfung von Verträgen auf ihre steuerrechtlichen Auswirkungen hin gehört zu den Aufgaben der Finanzgerichte. Dies gilt auch für gerichtliche Vergleiche. Etwaige Fehler des FG bei der Vertragsauslegung stellen grundsätzlich Mängel bei der Anwendung des sachlichen Rechts dar und können die Zulassung der Revision nicht begründen .\nAuch die Erforderlichkeit einer Entscheidung des Bundesfinanzhofs zur Sicherung einer einheitlichen Rechtsprechung liegt nicht vor. Es entspricht der ständigen Rechtsprechung des BFH, Entschädigungen, die aus Anlass der Auflösung eines Arbeitsverhältnisses gewährt werden, einheitlich zu beurteilen .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft steuerrechtliche Einordnung von Vergleichszahlungen und Zulassungsgründe der Revision; keine Aussage zur Statthaftigkeit eines Feststellungsantrags als Globalantrag."
+  }
+}

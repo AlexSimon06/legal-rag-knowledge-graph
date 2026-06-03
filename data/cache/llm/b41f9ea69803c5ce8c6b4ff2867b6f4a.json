@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzten Monat erhielt ich einen Bescheid, dass mein Gewerbe wegen angeblicher Verstöße gegen die Hygienevorschriften untersagt wurde. Allerdings habe ich nie eine vorherige Kontrolle oder Ankündigung erhalten, und ich halte alle Vorgaben ein. Ich möchte dem zuständigen Amt widersprechen, um die Entscheidung anzufechten.\n\nFall-Text (gekürzt):\nDie beabsichtigte Berufung bietet keine hinreichende Aussicht auf Erfolg im Sinne der [REF] . Zu Recht und mit zutreffender Begründung hat das Amtsgericht der Klage stattgegeben.\nInsbesondere ist die Klage zulässig, weil ein Rechtsschutzbedürfnis für deren Erhebung besteht. Etwas anderes ergibt sich weder aus § 0 Abs. 0 Ins0 noch aus sonstigen Vorschriften.\nDas Amtsgericht hat zu Recht dargelegt, dass Sinn und Zweck der Regelung des § 0 Abs. 0 Ins0 ist, nach dem Ende des aus § 0 Ins0 folgenden Vollstreckungsverbots durch Verwehrung des Zugriffs auf das Vermögen des Schuldners im Wege der Einzelzwangsvollstreckung dem Bestand der Haftungsmasse und die gleichmäßige Befriedigungsaussichten der Insolvenzgläubiger zu sichern.\nDarum geht es im vorliegenden Fall jedoch nicht. Das Amtsgericht führt gleichfalls zu Recht aus, dass die Parteien sich vorliegend noch im Stadium des Erkenntnisverfahrens und nicht in dem des Vollstreckungsverfahrens befinden. Der Kläger erstrebt gerade einen Titel als Voraussetzung für eine anschließende Vollstreckung gegen den Schuldner, so dass mangels Vollstreckungswirkung die klageweise Geltendmachung eines Anspruchs nicht dem Verbot des § 0 Abs. 0 Ins0 unterfällt.\nAuch § 0 Abs. 0 Ins0 steht der Zulässigkeit der Klage nicht entgegen. Denn zur Zeit ist dem Beklagten die Restschuldbefreiung noch nicht erteilt. Es besteht auch weiterhin wie das Amtsgericht im angefochtenen Urteil zu Recht ausführt die Möglichkeit, dass die Restschuldbefreiung aufgrund der Bestimmungen der §§ 0, 0 oder 0 Ins0 versagt wird. Die Rechtsfolge wäre gem. § 0 Ins0, dass die Beschränkung der Rechte der Gläubiger mit der Rechtskraft der Versagungsentscheidung endete. Danach könnten die einzelnen Gläubiger dann wieder ungehindert in das Restvermögen des Schuldners vollstrecken. Schon daraus ergibt sich das Titulierungsinteresse der Klägerin.\nDementsprechend ist auch anerkannt, dass sogar die Stellung eines Antrags auf Erteilung einer vollstreckbaren Ausfertigung der Insolvenztabelle nach der Aufhebung des Insolvenzverfahrens während der Treuhandzeit des Restschuldbefreiungsverfahrens möglich ist, damit gewährleistet ist, dass der jeweilige Gläubiger sofort auf eine evtl. Versagung oder einen späteren Widerruf der Restschuldbefreiung reagieren kann ; das gelte sogar, obwohl es sich unstreitig um eine Vollstreckungsmaßnahme handelt. Dieses Argument trifft auch auf den vorliegenden Fall zu: Wenn die Klägerin darauf verwiesen würde, sie müsse erst die Versagung bzw. einen Widerruf einer dann erteilten Restschuldbefreiung abwarten, um den vorliegenden Rechtsstreit fortzusetzen, geriete sie gegenüber den anderen Gläubigern, die sofort vollstrecken könnten, ins Hintertreffen. Dies ist aber nicht Sinn und Zweck der Regelungen der §§ 0 Abs. 0, 0 Abs. 0 INsO.\nAuch aus einem Verstoß des Amtsgerichts gegen [REF] ergibt sich keine hinreichende Aussicht der Berufung auf Erfolg. Denn selbst wenn Aufhebung und Zurückverweisung erfolgten, ergäbe sich kein anderes Ergebnis.\nAuch in materiell-rechtlicher Hinsicht besteht keine Aussicht der beabsichtigten Berufung auf Erfolg. Zu Recht und mit zutreffender Begründung, auf die die Kammer zur Vermeidung von Wiederholungen Bezug nimmt, hatte das Amtsgericht das Bestehen eines Anspruchs aus [REF] bejaht. Insoweit wird das amtsgerichtliche Urteil auch nicht angegriffen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Insolvenz-/Vollstreckungsfragen (Restschuldbefreiung, Titulierung), nicht Gewerbeuntersagung, Hygienevorschriften oder verwaltungsrechtliches Widerspruchsverfahren."
+  }
+}

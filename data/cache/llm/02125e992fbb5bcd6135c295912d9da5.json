@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch im Übrigen erschließt sich nicht, dass das Verwaltungsgericht, das den Kläger zweimal persönlich angehört hat und auf dessen Ausführungen vor dem Bundesamt zurückgreifen konnte, den Sachverhalt nicht ausreichend aufgeklärt hätte bzw. hier eine Überraschungsentscheidung vorliegen könnte. Das Recht auf rechtliches Gehör begründet keine Pflicht des Gerichts, die Beteiligten vorab auf seine Rechtsauffassung oder die mögliche Würdigung des Sachverhalts hinzuweisen, weil sich die tatsächliche und rechtliche Einschätzung regelmäßig erst aufgrund der abschließenden Entscheidungsfindung nach Schluss der mündlichen Verhandlung ergibt. Eine gerichtliche Hinweispflicht ‒ zur Vermeidung einer Überraschungsentscheidung ‒ besteht nur dann, wenn auch ein gewissenhafter und kundiger Prozessbeteiligter nach dem bisherigen Prozessverlauf nicht mit einer bestimmten Bewertung seines Sachvortrags durch das Verwaltungsgericht zu rechnen braucht.\n\nFall-Text (gekürzt):\nDie geltend gemachte Divergenz ist nicht schlüssig dargetan. Die dargelegte angeblich divergierende Rechtsprechung betrifft schon, worauf auch die Beschwerde zutreffend hinweist, nicht wie vorliegend streitig die Rechtslage nach dem Jahressteuergesetz [DATE] , sondern diejenige nach dem Jahressteuergesetz [DATE] . Im Übrigen scheidet, soweit die angeblichen Divergenzentscheidungen nicht Verlustfeststellungen zum [DATE] zum Gegenstand haben, mangels vergleichbaren Sachverhalts eine Divergenz aus. Was die Urteile des Finanzgerichts München vom [DATE] [REF] und des Bundesfinanzhofs vom [DATE] [REF] betrifft, ging es dort um die Auslegung von [REF] , wobei die Anwendbarkeit von [REF] es nicht entscheidungserheblich war. Insoweit liegt auch diesen Entscheidungen der vom Kläger und Beschwerdeführer formulierte abstrakte Rechtssatz nicht zugrunde.\nDer Kläger hat auch keinen offensichtlichen Rechtsanwendungsfehler des FG von erheblichem Gewicht im Sinne einer willkürlichen oder greifbar gesetzwidrigen Entscheidung dargetan . Unterhalb dieser Schwelle liegende, auch erhebliche Rechtsfehler reichen dagegen nicht aus, um die Erforderlichkeit einer Entscheidung des BFH zur Sicherung einer einheitlichen Rechtsprechung zu begründen, insbesondere nicht etwaige bloße Subsumtions bzw. sonstige Rechtsanwendungsfehler . Der Umstand, dass das FG sich maßgeblich an dem als eindeutig eingestuften Wortlaut orientiert hat, ist nicht geeignet, Willkür im dargelegten Sinne zu begründen.\nSoweit der Kläger eine Verletzung von [REF] rügt, geht es ihm in der Sache wiederum um die als fehlerhaft beurteilte Rechtsanwendung des FG hinsichtlich von [REF] , indem das FG auch in den Entscheidungsgründen lediglich seine vom Kläger für nicht hinreichend erachtete Auslegung wiedergibt. Eine vorgeblich lückenhafte Begründung ist aber kein Mangel i.S. von [REF] .\nAuch hat das FG keine Überraschungsentscheidung getroffen. Eine solche und damit eine Verletzung des Anspruchs des Klägers auf rechtliches Gehör liegt nur vor, wenn das FG sein Urteil auf einen bis dahin nicht erörterten rechtlichen oder tatsächlichen Gesichtspunkt stützt und damit dem Rechtsstreit eine Wendung gibt, mit der auch ein gewissenhafter und kundiger Prozessbeteiligter selbst unter Berücksichtigung der Vielzahl vertretbarer Auffassungen nach dem bisherigen Verlauf der Verhandlung nicht rechnen musste. Das Gebot, rechtliches Gehör zu gewähren, verpflichtet das Gericht andererseits aber nicht, den Beteiligten die für die Entscheidung maßgeblichen Gesichtspunkte anzudeuten und sie mit ihnen umfassend zu erörtern . Nach diesen Grundsätzen hat der Kläger mit dem Vortrag, das FG habe einen nicht zu erwartenden Rechtsfehler begangen, eine Überraschungsentscheidung nicht schlüssig dargelegt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Direkt einschlägig: definiert Überraschungsentscheidung und Reichweite des rechtlichen Gehörs (kein Hinweisgebot; Maßstab „gewissenhafter und kundiger Beteiligter“), entspricht der Query."
+  }
+}

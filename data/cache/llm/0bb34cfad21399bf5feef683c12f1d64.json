@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMit einem Beschluss vom [DATE] hat der 0. Senat des LSG Rheinland-Pfalz unter Aufhebung des Beschlusses der vorlegenden Kammer vom [DATE] seine Auffassung bekräftigt, dass der Leistungsausschluss nach [REF] nicht verfassungswidrig sei. Das Grundgesetz gebiete nicht die Gewährung bedarfsunabhängiger, voraussetzungsloser Sozialleistungen . Vielmehr liege es in der politischen Verantwortung des parlamentarischen Gesetzgebers im Rahmen des ihm zustehenden Gestaltungsspielraums zu bestimmen, welche Leistungen in welcher Höhe zur Existenzsicherung gewährt werden und die hierbei erforderlichen Wertungen vorzunehmen. In Ausübung seines Gestaltungsspielraums habe der parlamentarische Gesetzgeber nach Auffassung des Senats ausreichende Regelungen bezüglich der Gewährung von Leistungen zur Existenzsicherung getroffen. Nach der Willensbildung des parlamentarischen Gesetzgebers könnten solche heute nach dem SGB II, dem SGB XII und dem AsylbLG beansprucht werden. Der gemeinsame verfassungsrechtliche Kern aller drei heutigen Existenzsicherungssysteme sei das Grundrecht auf Gewährleistung eines menschenwürdigen Existenzminimums aus [REF] i.V.m. dem Sozialstaatsprinzip des [REF] . Die erfolgten Differenzierungen hinsichtlich der Leistungshöhe in Abhängigkeit von den Besonderheiten bestimmter Personengruppen seien zulässig und schlössen die strukturelle Gleichwertigkeit der drei Leistungssysteme nicht aus. Unter Berücksichtigung der bestehenden Regelungen zur Gewährung von Leistungen zur Existenzsicherung sei das Grundrecht des Antragstellers des dortigen Verfahrens auf Gewährleistung eines menschenwürdigen Existenzminimums nicht verletzt. Er könne darauf verwiesen werden, Leistungen seines Heimatlandes zur Sicherung seines Lebensunterhaltes in Anspruch zu nehmen oder von seinem Freizügigkeitsrecht innerhalb des Hoheitsgebiets der EU Gebrauch zu machen. Mit dem Leistungsausschluss für EU-Ausländer, die ihr Aufenthaltsrecht allein aus dem Zweck der Arbeitsuche ableiten, habe der Gesetzgeber den Nachrang des deutschen Sozialleistungssystems gegenüber dem des Herkunftslandes normiert. Dies sei verfassungsrechtlich nicht zu beanstanden. Auch der aus dem gesetzlichen Leistungsausschluss resultierende faktische Zwang ins Herkunftsland zurückkehren oder in einen anderen Mitgliedstaat reisen zu müssen, weil es dem Antragsteller nicht möglich sei, seinen Lebensunterhalt in der BRD sicherzustellen, stelle keine Verletzung seines Grundrechts auf Gewährleistung eines menschenwürdigen Existenzminimums dar. Er sei vergleichbar mit der Situation von Auszubildenden und Studenten, die ihre Arbeitskraft für ihren Lebensunterhalt einsetzen müssten . Der dem GG verpflichtete Gesetzgeber habe auch keine aus [REF] resultierende verfassungsrechtliche Pflicht über die bereits getroffenen Regelungen hinaus jedem Menschen, der sich aus welchen Gründen auch immer, also legal oder illegal in der BRD aufhalte, voraussetzungslose Sozialleistungen zu gewähren und die drei heutigen Existenzsicherungssysteme um eine weitere Regelung zu ergänzen. Etwas anderes ergebe sich auch nicht aus den Grundsätzen, die der 0. Senat in seiner Entscheidung vom [DATE] für die nach dem AsylbLG zu gewährenden Leistungen aufgestellt habe. Insbesondere sei hieraus nicht der Schluss zu ziehen, das BVerfG habe hier grundlegend entschieden, dass jeder Mensch, der aus welchen Gründen auch immer in die BRD einreise und sich hier aufhalte, generell und voraussetzungslos über die bereits bestehenden Existenzsicherungssysteme Anspruch auf staatliche Leistungen zur Gewährleistung des menschenwürdigen Existenzminimums unmittelbar aus der Verfassung habe. Abgesehen davon, dass ausdrücklich nur über § 0 Abs. 0 Satz 0 Nr. 0 und § 0 Abs. 0 Satz 0 i.V.m. Abs. 0 Satz 0 AsylbLG sowie § 0 Abs. 0 Satz 0 Nr. 0 und Nr. 0 und § 0 Abs. 0 Satz 0 i.V.m. Abs. 0 Satz 0 Nr. 0 AsylbLG zu entscheiden gewesen sei, ergebe sich insbesondere aus der Begründung, dass diese Erwägungen nicht allgemein in dem vom SG angenommenen Sinne zu verstehen seien, sondern mit Blick auf die konkrete Fragestellung, nämlich ob die nach dem AsylblG für diesen Personenkreis zu gewährenden Leistungen unter Berücksichtigung von [REF] ausreichten, die entsprechenden Regeln also verfassungsgemäß seien.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Verfassungsmäßigkeit von Sozialleistungen und deren Regelungen, daher umfassende Suche nötig.",
+    "bm25_query": "Verfassungsmäßigkeit Sozialleistungen Existenzminimum",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Sozialleistungen",
+      "Existenzminimum",
+      "Verfassungsmäßigkeit",
+      "SGB II",
+      "SGB XII"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht",
+      "Verfassungsrecht",
+      "Leistungen zur Existenzsicherung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

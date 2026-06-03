@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragstellers gegen den die Bewilligung von Prozesskostenhilfe für das erstinstanzliche Verfahren vorläufigen Rechtsschutzes ablehnenden Beschluss des Verwaltungsgerichts Osnabrück 0. Kammer vom 0. [DATE] wird zurückgewiesen. Der Antragsteller trägt die Gerichtskosten des Beschwerdeverfahrens. Außergerichtliche Kosten des Beschwerdeverfahrens werden nicht erstattet. Gründe\nDie Beschwerde des Antragstellers gegen den seinen Antrag auf Bewilligung von Prozesskostenhilfe ablehnenden Beschluss des Verwaltungsgerichts ist zulässig, aber unbegründet. Das Verwaltungsgericht hat die Bewilligung von Prozesskostenhilfe für das erstinstanzliche Verfahren vorläufigen Rechtsschutzes zutreffend abgelehnt.\nNach § 0 Abs. 0 Satz 0 VwGO in Verbindung mit § 0 Abs. 0 Satz 0 ZPO ist einer Partei, die nach ihren persönlichen und wirtschaftlichen Verhältnissen die Kosten der Prozessführung nicht aufbringen kann, Prozesskostenhilfe zu gewähren, wenn die beabsichtigte Rechtsverfolgung hinreichende Aussicht auf Erfolg bietet und nicht mutwillig erscheint.\nNach der im Prozesskostenhilfeverfahren nur vorzunehmenden summarischen Prüfung der Sach und Rechtslage fehlte der Rechtsverfolgung des Antragstellers hier die erforderliche Erfolgsaussicht.\nDer Antragsteller hatte zum einen nicht hinreichend glaubhaft gemacht, dass ihm ein im Verfahren nach [REF] sicherungsfähiger Anspruch auf Aussetzung seiner Abschiebung zusteht. Der Senat folgt insoweit den zutreffenden und überzeugenden Ausführungen in der angefochtenen Entscheidung . 0 Der Antragsteller konnte darüber hinaus auch die Anordnung der aufschiebenden Wirkung seiner Klage gegen die Befristung der Wirkungen der Abschiebung im Bescheid des Antragsgegners vom 0. [DATE] nicht beanspruchen. Der Antrag nach § 0 Abs. 0 Satz 0 VwGO in Verbindung mit § 0 Abs. 0 Satz 0 Nr. 0 VwGO, 0 Abs. 0 Satz 0 Nr. 0 AufenthG war bereits unzulässig. Das Verwaltungsgericht hat zu Recht darauf hingewiesen, dass mit einer Anordnung der aufschiebenden Wirkung die vom Antragsgegner getroffene Befristungsentscheidung suspendiert und folglich das gesetzliche Einreise und Aufenthaltsverbot nach § 0 Abs. 0 AufenthG unbefristet gelten würde . Die Anordnung der aufschiebenden Wirkung einer Klage gegen die Befristungsentscheidung nach § 0 Abs. 0 AufenthG kann daher die Rechtsstellung des betroffenen Ausländers nicht verbessern. Für einen dahingehenden Antrag nach § 0 Abs. 0 VwGO fehlt das erforderliche Rechtsschutzbedürfnis . Vorläufiger Rechtsschutz gegen die Befristungsentscheidung ist regelmäßig nur durch eine auf die vorläufige Befristung der Sperrwirkung nach § 0 Abs. 0 AufenthG oder auf die vorläufige Erteilung einer Betretenserlaubnis nach § 0 Abs. 0 AufenthG gerichtete Regelungsanordnung im Verfahren nach § 0 VwGO zu erlangen ).\nDie Kostenentscheidung folgt aus § 0 Abs. 0 VwGO und § 0 Abs. 0 Satz 0 VwGO in Verbindung mit § 0 Abs. 0 ZPO. Ein Streitwert ist nicht festzusetzen. Für die Höhe der Gerichtskosten des Beschwerdeverfahrens gilt der streitwertunabhängige Kostentatbestand in Nr. 0 der Anlage 0 zum Gerichtskostengesetz. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Beschluss zu PKH; behandelt §80/§123 VwGO und Rechtsschutzbedürfnis (Befristung §11 AufenthG). Er klärt aber nicht die Zulässigkeit des §123-Antrags mangels VA oder die erforderliche Behördenvorbefassung."
+  }
+}

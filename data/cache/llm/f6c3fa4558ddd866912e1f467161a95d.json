@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Tante hat mich in ihrem Testament enterbt, obwohl ich immer für sie gesorgt habe. Ich habe von einer Pflichtteilsforderung gehört und möchte wissen, ob ich trotzdem einen Anspruch auf einen Teil des Erbes habe, obwohl sie mich nicht erwähnt hat.\n\nFall-Text (gekürzt):\nTenor I. Der Antrag auf dinglichen Arrest und Arrestpfändung wird zurückgewiesen. II. Der Antragsteller hat die Kosten des Verfahrens zu tragen. III. Der Streitwert wird auf € 0 festgesetzt. Gründe I.\nDer Antragsteller begehrt die Verhängung des dinglichen Arrests gegen die Antragsgegnerin in deren gesamtes Vermögen wegen einer Pflichtteilsforderung in Höhe von € 0 zzgl. Zinsen in Höhe von 0 Prozentpunkten über dem jeweiligen Basiszinssatz ab Zustellung des Beschlusses und in Vollziehung des Arrestes die Pfändung der angeblichen Forderung der Antragsgegnerin auf Zahlung eines Kaufpreises für die Veräußerung der Eigentumswohnung im Grundbuch von T. L. des Amtsgerichts H. W. Band ..., Blatt ... belegen E. Str. ..., ... H. bis zum Höchstbetrag von € 0 gegen a) D. H. J. W., W. Straße ..., ... H. und b) J. W., R. Str. ..., ... H.. II.\nDer Arrestantrag ist zurückzuweisen, da der Antragsteller weder das Bestehen eines Arrestanspruchs noch eines Arrestgrundes hinreichend glaubhaft macht hat. 0.\nDass der Antragsteller als Abkömmling des Erblassers gem. [REF] von der Antragsgegnerin den Pflichtteil in Höhe der Hälfte des Wertes seines gesetzlichen Erbteils verlangen kann, bedeutet nicht, dass damit glaubhaft gemacht wäre, dass sich sein Pflichtteilsanspruch auf € 0 beläuft. Dies gilt selbst bei Zugrundelegung des sonstigen Vortrags des Antragstellers, dass er gesetzlicher Erbe zu 0/0 nach dem Erblasser gewesen wäre und sich sein Pflichtteil daher auf 0/0 des Nachlasses belaufe.\nDer Berechnung des Pflichtteils wird gem. [REF] der Bestand und der Wert des Nachlasses zur Zeit des Erbfalls zugrunde gelegt. Hierzu trägt der Antragsteller nichts vor. Er macht auch weder geltend, dass der Nachlass entweder allein aus der hier in Rede stehenden Eigentumswohnung bestand, noch dass die Eigentumswohnung unbelastet sei und deswegen der Kaufpreis in voller Höhe dem Aktivnachlass zuzurechnen sei. 0.\nÜberdies fehlt es auch an der Glaubhaftmachung eines Arrestgrundes. Gemäß [REF] findet der dingliche Arrest statt, wenn zu besorgen ist, dass ohne diese Verhängung die Vollstreckung des Urteils vereitelt oder wesentlich erschwert werden würde.\nDer Antragsteller trägt insoweit nur vor, dass es sich bei der Antragsgegnerin um eine rumänische Staatsangehörige handele und er am [DATE] zufällig an der Wohnung der Antragsgegnerin vorbeigefahren sei, dort Umzugswagen gesehen habe und diese der Antragsgegnerin habe zuordnen können. Unabhängig davon, dass es an jeder Glaubhaftmachung fehlt, aus welchen konkreten Umständen der Antragsteller im Vorbeifahren erkannt haben will, dass es sich um den Umzug der Antragsgegnerin handelte, ist diese ausweislich des Rubrums des Beschlusses des Amtsgerichts H. W. vom [DATE] , Az. ... , deutsche Staatsangehörige. Darüber hinaus ist nicht glaubhaft gemacht, aus welchen konkreten Umständen sich ergeben soll, dass zu besorgen ist, dass die Antragsgegnerin kurzfristig nach Rumänien umzieht. Da die Antragsgegnerin die vom Erblasser geerbte Eigentumswohnung nach dem Vortrag des Antragstellers an D. H. J. W. und J. W. verkauft hat, ist davon auszugehen, dass sie die Wohnung zum vereinbarten Übergabestichtag räumen muss. Dies allein würde aber noch nichts darüber besagen, wohin die Antragstellerin umzieht und dass ohne die Verhängung des Arrests die Vollstreckung eines gegen die Antragsgegnerin erwirkten Urteils vereitelt oder wesentlich erschwert werden würde. 0 Selbst wenn man zu Gunsten des Antragstellers unterstellen würde, dass die Antragsgegnerin beabsichtigt, kurzfristig nach Rumänien umzuziehen, fehlte es an einem Arrestgrund. Auf die Sonderregelung in [REF] könnte sich der Antragsteller nicht stützen, weil er nicht dargetan hat, dass und warum die Gegenseitigkeit mit Rumänien nicht verbürgt ist. Die Verbürgung der Gegenseitigkeit ist im Verhältnis der EU-Staaten zu bejahen . Rumänien gehört zu den EU-Staaten. Zwar können rechtliche oder tatsächliche Schwierigkeiten bei einer Auslandsvollstreckung im Rahmen des [REF] grundsätzlich berücksichtigt werden. Seit dem Inkrafttreten des EG-Vollstreckungstitel-DurchführungsG am [DATE] dürften jedoch bei europäischen Vollstreckungstiteln im Sinne von [REF] im EU-Bereich kaum noch Vollstreckungserschwerungen in Frage kommen . 0.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Pflichtteilsanspruch eines Abkömmlings und Arrestvoraussetzungen; beantwortet aber nicht, ob Nichten/Neffen gegen die Tante einen Pflichtteil haben."
+  }
+}

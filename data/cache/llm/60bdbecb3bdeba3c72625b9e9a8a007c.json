@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nWie bereits ausgeführt, kann [REF] kein verfassungsrechtliches Gebot entnommen werden, ähnliche Sachverhalte in verschiedenen Ordnungsbereichen gleich zu regeln. Solange nicht feststeht, dass eine Bestimmung innerhalb des eigenen Sachbereichs nicht oder nicht mehr sachgerecht ist, kann sie grundsätzlich nicht mit Hilfe des Gleichheitssatzes im Hinblick auf andere Bestimmungen eliminiert werden, die anderen rechtlichen Ordnungsbereichen angehören . Auch innerhalb des eigenen Ordnungsbereichs der Beklagten ist es rechtlich nicht zu beanstanden, dass diese bei den Versorgungsleistungen keine Unterschiede zwischen schwerbehinderten und nicht schwerbehinderten Teilnehmern macht. Eine direkte Ungleichbehandlung im Sinne des [REF] oder eine unmittelbare Benachteiligung im Sinne des [REF] liegt erkennbar nicht vor, da in den satzungsrechtlichen Regelungen der Beklagten nicht an das Vorliegen einer Behinderung angeknüpft wird und niemand wegen einer Behinderung eine weniger günstige Behandlung erfährt, als eine andere, nicht behinderte Person sie in einer vergleichbaren Situation erfährt, erfahren hat oder erfahren würde. Die Kammer vermag auch nicht zu erkennen, dass eine von [REF] erfasste indirekte Ungleichbehandlung oder eine mittelbare Benachteiligung im Sinne des [REF] vorliegt. Dies würde voraussetzen, dass die dem Anschein nach neutralen satzungsrechtlichen Regelungen der Beklagten vorwiegend Behinderte faktisch belasten würden . Nach § 0 VersAnstG hat die Beklagte die Aufgabe, den Teilnehmern und ihren Hinterbliebenen Versorgung nach Maßgabe dieses Gesetzes zu gewähren. § 0 Abs. 0 VersAnstG bestimmt, dass die Teilnehmer einen Rechtsanspruch auf Altersruhegeld und auf Ruhegeld bei Berufsunfähigkeit und ihre Hinterbliebenen auf Hinterbliebenenversorgung nach Maßgabe der Satzung haben. Inwiefern angesichts dieses Anstaltszwecks die satzungsrechtlichen Regelungen der Beklagten geeignet sind, vorwiegend Behinderte faktisch zu benachteiligen, ist vom Kläger substantiiert nicht aufgezeigt worden und auch ansonsten nicht ersichtlich . Dabei ist auch zu berücksichtigen, dass [REF] , die §§ 0 ff. AGG sowie die Richtlinie [DATE] /0/EG des Rates vom [DATE] zur Festlegung eines allgemeinen Rahmens für die Verwirklichung der Gleichbehandlung in Beschäftigung und Beruf an das Vorliegen einer Behinderung anknüpfen und folglich keine anerkannte Schwerbehinderung nach § 0 Abs. 0 und 0, [REF] voraussetzen. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher werden alle Tools aktiviert.",
+    "bm25_query": "Gleichheitssatz, Ungleichbehandlung, Versorgungsleistungen, Behinderung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Gleichbehandlung",
+      "Ungleichbehandlung",
+      "Versorgungsleistungen",
+      "Schwerbehinderung",
+      "Rechtsanspruch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Antidiskriminierungsrecht",
+      "Sozialrecht und Versorgungsleistungen",
+      "Verfassungsrecht und Gleichheit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

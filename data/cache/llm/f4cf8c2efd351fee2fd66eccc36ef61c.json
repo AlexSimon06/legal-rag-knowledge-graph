@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe Sorgen, dass mein Vater im Alter nicht mehr allein entscheiden kann. Gibt es Möglichkeiten, wie ich ihm helfen kann, rechtzeitig vorzubeugen?\n\nFall-Text (gekürzt):\nDer anwaltlich vertretene Antragsteller begehrt die Gewährung von Prozesskostenhilfe für einen Antrag auf Feststellung, dass die elterliche Sorge der Kindesmutter für die im Rubrum genannten minderjährigen Kinder ruht und von ihm als Kindesvater allein ausgeübt wird. Die Kindesmutter liegt im Wachkoma. Das Gericht hat antragsgemäß durch Beschluss entschieden. Den Antrag auf Gewährung von Prozesskostenhilfe hat es mit der Begründung zurückgewiesen, der Antragsteller hätte sich, anstatt einen Rechtsanwalt einzuschalten, direkt an das Amtsgericht und Jugendamt wenden können. Die Beiordnung eines Rechtsanwalts sei daher nicht erforderlich.\nMit seiner sofortigen Beschwerde verfolgt der Antragsteller sein Begehren weiter. Er wendet ein, Antragsteller seien die genannten minderjährigen Kinder. Daher sei die Mitwirkung eines Anwalts verfahrensfördernd und geboten. II. 0 Die gemäß [REF] zulässige sofortige Beschwerde ist nicht begründet. Antragsteller ist der Kindesvater. Mit Schriftsätzen vom [DATE] und [DATE] ist ausdrücklich für ihn die Gewährung von Prozesskostenhilfe beantragt worden. Die Beantragung von Prozesskostenhilfe ist mutwillig im Sinne des [REF] . Die Notwendigkeit für die Einschaltung eines Rechtsanwalts für das gerichtliche Verfahren ist nicht ersichtlich. Gemäß [REF] ruht die elterliche Sorge eines Elternteiles automatisch, wenn er wie hier aufgrund einer Erkrankung geschäftsunfähig ist. Hierzu bedarf es weder der gerichtlichen Feststellung der Geschäftsunfähigkeit noch zu der des Ruhens der elterlichen Sorge . Der Beschluss, wonach die elterliche Sorge des Elternteiles ruht, hat lediglich deklaratorische Bedeutung . Dass der andere Elternteil berechtigt ist, sie in diesem Fall allein auszuüben, ergibt sich aus dem Gesetz [REF] .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Sorgerecht/PKH bei geschäftsunfähiger Kindesmutter; Query zu Vorsorgemöglichkeiten für ältere Angehörige (Vorsorgevollmacht/Betreuung). Keine unmittelbare Relevanz."
+  }
+}

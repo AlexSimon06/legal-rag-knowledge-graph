@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEr trägt vor, entgegen der Rechtsprechung des erkennenden Senats bestehe kein Vorrang der Absenkungsregelung nach [REF] gegenüber der Versagung gemäß [REF] . Dies ergebe sich aus dem Urteil des Bundessozialgerichts vom [DATE] im Verfahren B [REF] . Überdies sei von einem schlichten Meldeversäumnis nicht mehr auszugehen, wenn der Betroffene sich generell weigere, sich untersuchen zu lassen. Dann könne auf [REF] zurückgegriffen werden. So liege der Fall hier. Soweit der Antragsteller formale Fehler im Verwaltungsverfahren behaupte, sei festzustellen, dass gerade der angefochtene Entziehungsbescheid eine hinreichende und notwendige Ermessensausübung erkennen lasse. Es liege auch eine einzelfallbezogene hinreichende Rechtsfolgenbelehrung vor. Er habe nicht nur den Gesetzestext wiedergegeben, sondern dem Antragsteller konkret und zutreffend aufgezeigt, welche Rechtsfolgen ein Verstoß nach sich ziehen könne.\n\nFall-Text (gekürzt):\nTenor In dem Insolvenzverfahren über das Vermögen wird der Schuldnerin die Restschuldbefreiung erteilt . Die Restschuldbefreiung wirkt gegen alle Insolvenzgläubiger, auch solche, die ihre Forderungen nicht angemeldet haben . Von der Restschuldbefreiung nicht erfasst werden die ausgenommenen Forderungen gem. [REF] . Das diesem Beschluss zugrundeliegende Insolvenzverfahren wurde am [DATE] eröffnet. Von der Durchführung der Wohlverhaltenszeit wird abgesehen.\nZum vorliegenden Insolvenzverfahren haben keine Gläubiger Forderungen zur Tabelle angemeldet. Da mithin eine inhaltsleere und letztlich sinnlose Wohlverhaltensphase durchzuführen wäre, kann auf diese verzichtet werden .\nAm Insolvenzverfahren und anschließenden Restschuldbefreiungsverfahren nehmen Gläubiger, die zwar im Besitz einer Forderung gegen den Schuldner sind, diese jedoch nicht angemeldet haben, nicht teil. Dasselbe gilt für Gläubiger mit bestrittenen Forderungen und absonderungsberechtigte Gläubiger, die es versäumt haben, rechtzeitig gegen das Betreiten ihrer Forderungen vorzugehen bzw. gegenüber dem Verwalter/Treuhänder den Nachweis des Ausfalls ihrer Forderungen zu führen.\nEs steht daher fest, dass daher Anträge auf Versagung der Restschuldbefreiung nicht gestellt werden können. Zudem existieren keine Gläubiger, an die der Treuhänder die ihm aufgrund der Abtretungserklärung zugegangenen Beträge auskehren könnte.\nDass die Kosten des Verfahrens nicht gedeckt sind, steht einer vorzeitigen Erteilung der Restschuldbefreiung nicht im Wege, da diese gestundet wurden. Über eine Verlängerung der Stundung oder die Einziehung der Kosten kann im Anschluss an die Erteilung der Restschuldbefreiung nach [REF] entschieden werden. Es sprechen keine sachlichen Gründe dafür, mit dieser Entscheidung bis zum Ablauf der Wohlverhaltenszeit zu warten. Dies ist vielmehr widersinnig, da in der Wohlverhaltenszeit weitere Kosten entstehen. Die vorzeitige Erteilung der Restschuldbefreiung hingegen bewahrt sowohl den Schuldner, als auch die Landeskasse vor weiteren Kosten. Die Frage der aktuellen Kostendeckung kann daher aus fiskalischen Überlegungen insoweit nur als untergeordnet angesehen werden.\nDa die Wohlverhaltenszeit vorliegend mithin in Bezug auf die Rechtsposition der Insolvenzgläubiger inhaltsleer und fiskalisch widersinnig ist, ist von ihrer Durchführung abzusehen. Andernfalls wird letztlich mittellosen Schuldnern die nach der Entscheidung des BGH bei Fehlen von Anmeldungen mögliche vorzeitige Restschuldbefreiung verwehrt. Der mittellose Schuldner würde dann gegenüber einem Schuldner, der zur Kostendeckung in der Lage wäre, benachteiligt. Dies kann schlichtweg nicht gewollt sein, nachdem vom Gesetzgeber zur Vermeidung einer solchen Benachteiligung aufgrund mangelnder finanzieller Möglichkeiten das Institut der Verfahrenskostenstundung geschaffen wurde.\nDie sofortige Beschwerde ist bei dem Amtsgericht Essen, Zweigertstr. 0, 0 Essen schriftlich in deutscher Sprache oder zur Niederschrift der Geschäftsstelle einzulegen. Die Beschwerde kann auch zur Niederschrift der Geschäftsstelle eines jeden Amtsgerichtes erklärt werden.\nDie sofortige Beschwerde muss innerhalb von zwei Wochen bei dem Amtsgericht Essen eingegangen sein. Dies gilt auch dann, wenn die Beschwerde zur Niederschrift der Geschäftsstelle eines anderen Amtsgerichtes abgegeben wurde.\nDie Frist beginnt mit der Verkündung der Entscheidung oder, wenn diese nicht verkündet wird, mit deren Zustellung. Zum Nachweis der Zustellung genügt auch die öffentliche Bekanntmachung. Diese gilt als bewirkt, sobald nach dem Tag der unter www.insolvenzbekanntmachungen.de erfolgten Veröffentlichung zwei weitere Tage verstrichen sind. Maßgeblich für den Beginn der Beschwerdefrist ist der frühere Zeitpunkt.\nDie sofortige Beschwerde muss die Bezeichnung des angefochtenen Beschlusses sowie die Erklärung enthalten, dass sofortige Beschwerde gegen diesen Beschluss eingelegt wird. Sie soll begründet werden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Query zu sozialrechtlichen Sanktionen (Absenkung vs. Versagung, BSG). Fall betrifft Insolvenzrecht (vorzeitige Restschuldbefreiung). Keine inhaltliche Schnittmenge."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDiesbezüglich sind von erheblichem Gewicht die Dauer des Aufenthalts, die Frage, wo der Ausländer die Schulzeit verbracht hat und geprägt wurde, sowie der Schulabschluss und die erworbenen Deutschkenntnisse. Hinsichtlich der beruflichen Verwurzelung in Deutschland ist zu prüfen, ob der Ausländer berufstätig und dadurch in der Lage ist, den Lebensunterhalt für sich und seine Familie dauerhaft zu sichern, und ob er über längere Zeit öffentliche Sozialleistungen bezogen hat. Ferner ist von Bedeutung, ob der Betreffende eine Berufsausbildung absolviert hat und ihn diese Ausbildung gegebenenfalls für eine Berufstätigkeit qualifiziert, die nur oder bevorzugt in Deutschland ausgeübt werden kann. Bei der sozialen Integration ist das Ausmaß sozialer Bindungen und Kontakte des Ausländers außerhalb der Kernfamilie von Belang. Von besonderer Bedeutung für die Frage der Verwurzelung ist grundsätzlich auch die Rechtmäßigkeit des Aufenthalts . Das schließt jedoch nicht aus, dass nach Maßgabe der Umstände des Einzelfalls auch bei langjährig geduldeten Ausländern eine Verwurzelung in diesem Sinne anzunehmen sein kann mit der Folge, dass sich aus [REF] ein Anspruch auf Legalisierung des Aufenthalts ergibt . Zudem ist von Bedeutung, ob der Ausländer ein Alter erreicht hat, in dem ihm ein Hineinwachsen in die Lebensumstände des Staates seiner Staatsangehörigkeit in der Regel nicht mehr oder nur unter größten Schwierigkeiten gelingen kann, wobei gerade auch die Kenntnisse der Sprache im Herkunftsland des Betroffenen beziehungsweise dessen sprachliche Integrationsfähigkeit im Heimatland in Betracht zu ziehen sind . Strafrechtliche Verurteilungen sind ebenfalls in die Betrachtung einzustellen. Alle diese Umstände sind im Wege einer Gesamtbewertung zu gewichten .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die rechtlichen Aspekte der Aufenthaltsverfestigung von Ausländern in Deutschland.",
+    "bm25_query": "Aufenthaltsverfestigung Ausländer Integration",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Aufenthaltsrecht",
+      "Integration von Ausländern",
+      "Sozialleistungen",
+      "Berufsausbildung",
+      "Verwurzelung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Aufenthaltsrecht und Integration",
+      "Migrationsrecht",
+      "Sozialrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 0.5
+    }
+  }
+}

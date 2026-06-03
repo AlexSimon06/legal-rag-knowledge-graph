@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEin Unternehmen hat meine Daten ohne Erlaubnis weitergegeben. Was kann ich dagegen machen?\n\nFall-Text (gekürzt):\nTenor Die Berufung der Antragsgegnerin gegen das am [DATE] verkündete Urteil der 0. Zivilkammer des Landgerichts Köln [REF] wird zurückgewiesen. Die Kosten des Berufungsverfahrens hat die Antragsgegnerin zu tragen\nIn den Räumen der Antragsgegnerin, deren Geschäftsführer früher bei der Antragstellerin angestellt war, wurde bei einer richterlich angeordneten Durchsuchung im [DATE] unter anderem eine elektronisch gespeicherte Sammlung von Serienbriefen der Antragstellerin beschlagnahmt; deren Bevollmächtigte fassten die Adressen der Briefe nach Einsichtnahme in die Ermittlungsakten in einer Liste Anlage ASt 0 zusammen. Das Landgericht hat der Antragsgegnerin mit einstweiliger Verfügung vom [DATE] untersagt, die aus der Liste ersichtlichen Kundendaten für den Vertrieb von Tiereinstreu aus Faserprodukten zu verwenden, und das Verbot nach Widerspruch mit dem angefochtenen Urteil bestätigt. In der Verhandlung über die dagegen gerichtete Berufung der Antragsgegnerin hat die Antragstellerin klargestellt, dass ihr Antrag auf das Verbot abziele, aus der Liste Anschriften für Werbeschreiben zu gewinnen, aber nicht die selbständige Ermittlung von zufällig auch auf der Liste verzeichneten Adressen erfasse.\nDie zulässige Berufung ist nicht begründet. Zu Recht hat das Landgericht der Antragstellerin den geltend gemachten Unterlassungsanspruch aus [REF] gegen die Antragsgegnerin zuerkannt. Das Berufungsvorbringen rechtfertigt keine andere Beurteilung.\nBei der zuerst in elektronischer Form vorliegenden und später in die Liste Anlage ASt 0 übernommenen Zusammenfassung von Kundenadressen aus Serienbriefen handelt es sich um ein Geschäftsgeheimnis der Antragstellerin, also um eine mit dem Geschäftsbetrieb im Zusammenhang stehende Tatsache, die nur einem eng begrenzten Personenkreis bekannt ist und nach dem bekundeten, auf wirtschaftlichen Interessen beruhenden Willen des Betriebsinhabers geheim gehalten werden soll . Dazu gehören Daten der Kunden eines Unternehmens, zu denen bereits eine Geschäftsbeziehung besteht und die daher auch in Zukunft als Abnehmer der angebotenen Produkte in Frage kommen; die Angaben dürfen nur nicht offenkundig sein, also jederzeit ohne großen Aufwand aus allgemein zugänglichen Quellen erstellt werden können .\nDie mehrere hundert Adressen umfassende Datensammlung bezieht sich auf Personen und Einrichtungen, die von der Antragstellerin zumindest einen Werbebrief erhalten haben. Auch wenn mangels hinreichend nachvollziehbarer Darlegung von Bestell oder Liefervorgängen nicht anzunehmen ist, dass die Antragstellerin sämtliche Adressaten als feste Kunden gewonnen hat, handelt es sich um eine nach Regionen gegliederte Zusammenstellung potentieller Abnehmer, zu denen sie wenigstens einen ersten Kontakt hergestellt hat. Schon eine solche Zusammenstellung hat für ihr Unternehmen einigen Wert, zumal das bei einem Teil der Adressaten nahe liegende Interesse an Tiereinstreuprodukten sich bei anderen weniger aufdrängt, was dafür spricht, dass persönliche Zusatzinformationen in die Auswahl eingeflossen sind. Die Herstellung vergleichbarer Sammlungen aus allgemein zugänglichen Quellen ist mit beträchtlichem Aufwand verbunden, wie das Vorbringen der Antragsgegnerin belegt: Ihre Mitarbeiterin E war Anfang [DATE] mehrere Tage damit beschäftigt, eine Liste potentieller Abnehmer von Tiereinstreu zusammenzustellen und die vom Mitarbeiter Ea im Sommer [DATE] begonnenen Recherchen waren seinen Angaben zufolge erst Ende [DATE] nutzungsreif . Ein so wertvolles Konvolut von Anschriften potentieller Kunden wird kein Betriebsinhaber gegenüber seinen Mitbewerbern oder der Öffentlichkeit ohne Not offenlegen.\nDas Landgericht hat zu Recht auch eine Wiederholungsgefahr begründende Verwertung der geheim zu haltenden Datensammlung bejaht, die sich der Geschäftsführer der Antragsgegnerin unabhängig vom Zeitpunkt seines Ausscheidens bei der Antragstellerin jedenfalls unbefugt verschafft hatte . Wie die Antragsgegnerin zugestanden hat, verschickte sie bereits im [DATE] Werbebriefe wenigstens an einige Adressen, die auch in der streitbefangenen Sammlung enthalten sind. Das begründet die tatsächliche Vermutung, dass sie dabei die von ihrem Geschäftsführer mitgenommenen Daten der Antragstellerin unbefugt verwertete. Diese Vermutung hat sie wie vom Landgericht richtig ausgeführt nicht zu erschüttern vermocht. Denn dass die erst Ende [DATE] bzw. Anfang [DATE] abgeschlossenen Recherchen ihrer Mitarbeiter Ea und E noch nicht Grundlage der Werbebriefaktion von [DATE] waren, kann sie nicht in Abrede stellen; auf welchen eigenen Recherchen wenn nicht auf den Daten der Antragstellerin diese Aktion beruhte, hat sie dagegen nicht einmal dargelegt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft unbefugte Nutzung von Kundendaten als Geschäftsgeheimnis (B2B) und Unterlassung; beantwortet nicht die Frage individueller Ansprüche bei unzulässiger Datenweitergabe (DSGVO)."
+  }
+}

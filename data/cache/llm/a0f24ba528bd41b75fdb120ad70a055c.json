@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nTenor Der Antrag auf Zulassung der Beschwerde wird abgelehnt, weil keiner der vom Antragsteller aufgeführten Gründe die Zulassung der Beschwerde rechtfertigt. Der geltend gemachte Zulassungsgrund der ernstlichen Zweifel an der Richtigkeit des angefochtenen Beschlusses ist bereits nicht hinreichend dargelegt . Insoweit wäre eine Sichtung und rechtliche Durchdringung des Streitstoffes sowie damit verbunden eine Auseinandersetzung mit den entscheidungstragenden Erwägungen des Verwaltungsgerichts erforderlich gewesen, aus der in substantiierter Weise hervorgegangen wäre, dass und warum das vom Verwaltungsgericht gefundene Entscheidungsergebnis ernstlich zweifelhaft sein soll. Daran fehlt es vorliegend in jeder Hinsicht, weil das Vorbringen in dem Zulassungsantrag nicht die je selbständig tragende Doppelbegründung zu 0) in dem angefochtenen Beschluß, sondern lediglich den nicht entscheidungstragenden ergänzenden Hinweis des Verwaltungsgerichts betrifft. Der weiterhin geltend gemachte Zulassungsgrund der grundsätzlichen Bedeutung der Rechtssache rechtfertigt die Zulassung der Beschwerde schon deshalb nicht, weil die Zulassung der Beschwerde wegen einer grundsätzlichen Bedeutung der Rechtssache im vorläufigen Rechtsschutzverfahren mit seiner regelmäßig nur summarischen Prüfung nur bei spezifisch auf das Eilverfahren bezogenen Fragen gerechtfertigt ist. Vgl. die Senatsbeschlüsse vom [DATE] [REF] und vom 0. [DATE] [REF] . Dementgegen wird vom Antragsteller mit der Frage, \"inwieweit der Antragsteller, der ... mit einer Französin verheiratet ist, darauf verwiesen werden kann, zunächst Deutschland zu verlassen und vom Ausland her einen Visumsantrag wegen Familienzusammenführung zu stellen\", eine materiell-rechtliche Problemstellung aufgeworfen, die sofern sie grundsätzlich bedeutsam sein sollte allenfalls in einem gerichtlichen Hauptsacheverfahren geklärt werden könnte. Von einer weiteren Begründung dieses einstimmig gefaßten Beschlusses wird abgesehen . Der Antragsteller trägt die Kosten des Antragsverfahrens . Der Streitwert wird auch für das Antragsverfahren auf 0, DM festgesetzt . Dieser Beschluss ist unanfechtbar .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Zulassung der Beschwerde abgelehnt, ernstliche Zweifel, grundsätzliche Bedeutung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Zulassungsgrund",
+      "Verwaltungsgericht",
+      "Eilverfahren",
+      "Familienzusammenführung",
+      "Streitwert"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Beschwerdeverfahren",
+      "Rechtsschutz im Verwaltungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

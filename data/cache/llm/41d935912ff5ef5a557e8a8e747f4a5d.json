@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Umstand, dass im Urteil des russischen Gerichts keine ausdrücklichen Ausführungen zur emotionalen Verfassung des Täters während des Angriffs gemacht werden, kann diesen ebenfalls nicht entlasten. Denn den Antragsteller trifft eine Mitwirkungspflicht bei der Aufklärung der Umstände, die Ausschlussgründe im Sinne des [REF] erfüllen können. Insbesondere ist dieser verpflichtet, alle notwendigen, seinen persönlichen Bereich betreffenden Angaben zu machen, die die Behörde und das Gericht in den Stand setzen, zu prüfen, ob die Voraussetzungen des [REF] vorliegen,\n\nFall-Text (gekürzt):\nDie nach [REF] statthafte und vorliegend insgesamt zulässige sofortige Beschwerde ist nicht begründet. Das Arbeitsgericht hat in der angefochtenen Entscheidung vielmehr zu Recht die dem Kläger bewilligte Prozesskostenhilfe in Anwendung des [REF] aufgehoben. Nach dieser Bestimmung kann das Gericht die Bewilligung der Prozesskostenhilfe aufheben, wenn die Partei länger als drei Monate mit der Zahlung einer Monatsrate im Rückstand ist.\nDer Kläger hat nach Maßgabe des rechtskräftigen Beschlusses des Arbeitsgerichts vom [DATE] beginnend ab dem [DATE] monatliche Raten in Höhe von 0 € auf die Prozesskosten zu leisten. Dieser Zahlungsverpflichtung ist der Kläger bislang nicht nachgekommen. Es sind keinerlei Zahlungen erfolgt. Der Kläger befindet sich daher nunmehr mit der Zahlung mehrerer Monatsraten länger als drei Monate im Rückstand. Die Voraussetzungen des [REF] sind somit erfüllt.\nSoweit der Kläger im Beschwerdeverfahren geltend gemacht hat, seine finanziellen Verhältnisse hätten sich mittlerweile so verschlechtert, dass ihm nunmehr ratenfreie Prozesskostenhilfe zu gewähren sei, so steht dies der Rechtmäßigkeit des Aufhebungsbeschlusses nicht entgegen. Der Kläger ist der Aufforderung des Arbeitsgerichts, die behauptete Änderung seiner Einkommensverhältnisse zu belegen, nicht nachgekommen. Darüber hinaus vermag die vom Kläger für die Zeit ab dem [DATE] behauptete Verschlechterung seiner Einkommensverhältnisse wie das Arbeitsgericht im Nichtabhilfebeschluss vom [DATE] zutreffend ausgeführt hat den bereits seit dem [DATE] eingetretenen Zahlungsrückstand nicht zu rechtfertigen. Mithin hat das Arbeitsgericht von dem ihm zustehenden Ermessen rechtsfehlerfrei Gebrauch gemacht und zu Recht die Bewilligung der Prozesskostenhilfe gemäß [REF] aufgehoben.\nErgänzend wird in entsprechender Anwendung des [REF] auf die zutreffenden Ausführungen des Arbeitsgerichts im Nichtabhilfebeschluss vom [DATE] Bezug genommen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zur Aufhebung von Prozesskostenhilfe (Zahlungsrückstand) im Arbeitsgerichtsverfahren; keine Relevanz zur Mitwirkungspflicht/Prüfung von Ausschlussgründen oder Täterzustand. Nicht einschlägig."
+  }
+}

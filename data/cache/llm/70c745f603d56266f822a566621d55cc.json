@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie gem. [REF] zulässige Beschwerde des Bezirksrevisors ist in der Sache begründet. 0 Rechtsanwalt M. hat durch seine Tätigkeit im Adhäsionsverfahren erster Instanz keinen Gebührenanspruch gegen die Landeskasse. Zur Begründung wird auf die Stellungnahmen des Bezirksrevisors vom [DATE] und vom [DATE] verwiesen, denen sich die Kammer anschließt. Erforderlich ist eine ausdrückliche Beiordnung des Rechtsanwalts auch für das Adhäsionsverfahren. Das folgt bereits aus dem Wortlaut des [REF] . Ein Anspruch auf Erstattung der Gebühr gem. Ziff. 0 VV RVG ergibt sich auch nicht daraus, dass dem Verurteilten gem. [REF] ein Pflichtverteidiger bestellt worden ist. Eine derartige Rechtsauffassung steht im Widerspruch zu [REF] . Danach ist einem Angeklagten , der bereits einen Verteidiger hat, ein Rechtsanwalt zur Abwehr des Adhäsionsanspruchs nur unter den Voraussetzungen der §§ 0 ff. ZPO beizuordnen. Dass das Amtsgericht die persönlichen und wirtschaftlichen Verhältnisse des Angeklagten und die Erfolgsaussichten seiner Verteidigung gegen den geltend gemachten Adhäsionsanspruch geprüft hat, ist der Akte nicht zu entnehmen. Das wäre aber schon wegen der unterschiedlichen Zielsetzung der §§ 0 ff. StPO einerseits und der [REF] , 0 ff. ZPO andererseits geboten gewesen. Während die §§ 0 ff. StPO dem im öffentlichen Interesse liegenden Zweck dienen, eine ordnungsgemäße Verteidigung und einen ordnungsgemäßen Verfahrensablauf zu gewährleisten, liegt die Geltendmachung zivilrechtlicher Ansprüche im Strafverfahren im individuellen Interesse des Verletzten . Es ist deshalb notwendig, vor einer Beiordnung im Adhäsionsverfahren die Erfolgsaussichten der Rechtsverfolgung oder Rechtsverteidigung und die persönlichen wie wirtschaftlichen Voraussetzungen der jeweiligen Partei zu prüfen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "zulässige Beschwerde Bezirksrevisor Gebührenanspruch Adhäsionsverfahren",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Gebührenanspruch",
+      "Adhäsionsverfahren",
+      "Pflichtverteidiger",
+      "Erfolgsaussichten",
+      "Zivilrechtliche Ansprüche"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Strafrecht und Adhäsionsverfahren",
+      "Rechtsanwaltsvergütung",
+      "Verteidigungsrechte im Strafverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

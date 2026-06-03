@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEntgegen der Ansicht des Klägers bietet der Sachverhalt keine Anhaltspunkte dafür, dass die deutschen Steuerbehörden die X-Microfiche-Ausdrucke „hehlerisch“ gekauft haben. Vielmehr hat der Senat nach den vorgelegten Unterlagen keine Zweifel daran, dass das Bundesamt für Finanzen die Microfiche-Ausdrucke von der belgischen Finanzverwaltung im Wege der Amtshilfe bzw. des sog. Spontanen Informationsaustausches erhalten hat. Ob zuvor Kontendaten von ehemaligen Angestellten der X entwendet worden waren und die „Datendiebe“ entsprechend dem Bericht in der Nachrichtensendung „Tagesthemen“ am [DATE] die Absicht hatten, die entwendeten Unterlagen an die deutschen Steuerbehörden zu verkaufen, kann deshalb dahin stehen. Denn die Informationen sind jedenfalls nicht auf diesem Weg in den Besitz der deutschen Steuerverwaltung gelangt. 0 Keiner Klärung bedarf, wie die Microfiche-Ausdrucke in den Besitz der belgischen Steuerverwaltung gelangt waren. Denn selbst wenn diese die Ausdrucke entgegen der Darstellung der Steuerfahndung im Schreiben vom [DATE] von „Datendieben“ gekauft hätte, wofür allerdings keine Anhaltspunkte bestehen, würde dies nach der neueren Rechtsprechung des Bundesverfassungsgerichts nicht zu einem Verwertungsverbot führen. Das Bundesverfassungsgericht hat mit Beschluss vom [DATE] über eine Verfassungsbeschwerde entschieden, mit der sich die Beschwerdeführer dagegen gewandt hatten, dass der für die Anordnung einer Wohnungsdurchsuchung in einem steuerstrafrechtlichen Ermittlungsverfahren erforderliche Anfangsverdacht auf Daten aus einer „Steuer-CD“ gestützt worden war, die der Bundesnachrichtendienst von einer Privatperson aus Liechtenstein erworben und sodann an die zuständige Steuerfahndungsstelle weitergeleitet hatte. Die Verfassungsbeschwerde wurde nicht zur Entscheidung angenommen. Die angegriffenen Entscheidungen verletzten die Beschwerdeführer nicht in ihrem Grundrecht auf Unverletzlichkeit der Wohnung aus [REF] . Es sei von Verfassungs wegen nicht zu beanstanden, dass die Fachgerichte den für die Durchsuchung erforderlichen Anfangsverdacht auch auf die Erkenntnisse der Daten aus Liechtenstein gestützt hätten. Insbesondere berühre die Verwendung der Daten selbst wenn Amtsträger bei deren Beschaffung nach innerstaatlichem Recht rechtswidrig oder gar strafbar gehandelt oder gegen völkerrechtliche Übereinkommen verstoßen hätten nicht den absoluten Kernbereich privater Lebensgestaltung. Diese beträfen lediglich geschäftliche Kontakte der Beschwerdeführer mit Kreditinstituten. Außerdem seien Beweismittel, die von Privaten erlangt worden seien, selbst wenn dies in strafbewehrter Weise erfolgt sei, grundsätzlich verwertbar. Allein von dem Informanten begangene Straftaten müssten bei der Beurteilung eines möglichen Verwertungsverbotes von vornherein nicht berücksichtigt werden .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt komplexe steuerrechtliche und verfassungsrechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Verwertungsverbot Steuerrecht Amtshilfe",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Verwertungsverbot",
+      "Amtshilfe",
+      "Steuerrecht",
+      "Datenbeschaffung",
+      "Verfassungsbeschwerde"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Steuerrecht und Verwertungsverbot",
+      "Verfassungsrecht und Datenschutz",
+      "Amtshilfe im Steuerrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

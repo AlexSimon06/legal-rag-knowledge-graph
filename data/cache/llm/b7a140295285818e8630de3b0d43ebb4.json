@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuch im Disziplinarrecht werden die Regelungen der §§ 0 f. StGB entsprechend angewandt; unter den Voraussetzungen des [REF] entfällt ein Dienstvergehen . Nach [REF] handelt schuldunfähig, wer bei Begehung der Tat wegen einer krankhaften seelischen Störung, wegen einer tiefgreifenden Bewusstseinsstörung oder wegen Schwachsinns oder einer anderen seelischen Abartigkeit unfähig ist, das Unrecht der Tat einzusehen oder nach dieser Einsicht zu handeln. Bei Suchtkranken wie dem Beklagten kann nach der Rechtsprechung des Bundesverwaltungsgerichts eine Schuldunfähigkeit nur dann angenommen werden, wenn die Sucht entweder zu schwerwiegenden Persönlichkeitsveränderungen geführt hat oder der Betroffene Beschaffungstaten unter starken Entzugserscheinungen oder die Tat im akuten Rausch begangen hat. Nur in diesen Fällen stehen Suchtarten, wie die Alkohol-, Drogen oder Spielsucht einer krankhaften seelischen Störung im Sinne von [REF] gleich. Diese Voraussetzungen sind hier nicht erfüllt. Es kann weder davon ausgegangen werden, dass der Beklagte die Tat in einem akuten Rausch begangen hat noch davon, dass er bei Begehung der Tat unter starken Entzugserscheinungen litt. Auch eine schwerwiegende Persönlichkeitsveränderung kann dem Beklagten bei Begehung der Taten nicht bescheinigt werden. In dem psychiatrischen Gutachten der Frau Dr. ... vom [DATE] zur Frage der Schuldfähigkeit des Beklagten werden dementsprechend für das Vorliegen einer Schuldunfähigkeit Funktionsbeeinträchtigungen oder Einbußen an sozialer Kompetenz vergleichbar den krankhaft seelischen Störungen gefordert, die beim Beklagten aber nicht festgestellt werden konnten. So kommt das Gutachten zu dem Ergebnis, dass die von dem Beklagten bei dessen Untersuchung durch die Gutachterin berichteten Veränderungen mit vermehrter Reizbarkeit, Rückzugsverhalten sowie Vernachlässigung von Interessensgebieten in ihren tatsächlichen und beobachtbaren Auswirkungen keine entsprechend erheblichen Beeinträchtigungen seiner Alltagsbewältigung zeigten. Er habe sich sein Leben mit einem funktionierenden Alltag einrichten können, sei in eine Familie eingebunden gewesen, sei regelmäßig ohne längere Fehlzeiten und mit zufriedenstellender Leistungsqualität seiner Arbeit nachgegangen und sei, wenn auch in reduziertem Umfang in der Lage gewesen, sich um seine alltäglichen Belange zu kümmern. Von einer suchtbedingten Persönlichkeitsdepravation im Sinne einer Unterordnung des inneren Wertesystems sowie sämtlicher Lebensbereiche unter das Suchtverhalten könne nicht ausgegangen werden. Hinweise auf eine erhebliche Verminderung oder Aufhebung der Einsichtsfähigkeit seien nicht gegeben. Hinsichtlich seiner Steuerungsfähigkeit sei zwar eine gewisse Verminderung im Sinne einer Verminderung der Hemmungsfähigkeit vorhanden gewesen, jedoch sei ein erhebliches Ausmaß der Steuerungsfähigkeit klar zu verneinen. Dies werde unter anderem durch die Angabe des Beklagten verdeutlicht, nach den Unterschlagungen zunächst Lebensmittel für die Familie eingekauft und erst danach mit dem übrigen Geld die Spielothek aufgesucht zu haben. Dies spreche, neben seiner prioritären Verantwortlichkeit für die Familie, wie sie im Rahmen der Ausführungen zur fehlenden Persönlichkeitsdepravation dargelegt worden sei, klar gegen eine erhebliche Kontrollminderung. Das Gutachten der Frau Dr. ... kommt auf Grund der Angaben des Beklagten bei der Untersuchung durch Frau Dr. ... zu dem nachvollziehbar und schlüssig begründeten Ergebnis, dass Anhaltspunkte für eine erhebliche Verminderung oder gar Aufhebung der Einsichts oder Steuerungsfähigkeit gemäß [REF] zu verneinen sind. An diesem Ergebnis hält die Gutachterin auch in Kenntnis der Angaben der Ehefrau des Beklagten bei deren Vernehmung vor dem Verwaltungsgericht fest, bei der diese ausführlich die Verhaltensweisen und auch von ihr wahrgenommene Persönlichkeitsveränderungen beim Beklagten zum Zeitpunkt der Begehung der diesem vorgeworfenen Pflichtverletzungen geschildert hat. Auch soweit die Ehefrau des Beklagten ausgeführt hat, dass ihr Mann Geld aus der Haushaltskasse und von den Kindern genommen, Lebensversicherungen aufgelöst und im Jahr [DATE] nur vereinzelt Lebensmittel für die Familie gekauft habe sowie dass die Spielsucht an oberster Stelle gestanden habe, dann der Alkohol und danach nichts mehr gekommen sei, kommt die Gutachterin in ihrer ergänzenden Stellungnahme vom [DATE] unter Berücksichtigung eines weitgehend nicht beeinträchtigten Arbeitsverhaltens des Beklagten und ausgeprägt belasteter, aber nicht völlig zerrütteter familiärer Beziehungen zu dem Ergebnis, dass das Funktionsniveau des Beklagten im Tatzeitraum deutlich von den ausgeprägten Einschränkungen psychotischer oder schwerer hirnorganischer Erkrankungen entfernt gewesen sei und dass das Eingangskriterium einer schweren anderen seelischen Abartigkeit klar verneint werden könne. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher werden alle Tools aktiviert.",
+    "bm25_query": "Disziplinarrecht, Schuldunfähigkeit, Sucht, seelische Störung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Schuldunfähigkeit",
+      "Disziplinarrecht",
+      "seelische Störung",
+      "Suchtverhalten",
+      "Persönlichkeitsveränderung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Disziplinarrecht und Schuldunfähigkeit",
+      "Psychiatrisches Gutachten im Disziplinarrecht",
+      "Sucht und rechtliche Verantwortung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

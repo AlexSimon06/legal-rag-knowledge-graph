@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Verwaltungsgericht Freiburg ist örtlich zuständig. Nach [REF] ist im Beschlussverfahren das Gericht zuständig, in dessen Bezirk die Dienststelle liegt. Daraus folgt, dass bei der Verselbständigung einer Nebenstelle oder eines Teils einer Dienststelle nach [REF] in der Regel der Sitz der Nebenstelle oder des Teils der Dienststelle für die Bestimmung der örtlichen Zuständigkeit entscheidend ist. Neben der Zuständigkeit des Verwaltungsgerichts am Sitz der Nebenstelle oder des Dienststellenteils ist von der Zuständigkeit des Verwaltungsgerichts an dem Sitz der Dienststelle auszugehen. Bei einer örtlichen Zuständigkeit mehrerer Verwaltungsgerichte besteht ein Wahlrecht des jeweiligen Antragstellers, welches Gericht er anruft . Dieses Wahlrecht haben die Antragsteller im vorliegenden Verfahren dergestalt ausgeübt, dass sie das Verwaltungsgericht Freiburg angerufen haben.0\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Kosten des Beschwerdeverfahrens hat der Antragsteller zu tragen. Die Rechtsbeschwerde wird nicht zugelassen. Der Gegenstandswert wird auf 0, € festgesetzt.\nDie zulässige Beschwerde hat in der Sache keinen Erfolg, da das Amtsgericht E den Antrag des Beschwerdeführers zu Recht als unzulässig zurückgewiesen hat. Das Amtsgericht E ist für den Erlass der beantragten einstweiligen Verfügung des Antragstellers weder sachlich, noch örtlich zuständig.\nGem. [REF] ist für den Erlass einer einstweiligen Verfügung das Gericht der Hauptsache zuständig. Das um einen einstweiligen Rechtsschutz ersuchte Gericht muss die Zulässigkeit des Rechtsweges von Amts wegen prüfen, [REF] . Hauptsache ist dabei die zu sichernde Leistung oder das zu befriedigende Rechtsverhältnis, nicht der in einer etwa zugehörigen Klagebegründung dazu vorgetragene Streitstoff . Als Gericht der Hauptsache im Sinne dieser Vorschrift ist das Gericht des ersten Rechtszuges, und wenn die Hauptsache in der Berufungsinstanz anhängig ist, das Berufungsgericht anzusehen, [REF] .\nSofern der Antragsteller mit seinem Antrag zu 0) Maßnahmen des Strafvollzuges angreift, fehlt es bereits an der sachlichen Zuständigkeit des Amtsgerichts E. Gegen eine Maßnahme zur Regelung einzelner Angelegenheiten auf dem Gebiet des Strafvollzugs kann zwar eine gerichtliche Entscheidung beantragt werden. Mit dem Antrag kann auch die Verpflichtung zum Erlass einer abgelehnten oder unterlassenen Maßnahme begehrt werden, § 0 Abs. 0 StrafvollzugsG. Gem. § 0 StrafvollzugsG entscheidet über den Antrag jedoch die Strafvollstreckungskammer, in deren Bezirk die beteiligte Vollzugsbehörde ihren Sitz hat. Da der Beschwerdeführer seinem eigenen Vortrag zufolge derzeit in der JVA N untergebracht ist, ist eine Zuständigkeit der Strafvollstreckungskammer beim Landgericht N gegeben.\nHinsichtlich der Anträge zu 0) und 0) fehlt es jedenfalls an der örtlichen Zuständigkeit des Amtsgerichts E, ohne dass hier abschließend geklärt werden müsste, ob es sich hier ebenfalls um Maßnahmen des Strafvollzuges handelt. In Ermangelung einer ausschließlichen oder besonderen Zuständigkeit ist der allgemeine Gerichtsstand des Wohnsitzes gemäß den [REF] zu bemühen. Diesbezüglich bestehen jedoch keinerlei Anknüpfungspunkte, die eine Zuständigkeit des angerufenen Gerichts begründen könnten. Weder hat der Beschwerdeführer vorgetragen, dass er im Bezirk des Amtsgerichts E seinen allgemeinen Wohnsitz habe, noch hat er andere Umstände vorgetragen, welche die Zuständigkeit des angerufenen Gerichts begründen würden.\nDem Verweisungsantrag des Antragstellers an das Amtsgericht L0 war nicht zu entsprechen, da sich eine Zuständigkeit dieses Gerichtes ebenfalls unter keinem rechtlichen Gesichtspunkt begründen lässt.\nDie Rechtsbeschwerde ist nicht zuzulassen. Weder hat die Rechtssache grundsätzliche Bedeutung, noch erfordern hier die Fortbildung des Rechts oder die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des Rechtsbeschwerdegerichts .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Zuständigkeit von Amtsgericht/Strafvollstreckungskammer im Strafvollzug, nicht Verwaltungsgericht im Beschlussverfahren zu Dienststellen/Nebenstellen. Keine Relevanz für VG Freiburg."
+  }
+}

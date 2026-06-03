@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor einem Jahr einen kleinen Auffahrunfall gehabt und dabei Punkte in Flensburg bekommen. Jetzt habe ich einen Brief von der Behörde bekommen, dass ich an einer Nachschulung teilnehmen muss, weil ich zu viele Punkte habe. Ich finde das ungerecht, da ich nur einen einzigen Unfall hatte und möchte wissen, wie ich mich dagegen wehren kann.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragstellers gegen den Beschluss des Verwaltungsgerichts Düsseldorf vom [DATE] wird zurückgewiesen. Der Antragsteller trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird auch für das Beschwerdeverfahren auf 0 Euro festgesetzt.\nDie Beschwerde ist unbegründet. Die gemäß [REF] auf die dargelegten Gründe beschränkte Überprüfung des angefochtenen Beschlusses führt zu keinem für den Antragsteller günstigeren Ergebnis.\nDie Annahme des Verwaltungsgerichts, es bestünden keine Bedenken gegen die Ordnungsverfügung der Antragsgegnerin vom [DATE] , die ihre Rechtsgrundlage in [REF] in der ab [DATE] bis [DATE] geltenden Fassung finde, wird durch die Beschwerdebegründung nicht erschüttert. Unter Berücksichtigung der am [DATE] begangenen Ordnungswidrigkeit, die am [DATE] im Fahreignungsregister gespeichert wurde, ergaben sich für den Antragsteller acht Punkte, so dass die Antragsgegnerin die Fahrerlaubnis gemäß [REF] a.F. zu entziehen hatte.\nAus der Beschwerdebegründung ergibt sich nicht, dass eine Punkteverringerung nach [REF] a.F. hätte vorgenommen werden müssen. Soweit der Antragsteller annimmt, nach der Überführung des Punktsystems in das Fahreignungs-Bewertungssystem zum [DATE] habe allein der vom Kraftfahrt-Bundesamt mitgeteilte Stand von sechs Punkten die Antragsgegnerin veranlassen müssen, ihn nach [REF] a.F. zu verwarnen, ist dies unzutreffend. Gemäß [REF] a.F. führt die Einordnung nach Satz 0 allein nicht zu einer Maßnahme nach dem Fahreignungs-Bewertungssystem. Hierzu wird in der Gesetzesbegründung ausgeführt, nur eine Zuwiderhandlung und das hierauf folgende erstmalige Erreichen einer Maßnahmenstufe nach altem wie nach neuem Recht führe zu einer Maßnahme.\nDass der Antragsteller in der Vergangenheit erstmalig eine Maßnahmenstufe erreicht hätte, ohne dass entgegen der Annahme des Verwaltungsgerichts die nach altem Recht vorgesehene Maßnahme ergriffen worden wäre, ist der Beschwerdebegründung nicht zu entnehmen. Auch macht der Antragsteller nicht geltend, infolge einer Zuwiderhandlung erstmalig eine Maßnahmenstufe nach dem ab [DATE] geltenden Recht erreicht zu haben.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Maßnahmen nach dem Fahreignungs-Bewertungssystem (Punkte, Stufen, Übergangsrecht), aber entscheidet zur Entziehung der Fahrerlaubnis, nicht speziell zur Anordnung einer Nachschulung."
+  }
+}

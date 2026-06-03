@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch war nicht zu berücksichtigen, ob und inwieweit der Kläger im Zeitpunkt der Entscheidung des Gerichts seine Steuerverbindlichkeiten bereits abgebaut hatte. Es kam allein darauf an, dass der Kläger sich in dem für die Beurteilung maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung,\n\nFall-Text (gekürzt):\nTenor Der Antrag der Klägerin auf Zulassung der Berufung gegen den Gerichtsbescheid des Verwaltungsgerichts Arnsberg vom [DATE] wird abgelehnt. Die Klägerin trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird auch für das Zulassungsverfahren auf 0 Euro festgesetzt G r ü n d e\nDas Zulassungsvorbringen der Klägerin begründet keine ernstlichen Zweifel an der Richtigkeit des angefochtenen Gerichtsbescheids . Zweifel in diesem Sinn sind anzunehmen, wenn ein einzelner tragender Rechtssatz oder eine erhebliche Tatsachenfeststellung des Verwaltungsgerichts mit schlüssigen Gegenargumenten in Frage gestellt werden.\nDas Verwaltungsgericht hat sich für die Annahme der Unzuverlässigkeit auf die Nichterfüllung steuerlicher Zahlungspflichten, die in der Zusammenschau mit weiteren Umständen den Schluss auf eine anhaltende mangelnde wirtschaftliche Leistungsfähigkeit rechtfertige, gestützt .\nDie Rüge der Klägerin, die Prognose des Beklagten betreffend die Annahme der Unzuverlässigkeit der Klägerin sei auf unzutreffende Tatsachen gestützt, da die aufgeführten Verbindlichkeiten im Zeitpunkt des Erlasses des angefochtenen Bescheides nicht bestanden hätten und außerdem bei Vorhandensein eines tragfähigen Sanierungskonzepts widerlegt seien, ist schon nicht schlüssig. Die Klägerin hat die Unrichtigkeit der der angefochtenen Entscheidung zugrundeliegenden Annahmen zu den bestehenden, ihr im Tatbestand im Einzelnen offengelegten Außenständen und einem fehlenden Sanierungskonzept lediglich pauschal behauptet, nicht aber dem Erfordernis des [REF] entsprechend dargelegt. Dazu hätte jedoch nicht zuletzt deshalb Anlass bestanden, weil die Klägerin schon der Klageerwiderung nicht substantiiert entgegengetreten war. Darin hat der Beklagte als Ergebnis seiner Überprüfung der Behauptung der Klägerin, „Einiges“ sei schon bezahlt, detailliert mitgeteilt, dass die der Prognoseentscheidung zugrundeliegenden Rückstände bis Ende [DATE] insgesamt sogar weiter angestiegen waren. Einen glaubhaften, nachvollziehbaren Sanierungsplan hat die Klägerin ebenso wenig vorgelegt.\nDer der Sache nach auf die Verletzung rechtlichen Gehörs und der Sachaufklärungspflicht und damit auf einen Verfahrensmangel im Sinne von [REF] bezogene Einwand, das Verwaltungsgericht habe die Klägerin zur Vorlage des Sanierungskonzepts auffordern müssen, greift nicht durch. Das Verwaltungsgericht war zu einer solchen Aufklärung nicht verpflichtet. Die Klägerin hat nach wie vor nicht einmal vorgetragen, welches Konzept sie verfolgt haben will, geschweige denn es nunmehr vorgelegt. Das Verwaltungsgericht hingegen hat sowohl im Tatbestand der angefochtenen Entscheidung Vorbringen der Klägerin zur Frage der Rückführung der offenen Verbindlichkeiten und zur Entwicklung des Insolvenzverfahrens aufgenommen, als auch dieses in den Entscheidungsgründen gewürdigt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Unzuverlässigkeit wegen Steuerrückständen und den maßgeblichen Zeitpunkt (Erlass des Bescheids), enthält aber keine klare Aussage zur Unerheblichkeit späteren Schuldenabbaus bei Gerichtsentscheidung."
+  }
+}

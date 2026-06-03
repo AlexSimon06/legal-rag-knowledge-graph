@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Antrag ist zulässig. Er ist nach [REF] statthaft. Ein Verfahren nach [REF] kommt mangels Vorliegens eines Verwaltungsakts nicht in Betracht . Darüber hinaus besteht auch das erforderliche Rechtsschutzinteresse. Zwar ist bei einem Antrag nach [REF] die vorherige Stellung eines Antrags bei der zuständigen Behörde stets Sachurteilsvoraussetzung und damit Voraussetzung für die Annahme eines Rechtsschutzinteresses. im Vorfeld einer Abschiebung ist der Antragsteller eines Antrags nach [REF] damit regelmäßig verpflichtet, gegenüber der zuständigen Ausländerbehörde einen Antrag auf vorläufige Aussetzung der Abschiebung zu stellen. Vorliegend hat die Antragstellerin mit ihrem Antrag auf Erteilung einer Beschäftigungsduldung nach [REF] zuletzt am [DATE] hinreichend zum Ausdruck gebracht, dass sie die Aussetzung ihrer Abschiebung begehrt. [DATE]\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde des Antragstellers wird der Beschluss des Verwaltungsgerichts Sigmaringen vom [DATE] [REF] , die Bewilligung von Prozesskostenhilfe für den Eilantrag abzulehnen, geändert. Dem Antragsteller wird für das Verfahren vor dem Verwaltungsgericht Prozesskostenhilfe ohne Ratenzahlung bewilligt und Rechtsanwalt ... ...-..., ..., beigeordnet, soweit der Antragsteller die Aussetzung der Abschiebung bis zum Abschluss seines Asylverfahrens verfolgt hat. Gründe 0\nDer Antragsteller wendet sich mit seiner Beschwerde bei sachdienlicher Auslegung gegen die Ablehnung der Gewährung von Prozesskostenhilfe für den Antrag auf Aussetzung der Abschiebung bis zum Abschluss seines Asylverfahrens, bezüglich dessen beim erkennenden Gerichtshof ein Antrag auf Berufungszulassung anhängig ist . 0\nNach [REF] entscheidet der Vorsitzende nach Erledigung des Rechtsstreits in der Hauptsache nicht nur über die Kosten des Hauptsacheverfahrens, sondern auch über einen als Annex zur Hauptsache gestellten Antrag auf Prozesskostenhilfe. Dies gilt nach [REF] in Berufungsverfahren sowie entsprechend für Beschwerdeverfahren . Sinn und Zweck der Regelung ist es, eine Befassung des gesamten Spruchkörpers dann entbehrlich zu machen, wenn nach Erledigung der Hauptsache im erledigten Verfahren nur noch Nebenentscheidungen zu treffen sind. So liegt der Fall hier aber nicht. Im Beschwerdeverfahren ist keine Nebenentscheidung zu treffen, wie sie die Regelung des [REF] im Auge hat, sondern zu entscheiden, ob dem Kläger zu Recht Prozesskostenhilfe für den ersten Rechtszug versagt wurde. Eine Erledigung ist insoweit nicht eingetreten. Auch die Tatsache, dass es sich bei [REF] um eine die Vorschriften über den gesetzlichen Richter modifizierende Ausnahmevorschrift handelt, spricht dagegen, sie über ihren Wortlaut hinaus erweiternd auszulegen . 0\nNach der Rechtsprechung des Senats ist die rückwirkende Bewilligung von Prozesskostenhilfe für das Verfahren vor dem Verwaltungsgericht trotz zwischenzeitlich eingetretener Hauptsacheerledigung zulässig, denn im maßgeblichen Zeitpunkt der Bewilligungsreife des Prozesskostenhilfeantrages war die Rechtsverfolgung noch i.S.d. [REF] „beabsichtigt“ . 0\nNach [REF] ist einer Partei, die nach ihren persönlichen und wirtschaftlichen Verhältnissen die Kosten der Prozessführung nicht aufbringen kann, Prozesskostenhilfe zu gewähren, wenn die beabsichtigte Rechtsverfolgung hinreichende Aussicht auf Erfolg bietet und nicht mutwillig erscheint. 0\nDie vom Antragsteller beabsichtigte Rechtsverfolgung bot zum Zeitpunkt der Bewilligungsreife des Prozesskostenhilfegesuchs hinreichende Aussicht auf Erfolg. Bezüglich der Erfolgsaussicht reicht es aus, wenn sich die Erfolgsaussicht des Antrags als offen darstellt . 0\nIn Anwendung dieser Grundsätze war dem Antragsteller die beantragte Prozesskostenhilfe zu bewilligen, da ihm entgegen der Auffassung des Verwaltungsgerichts zur Durchführung seines Asylverfahrens der Aufenthalt wohl zu gestatten war. Der erkennende Gerichtshof hat mit Urteil vom [DATE] entschieden, dass die Antragsfiktion des [REF] auch für Kinder gilt, die wie der Antragsteller vor dem In-Kraft-Treten dieser Bestimmung im Bundesgebiet geboren wurden. Diese Rechtsauffassung hat das Bundesverwaltungsgericht mit Urteilen vom heutigen Tag bestätigt. Auf den ebenfalls am heutigen Tag ergangenen Beschluss der Berichterstatterin im Verfahren [REF] wird ergänzend verwiesen. 0\nDer Antragsteller war nach seinen persönlichen und wirtschaftlichen Verhältnissen auch nicht in der Lage, die Kosten der Prozessführung aufzubringen, da er ausweislich der von ihm vorgelegten Unterlagen weder über eigenes Einkommen noch über Vermögen verfügt. 0\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt PKH und Eilantrag zur Aussetzung der Abschiebung, aber nicht die Statthaftigkeit/Rechtsschutzinteresse oder die Pflicht zum vorherigen Behördenantrag wie in der Query."
+  }
+}

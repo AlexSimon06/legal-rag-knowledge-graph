@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDiese Einschätzung, die sich mit derjenigen des 0. Senats im Beschluss vom 0. [DATE] [REF] , S. 0 des amtlichen Umdrucks, deckt, wird durch das Zulassungsvorbringen nicht ernstlich in Frage gestellt. Der Kläger setzt der nachvollziehbaren Bewertung des Gebietscharakters durch das Verwaltungsgericht lediglich seine gegenteilige Auffassung entgegen, ohne Gegenargumente zu liefern, die zu einer anderslautenden Gebietsklassifizierung führen könnten. Mit der Erwägung, dass in den letzten Jahren auf den ebenfalls südlich der Q. Straße gelegenen Flurstücken 0, 0, 0 und 0 ein Doppelhaus und andere Bauvorhaben entstanden seien, mit denen die Beklagte selbst eine Verfestigung des Bebauungszusammenhangs bewirkt habe, hat sich bereits der 0. Senat im Beschluss vom [DATE] [REF] , S. 0 des amtlichen Umdrucks, befasst. Er hat dazu ausgeführt, dass der Kläger damit schon nicht dartue, die von ihm vorgetragene \"Verfestigung\" sei bereits im grundsätzlich maßgebenden Zeitpunkt der Erteilung der Baugenehmigung eingetreten. Ferner lasse das Vorbringen des Klägers nicht deutlich werden, dass die ihm zufolge nunmehr aus 0 Ein und Zwei beziehungsweise Mehrfamilienhäusern mit insgesamt 0 Wohneinheiten bestehende Gebäudeansammlung den üblichen siedlungsstrukturellen Gegebenheiten im Bereich der Beklagten entspreche. Anlass, von dieser Wertung in Anbetracht des Zulassungsvorbringens abzurücken, zeigt der Kläger nicht mit seiner ergänzenden Einlassung auf, das Gebiet habe früher zu der Gemeinde F. gehört, deren Ortszentrum bis zur B. reiche; bei der Beurteilung der Gebietsqualität müsse die Trasse der A 0, die mitten durch das Baugebiet laufe, hinweggedacht werden. Der Siedlungssplitter, in dem das Grundstück des Klägers liegt, nimmt nicht am Bebauungszusammenhang des Ortsteils F. für den es auf die tatsächlich vorhandene Bebauung ankommt teil. Der Ortsteil F. wird im Osten von der in nord-südlicher Richtung verlaufenden A 0 begrenzt. Der westliche Rand des in Rede stehenden Siedlungssplitters ist ausweislich des vorliegenden aussagekräftigen Karten und Luftbildmaterials ca. 0 m von der Autobahntrasse entfernt, ohne dass er über eine zusammenhängende Bebauung mit dem Ortsteil F. verbunden wäre.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage bezieht sich auf eine rechtliche Bewertung von Bebauungsfragen und Gebietsklassifizierungen.",
+    "bm25_query": "Bebauungszusammenhang Gebietsklassifizierung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bebauungsplan",
+      "Gebietsklassifizierung",
+      "Verwaltungsgericht",
+      "Baugenehmigung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bau- und Planungsrecht",
+      "Verwaltungsrecht und Bebauung",
+      "Rechtsmittel im Verwaltungsverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 0.5
+    }
+  }
+}

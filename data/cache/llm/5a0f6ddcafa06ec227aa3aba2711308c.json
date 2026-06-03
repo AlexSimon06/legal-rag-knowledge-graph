@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer BFH hat es in einer Entscheidung vom [DATE] als zweifelhaft angesehen, ob Knock-out-Zertifikate als Termingeschäfte steuerbar sind. Orientiere man sich ‑ wie das Gesetz ‑ am Zivilrecht, handele es sich bei dem Zertifikat nicht um ein typisches Termingeschäft, sondern um ein sogenanntes Kassageschäft, bei dem der Anleger sofort Barvermögen oder einen Kreditbetrag einsetzen müsse. Nach der ständigen Rechtsprechung des Bundesgerichtshofs seien Börsentermingeschäfte standardisierte Verträge, die von beiden Seiten erst zu einem späteren Zeitpunkt, dem Ende der Laufzeit, zu erfüllen seien und einen Bezug zum Terminmarkt hätten. Indexzertifikate seien regelmäßig keine Börsentermingeschäfte; sie seien strukturierte Finanzprodukte in der Form einer Inhaberschuldverschreibung, die den Anspruch des Inhabers gegen den Emittenten auf Zahlung eines Geldbetrages verbrieften, dessen Höhe vom Stand der zugrunde gelegten Basiswerte abhänge. Indes werde bei sogenannten Hebelprodukten wie sie Hebel-, Knock-out oder Turbozertifikate darstellten, im Schrifttum eine differenzierende Auffassung vertreten. Knock-outs seien spezielle Terminkontrakte, die mit begrenzter oder unbegrenzter Laufzeit angeboten würden. Der Anleger könne sowohl auf steigende als auch auf fallende Kurse setzen. Wegen der ausgeprägten Hebelwirkung von Knock-out-Produkten könne der Anleger überproportional an der Entwicklung des Basiswertes partizipieren; die Hebelwirkung ergebe sich daraus, dass das Hebelprodukt wesentlich weniger koste als der Basiswert. Werde ein solches Knock-out-Produkt vorzeitig fällig, weil der Kurs des Basiswertes die jeweilige Knock-out-Schwelle berühre oder unter beziehungsweise überschreite, verfalle das Wertpapier als wertlos. Die Position des Inhabers eines solches Zertifikates werde im Schrifttum als mit der aus einem Finanztermingeschäft vergleichbar gewürdigt. Beide hätten nur die Chance, einen endgültigen Anspruch zu erlangen. Allein die Tatsache, dass die Option aufschiebend bedingt, die Schuldverschreibung auflösend bedingt sei, möge nach dieser Auffassung eine unterschiedliche Bewertung nicht zu rechtfertigen, so dass auch derartige auflösend bedingte Schuldverschreibungen bei der notwendigen Gesamtbetrachtung als Finanztermingeschäfte zu qualifizieren seien.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die steuerliche Einordnung von Knock-out-Zertifikaten und deren Vergleich zu Termingeschäften.",
+    "bm25_query": "Knock-out-Zertifikate Termingeschäfte Kassageschäfte",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Knock-out-Zertifikate",
+      "Termingeschäfte",
+      "Kassageschäfte",
+      "Börsentermingeschäfte",
+      "Finanztermingeschäfte"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Steuerrecht und Finanzinstrumente",
+      "Wertpapierrecht und Derivate",
+      "Börsenrecht und Handelsgeschäfte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

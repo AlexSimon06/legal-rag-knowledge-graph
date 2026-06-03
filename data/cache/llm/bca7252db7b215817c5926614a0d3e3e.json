@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch arbeite seit 3 Jahren in einem Büro und mein Chef hat mir vor kurzem ein Arbeitszeugnis ausgestellt, das sehr negativ ist. Darin steht, ich wäre unzuverlässig, was nicht stimmt. Ich habe immer meine Arbeit gemacht und frage mich, wie ich gegen dieses schlechte Zeugnis vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Die sofortige Beschwerde der Beschwerdeführerin gegen den Beschluss des Arbeitsgerichts Koblenz vom [DATE] [REF] wird zurückgewiesen. Die Beschwerdeführerin hat die Kosten des Beschwerdeverfahrens zu tragen. Der Wert des Beschwerdeverfahrens wird auf 0 EUR festgesetzt. Die Rechtsbeschwerde wird nicht zugelassen. Gründe\nDas Arbeitsgericht ist im angefochtenen Beschluss zutreffend davon ausgegangen, dass der Antrag des Gläubigers auf Verhängung von Zwangsmitteln zur Erzwingung der Verpflichtung der Schuldnerin aus dem Vergleich vom [DATE] , dem Gläubiger ein wohlwollendes, qualifiziertes Arbeitszeugnis zu erteilen, vorliegend begründet ist. Insoweit wird zur Vermeidung von Wiederholungen auf Seite 0, 0 der angefochtenen Entscheidung\nDas Beschwerdevorbringen der Beschwerdeführerin rechtfertigt keine abweichende Beurteilung des hier maßgeblichen Lebenssachverhalts. Denn insoweit wird lediglich unsubstantiiert behauptet, bereits im [DATE] sei das streitgegenständliche Zeugnis dem Gläubiger übersandt worden. Diese Einwendung war bereits im erstinstanzlichen Verfahren nicht näher substantiiert behauptet, vom Arbeitsgericht zu Recht aber deshalb nicht berücksichtigt worden. Auch im Beschwerdeverfahren fehlt es an jeglichen näheren Angaben, wann die Schuldnerin und Beschwerdeführerin ihrer durch Vergleich übernommenen Verpflichtungen nachgekommen sein will. Ein derartiges Vorbringen ist nicht einlassungsfähig.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Zwangsmittel zur Erzwingung eines wohlwollenden, qualifizierten Arbeitszeugnisses, nicht die inhaltlichen Maßstäbe gegen negative Bewertungen."
+  }
+}

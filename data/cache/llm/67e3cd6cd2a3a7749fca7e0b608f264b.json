@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie konkrete Gefahr, jedenfalls unmenschlicher oder erniedrigender Behandlung unterworfen zu werden, resultiert dabei daraus, dass Christen häufig von iranischen Behörden und Sicherheitskräften drangsaliert, festgenommen, verhört, ohne Kontakte in Haft gehalten, misshandelt, gefoltert, angeklagt und verurteilt werden. „Outen“ als Christ ist in der derzeitigen Lage im Iran extrem gefährlich. Von einer sehr bedrohlichen Lage für konvertierte Christen im Iran ist auszugehen. Aufgrund dieser Erkenntnisse kommt der Hessische Verwaltungsgerichtshof im Lichte einer verfassungs und europakonformen Auslegung zu der Erkenntnis, dass muslimische Konvertiten, die einer evangelikalen oder freikirchlichen Gruppierung angehören, spätestens dann einer konkreten Gefahr für Leib oder Leben ausgesetzt sind, wenn sie sich im Iran zu ihrem christlichen Glauben bekennen und Kontakt zu einer solchen Gruppierung aufnehmen. Sie müssen dann mit Inhaftierung, körperlichen Übergriffen, Einschüchterungen und oder sonstigen erniedrigenden Maßnahmen durch iranische Sicherheitskräfte rechnen. Die Gefahrenmomente haben sich so verdichtet, dass von einer konkreten Gefahr für jeden einzelnen Konvertierten auszugehen ist. Denn gerade wenn bei christlichen Konvertiten entsprechende Maßnahmen gegen Angehöriger bestimmter Personengruppen mehr oder weniger regelmäßig angewandt werden, begründet dies ein allgemein wirkendes Abschiebungsverbot, so dass eine ernsthafte Gefahr anzunehmen ist . Demnach besteht im Fall einer ernsthaften Konversion ein Abschiebungsverbot .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage zu Menschenrechten und Asylrecht im Iran erfordert umfassende Recherche.",
+    "bm25_query": "Konkrete Gefahr für Christen im Iran, Abschiebungsverbot",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Menschenrechte",
+      "Asylrecht",
+      "Konversion",
+      "Abschiebungsverbot",
+      "Religiöse Verfolgung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und religiöse Verfolgung",
+      "Menschenrechte im Iran",
+      "Konversion und Schutzstatus"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

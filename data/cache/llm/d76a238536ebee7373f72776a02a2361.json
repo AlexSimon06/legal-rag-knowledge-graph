@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEbenfalls am [DATE] entschied das Bundesverfassungsgericht über den Antrag auf Erlass einer einstweiligen Anordnung bezüglich der Duldung des Protestcamps im Hamburger Stadtpark. Es verpflichtet die Beklagte vertreten durch die Behörde für Inneres und Sport , über die Duldung der Veranstaltung mit dem Motto „Antikapitalistisches Camp Alternativen zum Kapitalismus leben und sichtbar machen“ als Versammlungsbehörde nach Maßgabe der Entscheidungsgründe versammlungsrechtlich zu entscheiden. Die vorliegende Verfassungsbeschwerde werfe mit der Frage, ob und in welchem Umfang [REF] die Einrichtung von Protestcamps unter Inanspruchnahme öffentlicher Anlagen schütze, schwierige und in der verfassungsrechtlichen Rechtsprechung ungeklärte Fragen auf . Diese Fragen könnten im Rahmen des Eilrechtsschutzes nicht beantwortet werden, sondern müssten nach Aufbereitung durch die Fachgerichte einem Verfahren in der Hauptsache vorbehalten bleiben . Die allein mögliche Folgenabwägung falle teilweise zugunsten des Antragstellers aus. Als Regelung im Rahmen des Eilrechtsschutzes sei ein Ausgleich geboten, der dem Antragsteller die Durchführung eines Protestcamps anlässlich des G0-Gipfels möglichst weitgehend ermögliche, andererseits müssten aber nachhaltige Schäden des Stadtparks verhindert und die diesbezüglichen Risiken für die öffentliche Hand möglichst gering gehalten werden. Danach sei anzuordnen, dass die Versammlungsbehörde das vom Antragsteller geplante Protestcamp vorsorglich den Regeln des Versammlungsrechts zu unterstellen habe . Wörtlich führt das Gericht aus:\n\nFall-Text (gekürzt):\nDanach kann das Bundesverfassungsgericht im Streitfall einen Zustand durch einstweilige Anordnung vorläufig regeln, wenn dies zur Abwehr schwerer Nachteile oder aus einem anderen wichtigen Grund zum gemeinen Wohl dringend geboten ist . Die Gründe, die für die Verfassungswidrigkeit des angegriffenen Hoheitsakts vorgetragen werden, bleiben dabei grundsätzlich außer Betracht; eine materielle Überprüfung der angegriffenen Entscheidung ist nicht Gegenstand des vorläufigen Rechtsschutzverfahrens.\nHier ist nicht ersichtlich, dass die vom Verwaltungsgerichtshof im Wege des vorläufigen Rechtsschutzes bestätigte Auflage, wonach der Antragstellerin untersagt wurde, bei dem von ihr angemeldeten Aufzug Gegenstände jeglicher Art mit Ausnahme handelsüblicher Tabakwaren, aber insbesondere Fackeln abzubrennen, einen hinreichend schweren Nachteil für die Antragstellerin darstellt, der zu einem Einschreiten des Bundesverfassungsgerichts im Wege der einstweiligen Anordnung zwingen würde. Die angemeldete Versammlung kann unter dem beabsichtigten Motto und im Wesentlichen in der beabsichtigten Form stattfinden. Es ist jedenfalls nicht erkennbar, dass allein die hier in Rede stehende Auflage den Demonstrationserfolg in einer einen schweren Nachteil im Sinne des [REF] bewirkenden Weise gefährdet.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Eilrechtsschutz im Versammlungsrecht, jedoch zu Fackelverbot bei Aufzug, nicht zur Duldung eines Protestcamps/öffentlicher Anlagen. Daher nur teilrelevant zur Query."
+  }
+}

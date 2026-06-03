@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMacht der Antragsteller eine Verletzung des Abwägungsgebots geltend, so muss er einen Belang als verletzt bezeichnen, der für die Abwägung beachtlich war. Private Belange sind in der Abwägung nur insoweit zu berücksichtigen, als sie in der konkreten Planungssituation einen städtebaulich relevanten Bezug haben. Nicht abwägungsbeachtlich sind hiernach insbesondere geringwertige oder mit einem Makel behaftete Interessen sowie solche, auf deren Fortbestand kein schutzwürdiges Vertrauen besteht, oder solche, die für die Gemeinde bei der Entscheidung über den Plan nicht erkennbar waren . Zwar ist die Prüfung der Antragsbefugnis nicht unter Auswertung des gesamten Prozessstoffes vorzunehmen und sie darf nicht in einem Umfang und einer Intensität erfolgen, die einer Begründetheitsprüfung gleichkommt. Andererseits muss das Normenkontrollgericht widerstreitendes Vorbringen des Antragsgegners, auf dessen Grundlage sich die maßgeblichen Tatsachenbehauptungen in der Antragsschrift als offensichtlich unrichtig erweisen, nicht ausblenden, sondern kann auf der Grundlage des wechselseitigen Schriftverkehrs darüber befinden, ob es einen abwägungserheblichen Belang des Antragstellers geben kann . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Verletzung des Abwägungsgebots, städtebauliche Relevanz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Abwägungsgebot",
+      "Antragsbefugnis",
+      "Normenkontrollgericht",
+      "städtebauliche Planung",
+      "interessenabwägung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Abwägung",
+      "Städtebaurecht und Planungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

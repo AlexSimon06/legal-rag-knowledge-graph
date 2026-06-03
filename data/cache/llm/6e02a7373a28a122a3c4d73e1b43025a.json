@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Kläger legte dagegen am [DATE] Widerspruch ein. Zu dessen Begründung trug er vor, der Standort befinde sich in einem Mischgebiet, das durch Fremdwerbeanlagen zulässig genutzt werden könne. Eine Ortsbildbeeinträchtigung sei nicht zu befürchten. Die Werbetafel sei nicht überdimensioniert, sondern orientiere sich ihrem Maß nach an der Bestandsbebauung. Ein generalisierender Fremdwerbeausschluss durch Satzung sei nach der Rechtsprechung des Bundesverwaltungsgerichts unzulässig. Die Satzung nehme keine Binnendifferenzierung vor und überziehe nach der BauNVO inhomogene Gebietstypen mit einem großflächigen Fremdwerbeausschluss. Im Satzungsgebiet befänden sich Fremdwerbeanlagen im Euroformat . Unter Verweis auf das Urteil des OVG Nordrhein-Westfalen vom [DATE] [REF] führte der Kläger aus, es bedürfe einer konkreten Verkehrsgefährdung, um einen Verstoß gegen § 0 LBO anzunehmen. Daran fehle es vorliegend. Es gebe am Vorhabenstandort keinen Unfallschwerpunkt und die Werbetafel verdecke den freien Blick nicht. Die Straßenführung sei gerade und übersichtlich. Die Werbetafel wirke auch nicht verunstaltend im Sinne der Rechtsprechung des VGH Baden-Württemberg . Die ... in Sinsheim sei eine modern geprägte Durchgangsstraße, in der eine Plakatanschlagtafel normal wirke. Es fehle an einer besonders schutzwerten näheren Umgebung.0\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt. Die Klägerin trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird für das Zulassungsverfahren auf die Wertstufe bis 0 EUR festgesetzt.\nDie Klägerin meint, die vom Beklagten für die Grundgebühr nach der Nennleistung des verwendeten Wasserzählers gewählte Maßstabsregelung verstoße wegen unzureichender Binnendifferenzierung gegen den allgemeinen Gleichheitssatz des [REF] . Als Eigentümerin eines mit einem Einfamilienhaus bebauten Grundstücks habe sie nach der einschlägigen Satzungsbestimmung bei Verwendung eines Wasserzählers mit dem gleichen Nenndurchfluss wie der Eigentümer eines 0-Parteien-Mehrfamilienhauses die gleiche Grundgebühr zu zahlen, obwohl letzterer wesentliche höhere verbrauchsunabhängige Vorhaltekosten verursache. Mit dieser Überlegung stellt sie die Ergebnisrichtigkeit des verwaltungsgerichtlichen Urteils nicht in Frage. Insbesondere legt die Klägerin nicht, wie erforderlich , dar, warum hinsichtlich eines mit einem Mehrparteienhaus bebauten Grundstücks höhere verbrauchsunabhängige Kosten verursacht werden. Denn es entspricht der Eigenart derartiger Kosten, grundsätzlich ohne Rücksicht auf die Höhe des Verbrauchs zu entstehen, somit regelmäßig nicht mit wachsender Personenzahl anzusteigen. Die weitere Überlegung greift nicht durch, ein Wahrscheinlichkeitsmaßstab könne nicht ohne konkreten Bezug auf die Gegebenheiten der jeweiligen Gemeinde gewählt werden. Nach der höchstrichterlichen und obergerichtlichen Rechtsprechung ist die Erhebung einer verbrauchsunabhängigen Grundgebühr, die sich nach einem an Art und Umfang der aus der Lieferbereitschaft abrufbaren Arbeitsleistung orientierten Wahrscheinlichkeitsmaßstab bemisst, zulässig, soweit einzelne Gebührenschuldner im Verhältnis zu anderen nicht übermäßig hoch belastet werden.\nVgl. BVerwG, Beschlüssr vom [DATE] [REF] , NVwZ-RR [DATE] , 0; und vom [DATE] [REF] , KStZ [DATE] , 0; OVG NRW, Beschlüsse vom 0. Mai [DATE] [REF] , u.a.; Schleswig-Holsteinisches OVG, Entscheidung vom 0. November [DATE] [REF] , juris.\nDie Berufung ist auch nicht wegen der geltend gemachten grundsätzlichen Bedeutung der Rechtssache zuzulassen. Die in der Antragsschrift aufgeworfene Frage einer Binnendifferenzierung bei dem streitgegenständlichen Wahrscheinlichkeitsmaßstab für ländlich geprägte Gemeinden bedarf keiner Beantwortung in einem Berufungsverfahren. Sie ist nach der vorerwähnten Rechtsprechung prinzipiell im verneinenden Sinne geklärt. Die Antragsbegründungsschrift lässt keinen darüber hinaus gehenden Klärungsbedarf erkennen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Wassergebühren (Grundgebühr/Wahrscheinlichkeitsmaßstab) und Gleichheitssatz, nicht Fremdwerbeanlagen, Bau- oder Verkehrsrecht. Für Werbetafel-/Satzungsfrage nicht einschlägig."
+  }
+}

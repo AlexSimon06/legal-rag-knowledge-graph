@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Wochen einen Bußgeldbescheid wegen Falschparkens bekommen, allerdings war ich zu der Zeit gar nicht in der Stadt, sondern auf Geschäftsreise. Ich habe nachgefragt, ob die Beamten einen Beweis für meine angebliche Tat haben, aber ich habe bisher keine Antwort erhalten. Nun möchte ich Widerspruch einlegen, weil ich mir sicher bin, dass es ein Fehler ist, weiß aber nicht genau, wie ich das machen soll.\n\nFall-Text (gekürzt):\nAus der in der Akte befindlichen Verteidigungsanzeige vom [DATE] kann der Rückschluss gezogen werden, dass der Betroffene den lediglich im Bußgeldbescheid genannten Anhörungsbogen vom [DATE] erhalten hat. Mit der Anordnung der Versendung des Anhörungsbogens am [DATE] ist Verjährungsunterbrechung eingetreten. Der Lauf der 0monatigen Verjährungsfrist begann erneut.\nInnerhalb dieser Verjährungszeit ist zwar der Bußgeldbescheid erlassen worden, er ist aber ausweislich der in der Akte befindlichen Zustellungsurkunde nicht wirksam zustellt worden . Der Bußgeldbescheid ist nicht an einen der beiden, von dem Betroffenen beauftragten Rechtsanwälte adressiert worden. Aber nur sie waren ermächtigt, die Zustellung in Empfang zu nehmen . Da mit der Zustellung die Frist zur Einlegung eines Einspruchs beginnt, kommt eine Heilung des Zustellungsmangels durch den tatsächlichen Zugang bei einem der bevollmächtigten Anwälte nicht in Betracht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung betrifft Zustellungsmangel und Beginn der Einspruchsfrist. Für die Frage, wie gegen den Bescheid (Falschparken) vorzugehen ist, nur mittelbar relevant."
+  }
+}

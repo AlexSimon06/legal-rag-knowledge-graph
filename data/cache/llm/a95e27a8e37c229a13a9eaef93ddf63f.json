@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe ein kostspieliges Fitnessgerät online bestellt und bei der Lieferung festgestellt, dass es beschädigt war. Der Lieferdienst hat mir gesagt, ich solle mich an den Verkäufer wenden, doch der weigert sich, mir zu helfen und sagt, ich müsse selbst für die Rücksendung zahlen. Ich finde das nicht fair.\n\nFall-Text (gekürzt):\nTenor Auf die sofortige Beschwerde des Beklagten wird der Beschluss der 0. Zivilkammer des Landgerichts Lüneburg vom [DATE] geändert: Dem Beklagten wird zur Verteidigung gegen die Klage Prozesskostenhilfe bewilligt. Ihm wird Rechtsanwalt ... in ... beigeordnet. Die Entscheidung ergeht gerichtsgebührenfrei. außergerichtliche Kosten werden nicht erstattet. Gründe\nDie gemäß [REF] statthafte und auch im Übrigen zulässige, insbesondere fristgerecht eingelegte sofortige Beschwerde des Beklagten hat nach dem derzeitigen Sach und Streitstand Erfolg.\nDie Klägerin hat die von der Insolvenzschuldnerin gelieferten Stoffe und Materialien auf Grund eines Vertrages, der bislang nicht vorgelegt worden ist, zu Bekleidungsgegenständen verarbeitet. 0 Vorbehaltlich anderer Regelungen in dem zwischen der Klägerin und der Insolvenzschuldnerin geschlossenen Vertrag über das Herstellen der Bekleidungsgegenstände berührte die Verarbeitung der von der Insolvenzschuldnerin gelieferten Stoffe und Materialien die Eigentumsverhältnisse an der Ware nicht. Nach [REF] erwirbt, wer durch Verarbeitung eines oder mehrerer Stoffe eine neue bewegliche Sache herstellt, das Eigentum an ihr, sofern nicht der Wert der Verarbeitung erheblich geringer ist als der Wert des Stoffes. Als Hersteller im Sinne dieser Vorschrift kommt hierbei nicht die Klägerin in Betracht. Denn \"herstellen\" bedeutet in [REF] nicht selbst verarbeiten oder umbilden. Die Verkehrsanschauung sieht vielmehr als den Hersteller den Geschäftsherrn des Verarbeitungs oder Umbildungsvorganges an. Daher kann auch derjenige, der einen Stoff auf Grund eines Werkvertrages zu einer neuen Sache verarbeiten lässt, deren Hersteller im Verkehrssinn sein .\nHier ist die Insolvenzschuldnerin als Hersteller anzusehen, weil sie das wirtschaftliche Risiko der im Wege der Lohnveredelung werteschaffenden Arbeit trägt. Sie traf das Fehlschlagen des Absatzes der von der Klägerin gefertigten Bekleidung unmittelbar.\nZwar ist durch die Neuregelung des [REF] im Zuge der Schuldrechtsreform der Anwendungsbereich des Werkvertragsrechts zu Gunsten des Kaufrechts stark eingeschränkt worden. Auf Werklieferungsverträge findet gemäß [REF] nunmehr Kaufrecht Anwendung. Den Unternehmer trifft damit die Pflicht, dem Besteller das Eigentum an der neu hergestellten Sache, hier also der Bekleidung zu verschaffen. Diese Pflicht läuft aber leer, wenn der Unternehmer nicht das Eigentum an der neuen Sache erwirbt, weil nicht er sondern der Besteller als Hersteller im Sinne des [REF] zu qualifizieren ist.\nDeswegen den Unternehmer stets als Hersteller anzusehen, überzeugt indessen nicht, weil diese Ansicht ein Leerlaufen der Pflicht des Unternehmers aus § 0 S. 0, 0 Abs. 0 S. BGB nicht völlig verhindern kann. Denn in dem Fall, dass der Wert der Verarbeitung hinter dem Stoffwert wesentlich zurückbleibt, erwirbt der Unternehmer auch dann nicht gemäß [REF] das Eigentum, wenn man ihn als Hersteller ansieht. Daher gilt auch für die in [REF] geregelten Verträge, dass Hersteller derjenige ist, der das wirtschaftliche Risiko des Verarbeitungsvorgangs trägt. Insbesondere ist der Besteller in dem Fall Hersteller, dass der Unternehmer die neue Sache wie hier fast ausschließlich aus vom Besteller gelieferten Stoffen fertigt .\nDie Kostenentscheidung beruht auf [REF] . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Eigentumsübergang bei Verarbeitung (§ 950 BGB) und Werklieferung, nicht Verbraucherrechte bei Onlinekauf, Mangel bei Lieferung oder Rücksendekosten."
+  }
+}

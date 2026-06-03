@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe in den letzten Jahren für meine kranke Tante gesorgt, die mir ein Vermächtnis in ihrem Testament zugesprochen hat. Nun ist sie gestorben und ich habe erfahren, dass das Vermächtnis von einem anderen Erben angefochten wird. Ich mache mir Sorgen, ob ich mein Vermächtnis nun verlieren könnte.\n\nFall-Text (gekürzt):\nDas Rechtsmittel ist auch in der Sache begründet, weil das Grundbuchamt die gesetzlichen Voraussetzungen für die Ausübung des Berichtigungszwangs gegen den Beschwerdeführer nach [REF] nicht festgestellt hat. Nach dieser Vorschrift soll das Grundbuchamt, wenn das Grundbuch hinsichtlich der Eintragung des Eigentümers durch Rechtsübergang außerhalb des Grundbuchs unrichtig geworden ist, dem Eigentümer die Verpflichtung auferlegen, den Antrag auf Berichtigung des Grundbuchs zu stellen und die zur Berichtigung des Grundbuchs notwendigen Unterlagen dabei kann es sich insbesondere um einen Erbschein handeln zu beschaffen.\nEs genügt also nicht etwa die Feststellung, dass das Grundbuch hier durch den Tod der eingetragenen Eigentümerin unrichtig geworden ist. Vielmehr dürfen Maßnahmen des Berichtigungszwangs nur gegen den jetzigen Eigentümer mit dem Ziel getroffen werden, dass dieser einen Grundbuchberichtigungsantrag stellt und einen Erbschein erwirkt. Das Berichtigungszwangsverfahren nach [REF] ist ein Amtsverfahren der Grundbuchordnung. Die Ermittlungen müssen von Amts wegen so weit geführt werden, dass zur Überzeugung des Grundbuchamtes die Rechtsnachfolge feststeht , wobei das Grundbuchamt auch in diesem Stadium des Verfahrens bereits nach [REF] verfahren kann .\nDas Grundbuchamt stellt hier jedoch auch in den Gründen seiner Nichtabhilfeentscheidung nicht fest, dass der Beschwerdeführer als Miterbe nach der eingetragenen Eigentümerin berufen ist. Es ist ein privatschriftliches Testament der Erblasserin vom [DATE] eröffnet worden, in dem dem Wortlaut nach keine Erbeinsetzungen verfügt, sondern verschiedenen Personen lediglich einzelne Vermögensgegenstände zugewendet worden sind. Eigentümer wäre der Beschwerdeführer nur, wenn die Zuwendung des Betrages von 0 € an ihn und Frau I als auch nur quotale Erbeinsetzung zu verstehen wäre. Das Grundbuchamt hält jedoch nur die Zuwendung des verfahrensgegenständlichen Hausgrundstücks an die Eheleute L und Q für eine Erbeinsetzung, während es ausdrücklich offen lässt, ob auch die Zuwendung an den Beschwerdeführer als quotale Erbeinsetzung zu verstehen sei; darüber könne abschließend nur das Nachlassgericht entscheiden. Wenn das Grundbuchamt selbst es aber für zweifelhaft hält, ob der Beschwerdeführer als Erbe eingesetzt ist, kann es ihn nicht mit Zwangsgeldern anhalten, einen Erbscheinsantrag zu stellen. Im Übrigen sprechen nach dem Zusammenhang des privatschriftlichen Testaments derzeit die überzeugenderen Gründe für eine Auslegung der Zuwendung der ziffernmäßig genau bestimmten Geldbeträge, die in ihrer Gesamtsumme auch nicht das gesamte Geldvermögen erschöpfen, als Vermächtnis.\nDas Grundbuchamt kann in dieser Situation den Berichtigungszwang nur gegen andere Zuwendungsempfänger richten, deren Erbenstellung es selbst als festgestellt erachtet. In den Gründen seiner Nichtabhilfeentscheidung gibt das Grundbuchamt selbst zu erkennen, dass es im Wege der Testamentsauslegung L und Q als Erben ansieht, weil ihnen mit dem Hausgrundstück der Hauptvermögensgegenstand zugewendet worden ist. Solange das Grundbuchamt aber nicht die Feststellung trifft, dass gerade auch der Beschwerdeführer mit einer Quote als Erbe eingesetzt ist, ist es im Rahmen des [REF] gehindert, die Zwangsgeldfestsetzung gegen den Beschwerdeführer quasi als Druckmittel aufrecht erhalten, mag auch die Zwangsvollstreckung zur Beitreibung des Zwangsgeldes einstweilen ausgesetzt worden sein.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Grundbuchberichtigung und Zwangsmittel nach GBO; streift Auslegung Erbeinsetzung vs. Vermächtnis, beantwortet aber nicht die Frage der Anfechtung bzw. des Verlusts eines Vermächtnisses."
+  }
+}

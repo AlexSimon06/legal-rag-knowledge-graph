@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nFür die Konstellation der wirksam erfolgten Beschränkung der Berufung und der Erreichung des insoweit angestrebten Ziels ist die Pflicht des Berufungsführers, die gerichtlichen und außergerichtlichen Auslagen zu tragen, die bei einer innerhalb der Berufungsbegründungsfrist abgegebenen Beschränkungserklärung vermeidbar gewesen wären, uneingeschränkt anerkannt .\n\nFall-Text (gekürzt):\nDie klagende Werkunternehmerin hat den Beklagten als Besteller auf Erklärung der Abnahme von ihr erbrachter und mit 0 € berechneter Arbeiten an einem Balkongeländer in Anspruch genommen. Das mit der Klage angegangene Amtsgericht hat diesem Begehren mit Urteil vom [DATE] entsprochen und den Streitwert des Prozesses auf 0. € festgesetzt. Mit seiner Berufung dagegen hat der Beklagte weiterhin das Ziel der Klageabweisung verfolgt. Die Berufungskammer des Landgerichts hat mit Beschluss vom [DATE] den Wert des Beschwerdegegenstandes für das Berufungsverfahren auf einen Betrag bis zu 0. € festgesetzt und den Beklagten zugleich darauf hingewiesen, dass sie beabsichtige, das Rechtsmittel wegen Nichterreichens der Erwachsenheitssumme als unzulässig zu verwerfen. Gegen diese Wertfestsetzung durch das Landgericht richtet sich das „Rechtsmittel“ des Beklagten, mit welchem er eine Heraufsetzung des Wertes des Beschwerdegegenstandes auf 0 € erstrebt. II.\nDas „Rechtsmittel“ ist weder als sofortige Beschwerde im Sinne der [REF] statthaft noch als Streitwertbeschwerde gemäß [REF] eröffnet und deshalb als unzulässig zu verwerfen.\nDa das Landgericht vorliegend als Berufungszivilkammer und damit nicht „im ersten Rechtszug“ über den Beschwerdewert befunden hat, ist der angefochtene Beschluss nach dem eindeutigen Wortlaut von [REF] nicht mit einer sofortigen Beschwerde angreifbar. Abgesehen davon handelt es sich bei dem Beschluss über die von der Berufungskammer als zutreffend erachtete Höhe der Rechtsmittelbeschwer des Beklagten ohnehin nur um eine Zwischenentscheidung; die Festsetzung ist für ein mit der Hauptsache etwa weiter befasstes Rechtsmittelgericht auch nicht bindend.\nZwar ist nach herrschender Auffassung in Rechtsprechung und Schrifttum eine Beschwerde gegen die Streitwertfestsetzung durch das Landgericht als Berufungsgericht statthaft und zur Entscheidung hierüber das dem Landgericht nach der allgemeinen Gerichtsorganisation als das „nächsthöhere Gericht“ übergeordnete Oberlandesgericht berufen . 0 Das gilt jedoch nur für den Fall der Festsetzung des Gebührenstreitwertes für den zweiten Rechtszug nach dem GKG oder dem RVG, die zu unterscheiden ist von der hier in Rede stehenden Bestimmung des Rechtsmittelstreitwertes nach der ZPO. Da sich der Beklagte vorliegend allein gegen den festgesetzten Wert des Beschwerdegegenstandes für seine Berufung wendet, fällt es nicht in die Kompetenz des Oberlandesgerichts, über den „richtigen“ Rechtsmittelstreitwert des landgerichtlichen Berufungsverfahrens zu befinden . Das zu beurteilen fällt vielmehr in die Zuständigkeit des Bundesgerichtshofs , sofern der Beklagte gegen die zwischenzeitlich durch den weiteren Beschluss des Landgerichts vom [DATE] erfolgte Verwerfung seiner Berufung als unzulässig das nach [REF] eröffnete Rechtsmittel der Rechtsbeschwerde erhebt.\nDie Kostenentscheidung beruht auf [REF] . Bei unstatthaften Rechtsmitteln besteht in Kostensachen keine Gebührenfreiheit . Da Nr. 0 des Kostenverzeichnisses Anlage 0 zu [REF] für den Fall der Verwerfung der Beschwerde eine Festgebühr bestimmt, ist eine Wertfestsetzung für das von dem Senat gegnerlos durchgeführte Beschwerdeverfahren nicht veranlasst.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Streitwert-/Beschwerdewertfestsetzung und Zuständigkeit; keine Aussage zur Kostentragung bei (verspäteter) Beschränkung der Berufung. Daher für die Query nicht einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Frau und ich denken über eine Trennung nach. Was passiert mit unserem gemeinsamen Haus?\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Kindesvaters gegen den Beschluss des Amtsgerichts Bonn vom [DATE] 0 [REF] wird zurückgewiesen. Die Kosten des Beschwerdeverfahrens werden dem Kindesvater auferlegt.\nZu Recht und mit zutreffender Begründung hat das Amtsgericht der Antragstellerin die gemeinsame Wohnung S. in C. zur alleinigen Nutzung während der Zeit der Trennung ab dem [DATE] zugewiesen. Der Senat nimmt Bezug auf die zutreffenden Ausführungen in dem angefochtenen Beschluss. Das Beschwerdevorbringen rechtfertigt keine andere Entscheidung.\nGemäß [REF] ist der Antragstellerin die gemeinsame Ehewohnung zur Vermeidung einer unbilligen Härte aus Gründen des Kindeswohls zur alleinigen Nutzung zuzuweisen.\nDie Zuweisung der Ehewohnung an einen beteiligten Ehepartner zur alleinigen Nutzung ist dringend erforderlich. Das Getrenntleben der Beteiligten innerhalb des Hauses hat zu einer Gefährdung des Kindeswohls geführt. Wie die Anhörung der beiden älteren Kinder durch den zuständigen Familienrichter am [DATE] zeigte, belastet das vorübergehend von den Eltern praktizierte Wechselmodell innerhalb des Familienheims die Kinder sehr. Den völlig unangemessenen Umgang der Kindeseltern untereinander, der sich im Laufe des Verfahrens verschärft zu haben scheint und den die Kinder mangels hinreichender räumlicher Trennung regelmäßig mitbekommen haben, empfinden die Kinder als äußerst belastend. Zur Abwendung einer drohenden Kindeswohlgefährdung bedarf es dringend einer Auflösung der verfahrenen Situation und einer Trennung der Beteiligten außerhalb des Hauses S. in C..\nMit Beschluss vom heutigen Tag hat der Senat in dem Beschwerdeverfahren 0 UF 0 /0 der Kindesmutter vorläufig das Aufenthaltsbestimmungsrecht für die drei gemeinsamen Kinder aus Gründen der Kontinuität übertragen. Der Senat nimmt Bezug auf seine Ausführungen in dem vorgenannten Beschluss. Die Zuweisung der Ehewohnung an die Kindesmutter trägt somit dem Umstand Rechnung, dass den Kindern in der schwierigen Phase der Trennung das Familienheim erhalten bleiben soll. Zu berücksichtigen ist zudem, dass die derzeit nicht berufstätige Kindesmutter deutlich größere Schwierigkeiten hätte, auf dem Wohnungsmarkt eine angemessene Wohnung zu finden als der gut verdienende Antragsgegner.\nAnders als in dem Parallelverfahren zur vorläufigen Regelung des Aufenthaltsbestimmungsrechts bedarf es einer Befristung der Wohnungszuweisung im Wege der einstweiligen Anordnung nicht. Im Falle einer anderweitigen Regelung des Sorgerechts im Hauptsacheverfahren mag eine Änderung der einstweiligen Wohnungszuweisung beantragt werden, über die kurzfristig unter Beachtung einer etwa erforderlichen Übergangsfrist entschieden werden könnte.\nGemäß [REF] hat der Senat von einer mündlichen Verhandlung abgesehen, nachdem erstinstanzlich mündlich verhandelt wurde, die Beteiligten und ihre Kinder wiederholt angehört wurden und von einer Verhandlung keine neuen Erkenntnisse zu erwarten waren. Die Durchführung einer mündlichen Verhandlung hätte zudem zu einer Verzögerung der Entscheidung geführt, was der Eilbedürftigkeit im einstweiligen Anordnungsverfahren widerspräche.\nDie Kostenentscheidung beruht auf § 0FamFG. Eine anderweitige Regelung der Kosten des Rechtsmittelverfahrens ist nicht geboten. Die Beschwerde des Antragstellers hatte von Anfang an keine Aussicht auf Erfolg.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidung zur Zuweisung der Ehewohnung bei Trennung: Einem Ehegatten kann die gemeinsame Wohnung zur alleinigen Nutzung zugewiesen werden (Kindeswohl/unbillige Härte). Direkt einschlägig."
+  }
+}

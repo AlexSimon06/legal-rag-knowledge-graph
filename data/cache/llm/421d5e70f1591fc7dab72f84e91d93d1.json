@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDazu ist zunächst darauf hinzuweisen, dass [REF] dem Familienangehörigen als Drittbetroffenen nach Auffassung des Senats in der Regel keinen über die oben angeführte Anfechtungsmöglichkeit hinausgehenden Anspruch auf Erteilung einer Aufenthaltserlaubnis an den einen Aufenthaltstitel begehrenden Ausländer vermittelt, welcher gegebenenfalls nach Ablehnung der Aufenthaltserlaubnis gegenüber dem betreffenden Ausländer mit der Verpflichtungsklage verfolgt werden könnte . Denn, wie ausgeführt, könnte der Familienangehörige eines sich in der Bundesrepublik aufhaltenden Ausländers bereits mit einer Anfechtung eine den Anforderungen des [REF] genügende Berücksichtigung seiner eigenen Belange im Rahmen der gegenüber dem Ausländer ergangenen Entscheidung erreichen und wirksam durchsetzen. Damit könnte nach Auffassung des Senats den durch [REF] geschützten Belangen der Familienangehörigen jedenfalls dann hinreichend Rechnung getragen werden, wenn sich der Ausländer wie hier der Beigeladene zu 0 in Deutschland aufhält, so dass bereits die bloße Abwehr von ausländerrechtlichen Maßnahmen genügt, um die Lebensgemeinschaft bzw. die Bindungen aufrechtzuerhalten. Schließlich schützt [REF] in erster Linie das Interesse an der Aufrechterhaltung der familiären Lebensgemeinschaft bzw. des Umgangs, das bei einem Verbleib des Ausländers in der Bundesrepublik etwa aufgrund einer Duldung nicht beeinträchtigt wird, nicht aber das Interesse des Familienangehörigen eines Ausländers an der Erteilung eines bestimmten Aufenthaltstitels an diesen oder an einer Verfestigung seines Aufenthalts . Dem Interesse der Familienangehörigen an einer Fortführung der Lebensgemeinschaft bzw. der Beziehungen kann aber durch die Anfechtung belastender, die Lebensgemeinschaft bzw. den Umgang unmittelbar beeinträchtigender Maßnahmen, wie insbesondere eine Abschiebungsandrohung, hinreichend Geltung verschafft werden. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt das Aufenthaltsrecht und die Rechte von Familienangehörigen von Ausländern.",
+    "bm25_query": "Aufenthaltserlaubnis Familienangehörige Anfechtung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Aufenthaltserlaubnis",
+      "Familiennachzug",
+      "Anfechtungsklage",
+      "Drittbetroffene",
+      "Ausländerrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Aufenthaltsrecht",
+      "Familienrecht und Ausländerrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

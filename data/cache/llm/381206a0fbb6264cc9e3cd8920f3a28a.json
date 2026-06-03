@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nOb sich der Kläger gegebenenfalls auch in diesem Verfahren durch seinen Steuerberater hat vertreten lassen wollen, ist unerheblich, weil die Ermächtigung zur Vertretung durch einen Steuerberater in [REF] nur für Abgabenangelegenheiten gilt.\n\nFall-Text (gekürzt):\nMit Beschluss vom [DATE] hat der Bundesfinanzhof die Beschwerde des Klägers, Beschwerdeführers und Rügeführers gegen die Nichtzulassung der Revision gegen das Urteil des Hessischen Finanzgerichts vom [DATE] [REF] als unzulässig verworfen, weil der Kläger nicht durch eine zur Vertretung vor dem BFH berechtigte Person oder Gesellschaft vertreten war.\nGegen diesen Beschluss wendet sich der Kläger. Er macht geltend, alle deutschen Rechtsnormen, die einen Vertretungszwang vorsähen, seien seit dem Inkrafttreten des Lissabon-Vertrags unwirksam. Der Kläger beruft sich insoweit auf Art. 0 der Charta der Grundrechte der Europäischen Union, der in Abs. 0 bestimmt, dass sich vor Gericht jede Person beraten, verteidigen und vertreten lassen kann. Aus der Formulierung \"kann\" leitet der Kläger her, dass keine Verpflichtung zu einer Vertretung bestehe.\nVor dem BFH muss sich jeder Beteiligte sofern es sich nicht um eine juristische Person des öffentlichen Rechts oder um eine Behörde handelt durch einen Rechtsanwalt, Steuerberater, Steuerbevollmächtigten, Wirtschaftsprüfer oder vereidigten Buchprüfer als Bevollmächtigten bzw. durch Gesellschaften i.S. des [REF] es, die durch solche Personen handeln, vertreten lassen . Gegen diesen Vertretungszwang bestehen keine verfassungsrechtlichen Bedenken, insbesondere liegt darin kein Verstoß gegen den Anspruch auf rechtliches Gehör .\nDer Vertretungszwang gilt auch für die Erhebung der Anhörungsrüge, wenn für die beanstandete Entscheidung ihrerseits Vertretungszwang galt . Diese Voraussetzung ist im Streitfall gegeben.\nDer beanstandete Beschluss vom [DATE] betraf die Beschwerde des Klägers gegen die Nichtzulassung der Revision durch das FG. In einem solchen Verfahren gilt nach [REF] der Vertretungszwang.\n[REF] stellt keinen Verstoß gegen Art. 0 Abs. 0 der Charta der Grundrechte der Europäischen Union dar. Danach kann sich jede Person beraten, verteidigen und vertreten lassen. Mit dieser Bestimmung wird dem Einzelnen das Recht eingeräumt, sich vor Gericht vertreten zu lassen. Das ergibt sich schon daraus, dass Art. 0 der Charta der Grundrechte der Europäischen Union in Titel VI \"Justizielle Rechte\" geregelt ist. Das Recht, sich beraten, verteidigen und vertreten zu lassen nimmt den Mitgliedstaaten aber nicht die Möglichkeit, aus verfahrensökonomischen Gründen vor bestimmten Gerichten einen Vertretungszwang vorzusehen .\nEine Verweisung an \"das zuständige Amtsgericht\" kommt nicht in Betracht. Im Urteil des Hessischen FG vom [DATE] [REF] ging es um die Umsatzsteuer [DATE] . Gemäß [REF] ist in öffentlich-rechtlichen Streitigkeiten über Abgabenangelegenheiten der Finanzrechtsweg gegeben. Abgabenangelegenheiten sind gemäß [REF] alle mit der Verwaltung der Abgaben einschließlich der Abgabenvergütungen oder sonst mit der Anwendung der abgabenrechtlichen Vorschriften durch die Finanzbehörden zusammenhängenden Angelegenheiten einschließlich der Maßnahmen der Bundesfinanzbehörden zur Beachtung der Verbote und Beschränkungen für den Warenverkehr über die Grenze; den Abgabenangelegenheiten stehen die Angelegenheiten der Verwaltung der Finanzmonopole gleich. Beim Streit über Umsatzsteuerbescheide handelt es sich um Abgabenangelegenheiten in diesem Sinn.\nHieran ändert die Auffassung des Klägers, die FGO sei wegen Verstoßes gegen das Zitiergebot nichtig, nichts. Selbst wenn einzelne Vorschriften der FGO gegen das Zitiergebot des [REF] es verstoßen würden, ergäbe sich hieraus nur eine Teilnichtigkeit der FGO im Hinblick auf die in Grundrechte eingreifenden Vorschriften, nicht aber eine weiter gehende Nichtigkeit anderer Vorschriften der FGO, die nicht dem Zitiergebot unterliegen. Denn die Verletzung des Zitiergebots durch eine einzelne Vorschrift eines Gesetzes begründet nur die Nichtigkeit dieser Vorschrift des Gesetzes . Eine Nichtigkeit des gesamten Gesetzes kommt nach allgemeinen Rechtsgrundsätzen nur in Betracht, wenn der ungültige Gesetzesteil mit dem Gesetz im Übrigen derart verflochten ist, dass beide eine untrennbare Einheit bilden . Es gibt keinen Anhaltspunkt, dass die Zuständigkeitsregeln des [REF] in Grundrechte eingreifen oder mit in Grundrechte eingreifenden Vorschriften im o.g. Sinne verflochten sind.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Vertretungszwang vor dem BFH in Abgabenangelegenheiten (USt) und Finanzrechtsweg, klärt aber nicht ausdrücklich die auf [REF] beruhende Beschränkung der Steuerberatervertretung nur auf Abgabenfälle."
+  }
+}

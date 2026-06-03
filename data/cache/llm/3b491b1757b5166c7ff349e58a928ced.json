@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nBei dem Begriff der Straftaten von erheblicher Bedeutung handelt es sich um einen unbestimmten Rechtsbegriff, den der Gesetzgeber in einer Vielzahl von Gesetzen verwendet . Dazu zählen alle Verbrechen, aber auch schwerwiegende Vergehen . Man versteht darunter solche Taten, die den Rechtsfrieden empfindlich stören und geeignet sind, das Gefühl der Rechtssicherheit der Bevölkerung erheblich zu beeinträchtigen. Es muss sich bei den zu beurteilenden Taten um Delikte handeln, die mindestens der mittleren Kriminalität zuzurechnen sind . In den Fällen der mittleren Kriminalität ist dabei das besondere Maß des Unrechts nach Lage des konkreten Einzelfalles entscheidend, wobei es nicht so sehr auf den abstrakten Charakter des Straftatbestandes, sondern auf Art und Schwere der jeweiligen konkreten Tat ankommt. Die Beeinträchtigung des Rechtsfriedens oder der Rechtssicherheit kann sich etwa daraus ergeben, dass durch die Straftat bedeutsame Rechtsgüter wie z.B. Leib, Leben, Gesundheit oder fremde Sachen von bedeutendem Wert verletzt wurden. Nach Lage des Falles können auch Eigentums oder Vermögensdelikte mittlerer Qualität die genannten Voraussetzungen erfüllen, insbesondere wenn es sich um Straftaten mit Seriencharakter und entsprechendem Schaden für die Allgemeinheit handelt . Die Straftat muss ein Gewicht aufweisen, das es gerechtfertigt erscheinen lässt, den gesetzgeberischen Zweck der Legalisierung des Aufenthalts zurücktreten zu lassen . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt unbestimmte Rechtsbegriffe und deren Bedeutung in der Strafrechtsprechung.",
+    "bm25_query": "Straftaten erheblicher Bedeutung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Straftat",
+      "Verbrechen",
+      "Vergehen",
+      "Rechtsfrieden",
+      "Rechtssicherheit"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Strafrecht und Straftaten",
+      "Rechtsgüter und Straftaten",
+      "Kriminalität und Rechtssicherheit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

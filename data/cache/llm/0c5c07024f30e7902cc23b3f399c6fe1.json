@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAllerdings ist für das geplante Vorhaben die ausreichende Erschließung nicht gesichert. 0 An die Sicherung der ausreichenden Erschließung im Sinne des [REF] sind gewisse Mindestanforderungen zu stellen, die sich in Art und Umfang nach dem konkreten Vorhaben richten . Weil der Außenbereich vorwiegend land oder forstwirtschaftlich genutzt wird und viele Betriebe weitab von jeder sonstigen Bebauung liegen, erfolgt die Erschließung in der Regel über landwirtschaftliche Wirtschaftswege, teilweise auch über Feldwege.Die Privilegierung eines Vorhabens schlägt sich auch in den Anforderungen daran nieder, was zur wegemäßigen Erschließung ausreicht. Daher sind die Mindestanforderungen an die Sicherung einer ausreichenden Erschließung geringer als etwa in innerörtlichen Bereichen. Allerdings erhöhen sich die Anforderungen umso mehr, je stärker der von dem Betrieb zu erwartende Ziel und Quellverkehr sein wird. Die Anforderungen an die ausreichende wegemäßige Erschließung eines Außenbereichsgrundstücks für eine gewerbliche Nutzung ergeben sich damit daraus, welchen Zu und Abgangsverkehr das Vorhaben auslöst . Je geringer der vom Betrieb verursachte Verkehr ist, desto weniger ist mit Begegnungsverkehr zu rechnen . Nach dem Umfang des zu erwartenden Gegenverkehrs richten sich auch die Anforderungen nach Ausweichmöglichkeiten, die entweder generell für die ganze Länge des Weges oder mit Ausweichbuchten an verschiedenen Stellen erforderlich sind . Zur ausreichenden Erschließung eines Vorhabens gehört zudem, dass die Zuwegung den Ziel und Quellverkehr ohne Schädigung des Wegezustandes aufnehmen kann .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Anforderungen an die Erschließung von Vorhaben im Außenbereich, daher sind relevante rechtliche Konzepte und Themen wichtig.",
+    "bm25_query": "Erschließung Außenbereich Mindestanforderungen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Erschließung",
+      "Außenbereich",
+      "Mindestanforderungen",
+      "Verkehrsanbindung",
+      "Bebauungsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bebauungsrecht und Erschließung",
+      "Planungsrecht und Außenbereich",
+      "Verkehrsrecht und Erschließung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

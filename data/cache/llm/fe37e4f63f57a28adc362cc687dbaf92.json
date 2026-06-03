@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuf die mit Beschluss vom [DATE] zugelassene Berufung der Bezirksregierung hat der Senat die erstinstanzliche Entscheidung mit Urteil vom [DATE] [REF] teilweise abgeändert. Den an den Kläger zu 0) gerichteten Bescheid hat er nur insoweit aufgehoben, als ein Betrag von mehr als 0 Euro festgesetzt worden ist. Die weitergehende Berufung der Bezirksregierung ist zurückgewiesen worden. Zur Begründung hat der Senat ausgeführt: Das Verwaltungsgericht habe die Haftung der Kläger für die Kosten der Abschiebungshaft mit Recht auf den Haftkostenbeitrag nach [REF] begrenzt. Für die Frage der Erstattungsfähigkeit der Kosten der Abschiebungshaft sei nicht [REF] maßgeblich, wonach die tatsächlich entstandenen Abschiebungskosten zu erheben seien. Die Kostenerstattung einer in einer Justizvollzugsanstalt vollzogenen Abschiebungshaft richte sich vielmehr nach dem Gerichtskostenrecht. Der von den Klägern zu erstattende Betrag belaufe sich jeweils auf 0 DM . Die Bezirksregierung sei auch befugt, den Kläger zu 0) für die auf seine Tochter entfallenden Abschiebungskosten durch Leistungsbescheid in Anspruch zu nehmen. Der Kläger zu 0) sei als Veranlasser der Einreise und der späteren Beendigung des Aufenthalts seiner Tochter anzusehen und erfülle somit die Voraussetzungen des § 0 Abs. 0 Nr. 0 und Abs. 0 VwKostG, der als Haftungstatbestand neben den speziellen Haftungsregelungen des [REF] , die auf den Kläger zu 0) nicht zuträfen, heranzuziehen sei. Die Tochter des Klägers zu 0) sei zum Zeitpunkt ihrer Einreise in das Bundesgebiet im [DATE] noch nicht handlungsfähig im Sinne des Ausländerrechts gewesen. Bei einer noch nicht handlungsfähigen Jugendlichen könne im Allgemeinen nicht davon ausgegangen werden, dass der Entschluss zur Einreise auf einer eigenverantwortlichen Entscheidung des Minderjährigen ohne Beteiligung seiner gesetzlichen Vertreter beruhe. Es spreche deshalb eine Regelvermutung dafür, dass die Einreise zumindest auch vom Willen der sorgeberechtigten Eltern mitgetragen werde. Eine diese Regelvermutung widerlegende Ausnahmesituation habe hier nicht vorgelegen. Der von dem Kläger zu 0) zu erstattende Betrag erfasse deshalb auch die durch die Abschiebung der Tochter entstandenen Kosten in Höhe von 0 DM, die sich aus den übrigen nicht angegriffenen Abschiebungskosten von 0 DM und einem Haftkostenbeitrag von 0 DM zusammensetzten.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche zu Haftung und Kosten im Ausländerrecht.",
+    "bm25_query": "Berufung Bezirksregierung Abschiebungskosten Haftung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Abschiebungshaft",
+      "Kostenerstattung",
+      "Haftungstatbestand",
+      "VwKostG",
+      "Ausländerrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Kostenrecht",
+      "Ausländerrecht und Abschiebung",
+      "Haftungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

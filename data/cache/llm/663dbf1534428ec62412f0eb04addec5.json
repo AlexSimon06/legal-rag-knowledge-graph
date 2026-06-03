@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZu ernstlichen Zweifeln an der Richtigkeit des angefochtenen Urteils führt auch nicht der Vortrag des Klägers, der ihm vorgehaltene Verstoß gegen die Verpflichtung, ein ökologisches Produktionsverfahren im gesamten Betrieb einzuführen bzw. beizubehalten, müsse auf den konkreten Betrieb bezogen sein, für den Fördermittel der hier in Rede stehenden Art beantragt und gewährt worden seien. Das verwaltungsgerichtliche Urteil geht demgegenüber davon aus, der Begriff des Betriebs ‐ und entsprechend auch der vom beklagten Land in den Richtlinien zur Förderung einer markt‐ und standortangepassten Landbewirtschaftung ‐ Runderlass des Ministeriums für Umwelt und Naturschutz, Landwirtschaft und Verbraucherschutz vom [DATE] mit nachfolgenden Änderungen ‐ unter Nr. 0 und 0 verwendete Begriff des \"gesamten Betriebs\" ‐ sei im selben Sinne wie in [REF] ) Nr. 0/ [DATE] vom [DATE] bzw. wie zuvor in [REF] ) Nr. 0/ [DATE] zu verstehen, nämlich als die \"Gesamtheit der vom Betriebsinhaber verwalteten Produktionseinheiten, die sich im Gebiet desselben Mitgliedstaats befinden\". Das Zulassungsvorbringen problematisiert zwar im Zusammenhang mit den Darlegungen zum Zulassungsgrund der grundsätzlichen Bedeutung diese Herleitung des zugrunde gelegten Betriebsbegriffes, versäumt aber Gesichtspunkte aufzuzeigen, aufgrund derer die Übernahme der Begrifflichkeiten nach den oben genannten Bestimmungen in den hier interessierenden Regelungszusammenhang rechtswidrig sei. Der ‐ überdies erst nach Ablauf der Darlegungsfrist und über eine bloße Erläuterung früherer Darlegungen hinausgehend erfolgte ‐ Hinweis des Klägers auf die Flächenbezogenheit der bezogenen Förderung wird nicht normativ begründet und vermag auch in der Sache nicht zu überzeugen. Eine Beschränkung der Förderung auf \"beantragte\" oder \"dem Betrieb zugeordnete\" Flächen wäre nicht geeignet, das von den Förderrichtlinien wegen der damit verbundenen offenkundigen Missbrauchsgefahren rechtsbedenkenfrei untersagte Nebeneinander ökologischer und konventioneller Produktionsverfahren auszuschließen. Im Übrigen spricht für die Übernahme des Betriebsbegriffes ‐ etwa ‐ des [REF] ) Nr. 0/ [DATE] auch im Zusammenhang mit der ELER‐Förderung, dass die Bestimmungen über die Kontrolle und Sanktionierung der Einhaltung von Grundanforderungen an die Betriebsführung und die Vorschriften zum guten landwirtschaftlichen und ökologischen Zustand bei Direktzahlungen im Rahmen der gemeinsamen Agrarpolitik Nr. 0/ [DATE] ) ganz ähnlich wie die hier in Rede stehende Rückabwicklung von Leistungen zur Förderung einer markt‐ und standortangepassten Landbewirtschaftung die Verhältnisse in dem jeweiligen Betrieb in den Blick nehmen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt rechtliche Aspekte der Fördermittel und Betriebsdefinitionen im Agrarrecht.",
+    "bm25_query": "Fördermittel ökologisches Produktionsverfahren Betriebsbegriff",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Fördermittel",
+      "Ökologisches Produktionsverfahren",
+      "Betriebsbegriff",
+      "Agrarrecht",
+      "Richtlinien zur Förderung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Agrarrecht und Fördermittel",
+      "Ökologischer Landbau und Recht",
+      "Verwaltungsrecht und Fördermittel"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

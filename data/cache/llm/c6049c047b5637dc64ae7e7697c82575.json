@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch war nicht zu berücksichtigen, ob und inwieweit der Kläger im Zeitpunkt der Entscheidung des Gerichts seine Steuerverbindlichkeiten bereits abgebaut hatte. Es kam allein darauf an, dass der Kläger sich in dem für die Beurteilung maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung,\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt. Die Klägerin trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird auch für das Zulassungsverfahren auf 0, Euro festgesetzt.\nDas Verwaltungsgericht hat seine Entscheidung unter Bezugnahme insbesondere auf den Senatsbeschluss vom [DATE] [REF] im zugehörigen Eilverfahren tragend darauf gestützt, die Klägerin sei aus den vom beschließenden Senat in dieser Entscheidung ausgeführten Gründen zum maßgeblichen Zeitpunkt der Behördenentscheidung unzuverlässig gewesen. Dem setzt das Zulassungsvorbringen im Ergebnis nichts Durchgreifendes entgegen.\nZwar rügt die Klägerin zu Recht, das Verwaltungsgericht habe nicht auf den Zeitpunkt des Erlasses der angefochtenen Verfügung am [DATE] als entscheidungserheblichen Zeitpunkt abstellen dürfen. In der Rechtsprechung des Senats ist zwischenzeitlich geklärt, dass maßgeblicher Zeitpunkt für die Beurteilung der Frage der Zuverlässigkeit die Sach und Rechtslage zum Zeitpunkt der letzten mündlichen Verhandlung ist.\nDies führt vorliegend indes nicht dazu, dass wie erforderlich ernstliche Zweifel an der Ergebnisrichtigkeit der erstinstanzlichen Entscheidung bestehen. Solche zeigt das Zulassungsvorbringen nicht auf. Denn an der vom Verwaltungsgericht zu Recht angenommenen Unzuverlässigkeit der Klägerin zum Zeitpunkt des Erlasses der Behördenentscheidung am [DATE] hat sich in der Folgezeit insbesondere aus den vom Senat in seinem Beschluss vom [DATE] genannten Gründen bis zum maßgeblichen Beurteilungszeitpunkt nichts geändert. Mit diesen Gründen, die auf eine Unzuverlässigkeit der Klägerin schließen lassen, setzt sich das Zulassungsvorbringen jedenfalls nicht hinreichend auseinander. Soweit es pauschal in Abrede stellt, die Unzuverlässigkeit der Klägerin könne auf Erkenntnisse anderer Kommunen gestützt werden, geht dies fehl.\nIn den vorgenannten Beschlüssen hat der Senat im Übrigen ausgeführt, dass die Einstellung des Gewerbeuntersagungsverfahrens durch das Regierungspräsidium H. , auf die das Verwaltungsgericht in seiner Entscheidung nicht eingegangen ist, für die Annahme der Unzuverlässigkeit der Klägerin ohne ausschlaggebende Bedeutung ist.\nSoweit die Klägerin zu konkreten Vorwürfen des Beklagten aus dem Kreisgebiet Ausführungen macht, ändert dies nichts an ihrer anzunehmenden Unzuverlässigkeit. Der Vortrag bestätigt vielmehr im Ergebnis, dass es zum Geschäftsmodell der Klägerin gehört, ihre Sammelcontainer fortwährend weitestgehend nach eigenem Belieben aufzustellen, ohne sich um eine Nutzungs oder Verfügungsbefugnis hinsichtlich der dafür in Anspruch genommenen Flächen zu kümmern. Nach eigenen Angaben wusste die Klägerin in vielen Fällen nicht, ob ihre Container auf Privatgrund oder öffentlichen Flächen abgestellt waren. Unterlagen hierzu will sie trotz des laufenden Untersagungsverfahrens vernichtet haben. Zudem ist sie offenbar der Auffassung, sich mit Fragen einer Sondernutzungserlaubnis oder der Gestattung privater Verfügungsberechtigter nur dann auseinandersetzen zu müssen, wenn Beschwerden bei ihr eingehen. Dies verkennt ihre rechtliche Verpflichtung grundlegend, sich vor Aufstellung der Sammelcontainer zu vergewissern, dass diese rechtmäßig erfolgt.\nUnabhängig davon trägt die Klägerin im Zulassungsvorbringen unter III. selbst vor, weiterhin im Kreisgebiet des Beklagten zu sammeln. Damit wiederum räumt sie ohne erkennbares Unrechtsbewusstsein ein, die sofort vollziehbare Untersagungsverfügung des Beklagten vom [DATE] , die sowohl vom Verwaltungsgericht als auch vom beschließenden Senat im Rahmen des Verfahrens nach [REF] bestätigt worden ist, seit mehr als eineinhalb Jahren zu missachten. Diese beharrliche Weigerung der Klägerin, sich an das für sie geltende Recht zu halten, bestätigt die Annahme ihrer Unzuverlässigkeit.\nDer Einwand der Klägerin, der Annahme ihrer Unzuverlässigkeit dürften nicht allein \"Sünden der Vergangenheit\" zugrunde gelegt werden, geht angesichts dessen ins Leere.\nSoweit die Klägerin schließlich den Hinweis des Verwaltungsgerichts auf die Verschleierung von Sammlungsaktivitäten im Hinblick auf die AG U. bzw. AG U. GmbH & Co. KG nicht verstehen will, ist dies nicht nachzuvollziehen. Die Verschleierungsabsicht hat der Senat bereits in seinem Beschluss vom 0. [DATE] [REF] , juris, ausgeführt. Darauf wird Bezug genommen.\nUnerheblich ist dabei, aus welchem Grund die Klägerin meint, entsprechende Verhaltensweisen an den Tag legen zu müssen. Naheliegend und plausibel ist angesichts der Erkenntnisse des Senats jedoch zumindest, dass dieses Verhalten dazu dient, Verantwortlichkeiten und damit Zurechenbarkeiten hinsichtlich der zahlreichen Verstöße gegen Straßen und Privatrecht zu erschweren, um mögliche Sammlungsuntersagungen zu verhindern oder ins Leere laufen zu lassen, indem die Klägerin unter anderem Namen auftritt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt den maßgeblichen Zeitpunkt der Zuverlässigkeitsbeurteilung bei Untersagungen, nimmt aber den Zeitpunkt der letzten mündlichen Verhandlung an und nicht den Erlasszeitpunkt; kein Fokus auf Steuerschulden."
+  }
+}

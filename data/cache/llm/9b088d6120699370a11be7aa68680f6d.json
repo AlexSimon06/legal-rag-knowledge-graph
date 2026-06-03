@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nSie seien Deutsche und im Jahre [DATE] aus Usbekistan in die Heimat zurückgekehrt. Schon in Russland hätten sie der christlichen Glaubensgemeinschaft „Gemeinde Gottes“ angehört. In Deutschland hätten sie sich mit dem staatlichen Schulunterricht befasst und erkannt, dass dieser Unterricht nicht auf der Grundlage des Christentums und im Übrigen wertneutral ausgestaltet sei, sondern dass die Kinder in der Schule entgegen den wesentlichen Geboten ihres christlichen Glaubens erzogen würden. Dies könnten sie mit ihrer christlichen Glaubenshaltung nicht vereinbaren. So stehe die in der Schule vermittelte Auffassung, der Mensch sei durch Evolution entstanden, im krassen Widerspruch zu ihrer Auffassung, dass der Mensch von Gott geschaffen worden sei. Die schulische Sexualerziehung zur sexuellen Freizügigkeit und Unabhängigkeit der Kinder und Jugendlichen von der elterlichen Erziehung in diesem Bereich stehe ebenfalls ihrer Überzeugung entgegen. Der Staat fordere die Schüler damit zum Ungehorsam gegenüber den Eltern sowie zur Promiskuität auf und greife in die von der christlichen Grundordnung vorgegebene Beziehung zwischen Eltern und Kind zerstörerisch ein. Sie sähen in der Geschlechtlichkeit eine Gabe Gottes zur Weitergabe des Lebens, die ausschließlich in die Ehe gehöre. Mit einer Sexualerziehung, die der elterlichen Erziehung zur Keuschheit und Enthaltsamkeit entgegenwirke, werde das Kind in einen Gewissenskonflikt gestürzt, den es mit der Erteilung von Privatunterricht zu vermeiden gelte. In den staatlichen Schulen sei inzwischen die New-Age-Pädagogik an die Stelle der christlichen abendländischen Erziehung getreten und habe das Wertesystem des Christentums in Deutschland weitgehend abgeschafft. Diese New-Age-Pädagogik verfolge das Ziel, die Menschen den Geistesmächten zu unterwerfen, damit sie durch Bewusstseinserweiterung letztlich zu Gott evolutionierten. Diese Art der Weltanschauung sei eine Vermischung von Religionen, philosophischen Lehren, Okkultismus, Spiritismus, Schamanismus und Mystizismus. In fächerübergreifender Weise würden an den staatlichen Schulen Psychotechniken praktiziert wie Fantasiereisen, Atem und Entspannungsübungen sowie Rollenspiele. Attribute heidnischer Religionen und Kulthandlungen seien außerdem Themen wie Zauberei, Hexerei und Fabelwesen, mögen diese auch teilweise Eingang in die abendländische Tradition gefunden haben. Die in den staatlichen Schulen praktizierten Phantasiereisen und Atemübungen seien wie festgestellt worden sei im Falle bestimmter Erkrankungen für die Gesundheit der Schüler nicht ungefährlich. Mit vom Nds. Kultusministerium genehmigten Schulbüchern wie „Abrakadabra“, „Fora und Fu“, „Lolli Pop 0“ und „Das Zauberalphabet“ würden in den staatlichen Schulen die Schüler in den Schamanismus eingeführt. Ihrer Glaubensüberzeugung folgend seien sie gehalten, ihr Kind diesen Einflüssen nicht auszusetzen. Andernfalls würden sie in einen Gewissenskonflikt geraten, wenn sie auf Verlangen der Obrigkeit in einer Weise handelten, die die göttlichen Anordnungen und ihr christlicher Glaube nicht zuließen. Wegen der grundrechtlich geschützten Glaubens und Religionsfreiheit hätten sie einen Anspruch darauf, dass ihrem Antrag auf Gestattung von Privatunterricht entsprochen werde. Der in [REF] normierte staatliche Erziehungsauftrag müsse hinter ihrem Recht als Eltern, ihr Kind von allen Manifestationen religiöser oder weltanschaulicher Art fernzuhalten, die ihrer Glaubensüberzeugung entgegen stünden und die sie ablehnten, zurücktreten. Wie das Bundesverfassungsgericht in seiner Kruzifix-Entscheidung dargelegt habe, sei es Sache der Eltern, ihren Kindern diejenigen Überzeugungen in Glaubens und Weltanschauungsfragen zu vermitteln, die sie für richtig hielten. Dies umfasse das Recht, ihr Kind von Glaubensrichtungen fernzuhalten, die ihnen als falsch oder schädlich erschienen. Die von ihnen abgelehnten Schulbuch und Unterrichtsinhalte seien einem Kreuz im Klassenzimmer gleichzusetzen. Solange die staatlichen Schulen in Niedersachsen nicht gewährleisteten, dass der Unterricht entsprechend ihren religiösen Überzeugungen erteilt werde, müsse ihnen ein privater Unterricht gestattet werden. Zwar sehe das Nds. Schulrecht vor, dass staatlicherseits eine ideologische Erziehung nicht stattfinden dürfe und der staatliche Bildungsauftrag mit New-Age und neomarxistischer emanzipatorischer Pädagogik nicht vereinbar sei; die staatlichen Unterrichtsinhalt seien jedoch bereits in dieser Weise ideologisch beeinflusst worden, was möglicherweise nicht erkannt werde. Der Konflikt mit der Evolutionslehre, den sog. Entspannungsübungen und der Sexualerziehung könne nur durch eine vollständige Befreiung von der Schulbesuchspflicht gelöst werden. Soweit wegen eines Glaubens und Gewissenskonflikts von der Rechtsprechung bereits ein Anspruch auf die Befreiung von einem edukativen Sportunterricht für muslimische Schülerinnen zuerkannt worden sei, bestehe hier eine solche Möglichkeit zur Konfliktlösung nicht, weil sich die von ihnen abgelehnten Unterrichtsinhalte nicht auf einzelne Fächer bezögen. Der von ihnen organisierte Privatunterricht, an dem noch ein weiteres Kind teilnehme, finde zu Hause in zwei zu Klassenräumen umgestalteten Zimmern statt und werde mit Unterstützung der Klägerin zu 0) von einer zur Schulausbildung befähigten Frau erteilt. Das pädagogische Konzept entspreche dem der Gemeindeschule von Bad Friedrichshall in Baden-Württemberg. Diese Schule bestehe seit dem Jahre [DATE] . Nach § 0 Abs. 0 NSchG könne Privatunterricht in den ersten sechs Schuljahren erteilt werden. Studien aus den USA hätten gezeigt, dass im Heimunterricht ausgebildete Schüler keinen geringeren Bildungsstand als Schüler von staatlichen Einrichtungen hätten. In der inzwischen zu einem vergleichbaren Fall ergangenen Entscheidung des Nds. Oberverwaltungsgericht Lüneburg vom [DATE] werde grundsätzlich ein Anspruch auf Gestattung von Privatunterricht aus Gründen der Gewissens und Glaubensüberzeugung anerkannt. Die Auffassung des Nds. OVG Lüneburg, dass die Entstehung von Arten durch Evolution nicht Grundschullehrstoff sei, sie als Kläger die Auswirkungen von Esoterik und Okkultismus überinterpretiert und die liberale Sexualerziehung hinzunehmen hätten, werde allerdings nicht geteilt. Diese Rechtsauffassung des Nds. Oberverwaltungsgerichts Lüneburg im Urteil vom [DATE] entspreche nicht den Grundsätzen, die das Bundesverfassungsgericht im Zusammenhang mit der schulischen Sexualerziehung aufgestellt habe. Ebenso wenig könne die Rechtsansicht des Bundesverwaltungsgerichts in dem Beschluss vom [DATE] geteilt werden. Die Entscheidungen unterstellten ohne konkrete Prüfung das Vorliegen eines von den Schulen praktizierten normentreuen Sachverhalts und hätten mit einer solchen typisierenden Betrachtung in unzulässiger Weise einen Grundrechtsverstoß ausgeschlossen. Es sei nicht Aufgabe des Staates vorzugeben, wie sie die in der fernöstlichen Esoterik wurzelnden Unterrichtsinhalte und das Befassen mit Geistern, Hexen und Zauberern zu verstehen hätten. Es stehe außer Frage, dass auch an niedersächsischen Schulen die von ihnen beanstandeten Entspannungsübungen, Phantasiereisen, Märchen und Hexenprojekte vorkämen, wie die von der Beklagten eingeholten schulfachlichen Stellungnahmen zeigten. Die Evolutionstheorie stehe zwar nicht auf dem Lehrplan der Grundschule; es genüge aber insoweit die Möglichkeit, dass der Grundschüler den Lehrer nach der Entstehung des Menschen frage und dieser dann dieses mit der Evolution erkläre. Dies könne zu einem Loyalitätskonflikt führen, in dem die Glaubenserziehung durch die Eltern in diesem Punkt zumindest erschüttert werde, und berge die Gefahr, dass das Kind seelischen Schaden nehme. Indem hinsichtlich der Entstehungsgeschichte von Mensch und Umwelt der Schöpfungstheorie nicht ein gleich großer Raum eingeräumt werde wie der Evolutionstheorie, sei die schulische Erziehung insoweit indoktrinär. Obwohl das Nds. OVG Lüneburg festgestellt habe, dass die religiös begründete Konfliktsituation, wie sie sie dargestellt hätten, für die Betroffenen äußerst belastend sei und dass wegen der fächerübergreifenden schulischen Sexualerziehung letztlich nur eine Befreiung von der Schulpflicht nach § 0 Abs. 0 NSchG bliebe, habe es unter Hinweis auf die in Niedersachsen praktizierte liberale Sexualerziehung einen Anspruch auf Privatunterricht abgelehnt. Dieser Auffassung könne nicht gefolgt werden, weil eine liberale Sexualerziehung eine ideologische sei. Sie sei außerdem massiv emanzipatorisch und gehe insoweit auf die Ideologie der sog. neomarxistischen Frankfurter Schule zurück. Damit erzögen die staatlichen Schulen in Niedersachsen die Kinder zu uneingeschränkter Freiheit in der Ausübung ihrer Sexualität. Insoweit hielten sie die Sexualerziehung an den Schulen Niedersachsens für indoktrinär. Die hierzu vorhandenen Materialien des Kultusministeriums zeigten, dass die fächerübergreifende Gestaltung der Sexualerziehung allein den Lehrern überantwortet sei. Eine Möglichkeit, hierauf Einfluss zu nehmen, hätten die Eltern nicht. An der Schullektüre „Ben liebt Anna“ werde deutlich, dass Grundschüler in zielgerichteter Weise zum körperlichen Kontakt erzogen würden. Die neuen Entscheidungen des Bundesverfassungsgerichts und des Bundesverwaltungsgerichts zu der Tragweite der Glaubensfreiheit und zum Minderheitenschutz seien nicht genügend berücksichtigt worden. Dies gelte auch für die Entscheidung des Bay. Verfassungsgerichtshofs vom [DATE] in einem weiteren vergleichbaren Fall. Im Gegensatz zu der diesbezüglich vorherrschenden Rechtsmeinung hielten sie ihr elterliches Erziehungsrecht für nicht dem staatlichen Erziehungsauftrag gleichgeordnet. Wie eine vom Bundeskriminalamt in Auftrag gegebene wissenschaftliche Untersuchung ergeben habe, werde eine soziale Kompetenz nicht nur in den staatlichen Schulen, sondern am besten mit einer autoritativen Erziehung in einer warmen Familienatmosphäre erreicht. Die von ihnen beanstandeten Themenbereiche seien vermutlich auch Unterrichtsinhalte an der Grundschule in G., die einen Einblick in die Unterrichtsmaterialien verwehrt habe. In welcher Weise die Sexualerziehung in der Orientierungsstufe F. umgesetzt werde, könne nur durch eine Teilnahme am Unterricht festgestellt werden, weil die Lehrer neben den Schulbüchern zu diesem Themenbereich auch eigene Materialien benutzen dürften. In den staatlichen Schulbüchern werde ausschließlich die Evolutionstheorie vermittelt. Im Religionsunterricht könne dies anders sein; hieran nehme ihr Sohn D. aber nicht teil. Zu etwa 0 v.H. beinhalteten die Lesebücher der 0. und 0. Klasse Märchen, Fabeln, Geschichten von Münchhausen und anderes Irreale. Die Schulbücher zeigten, dass der Okkultismus an die Stelle des Christentums getreten sei. Inzwischen habe sie mit ihren Söhnen einen weiteren Wohnsitz in Baden-Württemberg genommen, damit die Söhne am Unterricht der privaten Erkenntnisschule der „Gemeinde Gottes“ teilnehmen könnten. Er habe seinen Wohnsitz in Niedersachsen beibehalten. Nach der Gestattung des beantragten Privatunterrichts werde der Wohnsitz in Baden-Württemberg wieder aufgegeben werden.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Glaubens- und Religionsfreiheit im Kontext von Schulunterricht und Privatunterricht.",
+    "bm25_query": "Glaubensfreiheit Privatunterricht Schulunterricht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Glaubensfreiheit",
+      "Privatunterricht",
+      "Schulrecht",
+      "Religionsunterricht",
+      "Elternrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Religionsfreiheit und Bildung",
+      "Elternrecht und Schulpflicht",
+      "Privatunterricht und staatliche Erziehung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

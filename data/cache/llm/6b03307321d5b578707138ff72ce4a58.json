@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor drei Monaten hat mein Nachbar ein großes Baugerüst aufgestellt und begonnen, sein Haus zu renovieren. Jetzt ist der Geruch von Farbe und anderen Chemikalien so stark, dass ich in meiner Wohnung kaum noch atmen kann. Ich habe ihm gesagt, dass es mich stört, aber er ignoriert mich.\n\nFall-Text (gekürzt):\nTenor 0. Auf die Revision des Angeklagten wird das Urteil des Landgerichts Berlin vom [DATE] im Fall 0 der Urteilsgründe aufgehoben; der Angeklagte wird insoweit auf Kosten der Staatskasse, die auch die diesem erwachsenen notwendigen Auslagen zu tragen hat, freigesprochen. 0. Im Übrigen wird die Revision als unbegründet verworfen. 0. Der Beschwerdeführer hat die verbleibenden Kosten des Rechtsmittels und die der Nebenklägerin im Revisionsverfahren entstandenen notwendigen Auslagen zu tragen. Gründe\nDas Landgericht hat den Angeklagten wegen Vergewaltigung in Tateinheit mit vorsätzlicher Körperverletzung, sexueller Belästigung, Raubes, Unterschlagung und Sachbeschädigung zu einer Jugendstrafe von drei Jahren und sechs Monaten verurteilt. Die mit der Sachrüge geführte Revision hat in dem sich aus der Beschlussformel ergebenden Umfang Erfolg; ansonsten ist sie unbegründet .\nNach den Feststellungen traf der Angeklagte M. , mit der er über Facebook vereinbart hatte, dass sie ihn „entjungfern“ werde. Zu dem Treffen hatte sie vorsorglich ein Kondom mitgenommen. Beide suchten nun einen hierfür geeigneten Ort. Der Angeklagte ging davon aus, die Zeugin M. habe weiterhin sexuelles Interesse an ihm. Auf einem Sportplatz schob er, sie von hinten umfassend, seine Hand unter die Hose und Unterhose der Zeugin M. kurz vor deren Scheide. Sie fühlte sich hierdurch sexuell belästigt.\nAngesichts dieser Feststellungen hätte das Landgericht näher erörtern müssen, weshalb der Angeklagte eine sexuelle Belästigung der Zeugin M. in sein Vorstellungsbild mit aufgenommen haben sollte. Ein Beleg hierfür ergibt sich auch nicht aus seiner Einlassung zu diesem Fall oder den Bekundungen der Zeugin M. , die „aufgrund mangelnden Selbstbewusstseins“ nach den anfangs vereinbarten sexuellen Handlungen mit dem Angeklagten ihren zwischenzeitlich eingetretenen Unwillen nicht zu äußern vermochte. Wieso sich der Angeklagte bewusst gewesen sein sollte, „dass die Zeugin sein Verhalten ... als belästigend empfinden könnte“ , erschließt sich dem Senat nicht. Der Angeklagte hat die sexuellen Handlungen beendet, als die Zeugin ihrer Aussage nach seine Hand aus der Hose gezogen und damit erstmalig erkennbar ihre Abneigung bezüglich des Verhaltens des Angeklagten zum Ausdruck gebracht hat.\nDie verhängte Jugendstrafe von drei Jahren und sechs Monaten hat gleichwohl Bestand. Die von dem Angeklagten weiter begangenen vier Straftaten, insbesondere die massive Vergewaltigung zum Nachteil der Zeugin K. , offenbaren schädliche Neigungen des Angeklagten und belegen eine Schuldschwere, die den in der verhängten Höhe der Jugendstrafe zutreffend zum Ausdruck kommenden Erziehungsbedarf auslöst. Sander Dölp König Berger Mosbacher\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafrechtliche Entscheidung zu Sexual- und Vermögensdelikten; keine Nachbarrechts-/Immissionsfragen (Geruchsbelästigung, § 906/1004 BGB)."
+  }
+}

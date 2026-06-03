@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nGegen belastende Nebenbestimmungen eines Verwaltungsakts ist die Anfechtungsklage gegeben. Dies gilt insbesondere für einem begünstigenden Verwaltungsakt beigefügte Auflagen oder Auflagenvorbehalte. Ob diese Klage zur isolierten Aufhebung der Nebenbestimmung führen kann, hängt davon ab, ob der begünstigende Verwaltungsakt ohne die Nebenbestimmung sinnvoller und rechtmäßigerweise bestehen bleiben kann; dies ist eine Frage der Begründetheit und nicht der Zulässigkeit des Anfechtungsbegehrens, sofern nicht eine isolierte Aufhebbarkeit offenkundig von vornherein ausscheidet . Letzteres ist der Fall, wenn die fragliche Bestimmung den Regelungsgehalt des Hauptverwaltungsaktes in Form einer Inhaltsbestimmung definiert oder modifiziert . Die isolierte Aufhebung von Nebenbestimmungen ist nicht schon offensichtlich und von vornherein ausgeschlossen, wenn sie Voraussetzungen für den Erlass der begünstigenden Hauptregelung sichern sollen oder als Teil einer einheitlichen Ermessensentscheidung erlassen wurden . Ein Ausnahmefall liegt hier nicht vor. Die angefochtenen Auflagen sind nicht als Inhalts-, sondern als Nebenbestimmungen einzuordnen, weil sie von der Hauptregelung zu unterscheidende, zusätzliche Regelungen treffen. Eine isolierte Anfechtung von belastenden Nebenbestimmungen ist auch bei glücksspielrechtlichen Erlaubnissen grundsätzlich statthaft . [DATE]\n\nFall-Text (gekürzt):\nDurch Beschluss des Arbeitsgerichts Koblenz Auswärtige Kammern Neuwied vom [DATE] [REF] war dem beschwerdeführenden Kläger für eine am [DATE] erhobene Kündigungsschutzklage Prozesskostenhilfe ohne Ratenzahlungsanordnung unter Beiordnung seines Prozessbevollmächtigten bewilligt worden. Die Prozesskostenhilfe wurde auf eine mit Schriftsatz vom [DATE] erfolgte Klageerweiterung erstreckt.\nMit Schreiben vom [DATE] wurde der Kläger im Rahmen des Prozesskostenhilfenachprüfungsverfahrens um Einreichung des ausgefüllten Vordrucks zusammen mit Belegen über seine Einkünfte und Belastungen gebeten. Zwar erfolgte die Einreichung eines ausgefüllten Vordruckes, jedoch nicht die Beifügung von Belegen. Der Kläger wurde daraufhin um Übersendung der letzten Lohnabrechnung und Belege über die Mietnebenkosten, sowie zu Erläuterung der Fahrtkosten binnen zwei Wochen gebeten.\nDer Kläger reagierte nicht. Das Arbeitsgericht hob daraufhin den Beschluss vom [DATE] über die Bewilligung der Prozesskostenhilfe mit erneutem Beschluss vom [DATE] auf.\nGegen den am [DATE] zugestellten Beschluss erhob der Kläger \"Einspruch\", welchem jedoch wegen nicht vorgelegter Lohnabrechnung mit Beschluss vom [DATE] nicht abgeholfen wurde.\nIm Laufe des Beschwerdeverfahrens legte der Kläger einen Arbeitsvertrag vom [DATE] mit einer Arbeitsvergütung in Höhe von stündlich 0 € vor; des Weiteren einen Internetbanking-Auszug der eine Abbuchung zugunsten der Familienkasse Y. für das Kind X. C. in Höhe von 0 € vorsieht. Desgleichen eine Fahrkarte über eine einfache Fahrt von B. nach A. mit einem Preis von 0 € sowie Busfahrscheine für vier Fahrten in Höhe von 0 €.\nWegen der weiteren Einzelheiten des Verfahrensstandes wird auf den gesamten Akteninhalt und insbesondere die Unterlagen im Prozesskostenhilfebeiheft verwiesen. II.\nDas von der Rechtspflegerin zu Recht als sofortige Beschwerde gewertete Einspruchsschreiben des Klägers vom [DATE] Eingang [DATE] hat nach dem Stand des Beschwerdeverfahrens Erfolg.\nInsoweit war der Beschluss des Arbeitsgerichts Koblenz Auswärtige Kammern Neuwied vom [DATE] aufzuheben. 0 Der beschwerdeführende Kläger hat wenn auch mit erheblicher Verzögerung Originalbelege beigebracht, aus denen sich ergibt, dass bei ihm seit der Bewilligung der Prozesskostenhilfe keine wesentliche Änderung der Verhältnisse, die zur Bewilligung der Prozesskostenhilfe geführt haben, eingetreten sind . Hierbei berücksichtigt die Beschwerdekammer die Angaben in der während des Beschwerdeverfahrens erneut vorgelegten Erklärung über die persönlichen und wirtschaftlichen Verhältnisse. Die Angaben über die Vergütungshöhe sind durch den beigefügten Arbeitsvertrag, der in § 0 eine Stundenvergütung von 0 € vorsieht, ausreichend belegt. Unter Berücksichtigung eines Bruttoeinkommens von 0 € und der Steuerklasse 0/0 Kinder ergibt sich ein Nettobetrag von ca. 0 €. Unter Berücksichtigung der nach der zweiten Prozesskostenhilfebekanntmachung [DATE] 0.PKH-B 0 vom [DATE] sind für den Antragsteller 0 € und für jede weitere Person, der die Partei aufgrund gesetzlicher Unterhaltspflichten Unterhalt leistet 0 € abziehbar. Berücksichtigt man die Unterhaltsleistung des Klägers nur in Höhe von 0 € ergibt sich ein abzugsfähiger Betrag für den Kläger und ein Kind von 0 €. Unter Berücksichtigung der Mietkosten nachgewiesen durch den vorgelegten Wohnraummietvertrag in Höhe von 0 € und der durch Vorlage von Belegen bewiesenen Fahrtkosten für Bus und Bahn von 0 € und 0 € ergibt sich deutlich, dass im Augenblick ein Wert vorliegt, der das berücksichtigungsfähige Einkommen überschreitet. Hieraus folgt, dass die im arbeitsgerichtlichen Verfahren noch angenommen Aufhebungsvoraussetzungen im Rahmen des Beschwerdeverfahrens entfallen sind.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Prozesskostenhilfe im arbeitsgerichtlichen Verfahren (Beschwerde gegen Aufhebungsbeschluss), nicht Verwaltungsakte mit Nebenbestimmungen oder deren isolierte Anfechtung."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor einer Woche habe ich eine Jacke online bestellt, die bei Ankunft leider nicht passte. Ich habe den Widerruf innerhalb der Frist in Gang gesetzt, aber der Verkäufer hat mir dennoch gesagt, dass ich die Versandkosten selbst tragen müsse. Ich finde das unfair, da es sich um einen Online-Kauf handelt.\n\nFall-Text (gekürzt):\nTenor Dem Antragsgegner wird bei Vermeidung eines für jeden Fall der Zuwiderhandlung festzusetzenden Ordnungsgeldes bis zu 0 Euro und für den Fall, dass dieses nicht beigetrieben werden kann, einer Ersatzordnungshaft oder Ordnungshaft bis zu 0 Monaten untersagt, im geschäftlichen Verkehr zum Zwecke des Wettbewerbs gegenüber privaten Endverbrauchern bei Fernabsatzverträgen auf der Internetplattform f Möbel anzubieten, a) ohne eine Widerrufsbelehrung zu erteilen und insbesondere ohne über ein Widerrufsrecht, die Widerrufsform, die Widerrufsfrist, den Fristbeginn zum Widerruf und zum Wertersatz nach einem Widerruf zu belehren und/oder b) über ein Rückgaberecht zu belehren und/oder c) wie folgt zu belehren: „Sie können die erhaltene Ware innerhalb von 0 Wochen durch Rücksendung der Ware zurückgeben.“ und/oder d) wie folgt zu belehren: „Die Frist beginnt mit dem Erhalt der Ware.“ und/oder e) wie folgt zu belehren: „Die Rücksendung erfolgt auf jeden Fall auf Kosten und Risiko des Käufers.“ und/oder f) ohne im Angebot bei angebotenem Auslandsversand die jeweiligen Versandkosten mit anzugeben oder eine Berechnungsmethode wie bei der Auktion f ######## geschehen. Der Antragsgegner hat die Kosten des Verfahrens zu tragen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Untersagt die Klausel, dass Rücksendekosten „in jedem Fall“ der Käufer trägt; betrifft Widerrufsbelehrung und Kostentragung bei Widerruf im Fernabsatz. Damit direkt einschlägig."
+  }
+}

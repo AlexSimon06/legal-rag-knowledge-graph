@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch hatte letzten Monat einen Handwerker in meinem Haus, um die Heizung zu reparieren. Nachdem der Job erledigt war, erhielt ich eine Rechnung, die fast doppelt so hoch war, als wir vorher vereinbart hatten. Der Handwerker sagt, die zusätzlichen Kosten seien für Material, das er spontan benötigt hat, aber ich habe nie einer Änderung zugestimmt.\n\nFall-Text (gekürzt):\nMit Schreiben vom [DATE] forderte die Klägerin die Beklagte auf, einen 0 x 0 Zentimeter großen Feuchtigkeitsfleck an der Wand ihres Wohnzimmers zu beseitigen. Am [DATE] wiederholte der für die Klägerin tätige Mieterverein die Aufforderung. Im [DATE] wurde dann für die Beklagte die Firma T tätig und versuchte die Feuchtigkeit zu beseitigen. Im [DATE] ist dann eine weitere Firma mit der Beseitigung der Schäden beauftragt worden, diese stellte aber fest, dass die Wand trocken gewesen sei und problemlos hätte tapeziert werden können.\nIn der ersten mündlichen Verhandlung am [DATE] vereinbarten die Parteien dann, dass die Beklagte einen Handwerker beauftragen werden, der die Schäden dann beseitigt. Dabei sei es, so der Prozessbevollmächtigte der Klägerin, kein Problem ein Termin für die Handwerker abzustimmen.\nAls der Handwerker am [DATE] einen Termin mit der Klägerin abstimmen wollte, verweigerte diese den Zugang zur Wohnung, weil zunächst erst das Gerichtsverfahren abzuschließen sei.\nIn der mündlichen Verhandlung am [DATE] einigten sich die Parteien dann auf einen festen Termin, zu dem eine Besichtigung der Wohnung stattfinden sollte. Danach vereinbarten die Parteien, dass am [DATE] mit den Arbeiten begonnen werden könne. Als die Beklagte zu diesem Termin mit dem Handwerker erschien, hat die Klägerin wiederum den Zutritt zur Wohnung verweigert.\nDie Beklagte behauptet, in der Folgezeit habe man dann der Klägerin den Termin [DATE] telefonisch vorgeschlagen. Die Klägerin habe aber diesen Termin nicht bestätigt. Daraufhin habe sie, die Beklagte, den Handwerker abbestellt.\ndie Beklagte zu verurteilen, den Durchfeuchtungsschaden verbunden mit Schimmelpilzbildung an der unteren rechten Seite der Wohnzimmerwand zur V. sowie dessen Ursache sach und fachgerecht\nDer Klägerin steht ein klagbarer Anspruch auf Beseitigung des in der Wohnung möglicherweise vorhandenen Feuchtigkeitsschaden nicht zu, weil sie ihre Mitwirkungspflicht verletzt hat.\nGrundsätzlich ist der Vermieter einer Wohnung verpflichtet, die Wohnung mängelfrei zu halten. Dies kann er nur dann, wenn ihm die Mängel rechtzeitig mitgeteilt werden und der Mieter dem Handwerker und auch dem Vermieter Zutritt zur Wohnung gewährt. Dass dabei der Vermieter nicht plötzlich und zur Unzeit mit der Mängelbeseitigung beginnen kann, ergibt sich schon aus den Grundsätzen über die gegenseitige Rücksichtnahme in einem Wohnungsmietverhältnis.\nAndererseits ist es aber Sache des Vermieters, den Termin anzukündigen und der Mieter kann nur aus bestimmten Gründen, die er dem Vermieter darzulegen hat, die Durchführung der Arbeiten zu einem bestimmten Termin verweigern. Dies ergibt sich schon daraus, dass es für den Mieter wesentlich leichter ist den Termin wahrzunehmen, weil er, anders als der Vermieter, sich nicht mit Handwerkern und Sachverständigen absprechen muss.\nIm vorliegenden Fall hat die Klägerin Terminvorschläge vergeben, nach der sich dann die Beklagte richten sollte. Tatsächlich ist es Sache des Vermieters einen Termin anzugeben, den dann die Mieterin rechtzeitig und nur unter ganz bestimmten Umständen verlegen kann.\nIm vorliegenden Fall kommt noch hinzu, dass die Klägerin, wie sich aus dem Schreiben der Firma W ergibt, am [DATE] dem Handwerker den Zutritt zur Wohnung ohne ausreichenden Grund verweigert hat. Auch nach der zweiten mündlichen Verhandlung im [DATE] hat dann die Klägerin wiederum am [DATE] der Beklagten und dem Handwerker den Zutritt zur Wohnung verweigert, mit der unzureichenden Begründung, die Beklagte habe kein Betretungsrecht. Diese rechtlich unhaltbare Begründung führte dann dazu, dass in der Folgezeit weitere Terminvorschläge gemacht wurden, wobei die Parteien darüber streiten, an wem ein neuer Termin letztlich gescheitert ist. Darauf kommt es aber hier auch nicht an, weil schon durch die zuvor erfolgte Verweigerung des Zutrittes zur Wohnung durch die Handwerker der Anspruch der Klägerin auf Mängelbeseitigung verwirkt war.\nEs ist einem Vermieter nicht zuzumuten, ständig neue Termine zu vereinbaren, wobei auch immer wieder der Handwerker in die Terminsvorbereitung mit einbezogen werden muss.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Mietrechtlicher Fall zu Zutritts- und Mitwirkungspflichten bei Mängelbeseitigung. Keine Entscheidung zur Preisüberschreitung oder Vergütung von Handwerkerleistungen/Rechnungen."
+  }
+}

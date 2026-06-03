@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nGegen belastende Nebenbestimmungen eines Verwaltungsakts ist die Anfechtungsklage gegeben. Dies gilt insbesondere für einem begünstigenden Verwaltungsakt beigefügte Auflagen oder Auflagenvorbehalte. Ob diese Klage zur isolierten Aufhebung der Nebenbestimmung führen kann, hängt davon ab, ob der begünstigende Verwaltungsakt ohne die Nebenbestimmung sinnvoller und rechtmäßigerweise bestehen bleiben kann; dies ist eine Frage der Begründetheit und nicht der Zulässigkeit des Anfechtungsbegehrens, sofern nicht eine isolierte Aufhebbarkeit offenkundig von vornherein ausscheidet . Letzteres ist der Fall, wenn die fragliche Bestimmung den Regelungsgehalt des Hauptverwaltungsaktes in Form einer Inhaltsbestimmung definiert oder modifiziert . Die isolierte Aufhebung von Nebenbestimmungen ist nicht schon offensichtlich und von vornherein ausgeschlossen, wenn sie Voraussetzungen für den Erlass der begünstigenden Hauptregelung sichern sollen oder als Teil einer einheitlichen Ermessensentscheidung erlassen wurden . Ein Ausnahmefall liegt hier nicht vor. Die angefochtenen Auflagen sind nicht als Inhalts-, sondern als Nebenbestimmungen einzuordnen, weil sie von der Hauptregelung zu unterscheidende, zusätzliche Regelungen treffen. Eine isolierte Anfechtung von belastenden Nebenbestimmungen ist auch bei glücksspielrechtlichen Erlaubnissen grundsätzlich statthaft . [DATE]\n\nFall-Text (gekürzt):\nIm Ausgangsverfahren wurde der Klägerin unter Beiordnung ihres Prozessbevollmächtigten Prozesskostenhilfe ohne Zahlungsbestimmung bewilligt. Im Prüfungsverfahren nach [REF] hat die Klägerin auf Anfragen des Gerichts über die Darlegung ihrer derzeitigen persönlichen wirtschaftlichen Verhältnisse nicht reagiert. Sie wurde deshalb wiederholt, zuletzt mit Fristsetzung bis zum [DATE] gemahnt. Die Klägerin hat die geforderte Erklärung nicht abgegeben. Durch den angefochtenen Beschluss wurde die Bewilligung der Prozesskostenhilfe aufgehoben. Der Klägerin wurde der Beschluss am [DATE] zugestellt. Am [DATE] hat sie hiergegen Beschwerde eingelegt. Sie macht geltend auf Grund einer psychischen Erkrankung sich in der Vergangenheit nicht um die persönlichen Angelegenheiten kümmern zu können. Die Vermögensverhältnisse hätten sich nicht geändert. Sie sei in teilstationärer Behandlung und arbeitslos. Durch Auflage vom [DATE] wurde der Klägerin aufgegeben, die persönlichen und wirtschaftlichen Verhältnisse anzugeben, den anliegenden Vordruck auszufüllen und unter Beifügung entsprechender Belege zurück zu übersenden. Die Klägerin wurde unter dem [DATE] erneut erinnert. Eine Anfrage blieb erfolglos. Das Arbeitsgericht hat der sofortigen Beschwerde nicht abgeholfen. Durch Verfügung der Kammer vom [DATE] wurde der Klägerin erneut Gelegenheit gegeben, bis zum [DATE] die Erklärung über die persönlichen und wirtschaftlichen Verhältnisse vorzulegen und die Angaben glaubhaft zu machen. Eine Reaktion erfolgte nicht.\nDie zulässige, insbesondere form und fristgerecht eingelegte sofortige Beschwerde der Klägerin hat keinen Erfolg. Die Aufhebung der Prozesskostenhilfe durch das Arbeitsgericht ist zu Recht erfolgt. Die Klägerin ist so zu behandeln, als hätte sie keine Erklärung abgegeben, weil sie die verlangten Belege nicht vorgelegt hat. Sie hat angegeben, an ihren Einkommens und Vermögensverhältnissen habe sich nichts geändert, sie beziehe Arbeitslosengeld. Auf die Anforderungen des Arbeitsgerichts, dies durch Belege nachzuweisen, erfolgte seitens der Klägerin keine Reaktion. Damit kann offen bleiben, ob die Klägerin verpflichtet war, anhand des vorgelegten Formulars die Erklärung abzugeben oder ob die Erklärung ausreicht, es habe sich an der Einkommens und Vermögenssituation nichts geändert. Jedenfalls fehlen die zur Glaubhaftmachung erforderlichen Nachweise. Da die Klägerin trotz mehrfacher Anfragen sowohl des Arbeitsgerichts als auch der Beschwerdekammer nicht reagiert hat, konnte ihre Beschwerde nicht erfolgreich sein. Sie war mit der Kostenfolge des [REF] zurückzuweisen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsgerichtliche PKH-Aufhebung wegen fehlender Mitwirkung; kein Verwaltungsakt mit Nebenbestimmungen und keine Anfechtungsklage. Für die Query zu Nebenbestimmungen eines Verwaltungsakts nicht einschlägig."
+  }
+}

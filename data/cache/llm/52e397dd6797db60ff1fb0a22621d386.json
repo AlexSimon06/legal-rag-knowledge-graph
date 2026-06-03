@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nTenor Die Anhörungsrüge wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Rügeverfahrens mit Ausnahme der außergerichtlichen Kosten der Beigeladenen, die diese selbst trägt.\nDie nach § 0a Abs. 0 Satz 0 VwGO statthafte und innerhalb der Frist des § 0a Abs. 0 VwGO erhobene Anhörungsrüge ist unbegründet. Die Antragstellerin hat entgegen § 0a Abs. 0 Satz 0 VwGO keine Umstände dargelegt, aus denen sich ergibt, dass der Senat ihren Anspruch auf Gewährung rechtlichen Gehörs in entscheidungserheblicher Weise verletzt haben könnte .\nDas Gebot, rechtliches Gehör zu gewähren, verpflichtet das Gericht, die Ausführungen der Verfahrensbeteiligten zur Kenntnis zu nehmen und bei seiner Entscheidung zu berücksichtigen. Dementsprechend dient die Gehörsrüge ausschließlich der Heilung von Gehörsverstößen durch Nachholung einer unterbliebenen Kenntnisnahme und Berücksichtigung des Vorbringens der Verfahrensbeteiligten in einem fortgesetzten Verfahren, nicht hingegen der Korrektur möglicher Rechtsfehler. Insbesondere schützt der in Art. 0 Abs. 0 GG verankerte Anspruch auf Gewährung rechtlichen Gehörs die Beteiligten nicht davor, dass das Gericht ihrem Vorbringen nicht folgt, sondern aus Gründen des materiellen Rechts oder des Prozessrechts zu einem anderen Ergebnis gelangt, als es die Beteiligten für richtig halten.\nGemessen an diesen Maßstäben rügt die Antragstellerin ohne Erfolg, der Senat habe entscheidungserheblichen Vortrag im Zusammenhang mit der Rechtsprechung des Bundesgerichtshofs , die keinen Eingang in die in Bezug genommene Rechtsprechung gefunden habe, nicht zur Kenntnis genommen bzw. nicht in seine Erwägungen einbezogen. Vielmehr hat der Senat auch das Vorbringen der Antragstellerin zu Abwehrrechten von Wohnungseigentümern bei Verletzung des mit dem Sondereigentum untrennbar verbundenen Miteigentumsanteils an dem gemeinschaftlichen Eigentum bei seiner Entscheidungsfindung in Erwägung gezogen, wenn auch nicht mit dem von der Antragstellerin gewünschten Ergebnis.\nAus der im angegriffenen Senatsbeschluss in Bezug genommenen Entscheidung des Bundesgerichtshofs vom [DATE] ergibt sich auch unter Berücksichtigung des nunmehrigen Vorbringens im Übrigen in der Sache keine andere Beurteilung des vorläufigen Rechtsschutzbegehrens der Antragstellerin. Aus der Entscheidung des Bundesgerichtshofs folgt nicht, dass die Antragstellerin nach zivilrechtlichen Grundsätzen zur Ausübung von Abwehrrechten gegen das Vorhaben der Beigeladenen mit Blick auf ihren Miteigentumsanteil am gemeinschaftlichen Eigentum befugt wäre. Der Bundesgerichtshof hat zwar ausgeführt, für Unterlassungsansprüche aus dem Miteigentum am Grundstück bestehe anders als für Schadensersatzansprüche keine „geborene“ Ausübungsbefugnis des Verbands gemäß [REF] , er hat aber weiter festgestellt, solche Ansprüche hätten einen gemeinschaftlichen Bezug, deshalb könne die Wohnungseigentümergemeinschaft sie gemäß [REF] durch Beschluss an sich ziehen und sodann in gesetzlicher Prozessstandschaft geltend machen . Hierzu hat der Bundesgerichtshof weiter ausgeführt, ob dem einzelnen die Prozessführungsbefugnis auch dann durch einen Mehrheitsbeschluss genommen werde, wenn es um Beseitigungs oder Unterlassungsansprüche im Hinblick auf Störungen des gemeinschaftlichen Eigentums gehe, werde zwar unterschiedlich gesehen. Für die alleinige Rechtsverfolgungskompetenz des Verbands spreche der Wortlaut des [REF] . Dafür, dass bei einer solchen „gekorenen“ Ausübungsbefugnis auch der Wohnungseigentümer selbst tätig werden könne, gebe der Gesetzestext keinen Anhaltspunkt . Dazu hat der Bundesgerichtshof weiter erläutert, dass dies unabhängig davon gelte, ob der Verband vor dem Wohnungseigentümer oder zu einem späteren Zeitpunkt als dieser als gesetzlicher Prozessstandschafter Abwehransprüche geltend gemacht hat . In Anwendung dieser Grundsätze hätte es hier an der Ausübungsbefugnis für Abwehrrechte der Antragstellerin im Hinblick auf das gemeinschaftliche Eigentum gefehlt, weil die Wohnungseigentümergemeinschaft auf der Grundlage des Beschlusses der Eigentümergemeinschaft vom [DATE] als Verband im Parallelverfahren [REF] einen Abwehranspruch gegen Störungen des gemeinschaftlichen Eigentums geltend gemacht hat. Auch nach der Entscheidung des Bundesgerichtshofs war hier mithin allein die Wohnungseigentümergemeinschaft als Verband befugt, Rechte zur Abwehr von Störungen des gemeinschaftlichen Eigentums auszuüben.\nDie Kostenentscheidung folgt aus § 0 Abs. 0, [REF] . Es entspricht der Billigkeit, dass etwaige außergerichtliche Kosten der Beigeladenen, die ihr im Rügeverfahren entstanden sind, von ihr selbst getragen werden, denn sie hat keinen Sachantrag gestellt und sich damit auch selbst einem Kostenrisiko nicht ausgesetzt .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Anhörungsrüge und WEG‑Abwehrrechte/Prozessführungsbefugnis; keine Aussagen zu Polizeidurchsuchungen, strafprozessualen Voraussetzungen oder Rechtsschutz dagegen."
+  }
+}

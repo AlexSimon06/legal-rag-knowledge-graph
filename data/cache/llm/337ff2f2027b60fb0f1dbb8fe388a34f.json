@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Wochen wurde ich kontrolliert und hatte zu viel Alkohol im Blut, sodass mein Führerschein eingezogen wurde. Der Beamte hat mir gesagt, dass ich jetzt ein halbes Jahr nicht fahren darf. Ich habe jedoch nie zuvor Probleme mit Alkohol gehabt und möchte wissen, wie ich gegen die Entscheidung vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Der Antragsteller trägt die Kosten des Beschwerdeverfahrens. Der Streitwert wird unter Änderung der erstinstanzlichen Festsetzung für beide Rechtszüge auf jeweils auf 0 EUR festgesetzt.\nDie gemäß [REF] zulässige Beschwerde ist unbegründet. Aus den in der Beschwerdebegründung dargelegten Gründen, auf die gemäß [REF] die Prüfung durch das Oberverwaltungsgericht beschränkt ist, ergibt sich nicht, dass im Rahmen der Interessenabwägung nach [REF] durchgreifende Bedenken gegen die Rechtmäßigkeit der Fahrerlaubnisentziehung vom [DATE] und dagegen bestehen, dass das öffentliche Interesse an der sofortigen Vollziehung der Fahrerlaubnisentziehung das private Interesse des Antragstellers daran überwiegt, vorläufig bis zum rechtskräftigen Abschluss des Hauptsacheverfahrens im öffentlichen Straßenverkehr ein Kraftfahrzeug führen zu dürfen.\nDas Verwaltungsgericht ist in dem angefochtenen Beschluss zutreffend davon ausgegangen, dass angesichts des Ergebnisses der dem Antragsteller am [DATE] entnommenen Blutprobe, die eine THC-COOH-Konzentration von 0 ng/ml im Blut ergab, ein regelmäßiger Cannabiskonsum des Antragstellers überwiegend wahrscheinlich ist. Gegen diese Auffassung des Verwaltungsgerichts hat der Antragsteller im Beschwerdeverfahren keine substantiierten Einwände erhoben.\nEr wendet sich mit der Beschwerdebegründung vielmehr allein dagegen, dass auch bei einem regelmäßigen Cannabiskonsum der Schluss auf seine Ungeeignetheit zum Führen von Kraftfahrzeugen unzulässig sei, weil er lediglich ein Mal am [DATE] ein Kraftfahrzeug unter Cannabiseinfluss geführt habe. Es sei nicht gerechtfertigt, auf Grund dieses Einzelfalls davon auszugehen, dass er generell Cannabiskonsum und Führen eines Kraftfahrzeuges nicht trennen könne.\nDer Antragsteller verkennt mit diesem Vortrag, dass nach Nr. [DATE] .0 der sachverständigen Begutachtungs-Leitlinien zur Kraftfahreignung des Gemeinsamen Beirats für Verkehrsmedizin beim Bundesministerium für Verkehr, Bau und Wohnungswesen und beim Bundesministerium für Gesundheit, [DATE] , bei einem regelmäßigen Cannabiskonsum die Eignung zum Führen von Kraftfahrzeugen nur ausnahmsweise in seltenen Fällen dann angenommen werden kann, wenn eine hohe Wahrscheinlichkeit dafür gegeben ist, dass Konsum und Fahren getrennt werden und wenn keine Leistungsmängel vorliegen. Nach dieser sachverständigen Aussage kommt es darauf an, dass der Antragsteller mit hoher Wahrscheinlichkeit nicht erneut ein Kraftfahrzeug unter Cannabiseinfluss führen wird. Dafür bestehen keine hinreichenden Anhaltspunkte. Der Antragsteller, der mit überwiegender Wahrscheinlichkeit angesichts des Ergebnisses der Blutprobe vom [DATE] regelmäßig Cannabis konsumiert, hat im Beschwerdeverfahren nicht aufgezeigt, dass er nicht mehr Cannabis konsumiert oder Strategien entwickelt hat, die die hinreichende Gewähr dafür bieten, dass er nicht erneut ein Kraftfahrzeug unter Cannabiseinfluss führt. Dementsprechend besteht nach dem bisherigen Sachstand keine hohe Wahrscheinlichkeit dafür, dass er Cannabiskonsum und Führen eines Kraftfahrzeuges trennen kann.\nDie Streitwertfestsetzung und änderung beruht auf §§ 0 Abs. 0, 0, 0 Abs. 0, 0 Abs. 0 Satz 0 GKG. Der Senat setzt in Verfahren, in denen die Wiederherstellung der aufschiebenden Wirkung gemäß [REF] eines Widerspruchs oder einer Klage gegen Entziehung der Fahrerlaubnis der Klassen B, BE, CE, C0, C0E, L und M begehrt wird, den Streitwert in Höhe der Hälfte des Auffangstreitwertes gemäß [REF] fest.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Entziehung der Fahrerlaubnis wegen Cannabis (Trennungsvermögen) und Sofortvollzug/Interessenabwägung. Zur Alkoholproblematik und Anfechtung eines Fahrverbots nicht direkt einschlägig."
+  }
+}

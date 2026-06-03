@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor einem Jahr einen kleinen Auffahrunfall gehabt und dabei Punkte in Flensburg bekommen. Jetzt habe ich einen Brief von der Behörde bekommen, dass ich an einer Nachschulung teilnehmen muss, weil ich zu viele Punkte habe. Ich finde das ungerecht, da ich nur einen einzigen Unfall hatte und möchte wissen, wie ich mich dagegen wehren kann.\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Der Kläger trägt die Kosten des Rechtsstreits. Das Urteil ist vorläufig vollstreckbar. Dem Kläger wird nachgelassen, die Vollstreckung gegen Sicherheitsleistung in Höhe von 0% des beizutreibenden Betrages abzuwenden, wenn nicht die Beklagte vor der Vollstreckung Sicherheit in gleicher Höhe leistet. Gegen diese Entscheidung wird die Berufung zugelassen.\nDer Kläger nimmt die Beklagte als Rechtsschutzversicherer wegen der nach Auffassung der Klägerseite entstandenen Gebühren nach der Nr. 0 VV RVG in Höhe von 0 EUR zuzüglich Mehrwertsteuer in Anspruch.\nDem Kläger wurde vorgeworfen, außerhalb geschlossener Ortschaften die zulässige Höchstgeschwindigkeit um 0 km/h überschritten zu haben, weshalb er mit Datum vom [DATE] einen Bußgeldbescheid erhielt, wonach er eine Geldbuße von 0 EUR zahlen sollte; ferner erhielt er 0 Punkte im Verkehrszentralregister.\nDer Kläger hatte sich mit seinem Prozessbevollmächtigten über die Frage der Einlegung eines Rechtsmittels intensiv auseinandergesetzt, zumal der Kläger als Kraftfahrer tätig ist, weshalb es ihm im besonderen Maße darauf ankommt, Eintragungen in das Verkehrszentralregister zu verhindern.\nDer Prozessbevollmächtigte des Klägers hat die Ermittlungsakten eingesehen und die Angelegenheit mit dem Kläger besprochen. Es ist dann eine Übereinkunft erzielt worden, gegen den Bußgeldbescheid kein Rechtsmittel einzulegen, da der Erfolg der Durchführung des Einspruchsverfahrens zweifelhaft war. Dementsprechend wurde der Bußgeldbescheid rechtskräftig. Der Prozessbevollmächtigte des Klägers hat die bei ihm entstandenen Kosten mit der Rechnung vom [DATE] über den Kläger abgerechnet und die Rechnung an die Beklagte, die ihre Eintrittspflicht gegenüber dem Unterzeichner bestätigt hatte, weitergeleitet.\nDie Beklagte strich die geltend gemachte Verfahrensgebühr gemäß Nr. 0 VV RVG in Höhe von 0 EUR zuzüglich Mehrwertsteuer aus der Rechnung unter Hinweis darauf, dass eine solche Gebühr nicht angefallen sei, da der Rechtsanwalt, der an der Einstellung oder sonstigen Erledigung des Verfahrens im Sinne des RVG VV 0 Abs. 0 mitgewirkt hat, diese Gebühr nicht erhält, wenn auf eine Förderung des Verfahren gerichtete Tätigkeit nicht ersichtlich ist.\nDer Kläger ist der Auffassung, bei Entstehen der Gebühr komme es lediglich darauf an, ob eine auf die Förderung des Verfahrens gerichtete Tätigkeit aus der Arbeit des Rechtsanwalts mit dem Mandanten sich ergebe.\nWenn der Kläger eine Einspruchseinlegung gewünscht habe, von der aber abgeraten worden sei, sei dies ein typischer Fall einer auf die Förderung des Verfahrens gerichteten Tätigkeit.\ndie Beklagte wird verurteilt, den Kläger von vorgerichtlichen Anwaltskosten in Höhe von 0 EUR zuzüglich 0 Prozentpunkte Zinsen über dem Basiszinssatz seit dem [DATE] freizustellen.\nDer Kläger hat keinen Anspruch auf Freistellung von der anwaltlichen Gebührenrechnung auch in Höhe der nach Nr. 0 VV RVG entstandenen Gebühr in Höhe von 0 EUR zuzüglich Mehrwertsteuer aus dem zwischen den Parteien geschlossenen Versicherungsvertrag.\nWenn der Kläger meint, die Nichteinlegung des Einspruchs stehe der Rücknahme des Einspruchs gegen den Bußgeldbescheid gleich, liegen die Voraussetzungen einer Analogie hier allerdings nicht vor.\nWie die Beklagte zutreffend ausführt, muss aufgrund der Formulierung des Gesetzgebers in Ziffer 0 VV RVG einer der genannten Fälle von Absatz 0 vorliegen, was vorliegend nicht der Fall ist.\nVielmehr hat der Gesetzgeber ausdrücklich angeordnet, dass die Gebühr dann entsteht, wenn der Einspruch gegen den Bußgeldbescheid zurückgenommen wird, nicht aber bei jedweder auf die Förderung gerichteten Tätigkeit.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Es geht um Anwaltsgebühren/RVG und Rechtsschutzversicherung nach einem Bußgeldverfahren, nicht um Punkte, Nachschulung oder Maßnahmen der Fahrerlaubnisbehörde. Für die Query nicht einschlägig."
+  }
+}

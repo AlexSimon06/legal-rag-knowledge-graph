@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nFür die Konstellation der wirksam erfolgten Beschränkung der Berufung und der Erreichung des insoweit angestrebten Ziels ist die Pflicht des Berufungsführers, die gerichtlichen und außergerichtlichen Auslagen zu tragen, die bei einer innerhalb der Berufungsbegründungsfrist abgegebenen Beschränkungserklärung vermeidbar gewesen wären, uneingeschränkt anerkannt .\n\nFall-Text (gekürzt):\nMit der Erinnerung gemäß [REF] es können nur Einwendungen erhoben werden, die sich gegen die Kostenrechnung selbst richten, d.h. gegen Ansatz und Höhe einzelner Kosten oder gegen den Streitwert. Derartige Einwendungen haben die Erinnerungsführer jedoch nicht erhoben. Sie rügen vielmehr die angebliche Fehlerhaftigkeit des der Kostenrechnung zugrunde liegenden Beschlusses des Bundesfinanzhofs hinsichtlich der Kostenpflicht der Beschwerde; hiermit können sie im Erinnerungsverfahren nicht durchdringen. Denn der BFH hatte die von den Erinnerungsführern zuvor gegen den Streitwertfestsetzungsbeschluss des Finanzgerichts eingelegte \"nichtförmliche Sachaufsichts-/Verwaltungsbeschwerde\" als Beschwerde beurteilt und dieses gesetzlich nicht vorgesehene Rechtsmittel als unzulässig verworfen mit entsprechender Kostenfolge für die Erinnerungsführer.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt die Erinnerung gegen die Kostenrechnung und eine unzulässige Beschwerde beim BFH; keine Aussage zur Beschränkung der Berufung oder zu Kostenfolgen verspäteter Beschränkung."
+  }
+}

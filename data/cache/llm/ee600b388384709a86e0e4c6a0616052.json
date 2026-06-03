@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIm Übrigen sind zwar die von der Strafkammer postulierten Darstellungsmaßstäbe mit Blick auf die Wiedergabe des Inhalts inkriminierter Dateien auf Urteile, angesichts der unterschiedlichen Funktion und der daraus resultierenden unterschiedlichen Anforderungen aber nicht auf Anklagen übertragbar. Die Anklage hat lediglich den Angeklagten im Sinne der Informationsfunktion über den erhobenen Tatvorwurf zu unterrichten und in Erfüllung der Umgrenzungsfunktion in persönlicher und sachlicher Hinsicht unverwechselbar und hinreichend konkret den Gegenstand zu bezeichnen, über den das Gericht im Eröffnungsverfahren zu entscheiden hat. Die Urteilsgründe unterliegen dagegen gemäß [REF] wesentlich umfassenderen Darstellungsanforderungen. [REF] verpflichtet das Tatgericht, das auf dem Inbegriff der Hauptverhandlung beruhende, mündlich verkündete Urteil schriftlich zu begründen. Die schriftlichen Urteilsgründe sollen die Verfahrensbeteiligten von der Richtigkeit der getroffenen Entscheidung überzeugen und dokumentieren, dass das Urteil auf einer rationalen, verstandesmäßig einsehbaren Grundlage unter Berücksichtigung des Vorbringens des Angeklagten gefällt worden ist. Die anfechtungsberechtigten Verfahrensbeteiligten sollen außerdem anhand der schriftlichen Urteilsgründe die Erfolgsaussichten eines Rechtsmittels prüfen und auf dieser Grundlage eine sachgerechte Entscheidung über die Frage der Urteilsanfechtung treffen können. Darüber hinaus dient das Erfordernis schriftlicher Urteilsbegründung der Eigenkontrolle des Gerichts . Die schriftlichen Urteilsgründe schaffen schließlich die Möglichkeit, das tatrichterliche Urteil einer effektiven Rechtsfehlerkontrolle zu unterziehen . Zudem haben sie die Aufgabe verbindlich zu dokumentieren, welcher Lebenssachverhalt rechtskräftig abgeurteilt ist und wie weit der Strafklageverbrauch reicht . Selbst für die Darstellung im Urteil lässt es die obergerichtliche Rechtsprechung aber, wenn dem Angeklagten wie hier der Besitz einer großen Menge von Bild bzw. Videodateien vorgeworfen wird, genügen, wenn die Urteilsbegründung nicht jede einzelne Bild oder Videodatei, sondern lediglich die konkrete Beschreibung einer exemplarischen Auswahl der in den Video und Bildaufnahmen abgebildeten sexuellen Tathandlungen von, an oder vor Kindern bzw. Jugendlichen enthält . Bereits aufgrund einer solchen exemplarischen Darstellung in den Urteilsgründen ist es nach obergerichtlicher Rechtsprechung damit möglich, das Urteil einer ausreichenden Rechtsfehlerkontrolle zu unterziehen und zu bestimmen, wie weit der Strafklageverbrauch reicht. Für die Anklageschrift kann nicht mehr gelten. Eine genaue und detaillierte Darstellung und Ausführung zu den Bild und Videodateien, oder auch nur einer Auswahl hiervon, in der Anklage ist zur Erfüllung der Umgrenzungsfunktion gerade nicht notwendig. Ausreichend ist es insoweit, wenn sich aus der Anklage ergibt, wann und wo dem Angeklagten der Besitz von Dateien vorgeworfen wird, deren Besitz nach § 0b Abs. 0 Nr. 0, Abs. 0 StGB bzw. § 0c Abs. 0 Nr. 0, Abs. 0 StGB unter Strafe gestellt ist. Details zu diesen Dateien betreffen ausschließlich die Informationsfunktion der Anklage und sind hinsichtlich „Qualität“ und Quantität für die abschließend im Urteil vorzunehmende Würdigung und Strafzumessung maßgeblich von Bedeutung, nicht aber für die Bestimmung des historischen Lebensvorgangs, den die Staatsanwaltschaft zur gerichtlichen Entscheidung stellen will. Erst in den Urteilsgründen ist dann wie bereits ausgeführt eine genauere Darstellung notwendig, dort aber genauso wenig für alle Bild und Videodateien, sondern nur für eine exemplarische Auswahl . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Darstellungsanforderungen Anklage Urteil",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Anklageschrift",
+      "Urteilsbegründung",
+      "Strafprozessrecht",
+      "Rechtsfehlerkontrolle",
+      "Tatvorwurf"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Strafrecht und Anklage",
+      "Strafprozessrecht und Urteilsbegründung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

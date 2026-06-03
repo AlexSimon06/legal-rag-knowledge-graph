@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine Festlegung der Höhe des Betrags zur Anerkennung der Förderungsleistung auf 0 Euro bzw. 0 Euro je Betreuungsstunde und Kind ist unter Berücksichtigung des dem Jugendhilfeträger zukommenden Beurteilungsspielraums in der Sache nicht zu beanstanden . 0 Gem. [REF] ist der in der laufenden Geldleistung an die Tagespflegeperson enthaltene Betrag zur Anerkennung ihrer Förderungsleistung leistungsgerecht auszugestalten. Dabei sind nach [REF] der zeitliche Umfang der Leistung und die Anzahl sowie der Förderbedarf der betreuten Kinder zu berücksichtigen. Der Begriff des \"Betrags zur Anerkennung ihrer Förderungsleistung\" in [REF] ist ein unbestimmter Rechtsbegriff, bei dessen Anwendung und leistungsgerechter Ausgestaltung die Träger der öffentlichen Jugendhilfe über einen Beurteilungsspielraum verfügen und sie demzufolge abschließend zu entscheiden haben, wie sie den Anerkennungsbetrag berechnen und welche Höhe er hat . Der Betrag zur Anerkennung der Förderungsleistung der Tagespflegepersonen hat zwar Entgeltcharakter, zugleich wird aus dem Begriff allerdings deutlich, dass der Anerkennungsbetrag noch nicht auf eine Vollvergütung zur Sicherung des Lebensunterhalts gerichtet ist, sondern dahinter zurückbleiben darf . Da es in der Regel mehrere leistungsgerechte Beträge unterhalb einer vollumfänglichen Vergütung gibt, wird dem Jugendhilfeträger ein Spielraum eröffnet . Dieser hat den Betrag „auszugestalten“ und dabei bestimmte Umstände zu „berücksichtigen“ , was jeweils eine gewisse Gestaltungsfreiheit voraussetzt, von der auch die Gesetzesmaterialien ausgehen . Den Ländern bzw. den Trägern öffentlicher Jugendhilfe soll trotz der Vorgabe des [REF] ein eigener Gestaltungsspielraum und genügend Flexibilität zur Anpassung der Höhe der Vergütung an den Stand der Profilierung des Berufsbilds Kindertagespflege belassen werden und ihnen die Gestaltungsfreiheit weitgehend erhalten bleiben , BT-Drs. 0/0 S. 0, 0). Es ist in erster Linie Sache der Träger der öffentlichen Jugendhilfe, wie sie das sozialpolitische Ziel, die Kindertagespflege mittelfristig als eine anerkannte und angemessen vergütete Vollzeittätigkeit zu profilieren, erreichen . Die Entscheidung über die Höhe des Anerkennungsbetrags, auch unter Berücksichtigung der haushaltsrechtlichen Möglichkeiten des jeweiligen Jugendhilfeträgers, ist damit in erster Linie politisch geprägt und geht über einen reinen Rechtsanwendungsvorgang hinaus, was einen hinreichenden Grund für die Reduzierung der gerichtlichen Kontrolldichte darstellt . Aufgrund der eingeschränkten gerichtlichen Überprüfung ist damit maßgeblich, ob die Jugendhilfeträger bei der Bestimmung der Leistungshöhe gegen Verfahrensvorschriften verstoßen haben, von einem unvollständigen oder unrichtigen Sachverhalt ausgegangen sind, die anzuwendenden Begriffe oder den gesetzlichen Rahmen, in dem sie sich frei bewegen können, verkannt, allgemein gültige Wertmaßstäbe nicht beachtet oder sachfremde und damit willkürliche Erwägungen angestellt haben . Liegt danach ein Rechtsfehler nicht vor, ist die Entscheidung des Jugendhilfeträgers hinzunehmen, unabhängig davon, ob auch die Festsetzung eines anderen Betrags möglich wäre .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der relevanten rechtlichen Konzepte und Themen.",
+    "bm25_query": "Höhe des Betrags zur Anerkennung der Förderungsleistung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Anerkennungsbetrag",
+      "Beurteilungsspielraum",
+      "Kindertagespflege",
+      "Jugendhilfeträger",
+      "Leistungsvergütung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Jugendhilferecht und Vergütung",
+      "Sozialrecht und Kindertagespflege"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

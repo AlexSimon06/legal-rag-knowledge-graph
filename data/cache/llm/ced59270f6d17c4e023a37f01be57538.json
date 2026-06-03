@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch war am Samstag in einem Geschäft und habe aus Versehen einen Artikel im Wert von 20 Euro eingesteckt, ohne zu bezahlen. Der Detektiv hat mich erwischt und die Polizei gerufen. Nun wurde ich angezeigt und ich frage mich, was für Konsequenzen auf mich zukommen könnten.\n\nFall-Text (gekürzt):\nTenor 0.) Die Beschwerde der Antragstellerin gegen den Beschluss der 0. Zivilkammer des Landgerichts Köln 0 [REF] vom [DATE] wird zurückgewiesen.0.) Die Kosten des Beschwerdeverfahrens hat die Antragstellerin zu tragen.0.) Die Rechtsbeschwerde wird zugelassen.\nDurch Beschluss vom [DATE] 0 [REF] hat das Landgericht dem Antrag der Antragstellerin, der weiteren Beteiligten bezüglich einer Anzahl von Musiktiteln gem. [REF] die Bekanntgabe bestimmter Verkehrsdaten zu gestatten, teilweise entsprochen und ihn zurückgewiesen, soweit die Titel „Back to Back“ von B. und „M.“ von S. betroffen waren, weil es insoweit an dem erforderlichen gewerblichen Ausmaß der Rechtsverletzung fehle. Gegen diese Zurückweisung richtet sich die gem. [REF] , 0 ff FamRG zulässige Beschwerde der Antragstellerin, mit der diese rügt, mit Blick auf die Platzierungen beider Titel in den Media-Control-Charts sei der Antrag begründet.\nDie Beschwerde ist unbegründet. Nach der der Antragstellerin bekannten Rechtsprechung des Senats kann das in [REF] vorausgesetzte gewerbliche Ausmaß bei Rechtsverletzungen, die später als sechs Monate nach Erscheinen des Titels erfolgen, nur unter besonderen Voraussetzungen bejaht werden. Dass und warum die hierzu angeführten Chartplatzierungen nicht ausreichen, hat die Kammer ausführlich in ihrem Nichtabhilfebeschluss vom [DATE] dargelegt. Auf diesen Beschluss, dem nichts hinzuzufügen ist, wird zustimmend Bezug genommen.\nDer Senat lässt gemäß [REF] , [REF] zur Sicherung einer einheitlichen Rechtsprechung die Rechtsbeschwerde zu, nachdem das Oberlandesgericht München entgegen der ständigen Rechtsprechung des Senats die Auffassung vertreten hat, das öffentliche Zugänglichmachen einer geschützten Datei in einer sogenannten Internet-Tauschbörse stelle ihrer Art nach stets eine Rechtsverletzung in gewerblichem Ausmaß dar, ohne dass es weiterer erschwerender Umstände bedürfe.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft urheberrechtliche Auskunft bei Filesharing (gewerbliches Ausmaß), nicht Ladendiebstahl/Strafrecht. Für Konsequenzen eines Ladendiebstahls daher nicht einschlägig."
+  }
+}

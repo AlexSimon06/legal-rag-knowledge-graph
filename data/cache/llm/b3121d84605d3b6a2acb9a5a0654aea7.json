@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Ex-Frau und ich haben uns vor einem halben Jahr getrennt. Sie wollte immer das alleinige Sorgerecht für unsere Kinder, und ich habe schließlich eingewilligt, weil ich keinen Streit wollte. Jetzt bedauere ich diese Entscheidung, weil ich das Gefühl habe, von den Kindern entfremdet zu werden und keine Rechte mehr zu haben.\n\nFall-Text (gekürzt):\nTenor Die sofortige Beschwerde wird zurückgewiesen. Die Kosten des Beschwerdeverfahrens trägt der Antragsteller. Gegenstandswert für das Beschwerdeverfahren: 0 €.\nDer Antragsteller war für die Antragsgegnerin in zwei Instanzen anwaltlich mit Erfolg tätig. Nachdem das Landgericht die Klage zugesprochen hatte, legte die Beklagte Berufung ein. Das Oberlandesgericht wies allerdings darauf hin, dass die Berufung voraussichtlich Erfolg haben würde. Daraufhin erklärte der Kläger die Rücknahme der Klage. Die Beklagte verweigerte hierzu ihre Zustimmung. Auf telefonischen Hinweis des Senates erklärte der Kläger, er nehme die Klage unter Verzicht auf den Klageanspruch zurück. Mithin erließ das Oberlandesgericht Kostenbeschluss zu Gunsten der Beklagten.\nNunmehr beantragt der Antragsteller Kostenfestsetzung gegen die von ihm ehemals vertretene Partei. Zur Festsetzung angemeldet hat er u.a. eine Einigungsgebühr nach Nr. 0 VV RVG in Höhe von 0 € zuzüglich Mehrwertsteuer = 0 €. Er ist der Ansicht, die Einigungsgebühr sei materiell-rechtlich angefallen, da die Zustimmung zur Klagerücknahme nur unter gleichzeitiger Annahme eines Verzichts auf den Klageanspruch erklärt worden sei. Es handele sich damit um keine bloße einseitige Prozesshandlung.\nDer Rechtspfleger hat die Festsetzung insoweit abgelehnt mit der Begründung, eine Klagerücknahme löse nie eine Einigungsgebühr aus, da es am gegenseitigen Nachgeben fehle. Daran ändere sich auch dann nichts, wenn die Klagerücknahme mit einem Verzicht und einer Einwilligung der Gegenseite hierzu verbunden werde.\nDie gemäß [REF] , [REF] , § 0 Abs. 0 RpflG statthafte und auch ansonsten verfahrensrechtlich unbedenklich zulässige sofortige Beschwerde hat in der Sache selbst keinerlei Erfolg.\n„Gemäß Nr. 0 VV RVG entsteht die Einigungsgebühr für die Mitwirkung am Abschluss eines Vertrages, durch den der Streit oder die Ungewissheit der Parteien über ein Rechtsverhältnis beseitigt wird, es sei denn, der Vertrag beschränkt sich ausschließlich auf ein Anerkenntnis oder einen Verzicht. Dieser Gebührentatbestand ist hier nicht erfüllt.\nNachdem der Kläger nach der mündlichen Verhandlung mit Schriftsatz vom [DATE] die Klagerücknahme erklärt hatte, bedurfte diese Erklärung, um die Rechtsfolgen des [REF] auszulösen, der Einwilligung der Beklagten . Diese Einwilligung hat die Beklagte mit Schriftsatz vom [DATE] unter der im Sinne des [REF] aufschiebenden Bedingung der Bekanntgabe eines Klageverzichts durch den Kläger erklärt. Die aufschiebende Bedingung ist mit dem Zugang des klägerischen Schriftsatzes vom [DATE] eingetreten, der sich über „einen Klageverzicht in prozessualer Hinsicht“ verhält.\nFraglich ist schon, ob die wechselseitigen Prozesserklärungen der Parteien als auf den Abschluss eines Vertrages im Sinne der Nr. 0 VV RVG gerichtet qualifiziert werden können.\nSelbst wenn dies der Fall wäre, beschränkte sich die Vereinbarung jedenfalls in Form eines Prozessvertrages auf einen Verzicht, nämlich auf den seitens der Beklagten zuvor verlangten Klageverzicht. Bei dieser Sachlage ist zweifelsfrei der gesetzliche Ausschlussgrund für den Anfall der streitigen Einigungsgebühr gegeben.“\nDiesen Ausführungen schließt sich der Senat an . Soweit der Antragsteller auf die Kommentierung bei Hartmann verweist, wo es heißt, zur Erfüllung des Gebührentatbestandes könne eine Klagerücknahme mit einem Verzicht auf den Anspruch unter einer Übernahme der Kosten nebst einer Zustimmung des Gegners zur Rücknahme ausreichen, da darin mehr als ein bloßer Anspruchsverzicht im Sinne von Nr. 0 Abs. 0, Satz 0 a. E. VV RVG zu sehen sei, vermag der Senat dem angesichts der überzeugenden Ausführungen des OLG Düsseldorf, die allgemeine Zustimmung gefunden haben, nicht zu folgen.\nDer Vollständigkeit halber ist allerdings darauf hinzuweisen, dass der Rechtspfleger einem Rechtsirrtum unterliegt, soweit er die Festsetzung schon daran scheitern lässt, dass es an einem gegenseitigen Nachgeben der Parteien fehle. Im Gegensatz zur alten Rechtslage, [REF] ist für das Entstehen einer Einigungsgebühr nach Nr. 0 ff. VV RVG ein gegenseitiges Nachgeben zur Erfüllung des Gebührentatbestandes nicht mehr erforderlich . Dies ist seit nunmehr über 0 Jahren, nämlich seit Einführung des Rechtsanwaltsvergütungsgesetzes geltendes Recht und sollte deshalb inzwischen allgemein bekannt sein.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu RVG-Einigungsgebühr bei Klagerücknahme/Verzicht und Kosten; keinerlei Bezug zu Sorgerecht, Umgangsrecht oder Abänderung einer Sorgerechtsregelung."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas Verwaltungsgericht Karlsruhe wies die Klage mit Urteil vom [DATE] [REF] unter Zulassung der Berufung ab. Zur Begründung führte das Verwaltungsgericht zusammengefasst aus: Das Ansiedlungsvorhaben der Beigeladenen stehe zwar für sich genommen mit dem Konzentrationsgebot in Übereinstimmung. Denn die Stadt Rastatt sei nach dem LEP [DATE] als Mittelzentrum eingestuft und in Mittelzentren dürften Einzelhandelsgroßprojekte ausgewiesen werden. Das ...-Ansiedlungsvorhaben verletze indessen das in Plansatz 0 und 0 LEP [DATE] verankerte Kongruenzgebot. Zwar sei das Kongruenzgebot lediglich als Soll-Vorschrift ausgestaltet, es sei aber gleichwohl ein verbindliches Ziel der Raumordnung. Die Rechtsprechung des Bundesverwaltungsgerichts, wonach landesplanerische Aussagen, die eine Regel-Ausnahme-Struktur aufwiesen, die Merkmale eines Ziels der Raumordnung nur dann erfüllten, wenn der Planungsträger neben den Regel auch die Ausnahmevoraussetzungen mit hinreichender tatbestandlicher Bestimmtheit oder wenigstens Bestimmbarkeit selbst festlege, sei auf sog. Soll-Ziele nicht übertragbar. Soll-Ziele seien verbindlich. Sie ließen keine planerische Disposition zu, sondern seien als strikte Zielvorgaben anzusehen, die lediglich bei Vorliegen atypischer Umstände ausnahmsweise ein Abweichen rechtfertigten. Das Kongruenzgebot des Plansatzes 0 Satz 0 LEP [DATE] sei auch hinreichend bestimmt. In Verbindung mit Ziff. 0 des Einzelhandelserlasses [DATE] lasse es sich dahingehend auslegen, dass es immer dann verletzt sei, wenn der betriebswirtschaftlich angestrebte Einzugsbereich eines Vorhabens den zentralörtlichen Verflechtungsbereich der Standortgemeinde wesentlich überschreite. Dies sei in der Regel dann der Fall, wenn mehr als 0 % des Umsatzes aus Räumen außerhalb des Verflechtungsbereichs erzielt würden. Das Ansiedlungsvorhaben überschreite den zentralörtlichen Verflechtungsbereich der Klägerin in diesem Sinne wesentlich. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Verwaltungsgericht Karlsruhe Klage abgewiesen Kongruenzgebot",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kongruenzgebot",
+      "Einzelhandelsgroßprojekte",
+      "Raumordnung",
+      "Soll-Vorschrift",
+      "Mittelzentrum"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Raumordnung",
+      "Planungsrecht und Einzelhandel",
+      "Klagen gegen Verwaltungsentscheidungen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

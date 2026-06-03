@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEin gerichtlich gebilligter Vergleich nach [REF] kann sich nach dem Wortlaut der Vorschrift nur auf den Umgang oder die Herausgabe eines Kindes beziehen, nicht aber auf eine sorgerechtliche Regelung , auf deren einvernehmliche Regelung das Gericht nach [REF] indes ebenfalls hinwirken soll. Bei einer das Sorgerecht betreffenden Vereinbarung handelt es sich mithin stets um einen Gegenstand, über den, wie auch aus [REF] a. F. bzw. [REF] n. F. und der danach stets notwendigen gerichtlichen Entscheidung folgt, nicht vertraglich oder vergleichsweise verfügt werden kann. Eine gerichtliche Entscheidung wird dadurch auch nicht entbehrlich, sondern ist stets nach [REF] alter wie neuer Fassung geboten, hat aber, und damit erweist sich die letzte Alternative der vorstehend zitierten Regelung als einschlägig, der getroffenen Vereinbarung vorbehaltlich etwaiger Bedenken nach [REF] a. F. bzw. [REF] n. F. zu folgen. 0 Der danach grundsätzlich auch im Falle der einvernehmlichen Sorgerechtsregelung mit notwendiger gerichtlicher Entscheidung nach [REF] a. F. mögliche bzw. möglich gewesene Anfall einer gerichtlichen Einigungsgebühr setzt allerdings stets noch ein Doppeltes voraus, nämlich zum einen, wie sich im Grunde von selbst versteht und auch aus der Überschrift zu Nr. 0 VV ableiten lässt, dass die Einigung überhaupt erst nach Anhängigkeit eines gerichtlichen Verfahrens, das heißt in dessen Verlauf erzielt worden ist , und zum anderen, entsprechend der für Nr. 0 VV konstitutiven Regelung in Nr. 0 Abs. 0 Satz 0 VV, dass ein zumindest partiell wechselseitiges Nachgeben der Beteiligten einen prozessualen Streit beseitigt .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt das Sorgerecht und gerichtliche Vergleiche, daher sind alle Tools relevant.",
+    "bm25_query": "Sorgerecht gerichtlicher Vergleich Umgang Herausgabe",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Sorgerecht",
+      "Vergleich",
+      "Umgangsrecht",
+      "gerichtliche Entscheidung",
+      "Einigungsgebühr"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Familienrecht und Sorgerecht",
+      "Vergleich im Familienrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

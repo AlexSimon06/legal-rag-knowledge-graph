@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nOb sich der Kläger gegebenenfalls auch in diesem Verfahren durch seinen Steuerberater hat vertreten lassen wollen, ist unerheblich, weil die Ermächtigung zur Vertretung durch einen Steuerberater in [REF] nur für Abgabenangelegenheiten gilt.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Zulassung der Berufung wird als unzulässig verworfen. Die Klägerin trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird auch für das Zulassungsverfahren auf die Wertstufe bis 0 Euro festgesetzt.\nDer Antrag auf Zulassung der Berufung ist unzulässig. Das mit einer ordnungsgemäßen Rechtsmittelbelehrung versehene Urteil des Verwaltungsgerichts ist dem Prozessbevollmächtigten der Klägerin ausweislich des entsprechenden Empfangsbekenntnisses am [DATE] zugestellt worden. Die Frist von zwei Monaten zur Begründung des Zulassungsantrages ist mit Ablauf des [DATE] verstrichen , ohne dass der Prozessbevollmächtigte der Klägerin den Zulassungsantrag begründet hat. Die mit Schriftsatz vom [DATE] noch erbetene Verlängerung der Frist zur Begründung des Antrags auf Zulassung der Berufung war im Unterschied zur Berufungsgründungsfrist nach [REF] nicht möglich, da es sich um eine gesetzliche Frist handelt, die nur dann verlängerbar ist, wenn dies im Gesetz angeordnet ist . An einer solchen gesetzlichen Anordnung fehlt es indes bei der Frist des [REF] .\nDer hiergegen erhobene Einwand des Prozessbevollmächtigten der Klägerin, „verlängerbar sind Fristen nur dann nicht, wenn sie Notfristen sind“, greift bereits deswegen nicht durch, weil das Verwaltungsprozessrecht Notfristen nicht kennt. Denn [REF] verweist gerade nicht auf die in [REF] getroffene Regelung über Notfristen, sondern allein auf den Absatz 0 dieser Vorschrift.\nDas weitere Vorbringen des Prozessbevollmächtigten der Klägerin, für die Frist zur Begründung des Antrags auf Zulassung der Berufung könne „nichts anderes gelten“ als für die Berufungsbegründungsfrist, geht an dem Regelungsgehalt der [REF] vorbei.\nDer mit Schriftsatz vom [DATE] zusammen mit der Begründung des Zulassungsantrags gestellte Antrag des Prozessbevollmächtigten der Klägerin auf Wiedereinsetzung in die Begründungsfrist hat keinen Erfolg. Die Voraussetzungen für eine Wiedereinsetzung sind nicht erfüllt.\nWar jemand ohne Verschulden verhindert, eine gesetzliche Frist einzuhalten, ist ihm auf Antrag Wiedereinsetzung in den vorigen Stand zu gewähren . Ein Verschulden liegt vor, wenn der Betroffene hinsichtlich der Wahrung der Frist diejenige Sorgfalt außer Acht lässt, die für einen gewissenhaften und seine Rechte und Pflichten sachgemäß wahrnehmenden Prozessführenden im Hinblick auf die Fristwahrung geboten und ihm nach den Umständen des konkreten Falles zuzumuten war. Verschulden seines Prozessbevollmächtigen muss sich der Kläger zurechnen lassen .\nOhne Erfolg macht der Prozessbevollmächtigte der Klägerin unter eidesstattlicher Versicherung einer Büroangestellten geltend, die Überwachung von Fristen sei in seinem Büro so organisiert, dass eine Mitarbeiterin auf der Urteilsausfertigung die Frist für die Einlegung des Zulassungsantrags sowie den Ablauf der Frist zur Begründung dieses Antrags vermerke. Diese Fristen kontrolliere eine weitere Bürokraft, welche die Fristen sodann in seinen online geführten Fristenkalender sowie in seinen Handkalender übertrage. Hierbei trage die Bürokraft die Notfristen im Handkalender „mit einer zusätzlichen Vorfrist von einer Woche farblich rot“ ein, verlängerbare Fristen trage sie hingegen in schwarzer Farbe ein. Die Frist zur Begründung des Zulassungsantrages habe die Mitarbeiterin vorliegend nicht als Notfrist gekennzeichnet.\nDamit hat der Prozessbevollmächtigte der Klägerin nicht dargetan, dass er seiner besonderen Sorgfaltspflicht zur Wahrung prozessualer Fristen genügt hat. Dem Prozessbevollmächtigten, dem die Akte anlässlich der Fertigung des Zulassungsantrages vorgelegt wurde, und der die Fristen „kontrolliert“ und „in der vorliegenden Form für richtig befunden und nicht beanstandet“ hat, hätte als Rechtsanwalt auffallen müssen, dass es sich bei der Frist gemäß [REF] um eine gesetzliche Frist handelt, die nicht verlängert werden kann, und dass die Zulassungsbegründungsfrist aus diesem Grunde nicht „richtig“ notiert worden war. Von dieser Pflicht zur eigenverantwortlichen Fristenkontrolle können auch Anweisungen an das Büropersonal bezüglich der Fristenwahrung nicht befreien.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Fristen, Fristverlängerung und Wiedereinsetzung im verwaltungsgerichtlichen Zulassungsverfahren; keine Frage der Vertretung durch Steuerberater oder Abgabenangelegenheiten."
+  }
+}

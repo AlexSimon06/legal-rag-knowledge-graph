@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Abstandflächenunterschreitung ist nicht gemäß [REF] unbeachtlich. Hiernach bleiben bestimmte, in Satz Nr. 0 bis 0 benannte Bauteile und Vorbauten eines Gebäudes bei der Bemessung der Abstandfläche außer Betracht, wenn sie nicht mehr als 0 m vor die Außenwand vortreten und die weiteren Anforderungen der Nrn. 0 bis 0 vorliegen. Der Außenkamin ist kein untergeordnetes Bauteil im Sinne der Regelung des [REF] , die hier allein in Betracht kommt. Abgesehen davon, dass er nicht den danach erforderlichen Mindestabstand von 0 m zur gegenüberliegenden Nachbargrenze einhält, ist die Privilegierung des [REF] für die betreffende Giebelwand des Wohnhauses der Beigeladenen ohnehin nicht anwendbar, weil auch sie nicht den nach gegenwärtiger Rechtslage erforderlichen Grenzabstand von mindestens 0 m einhält. Denn die Privilegierung von Bauteilen und Vorbauten, die vor die Außenwand treten, rechtfertigt sich nach der in der gesetzlichen Regelung zum Ausdruck kommenden Wertung des Gesetzgebers allein dadurch, dass diese Bauteile im Verhältnis zu dem Gebäude im Übrigen eine nur untergeordnete Bedeutung haben. Entspricht der Gebäudekörper im Übrigen den gesetzlichen Abstanderfordernissen, sollen die angesprochenen Bauteile und Vorbauten, um den hergebrachten Gestaltungs und Nutzungswünschen Rechnung tragen zu können, bei der Bemessung der Abstandfläche für die Außenwand, an die sie anschließen, außer Betracht bleiben und keine eigenen Abstandflächen auslösen. Die Rechtfertigung dieser abstandrechtlichen Privilegierung untergeordneter Bauteile entfällt jedoch, wenn die maßgebliche Außenwand selbst die hierfür nach geltendem Recht bestimmten Abstandflächen nicht einhält. Daran ändert nichts, dass der Nachbar das vorhandene Gebäude und die sie ausmachenden Außenwände in ihrer bisherigen Gestalt in den Grenzen des insoweit gegebenen Bestandsschutzes hinzunehmen hat.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Abstandflächenunterschreitung, Außenkamin, Grenzabstand, Privilegierung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Abstandflächen",
+      "Außenkamin",
+      "Grenzabstand",
+      "Bauordnungsrecht",
+      "untergeordnete Bauteile"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bauordnungsrecht und Abstandflächen",
+      "Nachbarrecht und Grenzabstände"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Frau und ich denken über eine Trennung nach. Was passiert mit unserem gemeinsamen Haus?\n\nFall-Text (gekürzt):\nTenor wird der Beschluß des Amtsgerichts Essen vom [DATE] auf die Beschwerde der Parteien abgeändert. Der Antragstellerin wird im Rahmen der bewilligten Prozeßkostenhilfe Rechtsanwalt ... in ... beigeordnet. Dem Antragsgegner wird Rechtsanwalt ... in ... beigeordnet. Außergerichtliche Kosten werden nicht erstattet.\nDurch den angefochtenen Beschluß hat das Amtsgericht für das Verfahren auf Zuweisung der Ehewohnung im Wege der einstweiligen Anordnung den Parteien Prozeßkostenhilfe bewilligt, die Beiordnung eines Rechtsanwalts jedoch abgelehnt. Die hiergegen gerichtete Beschwerde ist gemäß [REF] zulässig und hat in der Sache Erfolg.\nNach [REF] , [REF] ist in Verfahren, die nicht dem Anwaltszwang unterliegen, ein Rechtsanwalt nur dann beizuordnen, wenn die anwaltliche Vertretung erforderlich erscheint. Die Erforderlichkeit bestimmt sich nach Umfang, Schwierigkeit und Bedeutung der Sache sowie der Fähigkeit des Hilfsbedürftigen, sich mündlich und schriftlich auszudrücken . In einem Verfahren der freiwilligen Gerichtsbarkeit ist bei der Beurteilung der Erforderlichkeit zu beachten, daß das Gericht den Sachverhalt von Amts wegen aufklärt . Dementsprechend lehnt der Senat insbesondere für Verfahren betreffend das Sorge oder Umgangsrecht die Beiordnung eines Rechtsanwalts im Rahmen der Prozeßkostenhilfe in der Regel ab, und zwar auch dann, wenn die Gegenseite bereits anwaltlich vertreten ist, ihrerseits jedoch ebenfalls die Voraussetzungen für die Bewilligung von Prozeßkostenhilfe erfüllt.\nDiese Grundsätze können nicht in jedem Fall auf ein Verfahren betr. die Zuweisung der Ehewohnung im Wege der einstweiligen Anordnung übertragen werden. Zwar handelt es sich auch hier um ein Verfahren der freiwilligen Gerichtsbarkeit . Es bestehen jedoch insoweit trotz des Amtsaufklärungsgrundsatzes Besonderheiten, als Gegenstand des Verfahrens anders als im Sorge bzw. Umgangsrechtsverfahren der Disposition der Beteiligten unterliegt. Vor allem fehlt es an der Beteiligung eines Dritten, der ähnlich wie das Jugendamt im Sorgerechtsverfahren die Interessen eines Beteiligten wahrnimmt, so daß das Verfahren insgesamt dem zivilprozessualen Streitverfahren angenähert ist. Aufgrund der Bedeutung und Auswirkungen für die Eheleute, insbesondere aber auch im Hinblick auf das im vorliegenden Fall dargelegte sofortige Handlungsbedürfnis im Rahmen eines auf vorläufigen Rechtschutz gerichteten Verfahrens ist die Rechts und Sachlage hier nicht als einfach anzusehen. Aufgrund der genannten Besonderheiten kann die Beiordnung eines Rechtsanwalts auch nicht deswegen versagt werden, weil die Parteien nicht in besonderem Maße geschäftlich unerfahren sind.\nInsgesamt führen diese Erwägungen vorliegend zur Bejahung der Erforderlichkeit einer anwaltlichen Vertretung der Parteien und somit zur entsprechenden Abänderung des angefochtenen Beschlusses.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft nur PKH/Anwaltsbeiordnung im Verfahren zur Zuweisung der Ehewohnung; keine Aussage zur materiellen Verteilung/Regelung des gemeinsamen Hauses. Daher nur am Rande einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Kostenentscheidung beruht auf § 0a Abs. 0 Satz 0, Abs. 0 SGG i.V.m. [REF] . Die Beteiligten sind im vorliegenden Erstattungsstreit nicht von den Gerichtskosten freigestellt . Der Beigeladene hat sich am Verfahren nicht durch eine Antragstellung beteiligt; deshalb bestand keine Veranlassung, diesem Kosten zuzusprechen oder aufzuerlegen . [DATE]\n\nFall-Text (gekürzt):\nTenor Auf die sofortige Beschwerde des Antragsgegners wird der Be-schluss der Vergabekammer bei der Bezirksregierung Düsseldorf vom [DATE] insoweit aufgehoben, als dem Antragsgegner die zur zweckentsprechenden Rechtsverfolgung aufgewandten Kosten der Beigeladenen auferlegt worden sind. Die Beigeladene hat die ihr im Verfahren vor der Vergabekammer entstandenen Aufwendungen selbst zu tragen. Die Kosten des Beschwerdeverfahrens hat die Beigeladene zu tra-gen. Streitwert für das Beschwerdeverfahren: bis 0 EUR\nAuf den Nachprüfungsantrag der Antragstellerin untersagte die Vergabekammer dem Antragsgegner, auf der Grundlage der in der Ausschreibung der Sanierung des Banndeichs W... festgelegten Bedingungen den Zuschlag zu erteilen. Die Kosten des Verfahrens sowie die der Antragstellerin und der Beigeladenen zur zweckentsprechenden Rechtsverfolgung entstandenen Aufwendungen legte die Vergabekammer dem Antragsgegner auf.\nDer Antragsgegner wendet sich mit der sofortigen Beschwerde dagegen, dass ihm die Aufwendungen der Beigeladenen im Verfahren vor der Vergabekammer auferlegt worden sind. Er meint, der Beigeladenen seien Kosten richtigerweise nicht zu erstatten.\nDie Beigeladene ist im Nachprüfungsverfahren mit dem Antragsgegner unterlegen. Sie hätte neben dem Antragsgegner daher an den Verfahrenskosten und an den Aufwendungen der Antragstellerin beteiligt werden müssen . Denn der Nachprüfungsantrag der Antragstellerin stellte sich, wie die Vergabekammer an sich richtig erkannt hat, in einen direkten Gegensatz zu den Interessen der Beigeladenen, die das Nachprüfungsverfahren sowohl durch schriftsätzlichen Vortrag als auch durch Vortrag im Verhandlungstermin vor der Vergabekammer gefördert und am Verfahren teilgenommen hat, indem sie die Standpunkte des Antragsgegners verteidigt hat. Einer Antragstellung durch die Beigeladene bedurfte es nicht, um sie zu den Verfahrenskosten und den Aufwendungen der Antragstellerin heranzuziehen. Das Begehren der Beigeladenen, nämlich eine Ablehnung des Nachprüfungsantrags, war aufgrund ihres Sachvortrags klar erkennbar. Ohnedies können die Beteiligten im Verfahren vor der Vergabekammer von einer Antragstellung absehen.\nDa die Beigeladene im Nachprüfungsverfahren unterlegen ist, sind ihr Aufwendungen jedenfalls nicht zu erstatten. Andererseits sind ihr Verfahrenskosten nicht aufzuerlegen, da dies vom Beschwerdebegehren nicht gedeckt ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Kostentragung/Erstattung der Beigeladenen ohne Antragstellung, jedoch im Vergabenachprüfungsverfahren (nicht SGG) und mit gegenteiliger Wertung."
+  }
+}

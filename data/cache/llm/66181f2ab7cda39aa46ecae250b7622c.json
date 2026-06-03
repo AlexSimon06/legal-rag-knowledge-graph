@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Handyvertrag abgeschlossen, aber das Handy ist kaputt und ich kann es nicht zurückgeben. Was kann ich jetzt machen?\n\nFall-Text (gekürzt):\nDas Amtsgericht Essen hat gegen den Betroffenen durch Urteil vom [DATE] wegen Benutzung eines Mobiltelefons am Steuer eine Geldbuße in Höhe von 0 EURO verhängt.\nDie Zulassung zur Fortbildung des formellen Rechts und zur Sicherung der einheitlichen Rechtsprechung scheidet schon deshalb aus, weil der Betroffene nur zu einer Geldbuße in Höhe von 0 EURO verurteilt worden ist .\nEs war aber auch nicht geboten, die Nachprüfung des Urteils zur Fortbildung des materiellen Rechts zu ermöglichen oder das Urteil wegen Versagung des rechtlichen Gehörs aufzuheben .\nDie Zulassung der Rechtsbeschwerde zur Fortbildung des materiellen Rechts kommt u.a. nur bei Rechtsfragen in Betracht, die noch offen oder zweifelhaft oder bestritten sind . Eine derartige Rechtsfrage zeigt der Zulassungsantrag indes nicht auf. Insbesondere ist der Wortlaut des [REF] nicht mehr klärungsbedürftig.\nDen Urteilsgründen ist zu entnehmen, dass der Betroffene während der Fahrt ein Mobiltelefon in der Hand hielt und sich eine darin gespeicherte SMS ansah, wobei sich möglicherweise zu diesem Zeitpunkt keine SIM-Karte im Telefon befand. Diese Feststellungen des Amtsgerichts tragen die Verurteilung wegen eines Verstoßes gegen [REF] . Sie lassen rechtsfehlerfrei den Schluss zu, dass der Betroffene das Mobiltelefon im Sinne dieser Vorschrift benutzt hat.\nDer Begriff der Benutzung eines Mobiltelefons wird von der Rechtsprechung weit ausgelegt. Eine Benutzung liegt nicht nur dann vor, wenn das Gerät zum Telefonieren verwendet wird, sondern auch bei jeder anderen bestimmungsgemäßen Nutzung von Bedienfunktionen, etwa als Organisator oder als Internetzugang , zum Ablesen der Uhrzeit auf dem Display , zum vergeblichen Versuch der Entgegennahme eines Telefongesprächs , als Diktiergerät oder zum Auslesen einer dort gespeicherten Telefonnummer . Denn die Frage der Benutzung eines Mobiltelefons i. S. d. [REF] beurteilt sich allein danach, ob das Mobiltelefon in der Hand gehalten wird oder nicht und die Handhabung des Gerätes wie hier durch Ablesen einer gespeicherten Nachricht einen Bezug zu einer der bestimmungsgemäßen Funktionen desselben aufweist . Auch während der Vor und Nachbereitungsphase einer SMS liegt danach eine Benutzung des Mobiltelefons im Sinne dieser Vorschrift vor, denn bereits hierdurch wird der Zweck der Vorschrift berührt, nämlich der Ablenk ung von der Fahrzeugführung entgegen zu wirken .\nNach der gesetzgeberischen Intention der 0. Verordnung zur Änderung straßenrechtlicher Vorschriften vom [DATE] soll die Vorschrift des [REF] gewährleisten, „dass der Fahrzeugführer während der Benutzung des Mobiltelefons beide Hände für die Bewältigung der Fahraufgabe frei hat. Die Benutzung schließt neben dem Gespräch im öffentlichen Fernsprechnetz sämtliche Bedienfunktionen wie das Anwählen, die Versendung von Kurznachrichten oder das Abrufen von Daten im Internet etc. ein.\nEs wird demzufolge nicht differenziert, auf welche Weise das Mobiltelefon benutzt wird, sondern es ist jegliche Nutzung untersagt, soweit das Mobiltelefon in der Hand gehalten wird, so dass der Fahrzeugführer nicht beide Hände für die Fahraufgabe frei hat, wodurch erhebliche Gefahren im Straßenverkehr entstehen können. Es war nicht Ziel des Gesetzgebers, die Wahrnehmung bestimmter Funktionsmöglichkeiten eines Mobiltelefons während der Fahrt zu untersagen. So ist es z.B. durchaus zulässig, während der Fahrt mit dem Mobiltelefon zu telefonieren, solange dies mit Hilfe einer Freisprechanlage geschieht. Vorliegend hat der Betroffene das Mobiltelefon in der Hand gehalten und eines seiner Funktionen genutzt, indem er eine gespeicherte SMS gelesen und darüber hinaus mit dem Gerät „herumgespielt“ hat. Auf die Frage, ob sich bei Tatbegehung eine SIM-Karte in dem Mobiltelefon befunden hat, kommt es nicht an. Denn auch wenn dies nicht der Fall gewesen sein sollte, läge eine Benutzung im Sinne des [REF] vor.\nDer Antrag auf Zulassung der Rechtsbeschwerde war nach alledem, da der Betroffene die Verletzung rechtlichen Gehörs nicht geltend macht und diese auch nicht ersichtlich ist, zu verwerfen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Handynutzung am Steuer (Ordnungswidrigkeit), nicht Verbraucherrechte, Gewährleistung oder Widerruf bei defektem Handy/Vertrag."
+  }
+}

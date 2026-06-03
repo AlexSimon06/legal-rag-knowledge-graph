@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Teil des Kindergeldes gemäß §§ 0 ff. EStG, der der Förderung der Familie dient, stellt zwar keine Sozialleistung im formellen Sinne, sondern eine einkommensteuerliche Förderung der Familie durch eine Sozialzwecknorm dar . Dies ändert aber nichts daran, dass das Kindergeld insoweit, als es der Förderung der Familie dient, wie bisher gegenüber der Hilfe zum Lebensunterhalt als vorrangige Leistung i.S. des [REF] anzusehen ist. Die in [REF] angeordnete entsprechende Anwendung u.a. des 0 SGB X ergäbe keinen Sinn, wenn der Teil der Kindergeldes, der der Förderung der Familie dient, nicht ebenso wie bisher das Kindergeld nach dem BKGG als vorrangige Leistung anzusehen wäre. Nach der Gesetzesbegründung sollte durch [REF] sichergestellt werden, dass die aufgeführten Vorschriften des SGB X \"weiterhin\" anwendbar bleiben . Das ist aber nur der Fall, wenn ungeachtet der formalrechtlichen Ausgestaltung des Kindergeldes als Steuervergütung der Teil des Kindergeldes, der der Familienförderung dient , weiterhin als vorrangige Sozialleistung behandelt wird . 0 Ein Erstattungsanspruch gemäß [REF] setzt außerdem voraus, dass die von den verschiedenen Sozialleistungsträgern erbrachten Leistungen in der Weise gleichartig sind, dass sie demselben Zweck dienen . Dies ist bei Kindergeld und laufender Hilfe zum Lebensunterhalt als Geldleistung nach dem BSHG der Fall . 0 Der Beklagte ist auch nicht durch die Zahlung an die Beigeladene von der Erstattungspflicht befreit. So hat die Klägerin den Beklagten am [DATE] und damit vor Auszahlung der Kindergeldnachzahlungen für die Zeit ab [DATE] davon in Kenntnis gesetzt, dass die Klägerin dem Sohn der Beigeladenen „zur Zeit“ Sozialhilfe zahle. Damit hatte die Familienkasse vor Auszahlung des Kindergeldes an die Beigeladene positive Kenntnis von der der Leistung durch die Klägerin. Auch vor Auszahlung des Kindergeldes für künftige Zeiträume hätte sich der Beklagte daher ggf. durch weitere Nachfragen vergewissern müssen, ob die Klägerin ihre Sozialhilfezahlungen an A eingestellt hat. Im Übrigen hat die Beigeladene dem Beklagten auch die Berechnungsnachweise der Klägerin über die Hilfe zum Lebensunterhalt für die Monate [DATE] bis [DATE] vorgelegt.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Kindergeld Förderung Familie vorrangige Leistung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kindergeld",
+      "Familienförderung",
+      "Sozialleistung",
+      "Einkommensteuerliche Förderung",
+      "Hilfe zum Lebensunterhalt"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Familienrecht und Kindergeld",
+      "Sozialrecht und Sozialleistungen",
+      "Steuerrecht und Familienförderung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

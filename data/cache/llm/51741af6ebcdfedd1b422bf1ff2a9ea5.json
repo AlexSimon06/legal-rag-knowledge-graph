@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Anbau für mein Haus beantragt, der alle Bauvorschriften erfüllt. Die Stadt hat jedoch meinen Antrag abgelehnt, ohne mir eine klare Begründung zu geben. Ich habe bereits alle notwendigen Unterlagen eingereicht und weiß nicht, was ich jetzt tun soll.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Zulassung der Berufung wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens. Der Streitwert wird auch für das Zulassungsverfahren auf 0 Euro festgesetzt.\nDas Zulassungsvorbringen führt nicht zu den allein geltend gemachten ernstlichen Zweifeln an der Richtigkeit der erstinstanzlichen Entscheidung im Sinne des [REF] .\nDas Verwaltungsgericht hat ausgeführt, der Kläger habe keinen Anspruch auf Erteilung des begehrten Bauvorbescheides, da das Vorhaben im Außenbereich liege und als sonstiges Vorhaben i. S. d. [REF] den Darstellungen des Flächennutzungsplans widerspreche.\nSoweit er geltend macht, das Verwaltungsgericht müsse der Ansiedlung Ortsteilqualität zuerkennen, fehlt es an der Darlegung der Unrichtigkeit der selbständig tragenden Annahme des Verwaltungsgerichts, [REF] sei schon deshalb nicht anwendbar, weil es innerhalb des von den Straßen „L. Straße, „I.-straße “ und „I0.-straße “ gebildeten Dreiecks am notwendigen Bebauungszusammenhang fehle. Das Verwaltungsgericht hat dazu ausgeführt, ein Bebauungszusammenhang bestehe lediglich bandartig entlang der Straße „L. Heide“, beginnend mit Haus Nr. 0 und endend mit Haus Nr. 0. Westlich, südlich und südwestlich des geplanten Vorhabens aufstehende Gebäude seien eher vereinzelt und befänden sich in einem derart großen Abstand zur Bebauung entlang der Straße „L. Heide“, dass ein Bebauungszusammenhang nicht feststellbar sei. Dem ist der Kläger mit seinem Vorbringen nicht entgegen getreten.\nDer weitere Einwand des Klägers, das Verwaltungsgericht hätte die Beeinträchtigung öffentlicher Belange i. S. d. [REF] nicht bejahen dürfen, weckt ebenfalls keine ernstlichen Zweifel. Das Verwaltungsgericht hat selbständig tragend ausgeführt, das Vorhaben widerspreche gemäß [REF] den Darstellungen des Flächennutzungsplans, der den gesamten Bereich als Fläche für Landwirtschaft ausweise, die Darstellung im Flächennutzungsplan sei auch nicht überholt, zwar werde das klägerische Grundstück derzeit nicht landwirtschaftlich genutzt, eine solche Nutzung sei zukünftig aber durchaus möglich. Dem hält der Kläger ohne Erfolg entgegen, ein Verstoß könne nicht angenommen werden, da der Planungswille der Gemeinde nicht hinreichend konkretisiert sei; der Flächennutzungsplan treffe keine mit dem vorliegenden Vorhaben nicht zu vereinbarende Bestimmung bzw. ihm könne kein „negativer Planungswille“ mit der erforderlichen Deutlichkeit entnommen werden. Diese Argumentation ist nicht geeignet, ernstliche Zweifel zu wecken. Planerischer Wille der Beklagten ist unzweifelhaft, die dargestellte Fläche der landwirtschaftlichen Nutzung zuzuführen. Darunter fällt das Wohnbauvorhaben des Klägers auch nach seinem Vorbringen nicht. Ein darüber hinausgehender „negativer Planungswille“ ist nicht erforderlich.\nOb das Vorhaben zudem auch die Entstehung, Verfestigung oder Erweiterung einer Splittersiedlung i. S. d. [REF] befürchten lässt, bedarf mangels Entscheidungserheblichkeit keiner Klärung.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Bauvorhaben im Außenbereich; Ablehnung wegen Flächennutzungsplan/fehlendem Bebauungszusammenhang. Berührt Baurecht, aber nicht die fehlende Begründung des Bescheids oder das weitere Vorgehen."
+  }
+}

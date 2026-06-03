@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Nachbarn haben ein kleines Café eröffnet, und seitdem staut sich der Verkehr vor unserem Wohnhaus, weil viele Leute dort parken. Es ist gefährlich, besonders für meine Kinder, die oft draußen spielen. Ich habe schon mehrmals bei der Gemeinde nachgefragt, aber bisher keine Antwort erhalten.\n\nFall-Text (gekürzt):\nTenor 0.wird die Klägerin darauf hingewiesen, dass beabsichtigt ist, ihre Berufung gegen das Urteil des Landgerichts Arnsberg vom [DATE] durch einstimmigen Beschluss zurückzuweisen, da die Berufung offensichtlich unbegründet ist, die Rechtssache keine grundsätzliche Bedeutung hat, die Fortbildung des Rechts oder die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des Senats nicht erfordern und eine mündliche Verhandlung nicht geboten ist,0.erhält die Klägerin Gelegenheit zur Stellungnahme, auch dazu, ob die Berufung aus Kostengründen zurückgenommen wird, innerhalb von fünf Wochen,0.wird der Streitwert für das Berufungsverfahren auf 0 Euro festgesetzt. Aufgrund dieses Hinweisbeschlusses wurde die Berufung der Klägerin zurückgenommen!\nDie zulässige Berufung der Klägerin ist unbegründet. Zu Recht hat das Landgericht mit dem angefochtenen Urteil ihre Klage abgewiesen. Die Klägerin hat mit ihrer Berufung weder Zweifel an der Richtigkeit oder Vollständigkeit der Feststellung noch eine Rechtsverletzung im Sinne des [REF] dargelegt. Ihre Berufung ist offensichtlich unbegründet.\nZu Recht hat das Landgericht ausgeführt, dass die Beklagte zu 0) keine Verkehrssicherungspflicht verletzt hat. Der Senat macht sich zwecks Vermeidung von Wiederholungen auf die ausführlichen und zutreffenden Ausführungen in dem angefochtenen Urteil zu eigen. Diese Ausführungen werden von der Klägerin mit ihrer Berufungsbegründung lediglich pauschal in Abrede gestellt. Die Berufungsbegründung beschränkt sich auf eine bloße Negation der Ausführungen in dem angefochtenen Urteil, ohne diese substantiiert anzugreifen. Aus diesem Grunde daher lediglich ergänzen: Eine Verkehrssicherung, die jede Schädigung ausschließt, ist nicht erreichbar. Der Pflichtige muss nicht für alle denkbaren, entfernten Möglichkeiten eines Schadenseintritts Vorsorge treffen. Der Dritte ist nur vor den Gefahren zu schützen, die er selbst, ausgehend von der sich ihm konkret darbietenden Situation bei Anwendung der von ihm in dieser Situation zu erwartenden Sorgfalt erfahrungsgemäß nicht oder nicht rechtzeitig erkennen und vermeiden kann . Die Verkehrssicherungspflicht soll der nicht Vorgefahrene schützen, die für jedermann ohne Weiteres erkennbar sind und vor denen er sich selbst schützen kann.\nHieraus ergibt, dass die Klägerin die Beklagten letztlich wegen eines Risikos in Anspruch nehmen will, welches sich als ihr Risiko darstellt. Es ist der Beklagten zu 0) nicht zuzumuten, dass einzelne Flaschen in Regale abgestellt werden. Entscheidend hierfür ist, dass die Palette, von welcher die Flasche heruntergerollt sein soll, lediglich ca. 0 m hoch war. Es war daher für den durchschnittlichen Kunden und auch für die Klägerin ohne Weiteres erkennbar, dass auf der Palette bzw. auf den Paletten nebenan Flaschen lose lagen, auf welche ein Kunde achtzugeben hatte. Die Beklagte darf und kann darauf vertrauen, dass ihre Kunden Flaschen, die auf einer 0 m hohen Palette lose herumliegen, erkennen und sich darauf einstellen, indem sie bei dem Entnehmen von Flaschen bzw. Gebinden aus den Paletten entsprechende Vorsicht walten lassen, was von den Kunden ohne Weiteres und ohne nennenswerte Bemühungen erreicht werden kann. Hierfür genügt bereits, die losen Flaschen entweder vor der Entnahme der Gebinde zu sichern bzw. wegzustellen oder auch diese während der Entnahme nicht aus den Augen zu lassen, was ebenfalls ohne Weiteres möglich ist. Wenn die Klägerin in der Berufungsbegründung geltend macht, dass kein Kunde damit „rechne“, dass lose Getränkeflaschen auf ihn herabstürzen können, trifft dies nicht zu. Im Gegenteil: Der verständig denkende Kunde erkennt beim Anblick solcher losen Flaschen die Möglichkeit, dass diese herunterrollen können.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft zivilrechtliche Verkehrssicherungspflicht im Laden (lose Flaschen/Paletten), nicht kommunale Park-/Verkehrsregelung oder behördliche Einschreitepflicht bei Verkehr vor einem Café."
+  }
+}

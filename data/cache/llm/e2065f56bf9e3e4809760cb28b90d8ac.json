@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Voraussetzungen der selektiven Anwendung des ermäßigten Steuersatzes sind hinsichtlich der Steuersatzermäßigung sowohl für den Verkehr mit Taxen als auch für die Personenbeförderung im genehmigten Linienverkehr erfüllt. Zur Klärung der Frage, ob die Beförderung von Personen im Nahverkehr per Taxi oder im genehmigten Linienverkehr einen konkreten und spezifischen Aspekt der von den Unternehmen erbrachten Leistungen der Beförderung von Personen und des mitgeführten Gepäcks darstellt, ist zu prüfen, ob es sich um die Erbringung einer Dienstleistung handelt, die getrennt von den übrigen Leistungen dieser Kategorie als solche bestimmbar ist. Das ist dann der Fall, wenn die begünstigte Tätigkeit von der Erteilung einer Genehmigung durch die zuständige Behörde abhängig ist und erheblichen Verpflichtungen unterliegt. Taxiunternehmer bedürfen der Genehmigung nach [REF] , sie unterliegen einer Betriebspflicht entsprechend der öffentlichen Verkehrsinteressen nach [REF] , unterliegen einer Beförderungspflicht nach [REF] und müssen die gesetzlich vorgeschriebenen Beförderungsentgelte beachten . Die Klägerin selbst führt Personenbeförderungsdienstleistungen aus, für die keine entsprechenden gesetzlichen Sonderregelungen bestehen . Auch der genehmigte Linienverkehr bedarf einer Genehmigung nach [REF] . Die Betriebspflicht nach [REF] erstreckt sich auch auf diesen Bereich. Auch insoweit besteht eine Beförderungspflicht nach [REF] . Kraftomnibusse müssen besonderen technischen Anforderungen nach [REF] genügen. Die vom Unternehmer angesetzten Beförderungsentgelte und die von ihm entwickelten Fahrpläne bedürfen behördlicher Genehmigung . Diese nur für die Personenbeförderung im genehmigten Linienverkehr geltenden Verpflichtungen sind geeignet, unterschiedliche Leistungen zu kennzeichnen, so dass diese Tätigkeit einen konkreten und spezifischen Aspekt der genannten Kategorie darstellt . 0 Auch ein Verstoß gegen den Grundsatz der steuerlichen Neutralität liegt nicht vor. Aus der maßgeblichen Sicht eines Durchschnittsverbrauchers ist ein entscheidender Unterschied zwischen dem Verkehr mit Taxen bzw. im genehmigten Linienverkehr auf der einen Seite und der Personenbeförderung durch Pferdefuhrwerke als Taxiersatz oder im nicht genehmigten Linienverkehr wegen der unterschiedlichen rechtlichen Anforderungen, denen die Beförderungsarten unterliegen, zu machen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt steuerliche Aspekte der Personenbeförderung, daher sind alle Tools relevant.",
+    "bm25_query": "ermäßigter Steuersatz Personenbeförderung Taxi Linienverkehr",
+    "use_concept_lookup": true,
+    "concepts": [
+      "ermäßigter Steuersatz",
+      "Personenbeförderung",
+      "Genehmigungspflicht",
+      "Beförderungspflicht",
+      "Steuerliche Neutralität"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Steuerrecht und Ermäßigung",
+      "Verkehrsrecht und Genehmigungspflichten",
+      "Öffentlicher Nahverkehr"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe gestern beim Autofahren einen anderen Fahrer ausgebremst, weil ich unsicher war, ob er mir die Vorfahrt nehmen wollte. Jetzt zeigt er mich wegen Nötigung im Straßenverkehr an und ich mache mir große Sorgen, was das für meinen Führerschein bedeutet.\n\nFall-Text (gekürzt):\nTenor 0. Auf die Revision des Angeklagten wird das Urteil des Landgerichts Detmold vom [DATE] im Schuldspruch dahin geändert, dass der Angeklagte der Nötigung und des Fahrens ohne Fahrerlaubnis schuldig ist. 0. Die weiter gehende Revision wird verworfen. 0. Der Angeklagte hat die Kosten seines Rechtsmittels zu tragen. Gründe\nDas Landgericht hat den Angeklagten wegen Nötigung und wegen vorsätzlichen Fahrens ohne Fahrerlaubnis in zwei Fällen zu einer Gesamtfreiheitsstrafe von einem Jahr verurteilt und die Verwaltungsbehörde angewiesen, dem Angeklagten vor Ablauf von drei Jahren keine neue Fahrerlaubnis zu erteilen. Die auf die Verletzung formellen und materiellen Rechts gestützte Revision des Angeklagten führt nur zur Änderung des Schuldspruchs und hat im Übrigen keinen Erfolg.\nDie Verfahrensrügen greifen aus den Gründen der Antragsschrift des Generalbundesanwalts vom [DATE] nicht durch. Die Überprüfung des Urteils auf die Sachrüge führt nur zu einer Änderung des Schuldspruchs.\nDie Wertung der Strafkammer, die Hin und die Rückfahrt des Angeklagten mit dem Pkw BMW nach D. seien jeweils selbständige Taten des Fahrens ohne Fahrerlaubnis, begegnet rechtlichen Bedenken. Die Dauerstraftat des Fahrens ohne Fahrerlaubnis endet regelmäßig erst mit Abschluss einer von vorneherein für eine längere Wegstrecke geplanten Fahrt und wird nicht durch kurze Unterbrechungen in selbständige Taten aufgespalten . So verhält es sich hier. Der Angeklagte hatte nach den Urteilsgründen von vorneherein vor, den Mitangeklagten S. nach D. zu fahren, damit dieser persönliche Gegenstände aus der Wohnung seiner vermeintlichen Ex-Freundin holen könne, und sodann wie geschehen nach B. zurückzukehren.\nDie Änderung des Schuldspruchs hat den Wegfall einer Einzelstrafe von sechs Monaten Freiheitsstrafe zur Folge. Der Senat kann ausschließen, dass die Strafkammer in Anbetracht der verbleibenden Einzelstrafen von zehn Monaten und von sechs Monaten auf eine niedrigere Gesamtfreiheitsstrafe erkannt oder ohne die Annahme zweier rechtlich selbständiger Taten des Fahrens ohne Fahrerlaubnis eine kürzere Sperre für die Wiedererteilung der Fahrerlaubnis bestimmt hätte.\nDa der Angeklagte mit seiner Revision nur einen geringen Teilerfolg erzielt hat, besteht aus Gründen der Billigkeit kein Anlass, die Rechtsmittelgebühr zu ermäßigen und seine notwendigen Auslagen teilweise der Staatskasse aufzuerlegen . Sost-Scheible Roggenbuck Cierniak Mutzbauer Bender\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Verurteilung wegen Nötigung und Sperrfrist, fokussiert aber auf Fahren ohne Fahrerlaubnis; keine Klärung, ob Ausbremsen als Nötigung im Straßenverkehr zu werten ist."
+  }
+}

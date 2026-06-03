@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDiese Bewertung trägt den Besonderheiten des vorliegenden Falles nicht ausreichend Rechnung und war daher abzuändern. 0 Die Bestimmung des Gegenstandswertes für den Antrag zu 0) richtet sich nach § 0 Abs. 0, 0 RVG. Nach dieser Vorschrift erfolgt die Berechnung der Anwaltsgebühr nach dem Wert, den die zu erwirkende Handlung, Duldung oder Unterlassung für den Gläubiger hat. Das Interesse des Gläubigers ist hierbei zu schätzen, dürfte in der Regel aber nicht geringer sein, als der Wert der Hauptsache . 0 Das Interesse an der Erstellung und Herausgabe einer Gehaltsabrechnung hat die erkennende Kammer in der Vergangenheit unter typisierender Betrachtungsweise im Regelfall auf Werte zwischen 0 € und 0 € festgelegt . Selbst bei Zugrundelegung einer solchen typisierenden und schematischen Betrachtungsweise bleiben letztendlich jedoch die Umstände im Einzelfall entscheidend für die Bemessung des Gegenstandswertes. Aufgrund des Umstandes, dass im vorliegenden Fall kein Ausbildungsvertrag vorlag, Vergütungsabrechnungen seit Beginn des Ausbildungsverhältnisses nicht erstellt wurden und auch sonst keine schriftlichen Unterlagen über das Ausbildungsverhältnis vorlagen, erscheint vorliegend eine höhere Wertfestsetzung angemessen. 0 Vor dem Hintergrund eines unstreitig derart ungeordneten Arbeitsverhältnisses kommt dem Interesse der Klägerin an der Erstellung und Aushändigung ihrer Lohnabrechnung eine besondere Bedeutung und damit auch ein besonderer Wert zu. Es handelt sich hier gerade nicht um den Fall, dass eine Gehaltsabrechnung lediglich der Form halber oder zu Klärungszwecken gegenüber der Finanzverwaltung oder den Sozialversicherungsträgern benötigt wurde, sondern darum, die Höhe des zustehenden Gehalts überhaupt erst einmal bescheinigt zu bekommen . 0 Diese besonderen Umstände des Falles rechtfertigen eine gegenüber dem Normalfall höhere Festsetzung des Gegenstandswertes. Die Kammer erachtet hierbei einen Gegenstandswert von 0 € pro Lohnabrechnung für angemessen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Bewertung des Gegenstandswertes im Kontext von Lohnabrechnungen und Arbeitsverhältnissen.",
+    "bm25_query": "Gegenstandswert Lohnabrechnung Arbeitsverhältnis",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Gegenstandswert",
+      "Lohnabrechnung",
+      "Arbeitsverhältnis",
+      "Anwaltsgebühren",
+      "Vergütungsanspruch"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arbeitsrecht und Vergütungsansprüche",
+      "Zivilprozessrecht und Gegenstandswert"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

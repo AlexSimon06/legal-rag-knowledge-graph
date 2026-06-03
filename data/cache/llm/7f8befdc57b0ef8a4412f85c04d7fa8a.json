@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Verwaltungsgericht Freiburg ist örtlich zuständig. Nach [REF] ist im Beschlussverfahren das Gericht zuständig, in dessen Bezirk die Dienststelle liegt. Daraus folgt, dass bei der Verselbständigung einer Nebenstelle oder eines Teils einer Dienststelle nach [REF] in der Regel der Sitz der Nebenstelle oder des Teils der Dienststelle für die Bestimmung der örtlichen Zuständigkeit entscheidend ist. Neben der Zuständigkeit des Verwaltungsgerichts am Sitz der Nebenstelle oder des Dienststellenteils ist von der Zuständigkeit des Verwaltungsgerichts an dem Sitz der Dienststelle auszugehen. Bei einer örtlichen Zuständigkeit mehrerer Verwaltungsgerichte besteht ein Wahlrecht des jeweiligen Antragstellers, welches Gericht er anruft . Dieses Wahlrecht haben die Antragsteller im vorliegenden Verfahren dergestalt ausgeübt, dass sie das Verwaltungsgericht Freiburg angerufen haben.0\n\nFall-Text (gekürzt):\nTenor Das angerufene Verwaltungsgericht Gelsenkirchen erklärt sich für örtlich unzuständig und verweist den Rechtsstreit gemäß § 0 Satz 0 VwGO i.V.m. [REF] an das örtlich zuständige Verwaltungsgericht E.\nDer Rechtsstreit ist nachdem die Beteiligten zur Frage der örtlichen Zuständigkeit des angerufenen Gerichts gehört wurden gemäß [REF] an das örtlich zuständige Verwaltungsgericht E. zu verweisen. Die örtliche Zuständigkeit des Verwaltungsgerichts E. folgt aus [REF] .\nNach dem allein einschlägigen [REF] ist für alle Klagen aus einem gegenwärtigen oder früheren Beamtenverhältnis, und für Streitigkeiten, die sich auf die Entstehung eines solchen Verhältnisses beziehen, das Verwaltungsgericht örtlich zuständig, in dessen Bezirk der Beamte seinen dienstlichen Wohnsitz hat. Der dienstliche Wohnsitz des Beamten wird nach [REF] näher definiert als der Ort, an dem die Behörde oder Dienstelle ihren Sitz hat. Die Dienststelle bezeichnet die den Dienstposten des Beamten einschließende regelmäßig eingerichtete kleinste organisatorisch abgrenzbare Verwaltungseinheit, der ein örtlich und sachlich bestimmtes Aufgabengebiet zugewiesen ist.\nDer Antragsteller ist seit dem [DATE] für die Dauer von zwei Jahren von der Justizvollzugsanstalt H. an die Justizvollzugsschule X. abgeordnet. An der letztgenannten Dienststelle befindet sich gegenwärtig sein dienstlicher Wohnsitz, so dass gem. [REF] das Verwaltungsgericht E. zuständig ist. Aufgrund der Dauer der Abordnung bis zum [DATE] handelt es sich nicht um eine nur kurzfristige Abordnung, die den dienstlichen Wohnsitz unberührt ließe. Denn bei einer von Anfang an auf die Dauer von zwei Jahren ausgesprochenen Abordnung ist bei typisierender Betrachtung davon auszugehen, dass sich der dienstliche Mittelpunkt an den Standort dieser Dienststelle verlagert und dort aufgrund der Zeitdauer verfestigt hat. Die Abordnungsdienststelle muss in diesem Fall aufgrund des Gesetzeszweckes des § 0 Nr. 0 Satz 0 VwGO, dem Antragsteller einen Rechtsweg zu ermöglichen, der für ihn örtlich leicht erreichbar ist, die das zuständige Gericht bestimmende Dienststelle sein.\nVgl. zum Gesetzeszweck des [REF] BVerwG, Beschluss vom [DATE] [REF] , juris Rn. 0 m. w. N.; so auch VG Augsburg, Beschluss vom [DATE] Au [REF] , juris; VG E. , Beschluss vom [DATE] [REF] , juris; VG Berlin, Beschluss vom [DATE] [REF] , juris; ; verneinend im Falle einer einjährigen Abordnung VG Wiesbaden, Beschluss vom [DATE] [REF] .WI , juris; Schwegmann/Summer, BBesG, Loseblatt, Stand: [DATE] , [REF] Rn. 0.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt die örtliche Zuständigkeit im Beamtenrecht (dienstlicher Wohnsitz bei Abordnung), nicht das Beschlussverfahren mit Nebenstelle/Mehrfachzuständigkeit und Wahlrecht. Nur thematische Überschneidung."
+  }
+}

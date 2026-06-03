@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEin Bekannter hat private Nachrichten von mir veröffentlicht. Was kann ich tun, um das zu stoppen?\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Klägers gegen die Nichtzulassung der Revision in dem Urteil des 0. Zivilsenats des Oberlandesgerichts Bamberg vom [DATE] wird als unzulässig verworfen. Der Kläger trägt die Kosten des Beschwerdeverfahrens . Der Streitwert für das Verfahren über die Nichtzulassungsbeschwerde beträgt 0 €. Gründe I.\nDer Kläger nimmt den Beklagten wegen Verletzung seines Persönlichkeitsrechts auf Unterlassung, Auskunft und Feststellung der Ersatzverpflichtung in Anspruch.\nDer Kläger nutzte den ihm durch seinen Arbeitgeber zur Verfügung gestellten E-Mail-Account ohne dessen Erlaubnis, um dem Beklagten eine Vielzahl privater E-Mails zu übersenden. Der Beklagte setzte den Arbeitgeber des Klägers hiervon in Kenntnis und überließ ihm die E-Mails auf dessen Wunsch. Daraufhin kündigte der Arbeitgeber das mit dem Kläger bestehende Arbeitsverhältnis.\nDas Landgericht hat die Klage abgewiesen. Das Oberlandesgericht hat die Berufung des Klägers zurückgewiesen und den Streitwert für das Berufungsverfahren auf 0 € festgesetzt. Mit der vorliegenden Beschwerde wendet sich der Kläger gegen die Nichtzulassung der Revision. II.\nDer Wert der mit der Revision geltend zu machenden Beschwer bemisst sich nach dem Interesse des Rechtsmittelklägers an der Abänderung der Entscheidung des Berufungsgerichts . Maßgebend für die Bewertung der Beschwer bei der Nichtzulassungsbeschwerde ist der Zeitpunkt der letzten mündlichen Verhandlung vor dem Berufungsgericht. Einem Beschwerdeführer, der nicht glaubhaft gemacht hat, dass bereits in den Vorinstanzen vorgebrachte Umstände, die die Festsetzung eines höheren Streitwerts und einer entsprechend höheren Beschwer rechtfertigen, nicht hinreichend berücksichtigt worden seien, ist es regelmäßig verwehrt, sich im Nichtzulassungsbeschwerdeverfahren auf neue Angaben zu berufen, um die Wertgrenze des [REF] ZPO zu überschreiten .\nUnter Berücksichtigung dieser Grundsätze übersteigt der Wert der mit der Revision geltend zu machenden Beschwer 0 € nicht. Der Kläger hat den Streitwert in der Klageschrift selbst mit 0 € angegeben und diese Wertangabe näher begründet. Er hat dabei darauf hingewiesen, dass der angegebene Streitwert im Hinblick auf die Schwere der Persönlichkeitsverletzung und unter Berücksichtigung der Anzahl der weitergegebenen E-Mails, der angenommenen Schädigungsabsicht des Beklagten und des im Falle arbeitsrechtlicher Konsequenzen eintretenden Schadens des Klägers angemessen sei. Das Landgericht hat den Streitwert dementsprechend auf 0 € festgesetzt, wogegen der Kläger keine Einwände erhoben hat. In der Berufungsinstanz hat der Kläger mitgeteilt, dass er im arbeitsgerichtlichen Kündigungsschutzprozess einen Vergleich mit seinem früheren Arbeitgeber geschlossen habe, in dem die Aufhebung seines Arbeitsverhältnisses vereinbart worden sei. Er hat die Ansicht vertreten, dass der Beklagte für die ihm aus dem Verlust seines Arbeitsplatzes entstehenden finanziellen Nachteile verantwortlich sei, aber weder nähere Angaben zur Höhe seines bisherigen Verdienstes und seinen nunmehr erzielten Einnahmen gemacht noch die Festsetzung eines höheren Streitwertes angeregt. Auch in der letzten mündlichen Verhandlung vor dem Berufungsgericht, in der er zum Streitwert angehört worden ist, hat er seine Angaben weder ergänzt noch Einwendungen gegen die Festsetzung eines Streitwertes von 0 € erhoben. Erst in der Nichtzulassungsbeschwerde hat er im Einzelnen dargelegt, welches Gehalt er bei seinem früheren Arbeitgeber bezogen hat und welche Einnahmen er nun erzielt. Auf diese neuen Angaben zur Bemessung des Streitwerts kann sich der Kläger aber nicht berufen, um die Wertgrenze des [REF] ZPO zu überschreiten . Galke von Pentz Offenloch Roloff Müller\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Berührt Persönlichkeitsrecht/Unterlassung wegen Weitergabe privater E‑Mails, entscheidet aber nur prozessual zum Streitwert/Nichtzulassungsbeschwerde; keine inhaltliche Anleitung zum Stopp der Veröffentlichung."
+  }
+}

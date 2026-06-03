@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nMit Schreiben vom [DATE] erhob der Kläger Widerspruch gegen „die Rückrufanordnung“ vom [DATE] , den er mit Schreiben vom [DATE] begründete. Zur Begründung führte er aus, als anerkannter Umweltverband sei er widerspruchsbefugt, die im Bescheid vom [DATE] verfügten Nebenbestimmungen verletzten ihn in seiner prokuratorischen Rechtsstellung. Die Beigeladene habe mit der Verwendung unzulässiger Abschalteinrichtungen gegen [REF] , welcher drittschützende Wirkung habe, verstoßen. Wegen der Besonderheiten des unionsrechtlich geprägten Rechtsschutzsystems im Bereich des Umweltschutzes bestehe hier eine Widerspruchsbefugnis nach [REF] . Dies ergebe sich insbesondere aus Art. 0 Abs. 0 des Übereinkommens vom [DATE] über den Zugang zu Informationen, die Öffentlichkeitsbeteiligung an Entscheidungsverfahren und den Zugang zu Gerichten in Umweltangelegenheiten . Diese Frage sei zudem in der Grundsatzentscheidung des Bundesverwaltungsgerichts zum Luftreinhalteplan Darmstadt , anknüpfend an die Urteile des Europäischen Gerichtshofs „Slowakischer Braunbär“ und „Janecek“ geklärt worden. Aufgrund dieser Entscheidung sei nach nationalem Recht anerkannten Umweltvereinigungen eine prokuratorische Rechtsstellung für die Geltendmachung von unionsrechtlich geschützten Umweltbelangen, einschließlich überindividueller Interessen, zu gewähren. Der gesundheitsschützende Schutzzweck des [REF] zeige sich eindeutig in den Erwägungsgründen der Verordnung sowie in der Gesamtsystematik des unionsrechtlichen Konzepts zur Luftreinhaltung. Einer Widerspruchsbefugnis stehe auch nicht die Entscheidung des 0. Senats des Bundesverwaltungsgerichts zur „Wannsee-Flugroute“ entgegen, da [REF] eine hinreichend klare und bestimmte Norm sei. Darüber hinaus verweist er auf weitere Entwicklungen der Rechtsprechung, wonach sich die prokuratorische Rechtsstellung anerkannter Umweltverbände auf jede unbedingte und hinreichend genaue Bestimmung des objektiven Unionumweltrechts, unabhängig vom individualschützenden Charakter der Norm, erstrecke. Ein solches Verständnis ergebe sich aus der Rechtsprechung des VGH München und ebenso aus den Schlussanträgen der Generalanwältin ... vom [DATE] in der Rechtssache C-0/0. Eine Widerspruchsbefugnis ergebe sich auch aus der unmittelbaren Anwendung von Art. 0 Abs. 0 AK, der als andere gesetzliche Bestimmung im Sinne des [REF] fungiere. Die Anwendbarkeit hänge auch nicht von dem Erlass eines weiteren Rechtsakts ab, da durch den Anerkennungsakt gemäß § 0 UmwRG abschließend geklärt sei, dass der Kläger die im nationalen Recht aufgestellten Kriterien der Anerkennung erfülle. Jedenfalls aber folge eine Widerspruchsbefugnis unmittelbar aus dem Unionsrecht, was der Europäische Gerichtshof in der Janecek-Entscheidung bestätigt habe.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Widerspruchsbefugnis eines Umweltverbands im Kontext des Unionsrechts.",
+    "bm25_query": "Widerspruchsbefugnis Umweltverband Unionsrecht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Widerspruchsbefugnis",
+      "Umweltverband",
+      "Unionsrecht",
+      "Luftreinhaltung",
+      "Rechtsstellung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Umweltrecht und Widerspruchsverfahren",
+      "Rechtsschutz im Umweltschutz",
+      "Europäisches Umweltrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe online ein paar gebrauchte Schuhe gekauft, die als kaum getragen beschrieben wurden. Bei der Ankunft war ich schockiert, wie abgenutzt sie tatsächlich waren. Der Verkäufer behauptet, ich hätte beim Kauf das Risiko akzeptiert und kann mir nicht entgegenkommen.\n\nFall-Text (gekürzt):\nTenor Die Berufung des Beklagten gegen das am [DATE] verkündete Urteil des Landgerichts Köln [REF] wird auf Kosten des Beklagten zurückgewiesen. Das Urteil ist vorläufig vollstreckbar. Die Revision wird nicht zugelassen.\nDer Kläger war gemäß [REF] berechtigt, vom Vertrag zurücktreten, weil das an ihn verkaufte Gebrauchtfahrzeug mangelhaft war und der Beklagte eine Nacherfüllung verweigert hat.\nNach den mit der Berufung nicht in Zweifel gezogenen Feststellungen des Sachverständigen I war für den während der Besitzzeit des Klägers eingetretenen Motorschaden ursächlich ein sogenannter Dauerbruch der Ventilfeder eines Zylinder, d.h. es ist irgendwann zu einem Anriss der Ventilfeder gekommen, der sich beim weiteren Betrieb des Fahrzeugs ausgedehnt und schließlich zum vollständigen Bruch der Feder geführt hat.\nDer Dauerbruch der Ventilfeder ist kein verschleißbedingter und bei einem Fahrzeug des betreffenden Typs unter Berücksichtigung des Alters von 0 0/0 Jahren und der Laufleistung von rund 0 km zu erwartender Defekt und damit als Sachmangel im Sinne des [REF] zu werten. Der Sachverständigen I hat insoweit ausgeführt, dass ein Federbruch insbesondere auch bei Porsche-Fahrzeugen ganz untypisch sei und normalerweise nie eintrete. Auch soweit der Sachverständige erläutert hat, ein solcher sehr seltener Schaden komme je eher vor, je mehr ein Fahrzeug mit hoher Drehzahl gefahren werde, kann ein Sachmangel im Rechtsinne angenommen werden, da der Kläger mangels entgegenstehenden Hinweises des Beklagten auf die Fahrweise der Vorbesitzer von normaler Fahrweise ausgehen durfte und daher nur mit normalem Verschleiß, nicht aber mit dem Vorliegen eines Federanbruchs rechnen musste.\nGemäß [REF] n.F. wird vermutet, dass der Anriss der Ventilfeder, der für den nur einen Tag nach Übergabe und nach nur rund 0 gefahrenen Kilometern eingetretenen Motorschaden ursächlich war, bereits bei Gefahrübergang vorgelegen hat. Diese Vermutung hat der Beklagte nicht widerlegt. Nach den Ausführungen des Sachverständigen könnten zwischen dem Anreißen und dem kompletten Abbruch Stunden, Tage aber auch Wochen gelegen haben. Es ist daher nicht auszuschließen, dass der Anriss bereits vor Übergabe vorhanden war.\nDie gesetzliche Vermutung des [REF] n.F. gilt grundsätzlich auch für gebrauchte Sachen , insbesondere auch für gebrauchte Kraftfahrzeuge . Eine Beschränkung auf neu hergestellte Sachen würde der umzusetzenden EU-Richtlinie zum Verbrauchsgüterkauf eindeutig widersprechen .\nDie Vermutung ist vorliegend auch nicht mit der Art der Sache unvereinbar. Eine solche Unvereinbarkeit kann vor allem gebrauchte Sachen betreffen, bei denen die von vorneherein anzunehmende unterschiedliche Abnutzung zu berücksichtigen ist .\nIm vorliegenden Fall ist der bereits einen Tag nach Übergabe eingetretene Motorschaden indes nicht auf einen bei einem Gebrauchtwagen grundsätzlich in Betracht zu ziehenden verschleißbedingten Defekt zurückzuführen, sondern beruht auf einem normalerweise auch bei einem Gebrauchtwagen mit dieser Laufleistung untypischen Bruch der Ventilfeder. Ein derart seltener Schaden steht der Anwendung der gesetzlichen Vermutung des § 0 BGb n.F. nicht entgegen.\nDer Beklagte trägt daher die Beweislast dafür, dass die Ventilfeder bei Übergabe des Fahrzeugs noch nicht angerissen war. Diesen Beweis hat er nicht geführt, so dass der Gewährleistungsanspruch des Klägers durchgreift.\nNeben dem entrichteten Kaufpreis kann der Kläger vom Beklagten was mit der Berufung nicht angegriffen wird auch die Kosten von 0 EUR für die Anmietung eines Anhängers zur Überführung des liegen gebliebenen Pkws in eine Fachwerkstatt und die Kosten eines vergeblichen Abholversuchs von 0 EUR erstattet verlangen.\nEin Grund für die Zulassung der Revision besteht nicht. Der Senat weicht weder von einer Entscheidung des Bundesgerichtshofs ab noch hat die Rechtssache über die Rechtsanwendung auf den konkreten Einzelfall hinaus grundsätzliche Bedeutung.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Gewährleistung bei Gebrauchtkauf (Kfz) und Vermutung des Mangels auch bei Gebrauchtwaren. Für falsch beschriebene gebrauchte Schuhe nur mittelbar übertragbar, nicht direkt einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch war nicht zu berücksichtigen, ob und inwieweit der Kläger im Zeitpunkt der Entscheidung des Gerichts seine Steuerverbindlichkeiten bereits abgebaut hatte. Es kam allein darauf an, dass der Kläger sich in dem für die Beurteilung maßgeblichen Zeitpunkt des Erlasses der angefochtenen Ordnungsverfügung,\n\nFall-Text (gekürzt):\nDie Verfassungsbeschwerde betrifft ein sozialgerichtliches Verfahren wegen der teilweisen Aufhebung einer Bewilligung von Arbeitslosengeld II aufgrund des Zuflusses einer Einkommensteuererstattung. I.\nDer Grundsicherungsträger hob einen Leistungen nach dem SGB II gewährenden Verwaltungsakt für [DATE] wegen des Zuflusses einer Einkommensteuererstattung für das Jahr [DATE] in diesem Monat teilweise auf und verlangte von der Beschwerdeführerin Erstattung eines Betrages in Höhe von 0 €.\nDas Sozialgericht wies die Klage, unter Nichtzulassung der Berufung, mit Urteil vom [DATE] ab. Nach einhelliger Rechtsprechung beider für das Grundsicherungsrecht zuständiger Senate des Bundessozialgerichts, von denen abzuweichen die Kammer keinen Anlass sehe, stelle eine nach Antragstellung auf Leistungen der Grundsicherung für Arbeitsuchende zugeflossene Einkommensteuererstattung Einkommen und nicht Vermögen dar und sei daher im Monat des Zuflusses bedarfsmindernd zu berücksichtigen.\nMit der Verfassungsbeschwerde rügt die Beschwerdeführerin eine Verletzung von [REF] . Sie trägt vor, die angefochtenen Entscheidungen verletzten sie in ihrem Grundrecht auf Eigentum. Dadurch, dass die Einkommensteuererstattung als Einkommen und nicht als Vermögen behandelt werde, werde ihre eigentumsrechtliche Position, die sie bereits im Jahre [DATE] erworben habe, entwertet. Die Sichtweise des Verwaltungsträgers und der Gerichte bedeute, dass sie den als Einkommensteuererstattung erhaltenen Betrag zurückzahlen müsse. II.\nDie Voraussetzungen für die Annahme der Verfassungsbeschwerde liegen nicht vor. Sie hat keine grundsätzliche verfassungsrechtliche Bedeutung und ihre Annahme erscheint auch nicht zur Durchsetzung der als verletzt gerügten Grundrechte der Beschwerdeführerin angezeigt . Die Verfassungsbeschwerde hat keine Aussicht auf Erfolg, da sie jedenfalls unbegründet ist.\nDie Beschwerdeführerin wird durch die Anrechnung der Einkommensteuererstattung auf eine steuerfinanzierte Sozialleistung nicht in ihrem Grundrecht aus [REF] verletzt.\nEin Eingriff in den Schutzbereich des Eigentums liegt grundsätzlich nur dann vor, wenn der Bestand an individuell geschützten vermögenswerten Rechten aufgrund einer gesetzlichen oder auf einem Gesetz beruhenden Maßnahme zu einem bestimmten Zeitpunkt vermindert wird . Vorliegend geschieht dies jedoch nicht. Denn die mit der Verfassungsbeschwerde angegriffenen Maßnahmen verringern nicht etwa den Steuererstattungsanspruch der Beschwerdeführerin, was gesondert gerechtfertigt werden müsste, da dieser Anspruch als Eigentum im Sinne des [REF] geschützt ist . Vielmehr wird die Erstattung als Einkommen nach Maßgabe der §§ 0 ff. SGB II, also nach [REF] auch erst in dem Augenblick, in dem es tatsächlich zufließt, auf die nach [REF] grundsätzlich subsidiäre Sozialleistung angerechnet . Diese Anrechnung ist ein Mittel, mit dem der Gesetzgeber in Ausnutzung seines weiten Gestaltungsspielraumes den aus [REF] erwachsenden sozialstaatlichen Gestaltungsauftrag erfüllt.\nEine fürsorgerische Sozialleistung wie die Grundsicherung ist nicht als Eigentum im Sinne des [REF] geschützt. Sozialrechtliche Ansprüche genießen vielmehr nur dann grundrechtlichen Eigentumsschutz, wenn es sich um vermögenswerte Rechtspositionen handelt, die nach Art eines Ausschließlichkeitsrechts privatnützig zugeordnet sind, auf nicht unerheblichen Eigenleistungen beruhen und der Existenzsicherung dienen . So stehen etwa sozialversicherungsrechtliche Rechtspositionen in Form von Ansprüchen aus der gesetzlichen Rentenversicherung, soweit sie aus eigener Versicherung der Leistungsberechtigten resultieren, grundsätzlich unter dem Schutz von [REF] . Dies ist hingegen bei steuerfinanzierten Fürsorgeleistungen nicht der Fall . Die Verringerung dieses Sozialleistungsanspruchs verletzt die Beschwerdeführerin hier ebenso wenig in ihrem Recht aus [REF] wie die Anrechnung der Verletztenrente auf derartige Ansprüche .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BVerfG zu Anrechnung einer Einkommensteuererstattung auf ALG II; keine Aussage zum maßgeblichen Beurteilungszeitpunkt einer Ordnungsverfügung oder zum Abbau von Steuerverbindlichkeiten."
+  }
+}

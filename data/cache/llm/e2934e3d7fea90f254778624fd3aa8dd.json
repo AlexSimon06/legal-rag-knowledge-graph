@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine Reise zu einem Konzert gebucht, aber das Konzert wurde aufgrund von Covid-19 abgesagt. Ich habe die Agentur kontaktiert und um eine Erstattung gebeten, doch sie bieten mir nur einen Gutschein an. Ich möchte mein Geld zurück und weiß nicht, ob ich das verlangen kann.\n\nFall-Text (gekürzt):\nTenor Die sofortige Beschwerde des Antragstellers gegen den Beschluss des Vorsitzenden der 0. Kammer für Handelssachen des Landgerichts Aachen vom [DATE] [REF] wird zurückgewiesen. Die Kosten des Beschwerdeverfahrens hat der Antragsteller zu tragen.\nDie nach [REF] zulässige sofortige Beschwerde des Antragstellers gegen die mit dem angefochtenen Beschluss erfolgte Zurückweisung seines Antrags auf Erlass einer einstweiligen Verfügung, der das Landgericht nicht abgeholfen hat, bleibt in der Sache ohne Erfolg. Angegriffen ist die nachfolgend wiedergegebene Werbung mit dem Hinweis: \" Wir bieten Ihnen einen Winter-Check für 0, € und schenken Ihnen dazu auch noch einen Gutschein für einen kostenlosen Wintercheck, den Sie für ein weiteres Auto gleich welcher Marke nutzen können.\"\nKopie von Blatt 0 der Akte Zu Recht und mit zutreffenden Erwägungen, denen der Senat beitritt, hat das Landgericht den vom Antragsteller geltend gemachten Anspruch aus [REF] über unlautere Geschäftspraktiken verneint. Das Beschwerdevorbringen rechtfertigt keine andere Beurteilung.\nEinerseits steht zwar außer Frage, dass die danach verbotene Beschreibung eines Produkts als \"gratis\", \"umsonst\" oder \"kostenfrei\" keine buchstäbliche Verwendung dieser Wörter voraussetzt, sondern bei der Benutzung anderer ähnlicher Wörter wie \"kostenlos\" ebenfalls vorliegen kann. Andererseits greift aber nicht schon bei jeder Verwendung des Wortes \"kostenlos\" in einer Absatzwerbung die Irreführungsfiktion gemäß Nr. 0 der Anlage I zur Richtlinie ohne jede Wertungsmöglichkeit. Entscheidend ist vielmehr, ob der durchschnittliche Verbraucher mit Kosten rechnet, die ihm \"im Rahmen des Eingehens auf die Geschäftspraktik\" entstehen. Dagegen verfolgt die Richtlinie ersichtlich nicht das Ziel, künftig sämtliche Zugaben zu verbieten; bleiben solche für sich genommen kostenlosen Zugaben zu einem Angebot aber erlaubt, müssen sie auch als \"kostenlos\" oder als \"Geschenk\" angekündigt werden können, solange nicht beim Durchschnittsverbraucher der Eindruck entsteht, er brauche, um die Zugabe in Anspruch nehmen zu können, nichts anderes abzunehmen und an den Anbietenden folglich überhaupt nichts zu bezahlen.\nDas vom Antragsteller in Bezug genommene Urteil des Landgerichts Saarbrücken vom [DATE] 0KFH O 0/0 betraf die Werbung für ein mit einem Paketpreis von \"0, €\" beworbenes Produktsortiment, das von dem Werbenden nur bei Abschluss eines Vertrages mit zweijähriger Bindung abgegeben wurde, wobei sich diese Bedingung aus einem bloßen Sternchenhinweis ergab. Um einen solchen Fall geht es hier nicht: Dem Verbraucher wurde vom Antragsgegner als \"Aktion des Monats: Einer zahlt, einer nicht\" ein \"Winter-Check\" für 0, € angeboten; er wurde in keiner Weise darüber im Unklaren gelassen, dass er diesen Betrag bei einem Eingehen auf das Angebot jedenfalls zahlen müsse. Bei dieser Sachlage konnte ein durchschnittlich aufmerksamer Verbraucher die Ankündigung, dass der Anbieter ihm nach Bezahlung von 0, € für die angebotene Dienstleistung \"dazu\" als Zugabe einen \"Gutschein\" für einen \"kostenlosen\" Winter-Check bei einem anderen Auto \"schenken\" werde, nicht missverstehen, so dass für die Fiktion einer Irreführung gemäß Nr. 0 des Anhangs I zur Richtlinie [DATE] /0/EG kein Raum ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Wettbewerbsrechtliche Werbung („kostenloser Winter‑Check“, Gutschein). Keine Aussage zu Reiserecht, Covid-19-Absage oder Erstattungsansprüchen/Voucher. Daher nicht einschlägig."
+  }
+}

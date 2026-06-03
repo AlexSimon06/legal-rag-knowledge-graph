@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEntgegen der Auffassung des Beschwerdeführers umfasste der Gutachtenauftrag nicht die Frage, wie der Krankenhausaufenthalt zu kodieren und welche DRG anzusetzen war. Hiernach ist der Sachverständige in der Beweisanordnung eindeutig nicht gefragt worden. Dies geschah auch vollkommen zu Recht, denn bei der Anwendung und Auslegung der Kodierrichtlinien handelt es sich um Rechtfragen und nicht um Tatfragen, die allein nach [REF] dem Sachverständigenbeweis unterliegen. Der automatisierte Subsumtionsvorgang des Groupings und damit die Ermittlung der DRG ist einem medizinischen oder informationstechnischen Sachverständigengutachten ohnehin nicht zugänglich . Auf das vermeintliche \"besondere Spezialwissen\" des Sachverständigen zum DRG-System kam es daher nicht an. Der Senat kann dementsprechend auch dahinstehen lassen, ob abweichend von der bisherigen Rechtsprechung des Senats die Vergütungsgruppe M 0 anzusetzen ist, wenn ein medizinischer Sachverständiger fachfremd und unzulässigerweise ausdrücklich dazu befragt wird, ob die vom Krankenhaus angesetzte DRG korrekt ist.\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde des Antragstellers wird der Beschluss des Sozialgerichts Gelsenkirchen vom [DATE] geändert. Der Antragsgegner wird verpflichtet, dem Antragsteller ab dem [DATE] bis zu einer Entscheidung in der Hauptsache, längstens für sechs Monate, vorläufig Leistungen zur Sicherung des Lebensunterhalts nach dem SGB II in Höhe des jeweiligen Regelbedarfs nach Maßgabe der gesetzlichen Bestimmungen zu zahlen. Im Übrigen wird die Beschwerde zurückgewiesen. Der Antragsgegner trägt die außergerichtlichen Kosten des Antragstellers in beiden Instanzen zur Hälfte.\nNach [REF] es sind einstweilige Anordnungen auch zur Regelung eines vorläufigen Zustandes in Bezug auf ein streitiges Rechtsverhältnis zulässig, wenn eine solche Regelung zur Abwendung wesentlicher Nachteile notwendig erscheint . Der Erlass einer einstweiligen Anordnung setzt das Bestehen eines Anordnungsanspruches, d. h. des materiellen Anspruchs, für den vorläufiger Rechtsschutz begehrt wird, sowie das Vorliegen eines Anordnungsgrundes, d. h. die Unzumutbarkeit voraus, bei Abwägung aller betroffenen Interessen die Entscheidung in der Hauptsache abzuwarten. Können ohne die Gewährung vorläufigen Rechtsschutzes schwere und unzumutbare, anders nicht abwendbare Beeinträchtigungen entstehen, die durch das Hauptsacheverfahren nicht mehr zu beseitigen wären, sind die Erfolgsaussichten der Hauptsache nicht nur summarisch, sondern abschließend zu prüfen. Scheidet eine vollständige Aufklärung der Sach und Rechtslage im Eilverfahren aus, ist auf der Grundlage einer an der Gewährung eines effektiven Rechtsschutzes orientierten Folgenabwägung zu entscheiden .\nDem Antragsteller steht der Regelbedarf nach dem Sozialgesetzbuch Zweites Buch im tenorierten Umfang zu. Diesbezüglich hat der Antragsteller sowohl einen Anordnungsanspruch als auch einen Anordnungsgrund hinreichend glaubhaft gemacht. Zur Begründung verweist der Senat insoweit auf die zutreffenden Ausführungen des SG im angegriffenen Beschluss, die er sich nach Prüfung zu eigen macht .\nJedoch kommt die vom SG ohne nähere Begründung tenorierte \"darlehensweise Gewährung\" nicht in Betracht. Vielmehr folgt aus der Bejahung der Anspruchsvoraussetzungen nach summarischer Prüfung die vorläufige Gewährung des Regelbedarfs und damit auch die Sicherstellung des Krankenversicherungsschutzes. Es ist jedoch nicht geboten, Leistungen nur als Darlehen oder dem Vorbehalt der Rückforderung zuzusprechen, da sich die Vorläufigkeit der Entscheidung bereits aus dem Wesen des einstweiligen Anordnungsverfahrens ergibt . Zudem weist der Senat darauf hin, dass das SGB II eine abschließende Normierung der Fälle enthält, in denen die Gewährung eines Darlehens in Betracht kommt . Der Antragsgegner erlässt dann in Umsetzung des Beschlusses einen Bescheid, mit dem der Regelbedarf vorläufig nach [REF] gewährt wird und nach Klärung der Sach und Rechtslage im Hauptsacheverfahren ggf. die Leistungen nach [REF] buch Drittes Buch zu erstatten sind .\nSoweit der Antragsteller die Verpflichtung des Antragsgegners zur Zahlung von Bedarfen für Unterkunft und Heizung begehrt, fehlt es in Übereinstimmung mit dem SG jedenfalls derzeit an einer Glaubhaftmachung eines Anordnungsgrundes . Der Antragsteller hat nicht vorgetragen, dass ihm ein Kündigungsschreiben oder gar eine Räumungsklage zugegangen ist. Er weist lediglich darauf hin, dass auf seinem Konto kein Guthaben mehr vorhanden ist, er die Miete für seine Wohnung nicht mehr zahlen kann und seine Wohnung bedingt dadurch voraussichtlich verlieren wird.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft einstweilige Anordnung/Regelbedarf nach SGB II. Die Query zielt auf DRG-Kodierung und Sachverständigenbeweis im Krankenhausabrechnungsrecht. Keine inhaltliche Überschneidung."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch lebe in der Wohnung, die wir gemeinsam während der Ehe gemietet haben. Nach der Trennung möchte meine Ex-Frau, dass ich ausziehe, da sie dort mit ihrem neuen Partner leben will. Ich finde das ungerecht, weil ich der Hauptverdiener war und die Miete allein mit meinem Einkommen gezahlt habe.\n\nFall-Text (gekürzt):\nDie Beteiligten streiten im einstweiligen Verfügungsverfahren über den Abbruch des Verfahrens zur Wahl des Betriebsrates. Hinsichtlich des Sachverhaltes heißt es in dem den Antrag auf Abbruch der Wahl zurückweisenden Beschluss des Arbeitsgerichtes Neubrandenburg vom [DATE] [REF] unter anderem wie folgt.\nDer für die im Wahlbetrieb N.IV. [DATE] des Beteiligten zu 0) gebildete Wahlvorstand, der Beteiligte zu 0), hat in seiner Sitzung am [DATE] den Erlass des Wahlausschreibens beschlossen und dieses Wahlausschreiben am [DATE] ausgehängt. Danach findet die Wahl eines Betriebsrates in dem benannten Wahlbetrieb am [DATE] . bis [DATE] von [DATE] Uhr bis [DATE] Uhr in N., A.-Straße 0 im Raum 0 statt.\nDie Beteiligten zu 0) bis zu 0) sind in dem Wahlbetrieb N.IV. [DATE] des Beteiligten zu 0) beschäftigte wahlberechtigte und wählbare Arbeitnehmer. In dem Wahlbetrieb sind die Gewerkschaften T. und G. in der Arbeitnehmerschaft durch zahlreiche Mitglieder vertreten.\nDie Gewerkschaften T. und G. haben am [DATE] , [DATE] Uhr eine gemeinsame Vorschlagsliste mit dem Kennwort \"T. und G. Gemeinsam stark für alle\" durch die Vorsitzende des bis [DATE] im Wahlbetrieb amtierenden Betriebsrates beim Wahlvorstand eingereicht.\nDie Beteiligten zu 0) bis 0) machen geltend, die am [DATE] , [DATE] Uhr beim Wahlvorstand eingereichte gemeinsame Vorschlagsliste der Gewerkschaften T. und G. entspreche nicht der auf Gewerkschaftsebene beschlossenen Vorschlagsliste, wie sie als Anlage A 0 vorgelegt wurde. Im Weiteren habe der Wahl-vorstand die als gemeinsame Vorschlagsliste der Gewerkschaften T. und G. unter dem Kennwort \"T./G. Gemeinsam stark für alle\" am [DATE] eingereichte Vorschlagsliste eine unheilbar ungültige Vorschlagsliste durch entsprechenden Beschluss für gültig erklärt und durch Aushang zur Wahl zugelassen. Die Liste trage entgegen der Vorgabe der [REF] , 0 Abs. 0 WO BetrVG nicht die Unterschriften von zwei Beauftragten einer im Betrieb vertretenen Gewerkschaft. Die Liste sei nach [REF] ungültig. Der Wahlvorstand habe gegen seine Prüfungspflicht nach [REF] verstoßen.\nIn den Entscheidungsgründen hat das Gericht ausgeführt ein Verfügungsanspruch bestehe nicht. Es sei von einem gültigen Wahlvorschlag der Gewerkschaften T. und G. auszugehen. Nach [REF] sei jeder Wahlvorschlag einer Gewerkschaft von zwei Beauftragten zu unterzeichnen. Diese Voraussetzungen hätten im vorliegenden Fall vorgelegen, die Unterschriften der ersten Bevollmächtigten Frau B. und Herr K. seien bei der Berechnung der Unterschriften mit zu berücksichtigen.\nDie Beteiligten zu 0. bis 0. haben gegen diesen Beschluss vor dessen Zustellung Beschwerde eingelegt, die per Fax am [DATE] beim Landesarbeitsgericht eingegangen ist. Sie sind der Auffassung, das erste Blatt, das sich auf der Vorschlagsliste befunden habe, könne lediglich als Vollmacht verstanden werden, so dass die Unterschriften nicht zu berücksichtigen seien. Eine Unterzeichnung des Wahlvorschlages habe lediglich durch die Mitarbeiter M. und F. stattgefunden. Da es sich bei den Einreichenden jedoch um zwei Gewerkschaften gehandelt habe, hätten vier Personen den Wahlvorschlag unterzeichnen müssen. Im Übrigen wird auf die Beschwerdeschrift vom [DATE] Bezug genommen.\nDem Beteiligten zu 0. wird aufgegeben, es zu unterlassen, die Wahl zu einem Betriebsrat im Wahlbetrieb N.IV. [DATE] des Beteiligten zu 0. fortzuführen.\nFür jeden Fall der Zuwiderhandlung gegen die Verpflichtung aus Nr. 0 wird dem Beteiligten zu 0. bezogen auf jeden Tag der Fortsetzung des Wahlverfahrens ein Ordnungsgeld, dessen Höhe in das Ermessen des Gerichts gestellt wird, ersatzweise Ordnungshaft, angedroht.\nDie Beschwerde ist zulässig. Insbesondere ist sie in zulässiger Weise begründet worden. Die Beschwerdebegründung ist nicht schon deshalb unzulässig, weil sie vor der Zustellung des erstinstanzlichen Beschlusses erstellt worden ist. Die Beschwerdebegründung setzt sich in hinreichender Weise mit den Gründen der angefochtenen Entscheidung auseinander . 0 Die Beschwerde ist jedoch nicht begründet. Der streitige Wahlvorschlag ist von zwei Beauftragten unterzeichnet worden. Dies ist zwischen den Beteiligten auch nicht im Streit. Dass es sich nicht um vier Beauftragte gehandelt hat, obwohl es sich um einen gemeinsamen Wahlvorstand von zwei Gewerkschaften gehandelt hat, ist unschädlich. Die beiden Gewerkschaften wollten ersichtlich jedenfalls hinsichtlich des Wahlverfahrens zur Betriebsratswahl als eine Gewerkschaft mit einem Wahlvorschlag auftreten. Ein derartiges Verhalten ist auch ohne weiteres zulässig. Zwei Gewerkschaften können sich, wie sich schon aus [REF] ergibt, für bestimmte Zwecke in der Gesellschaft bürgerlichen Rechts zusammenschließen und können so unter Beibehaltung des Gewerkschaftsprivilegs als eine Gewerkschaft wie hier auftreten. Der Abschluss eines derartigen Gesellschaftsvertrages ist auch formlos wirksam .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsrechtlicher Beschluss zur Betriebsratswahl/Gewerkschaftslisten; keine Relevanz für Fragen zur Ehewohnung, Mietrecht oder Wohnungszuweisung nach Trennung."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Gesetzessystematik spricht insgesamt gegen eine Einschränkung des Ermessens bei der Wahl des Verteilungsmaßstabs. Zwar enthält [REF] das Verursacherprinzip, indem dort geregelt ist, dass festgesetzte Maßnahmen zum Ausgleich im Sinne des § 0a Abs. 0 vom Vorhabenträger durchzuführen sind. Insoweit lassen sich Parallelen zum Naturschutzrecht ziehen. Nach [REF] ist der Verursacher eines Eingriffs zu verpflichten, vermeidbare Beeinträchtigungen von Natur und Landschaft zu unterlassen. Gemäß [REF] ist der Verursacher zu verpflichten, unvermeidbare Beeinträchtigungen durch Maßnahmen des Naturschutzes und der Landschaftspflege vorrangig auszugleichen oder in sonstiger Weise zu kompensieren . Die Eingriffsregelung im Naturschutzrecht wird daher schon ihrem Wortlaut nach durch das Verursacherprinzip geprägt. Sie zielt darauf ab, dass die Bewältigung der durch ein Eingriffsvorhaben hervorgerufenen Folgen für Natur und Landschaft nicht Aufgabe des Staates oder der Allgemeinheit ist, sondern der Verursacher für die Vermeidung, den Ausgleich und die sonstige Kompensation der Beeinträchtigungen zu sorgen und deren Kosten zu tragen hat. Allerdings bestimmt [REF] , dass die Gemeinde die Ausgleichsmaßnahmen anstelle und auf Kosten der Vorhabenträger oder der Eigentümer durchführen soll, soweit die Maßnahmen zum Ausgleich an anderer Stelle den Grundstücken nach § 0 Abs. 0a zugeordnet sind. Der Gesetzgeber geht offenbar davon aus, dass die Gemeinde in den Fällen, in denen die Ausgleichsmaßnahmen an anderer Stelle als am Eingriffsort durchzuführen sind, besser als der Verursacher in der Lage ist, geeignete Ausgleichsflächen zu beschaffen und einen effektiven Ausgleich herbeizuführen. Die Verursacherverantwortung wird in diesen Fällen zu einer Finanzierungsverantwortung. Die aufgrund der Eingriffe in Natur und Landschaft erforderlichen Ausgleichsmaßnahmen werden nach dem Verursacherprinzip refinanziert. Durch die Einbeziehung der Eigentümer in die Finanzierungsverantwortung wird das Verursacherprinzip zwar nicht aufgehoben, aber doch relativiert. Das aus dem Naturschutzrecht übernommene Verursacherprinzip findet sich daher in [REF] lediglich in modifizierter Form wieder. Am konsequentesten kann das Verursacherprinzip bei Anwendung des Verteilungsmaßstabs der Schwere des Eingriffs durchgesetzt werden: Die Vorhabenträger oder Grundstückseigentümer werden entsprechend ihres Anteils an den Eingriffen in Natur und Landschaft in Anspruch genommen, d.h. in der Verteilung der Kosten spiegelt sich das Verhältnis ihrer Verantwortlichkeit für die Verursachung des Eingriffs in Natur und Landschaft wieder. Der Gesetzgeber hat indes durch die alternativen Verteilungsmaßstäbe „überbaubare Grundstücksfläche“, „zulässige Grundfläche“ und „die zu erwartende Versiegelung“ eine Pauschalierung zugelassen und damit auf eine genaue Differenzierung nach der Schwere der zu erwartenden Eingriffe verzichtet. Damit hat er bei der Kostenerstattung das Verursacherprinzip zwar nicht völlig aufgegeben, aber doch maßgeblich abgeschwächt. In diesem Zusammenhang darf auch nicht übersehen werden, dass bereits bei der Beplanung eine Berücksichtigung der unterschiedlichen ökologischen Wertigkeiten im Plangebiet stattfindet. Auf der Basis des ermittelten Ist-Zustandes vor den geplanten Nutzungen werden Art und Umfang der notwendigen Ausgleichs und Ersatzmaßnahmen bestimmt. Die ökologische Bilanz, d.h. die Schwere der Eingriffe und der erforderliche Ausgleich, wird somit bereits im Rahmen der Bauleitplanung berücksichtigt und unterliegt voll der planerischen Abwägung. Bei der Wahl des Verteilungsmaßstabs geht es nur noch darum, die entstandenen Kosten für die Ausgleichs und Ersatzmaßnahmen möglichst gerecht und verwaltungstechnisch einfach handhabbar zu verteilen. Im Übrigen sieht das Gesetz auch hinsichtlich der Schwere des Eingriffs selbst eine Pauschalierung vor: Nach [REF] kann die Gemeinde durch Satzung die Verteilung der Kosten nach § 0b einschließlich einer Pauschalierung der Schwere der zu erwartenden Eingriffe nach Biotop und Nutzungstypen regeln. Aus systematischer Sicht gegen eine Festlegung der Gemeinde bei der Wahl des Verteilungsmaßstabs spricht des Weiteren ein Vergleich mit der Regelung in [REF] , die für Erschließungsbeiträge in bestimmten Fällen zwingende Vorgaben für die Wahl des Verteilungsmaßstabs enthält. Eine vergleichbare zwingende gesetzliche Vorgabe fehlt dagegen hinsichtlich der Erhebung von Kostenerstattungsbeträgen nach den §§ 0a 0c BauGB.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt das Verursacherprinzip im Naturschutzrecht und die Kostenerstattung bei Eingriffen in Natur und Landschaft.",
+    "bm25_query": "Verursacherprinzip Naturschutzrecht Kostenerstattung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Verursacherprinzip",
+      "Eingriffsregelung",
+      "Kostenerstattung Naturschutz",
+      "Ausgleichsmaßnahmen",
+      "Bauleitplanung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Naturschutzrecht und Eingriffsregelung",
+      "Kostenerstattung im Bau- und Umweltrecht",
+      "Verantwortung des Verursachers"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

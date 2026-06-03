@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Opa ist vor einigen Wochen gestorben und ich habe erfahren, dass die Erbschaftssteuer für die Immobilie, die ich erben soll, eine große Summe ausmacht. Jetzt habe ich große Bedenken, ob ich mir die Immobilie leisten kann, weil ich die Steuern nicht bezahlen kann. Was kann ich tun?\n\nFall-Text (gekürzt):\nDie Beschwerdeführerin ist Erbin ihrer am [DATE] verstorbenen eingetragenen Lebenspartnerin. Das zuständige Finanzamt hatte ausgehend von einem steuerpflichtigen Erwerb im Sinne des Erbschaftsteuergesetzes in Höhe von 0 € die Erbschaftsteuer auf letztlich 0 € festgesetzt. Das von der Beschwerdeführerin mit dem Ziel der Gleichbehandlung mit erbenden Ehegatten betriebene gerichtliche Verfahren war erfolglos geblieben.\nMit Beschluss vom [DATE] hat der Senat § 0 Abs. 0, § 0, § 0 Abs. 0 und § 0 des Erbschaftsteuer und Schenkungsteuergesetzes in der Fassung der Bekanntmachung vom [DATE] mit [REF] für unvereinbar erklärt, soweit diese eingetragene Lebenspartner betreffen, und die von der Beschwerdeführerin angegriffene Entscheidung des Bundesfinanzhofs aufgehoben. Für die Schlechterstellung der eingetragenen Lebenspartner gegenüber den Ehegatten bestünden keine Unterschiede, die eine solche Benachteiligung der Lebenspartner im Erbschaftsteuer und Schenkungsteuergesetz rechtfertigen könnten.\nDie Festsetzung des Gegenstandswerts beruht auf [REF] . Bei der von ihm daher nach billigem Ermessen vorzunehmenden Bestimmung des Gegenstandswerts hat der Senat die in den Entscheidungen des Bundesverfassungsgerichts vom [DATE] entwickelten Gesichtspunkte berücksichtigt:\nDie subjektive Bedeutung des Verfassungsbeschwerdeverfahrens bemisst sich für die Beschwerdeführerin nach den wirtschaftlichen Folgen der Erbschaftsteuerfestsetzung und damit auf 0 €. Dieser Wert trägt der objektiven Bedeutung der Sache allerdings nicht ausreichend Rechnung und bedarf deshalb einer angemessenen Erhöhung. Zwar betrifft die Entscheidung des Senats angesichts der geringen Zahl der Lebenspartnerschaften und des Umstands, dass von der Unvereinbarkeitserklärung nur der Zeitraum ab Einführung der Lebenspartnerschaft bis zum Inkrafttreten des Erbschaftsteuerreformgesetzes vom [DATE] betroffen ist, lediglich eine geringe Anzahl von Erbfällen und nur noch außer Kraft getretenes Recht. Für die erfassten Altfälle kann die Entscheidung je nach Größe der Erbschaft im Einzelfall jedoch erhebliche finanzielle Auswirkungen haben. Vor allem aber hat die Verfassungsbeschwerde zu einer Klärung der verfassungsrechtlichen Frage von allgemeiner Bedeutung geführt, inwieweit im Recht der Erbschaftsteuer eine Differenzierung zwischen Ehegatten und eingetragenen Lebenspartnern zulässig ist. Umfang und die Schwierigkeit der anwaltlichen Tätigkeit rechtfertigen hingegen keine weitere Erhöhung des Gegenstandswerts.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung zur Gleichbehandlung eingetragener Lebenspartner im ErbStG. Ihre Frage betrifft Zahlungsfähigkeit/Optionen bei hoher Erbschaftsteuer als Enkel – dafür liefert der Fall keine Antworten."
+  }
+}

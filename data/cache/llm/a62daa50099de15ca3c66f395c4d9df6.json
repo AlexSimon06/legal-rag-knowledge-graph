@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch lebe in einer WG und meine Mitbewohnerin zahlt ständig ihre Miete zu spät. Was kann ich tun?\n\nFall-Text (gekürzt):\nEntgegen der Auffassung der Klägerin und Beschwerdeführerin ist die Revision weder nach [REF] wegen grundsätzlicher Bedeutung noch nach [REF] zur Rechtsfortbildung erforderlich.\nWird eine Nichtzulassungsbeschwerde auf grundsätzliche Bedeutung gestützt, setzt die Zulassung voraus, dass der Beschwerdeführer eine bestimmte für die Entscheidung des Streitfalls erhebliche abstrakte Rechtsfrage herausstellt, der grundsätzliche Bedeutung zukommen soll . Darüber hinaus muss in der Beschwerdebegründung schlüssig und substantiiert dargetan werden, weshalb die für bedeutsam gehaltene Rechtsfrage im Allgemeininteresse klärungsbedürftig und im Streitfall klärbar ist .\nEntgegen der Auffassung der Klägerin kommt der Rechtsfrage, ob \"Entschädigungszahlungen von Mietern im Rahmen der vorzeitigen Beendigung von Mietverträgen nicht steuerbarer Schadensersatz sind oder ob ein Entgelt für eine steuerbare Leistung vorliegt\", keine grundsätzliche Bedeutung zu. Denn es ist durch die Rechtsprechung des BFH bereits geklärt, dass der entgeltliche Verzicht, eine gewerbliche oder berufliche Tätigkeit ganz oder teilweise auszuüben, als sonstige Leistung anzusehen ist .\nEin steuerbarer Verzicht liegt dementsprechend auch vor, wenn der Vermieter der Auflösung des Mietvertrages gegen Abfindungszahlung zustimmt und damit auf die weitere Durchführung des Mietvertrages verzichtet .\nAus dem von der Klägerin zitierten BFH-Beschluss vom [DATE] [REF] ergibt sich eine hiervon abweichende Beurteilung nur für den Fall, dass dem Vermieter kein Anspruch auf Vertragserfüllung zusteht, auf den er verzichten könnte.\nHierauf kommt es aber nach den für den Senat gemäß [REF] bindenden Feststellungen des Finanzgerichts im Streitfall nicht an. Denn aufgrund der Unwirksamkeit der durch den Mieter ausgesprochenen Kündigung wäre das Mietverhältnis ohne den Verzicht der Klägerin erst zum [DATE] beendet worden. Da der Klägerin somit auf den ihr bis zu diesem Zeitpunkt zustehenden Anspruch auf Vertragserfüllung verzichtet hat, hat sich das FG mit seinem Urteil nicht in Widerspruch zur BFH-Rechtsprechung gesetzt, sondern ist entsprechend dieser Rechtsprechung davon ausgegangen, dass es sich bei vom Mieter für den Zeitraum bis zum [DATE] entrichteten Mietausgleichszahlungen um ein Entgelt für eine Leistung und nicht um \"Schadensersatz\" gehandelt hat.\nAuf die Frage, welche Grundsätze für Ausgleichszahlungen bei Leasingverträgen zu beachten sind, kommt es nach den Verhältnissen des Streitfalls nicht an, so dass dies in einem Revisionsverfahren auch nicht klärungsfähig wäre.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Steuerrechtliche Einordnung von Ausgleichszahlungen bei vorzeitiger Mietvertragsauflösung; keine Aussage zu Rechten/Pflichten bei verspäteter Mietzahlung in einer WG."
+  }
+}

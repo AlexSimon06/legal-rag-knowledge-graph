@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEtwas anderes ergibt sich auch nicht aus der von der Antragstellerin zitierten Entscheidung des Nds. Oberverwaltungsgerichts vom [DATE] . Die Entscheidung des Oberverwaltungsgerichts betraf eine Grenzgarage und damit ein Gebäude, dass grundsätzlich einen gesetzlichen Grenzabstand einhalten muss . [REF] gewährt jedoch für sog. \"Grenzgaragen\" eine Ausnahme dergestalt, dass sie bis zu einer bestimmten Größe sie unmittelbar an die Grenze gebaut werden dürfen. Im Falle des Vorliegens einer Abstandsbaulast ersetzt die Grenze der festgelegten Abstandsflächen die Grundstücksgrenze, und der Belastete muss fortan zu dieser Grenze den vorgeschriebenen Abstand halten. Das OVG hat insofern klargestellt, dass diese Regel auch für eine sog. Grenzgarage gilt. Diese muss dann gegenüber der Grenze der Abstandsflächen den gesetzlichen Abstand halten. Dieser ist wegen der Ausnahmevorschrift des [REF] allerdings auf \"Null\" reduziert. Die Grenzgarage darf nicht innerhalb der Abstandsflächen an der wirklichen Grundstücksgrenze errichtet werden. Dies gilt indes nicht für solche baulichen Anlagen, für die ein Grenzabstand, auch nicht ein Abstand \"Null\", nicht vorgeschrieben ist. Leitsatz 0 der Entscheidung des OVG stellt dies klar, wenn es dort heißt, dass der Belastete grundsätzlich verpflichtet ist, \"mit jedem Vorhaben den in [REF] bestimmten Abstand einzuhalten\". Wenn demnach, wie hier, ein solcher Grenzabstand nicht vorgeschrieben ist, muss auch von der Abstandsfläche ein Abstand nicht eingehalten werden und kann sogar innerhalb der Abstandsflächen gebaut werden.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt spezifische baurechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Grenzgarage Abstandsflächen Abstand",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Grenzabstand",
+      "Abstandsbaulast",
+      "Bauordnungsrecht",
+      "Ausnahmegenehmigung",
+      "Bauvorhaben"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bau- und Planungsrecht",
+      "Abstandsregelungen im Baurecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

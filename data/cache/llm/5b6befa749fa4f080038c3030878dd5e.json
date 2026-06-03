@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche habe ich ein Abonnement für einen Streaming-Dienst abgeschlossen, weil ich ein günstiges Angebot gesehen habe. Jetzt habe ich festgestellt, dass ich per Klick in eine teurere Abo-Falle geraten bin, und möchte das Abo kündigen. Der Anbieter sagt, ich müsse trotzdem die gesamte Monatsgebühr zahlen, da ich mich in den Allgemeinen Geschäftsbedingungen nicht richtig informiert habe.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Beteiligten zu 0. gegen den Beschluss des Landesarbeitsgerichts Baden-Württemberg vom [DATE] [REF] wird zurückgewiesen. Gründe\nDas Verfahren betrifft soweit für das Nichtzulassungsbeschwerdeverfahren von Interesse die Frage, ob die zu 0. beteiligte Arbeitgeberin dem Betriebsrat neben einem vollständigen Internetzugang auch die Zeitschrift „Arbeitsrecht im Betrieb“ als Abonnement zur Verfügung zu stellen hat.\nEinen entsprechenden Antrag hat zunächst der Betriebsrat H beim Arbeitsgericht angebracht. Dieser war einer von mehreren Betriebsräten der Arbeitgeberin, die insgesamt in mehreren Betrieben ca. 0 Arbeitnehmer, davon 0 Arbeitnehmer im Betrieb H beschäftigte. Aufgrund einer Umstrukturierung beschäftigt die Arbeitgeberin unternehmensweit jetzt nur noch ca. 0 Arbeitnehmer, die einen einzigen Betrieb bilden. Nachdem der Betriebsrat H das Übergangsmandat nach [REF] wahrgenommen hatte, wurde zwischenzeitlich ein neuer, unternehmensweit zuständiger Betriebsrat mit sieben Mitgliedern gewählt.\nDas Arbeitsgericht hat dem Antrag des Betriebsrats stattgegeben. Die dagegen gerichtete Beschwerde der Arbeitgeberin war erfolglos. Das Landesarbeitsgericht hat die Rechtsbeschwerde nicht zugelassen. Dagegen richtet sich die auf grundsätzliche Bedeutung und Divergenz gestützte Nichtzulassungsbeschwerde der Arbeitgeberin.\nAn Stelle des vormaligen Betriebsrats H der I GmbH ist nunmehr im Wege der Funktionsnachfolge der Betriebsrat I GmbH als Beteiligter zu 0. in das Verfahren eingetreten.\nDie Beschwerde hält für von grundsätzlicher Bedeutung die Rechtsfrage: „Kann der Betriebsrat gemäß [REF] verlangen dass ihm der Arbeitgeber zusätzlich zu einem unbeschränkten Internetzugang aller Betriebsratsmitglieder ein Abonnement der Zeitschrift ‚Arbeitsrecht im Betrieb‘ zur Verfügung stellt?“\nHilfsweise will sie die Frage so formuliert wissen, dass es statt „Arbeitsrecht im Betrieb“ „einer arbeitsrechtlichen Fachzeitschrift“ heißen soll, weiter hilfsweise soll sich die Frage auf den Bezug dieser Fachzeitschrift neben irgendeinem Internetzugang sei es unbeschränkt für alle Betriebsratsmitglieder oder zentral im Betriebsratsbüro beziehen.\nDiese Rechtsfragen sind jedoch nicht klärungsbedürftig, weil sie ohne weiteres positiv im Sinne der anzufechtenden Entscheidung beantwortet werden können.\nDie anzufechtende Entscheidung hat zentral darauf abgestellt , dass im Internet zwar umfassende Informationen zugänglich sind, jedoch in unstrukturierter Form und es deshalb vom Beurteilungsspielraum des Betriebsrats gedeckt ist, wenn er eine Fachzeitschrift, die ihm in geordneter Fassung den Zugang zu arbeitsrechtlichen Problemen ermöglicht, als Sachmittel geltend macht.\nDieses Argument ist offensichtlich richtig, sowohl bezogen auf die Fachzeitschrift „Arbeitsrecht im Betrieb“ als auch zumindest grundsätzlich bezogen auf andere Fachzeitschriften. Ob ein Internetzugang für jedes Betriebsratsmitglied oder zentral für den Betriebsrat besteht, ist insoweit ersichtlich ohne Bedeutung.\nAuch eine Divergenz liegt nicht vor. Die von der Beschwerdebegründung der anzufechtenden Entscheidung entnommenen Ausführungen und die den herangezogenen Entscheidungen des Bundesarbeitsgerichts entnommenen Aussagen widersprechen sich nicht. Das Landesarbeitsgericht hat darauf abgestellt, dass ein Zeitschriftenbezug den strukturierten Zugang zu arbeitsrechtlichen Problemen ermöglicht. Die herangezogenen Entscheidungen haben betont, dass ohne Zufallsfunde in Fachzeitschriften im Internet Zugriff auf ein umfassendes Informationsangebot auch von amtlichen Stellen etc. zur Verfügung steht. Das Bundesarbeitsgericht hat bei der Beurteilung der Notwendigkeit eines Internetzugangs für den Betriebsrat also darauf abgestellt, dass dem Betriebsrat unabhängig davon Informationen zur Verfügung stehen, ob zufälligerweise das ihn treffende Problem sich in Zeitschriften auffinden lässt. Umgekehrt hat das Landesarbeitsgericht darauf abgestellt, dass der Betriebsrat nicht umgekehrt auf Zufallsfunde im Internet angewiesen ist, sondern über eine Fachzeitschrift einen strukturierten Zugang zu aktuellen Problemen findet. Anders ausgedrückt: Das Landesarbeitsgericht hat die Vorteile eines Zeitschriftenbezuges als Ergänzung zu den Vorteilen des Internetzugangs die von den herangezogenen Entscheidungen des Bundesarbeitsgerichts herausgearbeitet wurden als entscheidungserheblich angesehen. Ein Widerspruch besteht nicht. Zwanziger Kiel Schmidt D. Glock Klenter\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsrechtlicher Beschluss zum Sachmittelanspruch des Betriebsrats (Fachzeitschrift/Internet). Keine Verbraucherrechte, Widerruf oder Abo-Falle-Thematik. Für die Query nicht einschlägig."
+  }
+}

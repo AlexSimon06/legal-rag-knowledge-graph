@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nZudem können Reisekosten nicht uneingeschränkt Beurteilungsmaßstab für die Frage sein, ob ein Unterbevollmächtigter beigeordnet werden kann, sondern nur bis zur Höhe der Kosten eines Verkehrsanwalts. Reisekosten sind entgegen dem Mehrkostenverbot des [REF] nur dann an einen nicht im Bezirk des Gerichts niedergelassenen Rechtsanwalt erstattungsfähig, wenn nach [REF] der Partei ein Verkehrsanwalt neben dem im Bezirk des Prozessgerichts ansässigen Verfahrensbevollmächtigten beizuordnen wäre und die Gesamtkosten des am Wohnsitz der Partei ansässigen Rechtanwalts einschließlich Reisekosten die Kosten für Verfahrensbevollmächtigten und Verkehrsanwalt nicht übersteigen. . Die Höhe der als erstattungsfähig für eine Vergleichsberechnung anzusetzenden Reisekosten ist durch die Höhe der Verkehrsanwaltskosten begrenzt .\n\nFall-Text (gekürzt):\nTenor hat das Amtsgericht Düsseldorf im vereinfachten Verfahren gemäß [REF] ohne mündliche Verhandlung am [DATE] durch die Richterin am Amtsgericht X für Recht erkannt: Die Beklagte wird verurteilt, an den Kläger 0 € nebst Verzugszinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Im Übrigen wird die Klage abgewiesen. Die Kosten des Rechtsstreits trägt die Beklagte. Das Urteil ist vorläufig vollstreckbar.\nUnstreitig wurde der Flug des Klägers von Paris nach Düsseldorf am [DATE] mit der Abflugzeit 0:0h annulliert und der Kläger erst am nächsten Tag um 0:0h mit einem anderen Flug befördert.\nDie Beklagte kann sich nicht mit Erfolg auf den Ausschlusstatbestand des [REF] berufen. Hiernach ist das Luftfahrtunternehmen von den Ausgleichszahlungen befreit, wenn es nachweisen kann, dass die Annullierung auf außergewöhnliche Umstände zurückgeht, die sich auch dann nicht hätten vermeiden lassen, wenn alle zumutbaren Maßnahmen ergriffen worden wären. Solche außergewöhnlichen Umstände hat die darlegungs und beweispflichtige Beklagte nicht hinreichend vorgetragen.\nZwar behauptet sie, dass ihr Bodenpersonal in Paris in einen lediglich zwei Stunden vor dem Flug angekündigten Streik getreten sei, jedoch hat die Beklagte nicht schlüssig dargelegt, dass sich die Annullierung auch bei Ergreifen aller zumutbaren Maßnahmen nicht hätte vermeiden lassen.\nHierzu hat die Beklagte lediglich vorgetragen, dass ihr aufgrund des Streiks nur eine Minimalbesetzung zur Abfertigung der Flüge zur Verfügung gestanden hätte. Eine Annullierung des Fluges des Klägers sei nicht zu vermeiden gewesen. Die Beschaffung von Ersatzpersonal sei nicht möglich gewesen.\nDieser Vortrag ist nicht ausreichend, worauf auch der Kläger ausdrücklich hingewiesen hat. Die Beklagte hätte zumindest vortragen müssen, wie viele Mitarbeiter ihr zur Verfügung standen, wie viele für die Abfertigung eines Fluges benötigt werden und warum nicht zumindest eine verspätete Abfertigung des Fluges des Klägers möglich war. Auch ist nicht nachvollziehbar, warum nicht Bodenpersonal einer kooperierenden Airline zur Abfertigung des Fluges eingesetzt wurde.\nAnspruch auf Erstattung vorgerichtlicher Rechtsanwaltskosten bestehen jedoch nicht. Ein erst verzugsbegründendes Schreiben eines Rechtsanwalts löst keinen zu ersetzenden Verzugsschaden in Höhe der hierfür entstandenen Kosten aus.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall zu Fluggastrechten/außergewöhnlichen Umständen; keine Behandlung von Reisekosten, Verkehrsanwalt oder Unterbevollmächtigtem. Query-Thema wird nicht beantwortet."
+  }
+}

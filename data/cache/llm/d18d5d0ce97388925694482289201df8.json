@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGemäß [REF] [DATE] ist ein \"Elektrizitätsversorgungsunternehmen\" jede natürliche oder juristische Person, die Elektrizität an Letztverbraucherinnen oder Letztverbraucher liefert. Zutreffend ist das Landgericht davon ausgegangen, dass die Beklagte zu 0) ein Elektrizitätsversorgungsunternehmen und kein Energiedienstleister ist und dass sie in dieser Eigenschaft auch Strom an Letztverbraucher liefert. Soweit die Beklagte zu 0) in diesem Zusammenhang die Auffassung vertritt, dass sie keinen Strom, sondern Nutzenergie durch Contracting liefere und mit ihren Kunden Energiedienstleistungsverträge unterhalte, ergibt bereits die Auslegung der zwischen dem jeweiligen Endkunden und der Beklagten zu 0) geschlossenen Vereinbarung, dass die Voraussetzungen eines Contractings nicht vorliegen und dass tatsächlich Strom und nicht angeblich von der Nebenintervenientin umgewandelte Nutzenergie an die Kunden geliefert wird. Bereits der Inhalt des Vertrages sowie die dem Vertrag zugrundeliegenden Allgemeinen Geschäftsbedingungen für Energiedienstleistung sprechen gegen eine Tätigkeit der Beklagten zu 0) als Contractor. Ausweislich der Präambel der Anlage B 0 soll die Belieferung mit Nutzenergie durch Contracting gemäß DIN 0 erfolgen, wobei es sich hierbei in Einzelfällen um Energiespar-Contracting, Energieliefer-Contracting, Finanzierungs Contracting und Betriebsführungs-Contracting handele. Nach der DIN 0 sind Leistungskomponenten z.B. des Energieliefer-Contractings die Finanzierung, Planung und Errichtung der Energieerzeugungsanlage und deren Übernahme, die Betriebsführung, insbesondere die Instandhaltung und Bedienung. In der Präambel der Anlage B0 ist jedoch ausdrücklich geregelt, dass sämtliche Modernisierungs-, Umbau und Renovierungsmaßnahmen im Sinne dieses Vertrages ausschließlich durch gesonderte Angebotslegung und Beauftragung durch den Kunden, also gerade nicht durch die Beklagte zu 0) erfolgen sollen. Die Energieerzeugungsanlagen der Kunden werden von der Beklagten zu 0) auch weder errichtet, noch finanziert, übernommen, instandgehalten oder bedient, insbesondere übt die Beklagte zu 0) durch die in Ziffer 0 der AGB vereinbarte „Beistellung“ der Anlagen und des Verbrauchsnetzes des Kunden nicht die tatsächliche Sachherrschaft über die Anlagen aus. Das Erfordernis einer tatsächlichen Sachherrschaft ergibt sich aber auch aus [REF] über Allgemeine Bedingungen für den Netzanschluss und dessen Nutzung für die Elektrizitätsversorgung in Niederspannung in der Fassung vom [DATE] . Gemäß [REF] ist der Anschlussnutzer verpflichtet, Anlagen und Verbrauchsgeräte so zu betreiben, dass Störungen anderer Anschlussnehmer oder nutzer und störende Rückwirkungen auf Einrichtungen des Netzbetreibers oder Dritter ausgeschlossen sind. Die Erfüllung dieser Pflicht setzt jedoch zwingend voraus, dass der jeweilige Anschlussnehmer oder nutzer auch tatsächlich die Möglichkeit hat, dergestalt auf seine Anlagen und Verbrauchsgeräte einzuwirken, dass Störungen vermieden werden können. Diese Möglichkeit hat die Beklagte zu 0) nicht, da sie keinen uneingeschränkten Zutritt zu den Anlagen hat. Schließlich ergibt sich auch aus dem Begriff des Betriebs einer Anlage das Erfordernis der tatsächlichen Sachherrschaft. Anlagenbetreiber ist, wer ohne notwendigerweise Eigentümer zu sein, die tatsächliche Herrschaft über die Anlage ausübt, ihre Arbeitsweise eigenverantwortlich bestimmt und sie auf eigene Rechnung nutzt, mithin das wirtschaftliche Risiko trägt . Auch dies setzt voraus, dass der Betreiber die Sachherrschaft über die maßgebliche Erzeugungs oder Verbrauchsanlage und ihre Betriebsweise hat; darüber hinaus muss er das wesentliche wirtschaftliche Risiko der Anlage tragen. Das wirtschaftliche Risiko der Anlage liegt schon nach den vertraglichen Vereinbarungen zwischen der Beklagten zu 0) und den jeweiligen Endkunden allein weiterhin bei dem Kunden, der gemäß Ziffer 0. der AGB die Kosten für die Wartung sowie die Reparaturen übernimmt. Nach dem Inhalt der AGB wird auch das in der Anlage B 0 beschriebene Energiespar-Contracting nicht von der Beklagten zu 0) ausgeübt, da sich der dortige Anwendungsbereich ausschließlich auf bestehende Anlagen in Gebäuden mit entsprechendem Rationalisierungspotenzial außerhalb der wohnwirtschaftlichen Nutzung bezieht und die Leistungskomponente darin besteht, dass der Contractor das Einsparpotenzial identifiziert und finanziert. Soweit die Beklagte zu 0) aus Ziffer 0 der AGB herleiten möchte, dass sie ein Energiespar-Contracting betreibe, weil sie sich für Energiecontrolling, Energieoptimierung und Energieeffizienzmaßnahmen eine Entlohnung versprechen lässt, folgt daraus gerade nicht, dass die Beklagte zu 0) auch die Finanzierung der Investitionen zur Kosteneinsparung übernimmt. Ausweislich Ziffer 0 der AGB werden von der Beklagten zu 0) allenfalls die Kosten für den Einbau zusätzlicher Energiezähler übernommen, während die Kosten für die Erstellung eines Energieausweises, der eine notwendige Voraussetzung für die Identifizierung von Einsparpotenzial darstellt, weiterhin vom Kunden zu tragen sind. Die Beschaffung neuerer, effizienterer Geräte wird ebenfalls nicht von der Beklagten zu 0) finanziert, auch diese Kosten haben weiterhin die Kunden zu tragen . Das Ziel der Energieeffizienz ist auch nicht vorrangiger Inhalt des Vertrages zwischen der Beklagten zu 0) und dem jeweiligen Endkunden, sondern wird ausweislich Ziffer 0 der AGB nur geleistet, wenn der Kunde das Effizienzpaket ausdrücklich bestellt und auch bezahlt. b) 0 Wie der Senat bereits in seinen Urteilen vom [DATE] und vom [DATE] ausgeführt hat, liefert die Beklagte zu 0) Elektrizität in Form von Strom und keine Nutzenergie an Letztverbraucher. Zwar haben die jeweiligen Endkunden und die Beklagte zu 0) nach dem Wortlaut der geschlossenen Vereinbarung neben der jeweiligen Energiedienstleistung die Lieferung von Nutzenergie, bestehend aus Licht, Kraft, Wärme und Kälte vereinbart . Dieser Wortlaut steht einer Auslegung der jeweiligen Willenserklärungen jedoch nicht entgegen, [REF] . Die für die Auslegung erforderliche Auslegungsbedürftigkeit fehlt nur dann, wenn eine Willenserklärung nach Wortlaut und Zweck einen eindeutigen Inhalt hat. Daran fehlt es hier jedoch. Wortlaut und Zweck der Willenserklärung sind nicht miteinander in Einklang zu bringen mit der Folge, dass das übereinstimmend Gewollte Vorrang vor einer etwaigen versehentlichen oder bewussten Falschbezeichnung hat . Der Gegenstand, der nach dem Willen der Parteien Vertragsinhalt sein soll, kann nicht dadurch geändert werden, dass für ihn eine andere Bezeichnung gewählt wird. Der erkennbare Wille des jeweiligen Endkunden ist hier darauf gerichtet, die Energieform zu erhalten, die es ihm ermöglicht, die in seinem Haushalt vorhandenen Endgeräte zu betreiben. Hierfür genügt eine etwaige von der Beklagten zu 0) gelieferte „Nutzenergie“ nicht, da diese nach der vertraglichen Vereinbarung und dem Vorbringen der Beklagten zu 0) lediglich „Licht“, „Kraft“, „Wärme“ und „Kälte“ umfasst. Damit fehlt die Energieform, die erforderlich ist, um z.B. einen PC oder einen Fernseher zu betreiben. Dieser Betrieb wird dem Endkunden allein durch die Belieferung mit elektrischer Energie, also durch die Lieferung von Strom ermöglicht. Auch findet tatsächlich die Nutzung und Steuerung der Endgeräte bzw. Anlagen zur Erzeugung von Nutzenergie im Sinne von Ziffer 0 und 0 AGB weiterhin ausschließlich durch die jeweiligen Endkunden statt. Nur diese üben die faktische und tatsächliche Herrschaft über die in ihrem Haushalt vorhandenen Küchengeräte, Waschmaschinen, Fernseher, Computer, Radios, Telefone etc. aus. Und auch der Wille des Kunden geht allein dahin, diese faktische Herrschaft eigenständig auszuüben und hierfür die Energieform zu erhalten, die ihm den selbständigen Gebrauch der in seinem Haushalt vorhandenen Geräte ermöglicht. Kein Kunde erwartet, dass in seiner Abwesenheit eine für die Beklagte zu 0) handelnde Person z.B. seinen Toaster bedient, den Fernseher ein oder den Kühlschrank ausschaltet.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die rechtliche Einordnung eines Unternehmens als Elektrizitätsversorgungsunternehmen und die Abgrenzung zu Energiedienstleistungen.",
+    "bm25_query": "Elektrizitätsversorgungsunternehmen Energiedienstleister Contracting",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Elektrizitätsversorgungsunternehmen",
+      "Energiedienstleister",
+      "Contracting",
+      "AGB",
+      "Stromlieferung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Energiewirtschaftsrecht",
+      "Vertragsrecht",
+      "Mietrecht und Energiedienstleistungen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

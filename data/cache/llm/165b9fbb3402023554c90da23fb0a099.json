@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nNach der Rechtsprechung des erkennenden Senats handelt es sich nach alledem bei den in Israel durchgeführten Terminen aus innerdeutscher Perspektive in rechtlicher Hinsicht um eine reguläre richterliche Anhörung und Beweiserhebung gemäß [REF] , die lediglich in eine konsularische Beweisaufnahme gemäß [REF] iVm [REF] und [REF] sowie Art 0 ff HBÜ eingebettet war. Dabei war und ist nach der Senatsrechtsprechung auch die Erhebung echter Strengbeweise durch den anwesenden Richter in einem solchen Termin im Ausland möglich etwa durch Vernehmung von Sachverständigen gemäß [REF] . Im Übrigen handelte es sich bei der gerichtlichen Anhörung der Klägerinnen und Kläger selbst zwar nicht um eine eides und damit strafbewehrte Parteivernehmung gemäß [REF] , sondern \"nur\" um eine nach §§ 0 in das pflichtgemäße Ermessen des Gerichts gestellte Aufklärungsmaßnahme. Hierzu hat der erkennende Senat in den o.g. Entscheidungen indes ausgeführt, dass es ein Gebot der Verfahrensfairness ist, Klägern, denen wie hier widersprüchliches Vorbringen vorgehalten wird, die Möglichkeit zu geben, sich persönlich im Termin vor Gericht dazu zu äußern. Denn nur sie selbst können umfassend zu ihrem individuellen Schicksal Auskunft geben, weil es außer ihrer eigenen Erinnerung regelmäßig keine anderen Beweismöglichkeiten gibt. Sowohl zur Ausschöpfung aller bei der Amtsermittlung zu Gebote stehenden Möglichkeiten wie auch zur Gewährung rechtlichen Gehörs nach Art 0 GG und [REF] ist die persönliche Anhörung in ZRBG-Verfahren daher angemessen . Diese Senatsrechtsprechung ist auch entgegen der Auffassung der Beklagten nicht etwa durch die zwischenzeitlich ergangenen Beschlüsse des 0. Senats des BSG vom 0. ,0. und [DATE] B [REF] B ; B [REF] B ; B [REF] B und des 0. Senats des BSG vom [DATE] B [REF] B in Frage gestellt worden. Vielmehr hat das BSG dort noch über die bisherigen Urteile des erkennenden Senats hinaus gehend ausdrücklich dargelegt, dass die persönliche Anhörung von ZRBG-Antragstellem im sozialgerichtlichen Verfahren nicht nur rechtlich möglich ist, sondern im Einzelfall durch eine Verringerung des tatrichterlichen Ermessens auf Null sogar zwingend geboten sein kann Der 0. und 0. Senat des BSG stehen damit im Übrigen in völliger Übereinstimmung mit der übrigen deutschen sowie der europäischen höchstrichterlichen Rechtsprechung\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt rechtliche Aspekte der Anhörung und Beweiserhebung im Ausland, daher komplexe Query.",
+    "bm25_query": "richterliche Anhörung Beweiserhebung Ausland",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Beweiserhebung",
+      "richterliche Anhörung",
+      "Verfahrensfairness",
+      "rechtliches Gehör",
+      "Sozialgerichtliches Verfahren"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verfahrensrecht",
+      "Sozialrecht",
+      "Beweisrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

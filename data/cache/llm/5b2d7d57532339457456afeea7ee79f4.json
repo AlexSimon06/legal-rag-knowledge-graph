@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nZwar zieht das BSG ausnahmsweise die Verordnungsfähigkeit von Arzneimitteln zu Lasten der gesetzlichen Krankenkassen ohne Inlandszulassung in Erwägung, wenn es sich um einen Fall der Seltenheit handelt . Die Voraussetzungen hierfür sind indes nicht erfüllt. Die Inzidenz der SMA Typ I ist, wie schon die Zulassung von Spinraza zeigt, für eine systematische wissenschaftliche Erforschung ausreichend hoch .\n\nFall-Text (gekürzt):\nTenor Der sinngemäß gestellte Antrag der Klägerin auf Bewilligung von Prozesskostenhilfe und Beiordnung eines Rechtsanwalts für ein beabsichtigtes Verfahren auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Minden vom [DATE] wird abgelehnt. Gerichtsgebühren werden für das Prozesskostenhilfebewilligungsverfahren nicht erhoben; außergerichtliche Kosten werden nicht erstattet.\nDer Senat wertet das mit Schriftsatz vom [DATE] verfolgte Rechtsschutzbegehren zu Gunsten der Klägerin allein als Antrag, ihr für einen beabsichtigten, durch einen Rechtsanwalt einzulegenden, formgerechten Antrag auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Minden vom 0. [DATE] Prozesskostenhilfe zu gewähren und einen Rechtsanwalt beizuordnen. Denn allein dieser Antrag könnte zu der von der Klägerin offensichtlich erstrebten Überprüfung des verwaltungsgerichtlichen Urteils führen, während der nach dem Wortlaut des Schriftsatzes vom [DATE] zugleich gestellte Antrag auf Zulassung der Berufung unzulässig wäre. Es fehlte wie der Klägerin auf Grund der dem erstinstanzlichen Urteil beigefügten Rechtsmittelbelehrung bei der Antragstellung an der nach [REF] vorgeschriebenen Vertretung durch einen Rechtsanwalt oder Rechtslehrer an einer deutschen Hochschule im Sinne des Hochschulrahmengesetzes mit Befähigung zum Richteramt. Diesem der Verfügung des Gerichts vom [DATE] zu Grunde liegenden Verständnis ihres Antrags ist die Klägerin nicht entgegengetreten. Mit Schriftsatz vom [DATE] hat sie vielmehr ausdrücklich um Bewilligung von Prozesskostenhilfe gebeten und dieses Begehren näher begründet. Am 0. Februar [DATE] hat sie ergänzend hierzu Unterlagen vorgelegt.\nDer so verstandene Antrag kann allerdings keinen Erfolg haben. Denn ein noch anwaltlich zu stellender Zulassungsantrag böte entgegen [REF] i. V. m. [REF] keine hinreichende Aussicht auf Erfolg.\nDa die Antragsfrist für einen Zulassungsantrag nach Zustellung des angefochtenen Urteils an den Zustellungsbevollmächtigten der Klägerin am [DATE] bereits mit Ablauf des [DATE] verstrichen ist, könnte ein solcher Antrag nur Erfolg haben, wenn der Klägerin nach [REF] VwGO Wiedereinsetzung in diese Frist gewährt werden könnte. Das ist jedoch nicht der Fall. Zwar ist einem Rechtsschutzsuchenden, der es versäumt hat, den in der Prozessordnung vorgesehenen Rechtsbehelf innerhalb der Rechtsbehelfsfrist in der nach [REF] vorgeschriebenen Form einzulegen, grundsätzlich Wiedereinsetzung zu gewähren, wenn er zunächst Prozesskostenhilfe unter Beiordnung eines Rechtsanwalts beantragt hat und nicht vernünftigerweise mit einer Ablehnung rechnen musste. Voraussetzung dafür ist aber, dass noch innerhalb der Rechtsbehelfsfrist ein vollständiges Prozesskostenhilfegesuch eingereicht worden ist. Dazu gehört die auf dem eingeführten Vordruck abzugebende Erklärung über die persönlichen und wirtschaftlichen Verhältnisse, [REF] .\nAn der Einreichung einer solchen Erklärung fehlt es hier. Sie ließ sich zum Zeitpunkt des Eingangs der Akten beim Oberverwaltungsgericht auch nicht mehr fristgerecht herbeiführen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Reiner Verfahrensbeschluss zu Prozesskostenhilfe/Wiedereinsetzung nach VwGO; keine Aussage zur Verordnungsfähigkeit nicht zugelassener Arzneimittel oder BSG‑Seltenheitsfall (SMA/Spinraza)."
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDies gilt zum einen im Hinblick auf den Vortrag des Klägers, der Sachverständige sei \"befangenheitsgefährdet\", da er zuvor während des gerichtlichen Verfahrens vom Beklagten mit der Erstellung eines Parteigutachtens zum Beweisgegenstand beauftragt worden sei . Die Entscheidung des Tatsachengerichts über die Vernehmung eines Sachverständigen steht gemäß [REF] in entsprechender Anwendung des [REF] grundsätzlich in seinem tatrichterlichen Ermessen . Das Gericht kann sich ohne Verstoß gegen seine Aufklärungspflicht auf Gutachten oder gutachterliche Stellungnahmen stützen, die von einer Behörde im Verwaltungsverfahren eingeholt wurden . Die Auftraggeberschaft einer Verwaltungsbehörde begründet nicht die Vermutung mangelnder Objektivität des von ihr eingesetzten Sachverständigen und erlaubt nicht den Schluss, seine Erkenntnisse seien ungeeignet für eine spätere Verwertung im Rahmen der gerichtlichen Sachverhaltsermittlung. Im Rechtsstaat ist die Verwaltung ebenso wie die Gerichtsbarkeit an Recht und Gesetz gebunden und hat den Sachverhalt nach objektiven Maßstäben aufzuklären. Die von einer Verwaltungsbehörde bestellten Gutachter sind demgemäß als objektiv urteilende Gehilfen der das öffentliche Interesse verfolgenden Verwaltungsbehörde und nicht als parteiische Sachverständige anzusehen . Setzt eine Behörde wie hier der Beklagte im Verlauf eines gerichtlichen Verfahrens einen Gutachter zur Klärung erst dort als klärungsbedürftig erkannter tatsächlicher Fragestellungen ein, so rechtfertigt dies keine abweichende Bewertung. Weder variiert die Objektivitätsverpflichtung der Behörde im Hinblick auf die Sachverhaltsermittlung danach, in welchem Verfahrensstadium sich eine Angelegenheit befindet, noch ist die tatsächliche Vermutung veranlasst, die Objektivität eines behördlich bestellten außenstehenden Sachverständigen sei in höherem Maß in Frage gestellt, wenn seine Bestellung während des Verwaltungsstreitverfahrens erfolgt und ein von ihm verfasstes Gutachten zunächst als Parteivortrag in das Verfahren eingeführt worden ist. Hiervon geht im Ergebnis bereits die bisherige Rechtsprechung des Bundesverwaltungsgerichts aus . Etwas anderes könnte nur dann gelten, wenn im Einzelfall Gesichtspunkte für eine Parteilichkeit des Sachverständigen vorliegen . Solche Gesichtspunkte sind hier nicht geltend gemacht worden und für den Senat auch nicht erkennbar. Ohnehin hätte der Kläger sie zum Anlass nehmen müssen, im vorinstanzlichen Verfahren einen Ablehnungsantrag zu stellen . Da dies unterblieben ist, könnte der Kläger mit dem Vortrag, in der Person des vernommenen Gutachters hätten befangenheitsbegründende Umstände vorgelegen, in der Revisionsinstanz nicht mehr gehört werden .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Objektivität von Sachverständigen und deren Rolle im Verfahren.",
+    "bm25_query": "Sachverständiger Befangenheit Gutachten",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Befangenheit von Sachverständigen",
+      "Gutachten im Verwaltungsverfahren",
+      "Vernehmung von Sachverständigen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Gutachten",
+      "Zivilprozessrecht und Sachverständige"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

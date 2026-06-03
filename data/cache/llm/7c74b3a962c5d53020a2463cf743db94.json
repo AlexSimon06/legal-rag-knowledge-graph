@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie vom Antragsteller geäußerten Zweifel an der Zahl der am [DATE] zu erwartenden linksextremen Gewalttäter vermögen nicht zu überzeugen. Die von ihm in diesem Zusammenhang angestellten Vermutungen, dass die nach dem [DATE] eingeleiteten 0 Strafverfahren auf die meist jüngeren Täter eine demotivierende Wirkung hätten und dass die für den [DATE] von der Antragsgegnerin zugrunde gelegte Zahl von mehr als 0 gewaltbereiten Störern auch deswegen überhöht sei, weil bei einer Versammlung des Antragstellers am [DATE] in Lüneburg und bei einer Demonstration des Herrn B. am [DATE] in Stade weit weniger gewalttätige Gegendemonstranten aufgetreten seien als die Polizei vorher jeweils erwartet habe, entbehren einer tragfähigen Grundlage. Dass eine nennenswerte Zahl von potenziellen Gewalttätern durch Strafverfahren tatsächlich abgeschreckt werden könnte, hält der Senat aufgrund seiner langjährigen Erfahrungen mit vergleichbaren Fällen aus dem Versammlungsrecht für unwahrscheinlich. Ebenso wenig sind die von dem Antragsteller angeführten Versammlungsverläufe in Stade und Lüneburg mit der zu erwartenden Gefahrenlage in Göttingen vergleichbar. Dem Senat ist bekannt , dass die Stadt Göttingen, die als Hochburg der linksautonomen bzw. antifaschistischen Szene gilt, seit Jahren in der Auseinandersetzung zwischen Rechts und Linksextremisten einen starken Symbolcharakter hat. Dass dies auch heute noch der Fall ist, belegen die von der Antragsgegnerin zitierten Internet-Veröffentlichungen beider Seiten. Ein weiterer Unterschied zu den Ereignissen in Lüneburg und Stade besteht darin, dass die Demonstration der NPD am [DATE] wegen der massiven gewalttätigen Aktionen linksautonomer Kreise vorzeitig abgebrochen werden musste. Angesichts dieses „Erfolgs“ der linksautonomen bzw. antifaschistischen Szene bei der Verhinderung des damals zugelassenen Demonstrationsverlaufs bzw. des „Misserfolgs“ der NPD erscheint die Annahme der Antragsgegnerin und des Verwaltungsgerichts plausibel, dass beide Seiten in einem erhöhten Maße ihre Anhänger für den [DATE] mobilisieren könnten. Während an der NPD-Demonstration am [DATE] nach polizeilichen Angaben ca. 0 Personen teilgenommen haben, ist für den [DATE] auch deswegen mit mehr Teilnehmern zu rechnen, weil neben Herrn B. für die NPD auch der Antragsteller und die mit ihm verbundenen „freien Nationalisten“ eine Demonstration angemeldet haben. Das militante linksautonome Spektrum war bereits am [DATE] polizeilichen Angaben zufolge mit ca. 0 Personen vertreten. Die Antragsgegnerin und die Polizeidirektion Göttingen haben nachvollziehbar dargelegt, dass für den [DATE] ebenfalls mit mindestens 0 gewaltbereiten Störern zu rechnen sei. Dass diese Zahlen einigermaßen realistisch sind, bestätigen auch die jüngsten Erfahrungen mit ähnlichen Demonstrationen. So kam es nach Medienberichten am [DATE] in Leipzig bei zwei Neonazi-Aufmärschen mit insgesamt 0 Teilnehmern zu schweren Ausschreitungen durch gewaltbereite Linke, deren Zahl die Polizei auf etwa 0 schätzte . An einer NPD-Kundgebung in Rostock nahmen am selben Tag rd. 0 Personen teil; mit Hilfe eines massiven Polizeiaufgebots gelang es, ca. 0 Demonstranten der autonomen Szene abzudrängen und einzukesseln, um eine Eskalation zu vermeiden .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Versammlungsrecht und Sicherheitsbedenken bei Demonstrationen.",
+    "bm25_query": "Versammlungsrecht Sicherheitslage Gewalttäter",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Versammlungsrecht",
+      "Sicherheitslage",
+      "Gewaltprävention",
+      "Demonstrationsrecht",
+      "Recht auf Versammlung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Versammlungsrecht und Sicherheit",
+      "Demonstrationsrecht und Gewalt",
+      "Öffentliche Ordnung und Sicherheit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche habe ich ein Abonnement für einen Streaming-Dienst abgeschlossen, weil ich ein günstiges Angebot gesehen habe. Jetzt habe ich festgestellt, dass ich per Klick in eine teurere Abo-Falle geraten bin, und möchte das Abo kündigen. Der Anbieter sagt, ich müsse trotzdem die gesamte Monatsgebühr zahlen, da ich mich in den Allgemeinen Geschäftsbedingungen nicht richtig informiert habe.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Bewilligung von Prozesskostenhilfe wird abgelehnt. Der Antrag auf Zulassung der Berufung wird abgelehnt. Der Kläger trägt die Kosten des Zulassungsverfahrens, für das Gerichtskosten nicht erhoben werden.\nDer Antrag auf Bewilligung von Prozesskostenhilfe ist unbegründet, weil die beabsichtigte Rechtsverfolgung aus den nachfolgenden Gründen keine hinreichende Aussicht auf Erfolg bietet .\nDas berücksichtigungsfähige Zulassungsvorbringen, zu dem der Inhalt der vom Kläger persönlich eingereichten Eingaben vom [DATE] und [DATE] schon wegen der Form und Fristerfordernisse nach § 0 Abs. 0 Sätze und 0 bzw. [REF] nicht gehört, führt nicht zu den sinngemäß geltend gemach-ten ernstlichen Zweifeln i.S.v. [REF] , weil es gegen die Richtigkeit des Ergebnisses der erstinstanzlichen Entscheidung keine ins Gewicht fallenden Bedenken hervorruft. Insbesondere vermag die Annahme des Verwaltungsgerichts, es sei dem Kläger unter sozialhilferechtlichen Gesichtspunkten zuzumuten, zur Erlangung der notwendigen Krankenhilfe die vom Beklagten zur Verfügung gestellten Krankenscheine auch dann zu verwenden, wenn hieraus für die behandelnden Ärzte, die der Schweigepflicht unterlägen, der Sozialhilfebezug erkennbar werde, nicht ernstlich in Frage zu stellen.\nHierzu reicht weder der jedenfalls in seiner pauschalen Aussage nicht zutreffende Einwand, \"soziale Angelegenheiten von Patienten\" unterlägen nicht der ärztlichen Schweigepflicht, noch die Berufung auf die vom Kläger im persönlichen Umgang mit dem jeweiligen Arzt wegen der Offenbarung seines Sozialhilfebezugs befürchteten jedoch nicht näher dargelegten \"Auswirkungen der üblichen gesellschaftlichen Verachtung\" aus.\nAuch die weitere Annahme des Verwaltungsgerichts, dem Kläger, dessen Wohnung mit einer Wohnfläche von 0 qm die sozialhilferechtlich noch angemessene Wohnungsgröße von 0 qm um ca. 0 % überschreite, stehe das von ihm genutzte 0 qm große Arbeitszimmers als Mehrbedarf nicht zu, weil die Förderung der wissenschaftliche Tätigkeit des Klägers, die zur Bestreitung des Lebensunterhaltes nicht geeignet sei, weder nach dem System noch nach den Vorschriften des Sozialhilferechts möglich sei, wird durch die Begründung des Zulassungsantrags nicht in Frage gestellt. Soweit der Kläger hierzu vorträgt, es gehöre zu seinem existentiellen Anliegen, seine Erkenntnisse in Manuskripten zusammenzufassen und zu veröffentlichen, fehlt es schon an der substantiierten Darlegung, dass dieses Anliegen einen sozialhilferechtlich anzuerkennenden zusätzlichen Bedarf begründet und diesem ggfs. nicht in einer sozialhilferechtlich für Alleinstehende grundsätzlich angemessenen Wohnung mit einer Wohnfläche von 0 qm angemessen Rechnung getragen werden kann, zumal es dem Kläger möglich ist, für seine wissenschaftlichen Tätigkeiten auch auf öffentliche Bibliotheken sowie die Universitätsbibliothek auszuweichen, in denen wissenschaftlich zu arbeiten, etwa auch Studenten zugemutet wird.\nSchließlich begründen die Darlegungen im Zulassungsantrag auch keine ernstlichen Zweifeln gegenüber der Annahme des Verwaltungsgerichts, dem Kläger stehe ein Anspruch auf Erstattung der vom Kläger mit 0 EUR geltend gemachten Mehrkosten nicht zu, die sich bei einem Abonnement der Frankfurter Allgemeinen Zeitung gegenüber einem Abonnement des Bonner Generalanzeigers ergäben. Dies ergibt sich schon daraus, dass der Kläger den Ausführungen des Verwaltungsgerichts, er habe im Anspruchszeitraum über einzusetzendes Vermögen verfügt, nicht entgegengetreten ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Sozialhilferecht/PKH (Krankenscheine, Wohnfläche, Zeitungsabo-Mehrkosten), nicht Verbraucherrecht zu Streaming-Abos, AGB oder Widerruf. Keine einschlägige Rechtsfrage zur Query."
+  }
+}

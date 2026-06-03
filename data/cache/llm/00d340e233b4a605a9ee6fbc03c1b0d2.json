@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAllein der Umstand, dass durch die Entscheidung über die Mittelzuteilung bzw. die Einräumung der Verfügungsbefugnis oder umgekehrt deren Entziehung die Wissenschaftsfreiheit des Hochschullehrers aus [REF] , Art. 0 Abs. 0 LV berührt ist, führt nicht dazu, dass diese Entscheidung Außenwirkung i.S. des [REF] VwVfG entfalten würde, sondern es handelt sich um eine bloße Organisationsmaßnahme .\n\nFall-Text (gekürzt):\nTenor Die im Rubrum aufgeführten Verfahren werden zur gemeinsamen Entscheidung verbunden.Die Beschwerden der Antragsteller gegen die Beschlüsse des Verwaltungsgerichts Köln vom 0. März [DATE] werden auf Kosten der jeweiligen Antragsteller zurückgewiesen.Der Streitwert für das jeweilige Beschwerdeverfahren wird auf 0 Euro festgesetzt.\nDie zulässigen Beschwerden, über die der Senat gemäß [REF] im Rahmen der von den Antragstellern dargelegten Gründe befindet, sind unbegründet. Das Verwaltungsgericht hat die Anträge auf vorläufige Zulassung zum Studium der Humanmedizin außerhalb der festgesetzten Kapazität zu Recht abgelehnt.\nDas Vorbringen zu den kapazitären Auswirkungen des Hochschulpakts greift nicht durch. Entgegen der Auffassung der Antragsteller hat die Universität nicht darzulegen und das Verwaltungsgericht nicht im Einzelnen zu überprüfen, wie die Mittel aus dem Hochschulpakt II zur Steigerung der Ausbildungskapazität verwendet worden sind.\nWie das Verwaltungsgericht zutreffend ausgeführt hat, hat die Antragsgegnerin aus dem Hochschulpakt finanzierte Stellen im Stellenplan ausgewiesen und bei der Ermittlung des Lehrangebots berücksichtigt. Für das in Rede stehende Wintersemester [DATE] / [DATE] erhöhte sich etwa die Zahl der zur Verfügung stehenden Studienplätze für Erstsemester von 0 auf 0.\nFür das vierte Fachsemester führt der Umstand, dass die Antragsgegnerin im Zuge der Sondervereinbarung mit dem Ministerium für Innovation, Wissenschaft und Forschung zum Hochschulpakt II weitere Studienplätze geschaffen hat, bereits deshalb nicht zu einer entsprechenden Erhöhung der Kapazität, weil sich dies erst ab dem Wintersemester [DATE] / [DATE] auswirkt. Studierende, die im Wintersemester [DATE] / [DATE] das 0. Fachsemester erreichen, haben ihr Studium vor Wirksamwerden der Sondervereinbarung zum Hochschulpakt II begonnen.\nIm Übrigen kann ein Anspruch auf eine weitergehende kapazitätsrechtliche Erhöhung der Zulassungszahlen aus dem Hochschulpakt II solange nicht hergeleitet werden, wie Studienplätze aufgrund dieses Abkommens noch nicht geschaffen worden sind. Die Vereinbarungen zwischen dem Bund und den Ländern beinhalten ebenso wie die zum Hochschulpakt [DATE] im Kern die Verabredung, der Hochschule zusätzliche finanzielle Mittel zukommen zu lassen, damit diese zusätzliche Studienanfänger aufnehmen kann. Ein solcher Hochschulpakt ist als hochschulpolitische Vereinbarung oder als Programm ohne subjektiv-öffentliche Rechte zu Gunsten von Studienbewerbern anzusehen, der erst der Umsetzung durch die Wissenschaftsverwaltung bedarf.\nVgl. OVG NRW, Beschlüsse vom [DATE] [REF] , vom [DATE] [REF] , vom 0. [DATE] [REF] , vom [DATE] [REF] , vom [DATE] [REF] u. a. , vom [DATE] [REF] u. a. , vom [DATE] [REF] , vom [DATE] [REF] , und vom [DATE] ‑ [REF] , jeweils juris.\nOb den Antragstellern schon deshalb kein Anspruch auf Zulassung zum Studium außerhalb der festgesetzten Kapazität zusteht, weil ihre Anträge, wie von der Antragsgegnerin mit Schriftsatz vom [DATE] erstmals geltend gemacht, nicht den Anforderungen des [REF] genügen, lässt der Senat angesichts des Vorstehenden offen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Kapazitätsrecht/Zulassung und Hochschulpakt ohne subjektive Rechte; keine Aussage zur Außenwirkung von Mittelzuteilungen als organisationsinterne Maßnahme gegenüber Hochschullehrern."
+  }
+}

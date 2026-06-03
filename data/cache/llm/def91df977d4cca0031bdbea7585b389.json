@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Anordnung verschärfter Zuordnungswerte für die Verfüllung sei ebenfalls rechtswidrig. Die Anordnung könne nicht auf [REF] gestützt werden. Gemäß [REF] sei die Vorsorgepflicht ohne Normierung der Anforderungen in einer Rechtsverordnung nicht durchsetzbar. Die LAGA M 0 bzw. die TR Boden reichten als Rechtsgrundlage nicht aus. Auch sei fraglich, ob die Einhaltung der Zuordnungswerte der LAGA M 0 i.S.d. [REF] erforderlich sei, da es sich lediglich um Empfehlungen eines sachkundigen Gremiums handele. Es fehle eine Entscheidung des Beklagten im Einzelfall. Dieser habe nicht geprüft, ob durch den Einbau von Materialien, die die in Nr. 0 festgelegten Zuordnungswerte überstiegen, überhaupt schädliche Bodenveränderungen zu besorgen seien. Der Beklagte habe die Standortbesonderheiten berücksichtigen müssen, insbesondere den Abstand der Tagebausohle zum Grundwasserleiter, die besonderen Witterungsbedingungen in Gestalt einer tendenziell geringen Niederschlagsmenge sowie das Bestehen und die nachgewiesene Wirksamkeit einer geologischen Barriere. Aus der im Verwaltungsverfahren erfolgten Prüfung, ob der Bescheid vom [DATE] als Musterbescheid geeignet sei, ergebe sich, dass eine Einzelfallprüfung nicht stattgefunden habe. Auch die Antwort der Landesregierung auf eine Kleine Anfrage des Abgeordneten Dietmar Weihrich vom [DATE] lasse erkennen, dass lediglich ein pauschaler Ausschluss von Materialien sowie eine pauschale Anwendung der Vorsorgewerte ohne Einzelfallprüfung erfolgt sei. Der BBodSchV ließen sich jedoch keine abstrakt-generellen Grenzwerte entnehmen, die in jedem Fall zu beachten seien. [REF] enthalte keine Anforderungen an die Herstellung eines Verfüllkörpers unterhalb oder außerhalb einer durchwurzelbaren Bodenschicht. Die Vorsorgewerte für Böden nach Anhang 0 Nr. 0 BBodSchV bezögen sich auf die Vorsorgeanforderungen des [REF] , die auf [REF] beruhten, nicht aber auf das Aufbringen und Einbringen von Materialien auf oder in den Boden gemäß [REF] , der auf [REF] beruhe. Die Einordnung der Vorsorgewerte nach Anhang 0 Nr. 0 BBodSchV als Anforderungen an das Auf und Einbringen von Materialien unterhalb oder außerhalb der durchwurzelbaren Bodenschicht sei durch die Verordnungsermächtigung des [REF] nicht gedeckt. Auch das BVerwG habe in seiner Entscheidung vom [DATE] nicht festgestellt, dass die Vorsorgewerte des Anhang 0 Nr. 0 BBodSchV ein zwingendes Einbaukriterium darstellten. Notwendig sei eine Konkretisierung der Anforderungen der BBodSchV für Verfüllungen unterhalb der durchwurzelbaren Schicht im Einzelfall. Bei Überschreitung der Vorsorgewerte sei gemäß [REF] nur in der Regel das Entstehen schädlicher Bodenveränderungen zu besorgen. Für die Annahme einer Besorgnis i.S.d. [REF] bedürfe es der Berücksichtigung aller maßgeblichen Umstände des Einzelfalls. Jedenfalls dann, wenn besondere Umstände des Einzelfalls einer solchen Prognose entgegenstünden, könne trotz Überschreitens der Vorsorgewerte eine solche Besorgnis nicht angenommen werden. Zudem seien weder in der BBodSchV noch im BBodSchG konkrete Maßnahmen bei Überschreitung der Vorsorgewerte vorgegeben. Dies bedürfte vielmehr einer behördlichen Konkretisierung. Die Durchsetzung der Vorsorgepflicht des [REF] könne nicht durch eine generelle Anwendung der Vorsorgewerte des Anhang 0 Nr. 0 BBodSchV erfolgen, sondern bedürfte einer zusätzlichen behördlichen Entscheidung, ob im konkreten Fall die Besorgnis der Entstehung schädlicher Bodenveränderungen bestehe und in welchem Umfang und in welcher Weise Maßnahmen zu treffen seien. Daran fehle es hier. Der Beklagte habe die Vorsorgewerte in Nr. 0 und 0 ohne Einzelfallprüfung als zwingend behandelt, obwohl aufgrund der vorliegenden Besonderheiten bei einer Fortführung der bislang zugelassenen Verfüllung die Entstehung schädlicher Bodenveränderungen nicht zu besorgen sei. Das bislang verfüllte Material habe die geforderten Werte stets eingehalten.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Grundlagen und Konzepte.",
+    "bm25_query": "rechtswidrige Anordnung Zuordnungswerte Verfüllung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Vorsorgepflicht",
+      "BBodSchV",
+      "schädliche Bodenveränderungen",
+      "Einzelfallprüfung",
+      "Verfüllkörpers"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Umweltrecht und Bodenschutz",
+      "Verwaltungsrecht und Genehmigungsverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

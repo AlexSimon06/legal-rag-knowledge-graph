@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\n„ ... aus verfassungsrechtlicher Sicht viel dafür [spricht], die Beratung über den Unterhalt des Kindes und das Umgangsrecht des Kindes nicht als dieselbe Angelegenheit gemäß [REF] für Rechtsanwälte anzusehen, um den Rechtsanwalt, der in der Beratungshilfe ohnehin zu niedrigen Gebühren tätig wird, nicht unnötig zu belasten“. 0 Auch lässt diese Auffassung außen vor, dass im Rahmen der Auslegung des beratungshilferechtlichen Begriffs der Angelegenheit zu berücksichtigen ist, ob durch die jeweilige Auslegung eine derartige Vergütungsbegrenzung bewirkt wird, dass sie dem Rechtsanwalt aus verfassungsrechtlichen Gründen nicht zugemutet werden kann . Der Rechtsanwalt wird für die Beratungshilfe von Gesetzes wegen in die Pflicht genommen und kann sich dem Auftrag grundsätzlich nicht entziehen. Der gegen die Staatskasse gerichtete Gebührenanspruch für eine Angelegenheit ist niedrig und pauschal, das heißt unabhängig vom Wert der Gegenstände der Beratung bemessen, was unter Umständen, je nach Umfang und Schwierigkeit der anwaltlichen Tätigkeit, nach der Bedeutung der Angelegenheit bzw. nach dem mit der Beratung verbundenen, evtl. auch erheblichen Haftungsrisiko, zu unzumutbaren Belastungen des die Beratungshilfe gewährenden Rechtsanwaltes führen kann. Ist danach eine starre, allein den Anlass in den Fokus rückende Betrachtung als eine einzige Angelegenheit mit der zwischenzeitlich herrschenden Auffassung in der obergerichtlichen Rechtsprechung abzulehnen, so ist hier bezüglich der Beratungshilfegegenstände „Ehescheidung“, „Auseinandersetzung an der Ehewohnung“ und „Kindesunterhalt“ von drei gesonderten Beratungshilfeangelegenheiten und jeweils eigenständigen gebührenrechtlichen Angelegenheiten auszugehen. Nach inzwischen herrschender Meinung scheidet ein Rückgriff auf [REF] aus, wonach „eine Scheidungssache ... und die Folgesachen“ dieselbe Angelegenheit sind. Die Vorschrift betrifft ausschließlich das gerichtliche Verbundverfahren und nicht die einem gerichtlichen Verfahren regelmäßig zeitlich und sachlich vorgelagerte, jedenfalls kraft gesetzlicher Definition außergerichtliche Beratungshilfe. Eine entsprechende Anwendung dieser Vorschrift auf Beratungshilfesachen kommt schon deshalb nicht in Betracht, weil es an einer planwidrigen Regelungslücke fehlt; die Regelungslücke ist vielmehr bewusst belassen worden. Nach ihrem Charakter soll die Norm des [REF] nur eine beispielhafte Aufzählung zur Erleichterung der Orientierung enthalten; sie ist nicht auf Vollständigkeit angelegt. Für die Regelung des [REF] wird teilweise die Auffassung vertreten, dass sie nicht deklaratorischer Natur ist, sondern eine Zusammenfassung von ansonsten unterschiedlichen Angelegenheiten konstituiert. Unabhängig davon steht einer entsprechenden Anwendung die fehlende Vergleichbarkeit der typischen Fallgestaltungen entgegen, weil im Bereich der Beratungshilfe wegen der Regelung einer Pauschalgebühr anders als im gerichtlichen Verbundverfahren eine Möglichkeit zum Ausgleich der nachteiligen Folgen für die Vergütung des Rechtsanwalts durch angemessene Erhöhung des Gegenstandswerts des Verbundverfahrens gegenüber dem Gegenstandswert der isolierten Ehescheidungssache nicht eröffnet ist und eine kompensationslose entsprechende Anwendung zu unzumutbaren Belastungen für den die Beratungshilfe gewährenden Rechtsanwalt führen kann . 0 Ausgehend von den im Rahmen der Gewährung der Beratungshilfe zu berücksichtigenden jeweiligen Lebenssachverhalten und deren Abgrenzbarkeit untereinander ist es der obergerichtlichen Rechtsprechung folgend angemessen, zwischen folgenden beratungshilferechtlichen Angelegenheiten im Zusammenhang mit Trennung und Scheidung zu unterscheiden und zwischen folgenden vier Komplexen zu differenzieren:\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Beratungshilfe, Kindesunterhalt, Umgangsrecht, Ehescheidung, Gebührenanspruch",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Beratungshilfe",
+      "Kindesunterhalt",
+      "Umgangsrecht",
+      "Ehescheidung",
+      "Gebührenrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Familienrecht und Beratungshilfe",
+      "Ehescheidung und Unterhalt",
+      "Rechtsanwaltsvergütung und Beratungshilfe"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

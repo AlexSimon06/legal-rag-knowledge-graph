@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Antragstellers gegen die Ablehnung seines Prozesskostenhilfegesuchs für das erstinstanzliche Verfahren des vorläufigen Rechtsschutzes durch den Beschluss des Verwaltungsgerichts Gelsenkirchen vom [DATE] wird zurückgewiesen. Der Antragsteller trägt die Kosten des Beschwerdeverfahrens. Außergerichtliche Kosten werden nicht erstattet.\nDas Verwaltungsgericht hat seinem Antrag auf Gewährung vorläufigen Rechtsschutzes im Ergebnis zutreffend eine hinreichende Aussicht auf Erfolg abgesprochen .\nFür den Eilantrag, den das Verwaltungsgericht bereits mit Beschluss vom [DATE] mit der Begründung abgelehnt hat, dem Antragsteller fehle offensichtlich ein Anordnungsanspruch, ist schon der Verwaltungsrechtsweg nicht eröffnet.\nGemäß [REF] ist der Verwaltungsrechtsweg in allen öffentlich-rechtlichen Streitigkeiten nichtverfassungsrechtlicher Art gegeben, soweit die Streitigkeiten nicht durch Bundesgesetz einem anderen Gericht ausdrücklich zugewiesen sind. Nicht zu den öffentlich-rechtlichen Streitigkeiten in diesem Sinne gehören solche, die Akte der rechtsprechenden Gewalt zum Gegenstand haben, die sich also auf die in gerichtlichen Verfahren in richterlicher Unabhängigkeit erfolgende Sachbehandlung durch die damit befassten Richter beziehen. Ein solcher „Rechtsschutz gegen den Richter“ ist auf dem jeweiligen Rechtsweg nach Maßgabe der einschlägigen Prozessordnung zu suchen.\nDanach hat der Antragsteller sein Rechtsschutzbegehren auf dem ordentlichen Rechtsweg zu verfolgen. Er wendet sich gegen eine in einem aktienrechtlichen Verfahren vor dem Landgericht Dortmund ergangene richterliche Hinweisverfügung in Bezug auf ein in diesem Verfahren angebrachtes Prozesskostenhilfegesuch.\nWegen der Unzulässigkeit des von dem Antragsteller beschrittenen Verwaltungsrechtsweges ist die Beschwerde zurückzuweisen. Eine Verweisung an das zuständige Gericht des ordentlichen Rechtsweges in entsprechender Anwendung von [REF] scheidet unter den gegebenen Umständen aus.\nIn Betracht käme allein eine isolierte Verweisung des Prozesskostenhilfegesuchs, nachdem der Antragsteller gegen den die Gewährung vorläufigen Rechtsschutzes ablehnenden Beschluss des Verwaltungsgerichts vom [DATE] , der ihm am [DATE] zugestellt worden ist, binnen der Zweiwochenfrist des [REF] keine Beschwerde eingelegt hat. Ob eine solche isolierte Verweisung schon generell ausgeschlossen wäre,\nkann auf sich beruhen. Denn ein die entsprechende Anwendung von [REF] gegebenenfalls rechtfertigendes schutzwürdiges Bedürfnis nach einer Rechtswegverweisung im Prozesskostenhilfeverfahren besteht hier jedenfalls deshalb nicht, weil der Antragsteller bereits bei dem Landgericht Dortmund und also auf dem zulässigen Rechtsweg für das dort von ihm angestrengte Verfahren Prozesskostenhilfe beantragt hat. In diesem Verfahren kann er Einwendungen gegen die von ihm fälschlich auf dem Verwaltungsrechtsweg beanstandete richterliche Hinweisverfügung bzw. gegen die dieser Verfügung zugrundeliegenden rechtlichen und tatsächlichen Bewertungen des Landgerichts erheben. Ein Rechtsverlust infolge eines negativen Kompetenzkonflikts zwischen den Gerichten unterschiedlicher Rechtswege, der durch [REF] verhindert werden soll, droht dem Antragsteller deshalb nicht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall behandelt Verwaltungsrechtsweg/PKH und Verweisung, nicht Streitwertfestsetzung oder Herabsetzung des Auffangstreitwerts im Eilverfahren."
+  }
+}

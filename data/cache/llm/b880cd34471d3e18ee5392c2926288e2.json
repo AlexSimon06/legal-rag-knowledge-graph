@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEin Abwehrrecht gegen die immissionsschutzrechtlich genehmigte Windenergieanlage der Beigeladenen kann sich für den Antragsteller demnach nur aus der erwähnten drittschützenden Vorschrift des [REF] oder sonstigen nachbarschützenden Vorschriften des Bauplanungs oder Bauordnungsrechts, etwa der Abstandsvorschrift des [REF] , ergeben. Insoweit ist jedoch eine Verletzung nicht zu erkennen. 0 Anders als der Antragsteller meint, ist nach summarischer Prüfung davon auszugehen, dass die Windenergieanlage bei Errichtung am genehmigten Standort die gemäß [REF] einzuhaltenden Grenzabstände zu den Grundstücken des Antragstellers einhalten wird. Insoweit wird zunächst auf die zutreffenden Ausführungen des Verwaltungsgerichts verwiesen. Soweit der Antragsteller dem entgegenhält, der Abstand sei zu Unrecht unter Anwendung des sog. Schmalseitenprivilegs ermittelt worden und insoweit u. a. auf eine Entscheidung des Bayerischen Verwaltungsgerichtshofs verweist, folgt der Senat dem nicht. Nach der ständigen Rechtsprechung der \"Bausenate\" des Niedersächsischen Oberverwaltungsgerichts ist [REF] auf Windkraftanlagen anwendbar . Mit den gegen die Anwendung des Schmalseitenprivilegs erhobenen Bedenken und der Auffassung, eine Anwendung auf Windkraftanlagen scheide aus, da sich die Regelung wegen der variablen Ausrichtung und der Kreisförmigkeit der durch das Objekt ausgelösten Abstandsfläche auf Anlagen dieser Art nicht übertragen lasse, hat sich der 0. Senat des erkennenden Gerichts schon in seinem Urteil vom [DATE] auseinandergesetzt und ausgeführt, dieser Gedanke erscheine zumindest für den Geltungsbereich der NBauO nicht zwingend. 0a Abs. 0 Satz 0 NBauO nehme [REF] für bestimmte bauliche Anlagen nicht von der Anwendbarkeit aus. Dementsprechend gelte das Schmalseitenprivileg auch für einen runden Fernmeldeturm , obwohl er keine Schmalseite aufweise. Diesen Begriff setze [REF] auch nicht voraus. Dieser Argumentation schließt sich der erkennende Senat an. Durfte der Antragsgegner somit das Schmalseitenprivileg bei der Berechnung für zwei Seiten zugrunde legen, nämlich nach Westen mit Blick auf das Grundstück 0/0 des Antragstellers und nach Osten mit Blick auf das Flurstück 0/0, ist eine Verletzung der Grenzabstände zu den Grundstücken des Antragstellers nicht erkennbar. Anders als er geltend macht, scheitert die Anwendung des Schmalseitenprivilegs auch nicht daran, dass zwischen dem Flurstück 0/0, auf dem die Anlage errichtet werden soll, und seinem Grundstück noch die Flurstücke 0/0 und 0/0 liegen. Soweit er zur Begründung der gegenteiligen Auffassung einen Beschluss des 0. Senat des erkennenden Gerichts heranzieht, wonach sich das Schmalseitenprivileg auf eine beliebige Grenze des Baugrundstücks bezieht, und daraus folgert, es könne demnach nur für unmittelbar angrenzende Grundstücke in Anspruch genommen werden, so verkennt er den Inhalt der Entscheidung. Ihr lag ein Sachverhalt zugrunde, in dem das Grundstück des klagenden Nachbarn direkt an das Grundstück angrenzte, auf dem das Vorhaben verwirklicht werden sollte. Der Kläger rügte seinerzeit einen Verbrauch des Schmalseitenprivilegs dadurch, dass in einer Richtung an das Baugrundstück mehrere Grundstücke angrenzten, zu denen jeweils der erforderliche Abstand unterschritten war. Dieser Auffassung ist der 0. Senat entgegengetreten und hat ausgeführt, es komme nicht auf die Anzahl der auf der einen Seite an das Baugrundstück angrenzenden Grundstücke an, sondern die Betrachtung der Abstände und damit auch die Bestimmung der zwei Seiten, für die das Schmalseitenprivileg in Anspruch genommen werden könne, hätten von dem Baugrundstück aus zu erfolgen. Ob in der betreffenden Richtung dann eines oder mehrere Grundstücke angrenzten, sei insoweit irrelevant. Daraus lässt sich anders als der Antragsteller offenbar meint nicht herleiten, dass das Schmalseitenprivileg nur zur Grenze des nächstgelegenen Flurstücks angewendet werden kann. Dieses würde auch ein insbesondere von der Breite der Nachbargrundstücke abhängendes, willkürliches Ergebnis ergeben. Der Zuschnitt der Nachbargrundstücke soll aber wie sich schon der Entscheidung des 0. Senats entnehmen lässt für die Anwendung der Abstandsvorschriften gerade nicht maßgeblich sein. Darüber hinaus ist zu berücksichtigen, dass insbesondere wenn der Abstand zu dem nächstgelegenen Grundstück auch bei Anwendung des Schmalseitenprivilegs unterschritten wird und deshalb etwa Baulasten eingetragen worden sind, kein sachlicher Grund dafür erkennbar ist, das Schmalseitenprivileg nicht auf das dann folgende Grundstück anzuwenden. Auch der Vortrag des Antragstellers, das Schmalseitenprivileg dürfe maximal zweimal in Anspruch genommen werden und er könne, da es gegenüber seiner Grundstücksgrenze angewendet worden sei, die Unrechtmäßigkeit der Anwendung eines dritten Falles rügen, führt nicht zum Erfolg. Das Schmalseitenprivileg ist angewandt worden mit Blick auf das Flurstück 0/0 des Antragstellers sowie daneben zur Mittelachse des Flurstückes 0/0. Der Vortrag, die Eigentümer der Flurstücke 0 und 0/0 hätten ihre Zustimmungen nicht oder erst unter Androhung von Schadensersatzansprüchen erteilt, betrifft aber nicht die Unrechtmäßigkeit der Anwendung des Schmalseitenprivilegs auf eine dritte Grenze. Ausweislich des Lageplans liegt das Grundstück 0 bei dem es sich ohnehin nicht um ein Nachbar-, sondern um eines der Vorhabengrundstücke handelt in einer Entfernung zu dem Vorhaben, dass der Abstand auch ohne Inanspruchnahme des Schmalseitenprivilegs erkennbar eingehalten wird und auch für das Flurstück 0/0 kommt es nicht auf das Schmalseitenprivileg an. Der gebotene Abstand zu diesem nicht im Eigentum des Antragstellers stehenden Grundstück wird nämlich unabhängig davon, ob das Schmalseitenprivileg angewandt wird oder nicht, erkennbar unterschritten. Darauf kann sich der Antragsteller aber nicht berufen. Eine über seine ursprünglichen Nachbarrechte hinausgehende Rechtsposition etwa das Recht die Anwendung des Schmalseitenprivilegs auf einen \"dritten Fall\" zu rügen wächst dem Antragsteller mit Blick auf dieses Grundstück 0/0 schon deshalb nicht zu, weil wie dargelegt insoweit ein Zusammenhang mit dem Institut des Schmalseitenprivilegs gerade nicht besteht. Die bei Anwendung des Schmalseitenprivilegs eingeräumte Befugnis, ausnahmsweise Rechte Dritter geltend machen zu können, gebietet auch nach ihrem Zweck keine Ausweitung auf den vorliegenden Fall. Der Zweck dürfte darin liegen, zu verhindern, dass de facto das Schmalseitenprivileg zu mehr als zwei Seiten angewandt wird, dies aber von keinem der Nachbarn erfolgreich geltend gemacht werden kann. Dies wäre u. U. der Fall, wenn sich der Bauherr allen Betroffenen gegenüber jeweils auf das Schmalseitenprivileg berufen und diese eine etwaige Rechtsverletzung der anderen Nachbarn nicht geltend machen könnten. Es soll demnach nur effektiv die Anwendung des Instituts auf mehr als zwei Seiten verhindert werden, dem Betreffenden, dem gegenüber das Schmalseitenprivileg in Anspruch genommen wird, aber nicht unabhängig von dem konkreten Fall die Befugnis eingeräumt werden, Rechte Dritter geltend zu machen. Die seitens des Antragstellers bekundeten Zweifel an der wirksamen Bestellung von Baulasten sind schon deshalb unerheblich, weil deren Eintragung konstitutive Wirkung hat , so dass es wegen der Bestandskraft der Eintragung auf etwaige Fehler bei der Bestellung nicht mehr ankommt. Demzufolge bedarf es auch einer näheren Erörterung der bloß in den Raum gestellten Frage, „ob der Neugestaltungsauftrag nach Flurbereinigungsrecht möglicherweise dem entgegensteht, Grundstücke mit Baulasten zu belasten“, im vorliegenden Zusammenhang nicht. Zudem ist auch nicht ersichtlich, dass der Antragsteller insoweit über eine rügefähige Position verfügt. Soweit der Antragsteller der Auffassung ist, die errechneten Abstände könnten in der Realität nicht eingehalten werden, wird auf die zutreffenden Ausführungen in dem angefochtenen Beschluss des Verwaltungsgerichts und darauf verwiesen, dass die Einhaltung der Grenzabstände zu den Grundstücken des Antragstellers sowie die Einmessung der Anlage nach Errichtung explizit als Nebenbestimmung verfügt worden sind. Sofern bei der tatsächlich erst nach dem Bau möglichen konkreten Vermessung der errichteten Anlage festgestellt werden würde, dass die Windenergieanlage die Abstandswerte in der Realität nicht einhält, wäre der Antragsgegner gehalten, gegen den dann illegalen, weil nicht mit der Genehmigung übereinstimmenden Betrieb der Anlage einzuschreiten. Auf die Rechtmäßigkeit der im vorliegenden Verfahren angefochtenen Genehmigung selbst würde sich dieses jedoch nicht auswirken.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt rechtliche Aspekte der Genehmigung und Abstandsregelungen von Windenergieanlagen.",
+    "bm25_query": "Abwehrrecht Windenergieanlage Abstandsvorschriften",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Immissionsschutzrecht",
+      "Bauplanungsrecht",
+      "Abstandsvorschriften",
+      "Schmalseitenprivileg",
+      "Windkraftanlagen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Immissionsschutzrecht und Windenergie",
+      "Bauordnungsrecht und Abstandsregelungen",
+      "Nachbarrecht und Windkraftanlagen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

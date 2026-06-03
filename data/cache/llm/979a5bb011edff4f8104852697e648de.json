@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nGegen das den Klägern am [DATE] zu Händen ihrer Prozessbevollmächtigten zugestellte Urteil, in dem die Berufung zugelassen wurde, haben sie am [DATE] Berufung eingelegt und diese am [DATE] begründet. Sie beanstanden zunächst die Annahme des Gerichts, dass ihnen die am [DATE] ausgestellten Aufenthaltserlaubnisse zur Beschaffung von Rückreisepapieren erteilt worden seien. Im Verfahren [REF] seien das Gericht und die Verfahrensbeteiligten vielmehr übereinstimmend davon ausgegangen, dass es sich nicht verifizieren lasse, ob die Kläger bei der Botschaft des Libanons die Absicht bekundeten, freiwillig ausreisen zu wollen. Der Beklagte habe jedoch zu keiner Zeit darauf hingewiesen, dass er die Aufenthaltsgenehmigungen zwecks erneuter Vorsprache und Erhalt von Rückreisepapieren von der libanesischen Botschaft ausstellen werde. Wäre dies seine Absicht gewesen, wäre Sinn und Zweck des Gerichtsverfahrens nicht erklärbar. Wenn der Beklagte hiervon ausgegangen wäre, hätte er die Erlaubnisse logischerweise spätestens anlässlich der Vorsprache des Klägers am [DATE] erteilt, und zwar auf der Grundlage des [REF] für einen vorübergehenden Aufenthalt. Tatsächlich sei den Klägern am Tag der Ausstellung der Aufenthaltserlaubnisse eine „Erklärung“ zur Unterzeichnung mit dem Hinweis ausgehändigt worden, dass sie vor dem Erhalt der Aufenthaltserlaubnis noch eine Unterschrift zu leisten hätten. Sie hätten diese Erklärung jedoch unterzeichnet, ohne den Inhalt verstanden zu haben. Auch die Frage der Zumutbarkeit der Bemühungen der Kläger zur Beschaffung von Rückreisepapieren sei vom Gericht unzutreffend beurteilt worden. Eventuelle Bemühungen bei der libanesischen Botschaft seien wie in der Vergangenheit aussichtslos, weil sie als staatenlose Palästinenser keine Rückreisepapiere von dort erhalten würden. Im Übrigen leiteten die Klägerinnen nach libanesischem Recht ihre Staatsangehörigkeit vom Vater ab und seien zudem im Bundesgebiet geboren. Diese seien zu keiner Zeit im Besitz eines DDV oder sonstiger vom Libanon ausgestellter Papiere gewesen. Ferner komme es bei der Frage nach der Ausreisemöglichkeit auch auf die subjektive Möglichkeit und damit die Zumutbarkeit der Ausreise an, da sonst die Regelung leerliefe. Die Kläger hätten unter dem [DATE] die Erteilung einer Aufenthaltserlaubnis u.a. mit der Begründung beantragt, dass sie seit [DATE] im Bundesgebiet aufhältig beziehungsweise im Bundesgebiet geboren seien. Auch in der am [DATE] erhobenen Klage hätten sie erneut auf ihren langjährigen Aufenthalt im Bundesgebiet hingewiesen. Die Frage der Zumutbarkeit der Ausreise sei weder vom Beklagten noch von dem Gericht geprüft worden, obwohl sie auch einen Antrag gemäß [REF] gestellt hätten, über den noch nicht abschließend entschieden sei. Im Verfahren [REF] sei der Rechtsstreit ohne Kenntnis des Inhalts der vom Beklagten zur Unterzeichnung vorgelegten Erklärung in der Annahme für erledigt erklärt worden, dass es auf die Frage der Zumutbarkeit der Ausreise nicht mehr ankommen werde. Im Übrigen erfasse die beantragte „Verlängerung“ des Aufenthaltstitels auch grundsätzlich Ansprüche, die auf Neuerteilung einer Aufenthaltserlaubnis gerichtet seien. Vorliegend sei auch eine außergewöhnliche Härte im Sinne des [REF] zu prüfen gewesen. Ein Ermessen des Beklagten sei jedenfalls hinsichtlich der Frage der Zumutbarkeit der Ausreise im Sinne des [REF] eröffnet. Der Kläger habe ferner einen Anspruch auf Erteilung eines Staatenlosenausweises. Er halte sich auf der Grundlage des [REF] rechtmäßig im Bundesgebiet auf. Die Ausschlussnorm des Art. 0 II lit. i des Staatenlosen-Übereinkommens treffe auf ihn nicht zu. Die Formulierung „gegenwärtig“ beziehe sich lediglich auf die Begründung des UNRWA-Schutzes, nicht jedoch auf dessen Fortbestand, sonst hätte es des weiteren Zusatzes „solange sie diesen Schutz genießen“ in der genannten Vorschrift nicht bedurft. Der Kläger gehöre nicht mehr der Personengruppe an, die durch die UNRWA betreut werde, da er die Berechtigung zur Rückkehr in den Libanon verloren habe. Nach der Note über die Anwendbarkeit von Art. 0 D des Abkommens von [DATE] über die Rechtsstellung der Flüchtlinge auf palästinensische Flüchtlinge könne es Gründe geben, aus denen eine Person nicht in das UNRWA-Einsatzgebiet zurückgeschickt werden könne, insbesondere wenn sie nicht in der Lage sei, in dieses Gebiet zurückzukehren, weil sich die Behörden des betreffenden Landes weigerten, sie rückzuübernehmen oder ihre Reisedokumente zu verlängern. Da das Staatenlosen-Übereinkommen somit anwendbar sei, sei auch über den hilfsweise gestellten Antrag zu entscheiden gewesen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt komplexe Fragen zu Aufenthaltserlaubnissen und Staatsangehörigkeit.",
+    "bm25_query": "Aufenthaltserlaubnis Rückreisepapiere Staatsangehörigkeit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Aufenthaltserlaubnis",
+      "Staatsangehörigkeit",
+      "Rückkehrrecht",
+      "Staatenlosigkeit",
+      "Zumutbarkeit der Ausreise"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Aufenthaltsrecht und Staatsangehörigkeit",
+      "Asylrecht und Rückkehrrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

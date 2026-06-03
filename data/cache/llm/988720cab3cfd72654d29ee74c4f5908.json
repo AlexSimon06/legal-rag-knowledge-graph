@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine Abmahnung von meinem Arbeitgeber bekommen, weil ich einmal zu spät zur Arbeit gekommen bin. Es handelte sich nur um 15 Minuten Verspätung, und ich habe in den letzten 5 Jahren nie Probleme gehabt. Ich fühle mich ungerecht behandelt und frage mich, ob so eine Abmahnung rechtens ist.\n\nFall-Text (gekürzt):\nTenor Der Beklagte wird verurteilt, an den Kläger 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz seit dem [DATE] zu zahlen. Die Kosten des Rechtsstreits trägt der Beklagte. Das Urteil ist vorläufig vollstreckbar.\nDas Amtsgericht Bonn ist gemäß § 0 Absatz 0 Satz 0 ZPO örtlich zuständig. Die Verweisung durch das Landgericht Köln ist für das Amtsgericht Bonn bindend.\nEine Geschäftsführung ohne Auftrag liegt vor. Der Beklagte hat mit der Vornahme der Abmahnung ein Geschäft für den Kläger ohne eine entsprechende Beauftragung besorgt.\nEr besitzt auch ein Übernahmeverschulden. Ein solches wird bei dieser Konstellation grundsätzlich nur für den Fall angenommen, dass die Abmahnung unberechtigt erfolgte . Die Abmahnung erfolgte unberechtigt, da sie nicht von den Voraussetzungen der [REF] i.V.m. § 0 Satz 0 Nr. 0 TDG gedeckt war. Danach ist eine unlautere Wettbewerbshandlung zu fordern, die den Wettbewerb unter anderem zum Nachteil der Verbraucher nicht nur unerheblich beeinträchtigt. Als unlautere Wettbewerbshandlung kommt die Verletzung einer gesetzlichen Vorschrift nach § 0 Nr. 0 UWG in Betracht. Eine Rechtsverletzung des Klägers nach § 0 Satz 0 Nr. 0 TDG durch die fehlende Nennung der Anschrift der zuständigen Aufsichtsbehörde im Impressum des Klägers lag zwar vor. Nach § 0 Satz 0 Nr. 0 TDG hat der Diensteanbieter für geschäftsmäßige Teledienste Angaben zur zuständigen Aufsichtsbehörde zu machen. Der Kläger hat die zuständige Aufsichtsbehörde genannt, nicht allerdings die Anschrift derselben.\nGleichwohl bewegt sich dieses Fehlverhalten des Klägers nicht oberhalb der Erheblichkeitsschwelle des § 0 UWG. Zweck des § 0 Satz 0 Nr. 0 TDG ist es, dass der Kundenstamm des Anbieters die Möglichkeit erhält, sich hinsichtlich etwaiger Beschwerden ohne Hindernisse an die Aufsichtsbehörde zu wenden. Dies setzt allerdings nicht zwingend die Nennung der Anschrift der Aufsichtsbehörde voraus. Durch die Angabe der zuständigen Aufsichtsbehörde ist es ein Leichtes, die dazugehörige Anschrift sowohl über das Internet als auch telefonisch in Erfahrung zu bringen. Einem potenziellen Beschwerdeführer wird durch das unvollständige Impressum des Klägers nicht die Möglichkeit der Beschwerde genommen. Insoweit liegt ein Bagatellverstoß vor .\nDies hätte der Beklagte bei Anwendung gehöriger Sorgfalt auch erkennen müssen sowie die Tatsache, dass er keine Rechtsauffassung vertritt, die durchaus vertretbar ist . Er verschickt seit Jahren zahlreiche Abmahnungen an Dienstanbieter, ohne die Besonderheiten der jeweiligen Sachverhaltskonstellationen zu berücksichtigen. Eine gewissenhafte Prüfung der Rechtslage und Anwendung der gebotenen Sorgfalt liegt insoweit nicht vor. Der Beklagte hat keine Gutachten oder anderweitige rechtliche Hilfe in Anspruch genommen, sondern lediglich die Abmahnung versendet. Bei näherer Prüfung des Sachverhalts und insbesondere der Tatsache, dass im hiesigen Fall allein die Anschrift der jedenfalls genannten Aufsichtsbehörde gefehlt hat, hätte der Beklagte erkennen müssen, dass eine Abmahnung im konkreten Fall nicht berechtigt ist.\nDer Schaden des Klägers liegt in der notwendigen Inanspruchnahme eines Rechtsanwalts, um sich rechtlich zur Wehr setzen zu können und den Sachverhalt prüfen zu lassen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Urteil betrifft wettbewerbsrechtliche Abmahnung (Impressum/TDG/UWG, GOA), nicht arbeitsrechtliche Abmahnung wegen Zuspätkommens. Keine Aussage zur Zulässigkeit arbeitsrechtlicher Abmahnungen."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Antragsteller hat keinen Anspruch nach [REF] , dass ein Vertreter seiner Partei zu der am [DATE] zur Ausstrahlung anstehenden „Elefantenrunde“ der Spitzenkandidaten für die am [DATE] stattfindende Wahl zum Landtag des Saarlandes eingeladen wird. Nach [REF] sollen alle Parteien gleich behandelt werden, wenn ein Träger öffentlicher Gewalt den Parteien Einrichtungen zur Verfügung stellt oder andere öffentliche Leistungen gewährt. Eine öffentliche Leistung setzt eine bewusste und zweckgerichtete Vorteilsgewährung an die beteiligten Parteien voraus. Daran fehlt es, wenn wie hier die Parteien lediglich von einer Handlung profitieren, die in anderer Absicht als der einer Begünstigung vorgenommen wird. Die Teilnahme von Parteienvertretern an redaktionell gestalteten Sendungen stellt in aller Regel keine Begünstigung in diesem Sinne dar. Anders als z.B. bei der Überlassung von Sendezeiten durch eine öffentlich-rechtliche Rundfunkanstalt zur eigenverantwortlichen Wahlwerbung der Parteien werden bei redaktionellen Sendungen Thema, Form, Ablauf und Zeitpunkt der Sendung von den Rundfunkanstalten selbst im Rahmen ihres Programmauftrags bestimmt. Mit derartigen Sendungen gewähren die Rundfunkanstalten keine Leistungen an Parteien, sondern verfolgen ein journalistisches Konzept zur Erfüllung der ihnen obliegenden Aufgabe, die Öffentlichkeit über die von den einzelnen Parteien verfolgten Ziele und Programme sowie über das persönliche Profil einzelner Kandidaten zu unterrichten. Die von dem Antragsgegner geplante „Elefantenrunde“ ist eine redaktionell gestaltete Sendung in dem oben geschilderten Sinne. Zwar können durch eine derartige Sendung die Wahlchancen der Parteien beeinflusst werden. Dennoch ist in der Teilnahme an dieser Diskussion keine Leistung des Antragsgegners an die durch ihre Spitzenkandidaten vertretenen Parteien zu sehen, weil nicht diese, sondern der Antragsgegner die Konzeption, Gestaltung und den Ablauf der Sendung in der Hand behält.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Gleichbehandlung von Parteien bei öffentlichen Leistungen und die Rolle von Rundfunkanstalten.",
+    "bm25_query": "Gleichbehandlung Parteien öffentliche Leistungen Rundfunk",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Gleichbehandlung",
+      "Öffentliche Leistungen",
+      "Rundfunkrecht",
+      "Wahlrecht",
+      "Parteienfinanzierung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Wahlrecht und Parteien",
+      "Rundfunkrecht und Gleichbehandlung",
+      "Öffentliches Recht und Parteien"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

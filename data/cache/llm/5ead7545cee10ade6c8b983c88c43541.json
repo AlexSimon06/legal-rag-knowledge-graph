@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDenn bei einer Verdachtsberichterstattung unter Verwendung eines Lichtbildes als Identifizierungsmerkmal ist bei der Abwägung der widerstreitenden Belange besonders zu berücksichtigen, dass die Veröffentlichung eines Lichtbildes schon wegen der stärkeren Intensität des optischen Eindrucks deutlich weitgehender als eine reine Namensnennung geeignet ist, besondere öffentliche Aufmerksamkeit an der Person zu erregen und damit auch eine Prangerwirkung zu erzeugen. Dies gilt insbesondere bei wie hier zuvor in der Öffentlichkeit unbekannten Personen, bei denen die Kundgebung ihres konkreten Aussehens ihre Wiedererkennung in der Öffentlichkeit deutlich wahrscheinlicher macht. Aus diesem Grund hat eine Person, die zum Gegenstand einer identifizierenden Wortverdachtsberichterstattung gemacht werden darf, aber nicht automatisch auch die Veröffentlichung von Lichtbildern im gleichen Kontext hinzunehmen ; LG Berlin v. [DATE] 0 0 0/0, NJW [DATE] , 0; siehe ferner etwa Koebel, JZ [DATE] , 0, 0; Schlüter, Verdachtsberichterstattung, [DATE] , S. 0; Helle, Besondere Persönlichkeitsrechte im Privatrecht, [DATE] , S. 0 f.; Endress Wanckel, a.a.O., Rn. 0). Richtigerweise setzt dies bei der Abwägungsentscheidung im Rahmen des § 0 Abs. 0 Nr. 0 KUG ein das individuelle Anonymitätsinteresse des Betroffenen gerade hinsichtlich des Rechts am Bild überwiegendes öffentliches Berichterstattungsinteresse an der Person des Betroffenen voraus, welches damit nochmals über dasjenige hinausgehen muss, welches bereits die Identifizierbarmachung durch Namensnennung mit dem zu Gesagten in einer Wortberichterstattung rechtfertigt . Dabei geht es nicht um eine unzulässige „Bedürfnisprüfung“ in dem Sinne, dass das Gericht prüfen müsse, ob die Presse theoretisch auch ohne Bildveröffentlichung hätte über den Vorfall berichten können. Bildaussagen nehmen am verfassungsrechtlichen Schutz des Berichts teil, dessen Bebilderung sie dienen . Dies hat jedoch anerkanntermaßen kein schrankenloses Informationsinteresse zur Folge, denn der Einbruch in die persönliche Sphäre des Abgebildeten wird durch den Grundsatz der Verhältnismäßigkeit begrenzt. Wo konkret die Grenze für das berechtigte Informationsinteresse der Öffentlichkeit an der aktuellen Berichterstattung zu ziehen ist, lässt sich nur unter Berücksichtigung der jeweiligen Umstände des Einzelfalls entscheiden unter abwägender Berücksichtigung der kollidierenden Rechtspositionen . Speziell im vorliegenden Bereich bedarf es daher der sorgfältigen Prüfung aller Umstände des Einzelfalles. Kriterien können bei Verdachtsberichterstattungen mit strafrechtlichem Hintergrund vor allem der Charakter, der Umfang und die besondere Begehensweise der in Rede stehenden Straftat und die Persönlichkeit des Betroffenen bzw. Täters sein . Bei der Abwägung ist auch zu berücksichtigen, dass das Informationsbedürfnis der Allgemeinheit an einer weitgehenden Identifizierung des Betroffenen auch durch Veröffentlichung des Bildnisses überwiegen muss und dieser gegen seinen Willen seinen Schutz vor öffentlicher Anprangerung verliert . Doch kann dies insbesondere bei solchen Straftaten, die über das Alltägliche oder häufig Wiederkehrende hinausragen und für die Öffentlichkeit etwas bedeuten oder sie näher angehen, im Rahmen der Abwägung durchaus anzunehmen sein, insbesondere bei bereits gegebenen, besonders deutlichen Verdachtsmomenten . Dass insofern ein abweichender Schutzmaßstab für Wort und Bildberichterstattungen im Bereich der Verdachtsberichterstattung entstehen mag, ist nicht außergewöhnlich und dem Regel-Ausnahmeverhältnis in §§ 0, 0 KUG geschuldet .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte der Verdachtsberichterstattung.",
+    "bm25_query": "Verdachtsberichterstattung Lichtbild Identifizierung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Persönlichkeitsrecht",
+      "Verdachtsberichterstattung",
+      "Recht am Bild",
+      "Öffentliches Interesse",
+      "Abwägung von Rechten"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Persönlichkeitsrecht und Medienrecht",
+      "Pressefreiheit und Datenschutz"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe gestern beim Autofahren einen anderen Fahrer ausgebremst, weil ich unsicher war, ob er mir die Vorfahrt nehmen wollte. Jetzt zeigt er mich wegen Nötigung im Straßenverkehr an und ich mache mir große Sorgen, was das für meinen Führerschein bedeutet.\n\nFall-Text (gekürzt):\nTenor Auf die Revision des Angeklagten wird das Urteil des Amtsgerichts Bernburg vom [DATE] mit den Feststellungen aufgehoben. Die Sache wird zu neuer Verhandlung und Entscheidung, auch über die Kosten des Rechtsmittels, an eine andere Abteilung des Amtsgerichts zurückverwiesen. Gründe\nDas Amtsgericht hat den Angeklagten wegen Bedrohung in Tateinheit mit Nötigung zur Geldstrafe von 0 Tagessätzen zu je 0 Euro verurteilt. Dagegen richtet sich die Revision des Angeklagten, mit der er die Verletzung sachlichen Rechts rügt und das Verfahren beanstandet.\n„0. 0 Die vom Amtsgericht getroffenen Feststellungen tragen keine Verurteilung wegen Bedrohung. Der vorliegend in Betracht kommende [REF] setzt voraus, dass der Täter die von seinem Willen abhängige Begehung eines Verbrechens in Aussicht stellt, wobei aus dem Tatbestand diejenigen Ankündigungen ausgeklammert werden, die nicht als objektiv ernst zu nehmende Bedrohungen mit einem Verbrechen angesehen werden können, selbst wenn der Bedrohte sich von der Ankündigung hat beeindrucken lassen . Vorliegend fehlen indes hinreichende objektive Anknüpfungstatsachen, welche die Annahme rechtfertigten, der Angeklagte habe ernstlich mit der Begehung eines Verbrechens zum Nachteil des Zeugen K. gedroht. Dem Gesamtzusammenhang der Urteilsgründe lässt sich entnehmen, dass die Situation während des Gespräches vom [DATE] eskalierte und der Angeklagte „sehr aufgeregt und beleidigend“ gewesen sei. Zwei anwesende Zeugen haben die Situation als bedrohlich empfunden. Ein solcher Lebenssachverhalt vermittelt einem objektiven Betrachter oder einem objektiven Durchschnittsmenschen nicht den Eindruck der Ernstlichkeit. Der Angeklagte war schlichtweg aufgebracht. 0.\nDie Verfahrensrüge dringt ebenfalls durch, soweit der Angeklagte auf den fehlenden rechtlichen Hinweis zum Schuldspruch wegen vollendeter Nötigung verweist. Mit Strafbefehl vom [DATE] wird dem Angeklagten unter anderem zur Last gelegt, versucht zu haben, einen Menschen rechtswidrig zu einer Handlung, Duldung oder Unterlassung zu nötigen. Der Strafrichter des Amtsgerichts Bernburg hat den Angeklagten am [DATE] unter anderem wegen „Nötigung“, mithin vollendeter Nötigung verurteilt. Dem Protokoll der Hauptverhandlung lässt sich der rechtliche Hinweis entnehmen, es könnte auch „eine Sanktionierung wegen Bedrohung in Tateinheit mit Beleidigung in Betracht kommen“. Ein Hinweis, statt Versuchs der Nötigung könnte auch eine vollendete Nötigung in Betracht kommen, wurde nicht erteilt. Der Angeklagte ist in Bezug auf den Tatbestand der Nötigung mithin nicht auf eine Veränderung des rechtlichen Gesichtspunktes hingewiesen worden. Da sich nicht ausschließen lässt, dass der Angeklagte nach einem solchen Hinweis sich anders verteidigt hätte, muss das Urteil aufgehoben werden .“\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Bedrohung und (versuchte/vollendete) Nötigung sowie Hinweispflicht, aber keinen Straßenverkehrsbezug und keine Führerscheinfolgen. Daher nur begrenzt einschlägig für die Query."
+  }
+}

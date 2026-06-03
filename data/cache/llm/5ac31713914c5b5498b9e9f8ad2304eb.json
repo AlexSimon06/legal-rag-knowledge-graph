@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch war am Samstag in einem Geschäft und habe aus Versehen einen Artikel im Wert von 20 Euro eingesteckt, ohne zu bezahlen. Der Detektiv hat mich erwischt und die Polizei gerufen. Nun wurde ich angezeigt und ich frage mich, was für Konsequenzen auf mich zukommen könnten.\n\nFall-Text (gekürzt):\nTenor 0. Die Beschwerde der Antragstellerin gegen den Beschluss der 0. Zivilkammer des Landgerichts Köln 0 [REF] vom [DATE] wird zurückgewiesen. 0. Die Kosten des Beschwerdeverfahrens hat die Antragstellerin zu tragen.\nDie Antragstellerin hat beantragt, der weiteren Beteiligten zu gestatten, ihr unter Verwendung von Verkehrsdaten im Sinne des [REF] Auskunft zu erteilen über den Namen und die Anschrift derjenigen Nutzer, denen die in der Anlage Ast 0 zu ihrem Antrag im Hinblick auf das Werk „Walking On A Dream“ der Künstlergruppe „Empire of the Sun“ aufgeführten IP-Adressen mit den laufenden Nummern 0xx 0xx zu den in der Anlage aufgeführten Zeitpunkten zugewiesen waren. Diesen Antrag hat die Kammer durch den angefochtenen Beschluss mit der Begründung abgelehnt, es fehle an der Voraussetzung des gewerblichen Ausmaßes der Rechtsverletzung. Hiergegen richtet sich die Beschwerde der Antragstellerin. Diese ist zulässig, hat in der Sache aber keinen Erfolg.\nNach der der Antragstellerin bekannten, inzwischen gefestigten Rechtsprechung des Senats ist im Rahmen der Gestattung gemäß [REF] von dem erforderlichen gewerblichen Ausmaß der Rechtsverletzung regelmäßig nur dann auszugehen, wenn der Verstoß innerhalb der ersten sechs Monate nach Erstveröffentlichung des Werkes erfolgt ist. Diese Voraussetzung ist indes bei weitem nicht erfüllt: Die Antragstellerin rügt eine Rechtsverletzung, die im [DATE] und damit 0 Monate nach der Erstveröffentlichung des Werkes im [DATE] erfolgt sein soll.\nDer Antragstellerin ist einzuräumen, dass in Ausnahmefällen auch nach Ablauf der erwähnten Frist von sechs Monaten von einem gewerblichen Ausmaß auszugehen sein kann. Dies setzt jedoch besondere Umstände voraus, die die Antragstellerin schon erstinstanzlich, aber auch im Beschwerdeverfahren nicht vorgetragen hat und die auch sonst nicht ersichtlich sind.\nDas gewerbliche Ausmaß der Rechtsverletzung kann insbesondere nicht damit begründet werden, dass der Titel „We are the People“ auf dem in Rede stehenden Album „Walking On A Dream“ sich in der Woche der Antragstellung auf Platz 0 der Single-Charts in Deutschland befunden hat. Mag damit diesem einzelnen Titel ein gewisser noch andauernder Erfolg nicht abzusprechen sein, so belegt dies doch nicht, dass hinsichtlich des gesamten Albums, für den die Antragstellerin die Gestattungsanordnung begehrt und auf dem im Übrigen neun weitere nicht mehr in den Charts befindliche Titel eingespielt sind, die wirtschaftliche Verwertung nicht bereits weitestgehend abgeschlossen gewesen wäre. Ein anderes ergibt sich auch nicht aus der Rechtsprechung des Senats: Dieser hat allerdings in den von der Antragstellerin angeführten Beschlüssen vom [DATE] [REF] und vom [DATE] [REF] ausgeführt, einen besonderen Umstand im vorstehenden Sinne könne es darstellen, wenn ein Titel auf einem Album zu einem nach Ablauf von sechs Monaten liegenden Zeitpunkt eine „besonders gute Chartplatzierung“ aufweise. Zugrunde lag dem die Platzierung des Einzeltitels auf Platz zwei der Single-Charts. Von einer guten Platzierung im Sinne dieser Rechtsprechung kann indes bei der Platzierung eines einzelnen Titels auf Rang 0 nicht die Rede sein.\nIm Übrigen hat der Senat in der von der Antragstellerin weiter angeführten Entscheidung vom [DATE] [REF] , die ebenfalls bestätigend in dem Beschluss vom [DATE] [REF] aufgegriffen worden ist, ausgeführt, das gewerbliche Aus­maß könne sich auch daraus ergeben, dass neben einer Chartplatzierung eines einzelnen Titels eines Albums weitere Umstände bestehen, die für eine Fortdauer der aktuellen Verwertungsphase sprechen. Damals ist das angenommen worden für das Erstwerk einer Künstlergruppe, deren Verwertung langsamer als üblich angelaufen war. Auch danach kann die Beschwerde im vorliegenden Verfahren, in dem insoweit allenfalls noch der aktuelle Verkaufspreis des Albums als besonderer Umstand in Betracht zu ziehen sein könnte, keinen Erfolg haben. Der Vertrieb eines Albums zu üblichen, nicht herabgesetzten Preisen belegt wie der Senat bereits mehrfach entschieden hat nicht, dass sich das Werk noch in der aktuellen Verkaufsphase befindet. Das gilt, zumindest wenn das Erstveröffentlichungsdatum wie im vorliegenden Fall mehr als zwei Jahre zurückliegt, auch dann, wenn sich auf dem Album ein einzelner Titel befindet, der noch einen mittleren Rang der Top 0 Charts inne hat.\nDie Kostenentscheidung beruht auf § [REF] , 0 FamFG. Der Festsetzung eines Beschwerdewertes bedarf es nicht, weil gemäß §§ 0 e Abs. 0 Nr. 0, 0 KostO eine Festgebühr anfällt und außergerichtliche Kosten nicht zu erstatten sind.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Entscheidung zu urheberrechtlicher Auskunft (IP-Adressen, gewerbliches Ausmaß bei Filesharing), nicht zu strafrechtlichen Konsequenzen eines Ladendiebstahls."
+  }
+}

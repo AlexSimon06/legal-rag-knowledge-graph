@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie durch [REF] zum Ausdruck kommende verbindliche Wertentscheidung, die neben dem Schutz der Familie als Lebens und Erziehungsgemeinschaft das Recht der Kinder auf Gewährleistung elterlicher Pflege und Erziehung umfasst, gebietet für den gesamten Bereich des Ehe und Familie betreffenden privaten und öffentlichen Rechts einen besonderen Schutz durch die staatliche Ordnung . Wegen der ihm gegenüber dem Beamten und seiner Familie obliegenden Fürsorgepflicht muss der Dienstherr bei Auslegung und Anwendung dienstrechtlicher Regelungen auch dem darin enthaltenen Schutz von Ehe und Familie angemessen Rechnung tragen . 0\n\nFall-Text (gekürzt):\nTenor Das Land Brandenburg hat dem Beschwerdeführer die Hälfte der im Verfassungsbeschwerdeverfahren entstandenen notwendigen Auslagen zu erstatten. Der Wert des Gegenstands der anwaltlichen Tätigkeit für das Verfassungsbeschwerdeverfahren wird auf 0 € festgesetzt. Gründe I.\nDie Verfassungsbeschwerde betraf eine Entscheidung zum elterlichen Sorgerecht. Der Beschwerdeführer ist der Vater eines nichtehelich geborenen Sohnes, für den keine Sorgeerklärung abgegeben wurde.\nIm [DATE] beantragte der Beschwerdeführer wegen Meinungsverschiedenheiten in Fragen der Gesundheitssorge, der Kindesmutter das Sorgerecht gemäß [REF] zu entziehen und auf ihn zur alleinigen Ausübung zu übertragen, hilfsweise sinngemäß die Einräumung des gemeinsamen elterlichen Sorgerechts. Die Kindesmutter stimmte der Einräumung des gemeinsamen Sorgerechts nicht zu, woraufhin das Amtsgericht den Antrag insgesamt zurückwies. Anhaltspunkte für die Notwendigkeit einer Entziehung des Sorgerechts nach [REF] lägen nicht vor. Die Begründung eines Mitsorgerechts des Beschwerdeführers setze zwingend die Zustimmung der Kindesmutter voraus, an der es fehle. Die hiergegen gerichteten Beschwerden zum Oberlandesgericht und zum Bundesgerichtshof blieben ohne Erfolg.\nMit seiner Verfassungsbeschwerde machte der Beschwerdeführer die Verletzung seines Elternrechts geltend, wobei er sich auf die Verfassungswidrigkeit der Entscheidung insgesamt sowie mittelbar der Rechtslage, wonach eine Einräumung des Sorgerechts von der Zustimmung der Kindesmutter abhänge, wenn kein Fall des [REF] vorliege, berief.\nNachdem der Erste Senat des Bundesverfassungsgerichts mit Beschluss vom [DATE] entschieden hatte, dass es mit [REF] unvereinbar sei, den Vater eines nichtehelichen Kindes von der Sorgetragung generell auszuschließen, wenn die Weigerung der Mutter des Kindes, der gemeinsamen Sorge mit dem Vater oder dessen Alleinsorge für das Kind zuzustimmen, nicht gerichtlich am Maßstab des Kindeswohls überprüft werden kann , erklärte der Beschwerdeführer die Verfassungsbeschwerde in der Hauptsache insgesamt für erledigt und ersuchte um Auslagenerstattung sowie Festsetzung des Gegenstandswerts.\nDer Maßstab für die der Kammer nach Erledigung der Verfassungsbeschwerde obliegende Entscheidung über die Erstattung der dem Beschwerdeführer durch die Verfassungsbeschwerde entstandenen Auslagen ergibt sich aus [REF] , wonach das Bundesverfassungsgericht auch in Fällen, in denen sich die Verfassungsbeschwerde nicht als begründet erweist, volle oder teilweise Erstattung der Auslagen anordnen kann. Diese Entscheidung ist nach Billigkeitsgründen zu treffen, wobei insbesondere dem Grund, der zur Erledigung geführt hat, wesentliche Bedeutung zukommt . Beseitigt die öffentliche Gewalt von sich aus den mit der Verfassungsbeschwerde angegriffenen Akt oder hilft sie der Beschwer auf andere Weise ab, so kann, falls keine sonstigen Gründe ersichtlich sind, davon ausgegangen werden, dass sie das Begehren des Beschwerdeführers selbst für berechtigt erachtet hat. In diesem Fall ist es billig, die öffentliche Hand ohne weitere Prüfung an ihrer Auffassung festzuhalten und dem Beschwerdeführer die Erstattung seiner Auslagen in gleicher Weise zuzubilligen, wie wenn seiner Verfassungsbeschwerde stattgegeben worden wäre . Daneben kommt eine Erstattung der Auslagen aus Billigkeitsgründen in Betracht, wenn die Verfassungsbeschwerde bei überschlägiger Beurteilung offensichtlich Aussicht auf Erfolg hatte und im Rahmen der hierfür vorzunehmenden kursorischen Prüfung zu verfassungsrechtlichen Zweifelsfragen nicht Stellung genommen zu werden braucht .\nHiernach entspricht die Anordnung der Auslagenerstattung zur Hälfte und damit in dem Umfang der Billigkeit, in dem die Verfassungsbeschwerde sich gegen die Zurückweisung des im Ausgangsverfahren gestellten Hilfsantrages des Beschwerdeführers und mittelbar gegen die diesbezügliche Rechtslage richtete. Insoweit wäre die Verfassungsbeschwerde aller Voraussicht nach erfolgreich gewesen, da der Sachverhalt insoweit dem der Senatsentscheidung vom [DATE] zugrundeliegenden entsprach. Im Übrigen soweit sich der Beschwerdeführer gegen die Zurückweisung des im Ausgangsverfahren gestellten Hauptantrages richtete entspräche die Anordnung der Auslagenerstattung dagegen nicht der Billigkeit. Insoweit war die Erklärung der Erledigung durch die Senatsentscheidung schon nicht veranlasst.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Bezug zu Art. 6 GG (Elternrecht/Sorgerecht) und Schutz von Ehe und Familie, aber keine Entscheidung zur dienstrechtlichen Fürsorgepflicht des Dienstherrn; daher nur teilrelevant."
+  }
+}

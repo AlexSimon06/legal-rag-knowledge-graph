@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Vater ist vor zwei Monaten verstorben und hat kein Testament hinterlassen. Er hinterlässt eine Frau und zwei Kinder, also uns. Nun stellt sich heraus, dass er Schulden in Höhe von 30.000 Euro hatte. Ich möchte das Erbe ausschlagen, aber weiß nicht, ob ich für die Schulden verantwortlich bin, wenn ich es nicht tue.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Beklagten wegen Nichtzulassung der Revision gegen das Urteil des Finanzgerichts Düsseldorf vom [DATE] [REF] E wird als unbegründet zurückgewiesen. Die Kosten des Beschwerdeverfahrens hat der Beklagte zu tragen. Gründe\nDer in der Beschwerdebegründung herausgearbeitete, vorgeblich von anderen Entscheidungen des Bundesfinanzhofs und des Finanzgerichts Münster divergierende vom Beklagten und Beschwerdeführer aber lediglich \"sinngemäß\" wiedergegebene Rechtssatz des Finanzgerichts ist den Gründen der angefochtenen Entscheidung nicht zu entnehmen. Im Übrigen sind die behaupteten Divergenzen zum Teil auch nicht, wie erforderlich, durch das Gegenüberstellen einander widersprechender abstrakter Rechtssätze aus der Entscheidung der Vorinstanz einerseits und den behaupteten Divergenzentscheidungen andererseits erkennbar gemacht worden.\nLediglich ergänzend weist der Senat darauf hin, dass das FG die rechtlichen Maßstäbe, nach denen der Begriff des Verschuldens i.S. von [REF] hinsichtlich der notwendigen Differenzierung zwischen einfachem Pflichtverstoß als Ausdruck leichter Fahrlässigkeit und schwerem Pflichtverstoß als Ausdruck grober Fahrlässigkeit einer tatrichterlichen Prüfung zu unterwerfen ist , seiner Entscheidung in jeder Hinsicht zutreffend zugrunde gelegt hat, so dass der Streitfall auch in dieser Hinsicht keinen Anlass zu einer revisionsgerichtlichen Überprüfung bietet.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Beschluss zur Nichtzulassungsbeschwerde und Verschuldensmaßstab im Steuerrecht; kein Bezug zu Erbrecht, Erbannahme/Ausschlagung oder Haftung für Nachlassschulden."
+  }
+}

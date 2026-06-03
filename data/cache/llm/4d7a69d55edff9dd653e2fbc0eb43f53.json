@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nZur „Bebauung“ im Sinne des [REF] gehören grundsätzlich nur Bauwerke, die dem ständigen Aufenthalt von Menschen dienen. Baulichkeiten, die nur vorübergehend genutzt werden oder in einem weiteren Sinne „Nebenanlagen“ zu einer landwirtschaftlichen, gärtnerischen oder sonstigen Hauptnutzung sind, sind in aller Regel keine Bauten, die für sich genommen ein die Siedlungsstruktur prägendes Element darstellen. Die [REF] zu entnehmenden Tatbestandsmerkmale „Bebauungszusammenhang“ und „Ortsteil“ gehen nicht ineinander auf, sondern sind kumulativer Natur. Vermittelt eine aufeinanderfolgende Bebauung trotz vorhandener Baulücken den Eindruck der Geschlossenheit und Zusammengehörigkeit, liegt mithin ein Bebauungszusammenhang vor, an dem das in Rede stehende Grundstück teilnimmt, ist in einem weiteren Schritt in Abgrenzung zur Splittersiedlung zu klären, ob dieser Bebauungszusammenhang Teil eines Bebauungskomplexes im Gebiet einer Gemeinde ist, der nach der Zahl der vorhandenen Bauten ein gewisses Gewicht besitzt und Ausdruck einer organischen Siedlungsstruktur ist. Für die Frage, ob ein Bebauungskomplex nach seinem Gewicht als Ortsteil oder aber als Splittersiedlung anzusehen ist, kommt es auf die Siedlungsstruktur der jeweiligen Gemeinde an. Grundsätzlich ist weder die Zahl der Wohnhäuser in einem Bebauungskomplex noch die Häufigkeit von Splittersiedlungen in einem Gemeindegebiet allein maßgebend für diese Bewertung. Ein Bebauungskomplex ist allerdings nicht rein quantitativ sowohl mit Ortsteilen als auch mit Splittersiedlungen zu vergleichen. Sind deutliche Siedlungsschwerpunkte in näherer Umgebung vorhanden, ist eine Streubebauung mit erheblich weniger Wohnhäusern als Splittersiedlung zu werten und damit insgesamt dem Außenbereich zugeordnet. Ein weiteres Kriterium für die Annahme eines Ortsteils können Infrastruktureinrichtungen sein.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der Begriffe und Themen.",
+    "bm25_query": "Bebauung, Bebauungszusammenhang, Ortsteil, Splittersiedlung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bebauungszusammenhang",
+      "Ortsteil",
+      "Splittersiedlung",
+      "Siedlungsstruktur",
+      "Bebauungskomplex"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bau- und Planungsrecht",
+      "Siedlungsrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

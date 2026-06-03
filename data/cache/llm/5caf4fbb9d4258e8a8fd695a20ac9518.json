@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe ein Grundstück, das an das meines Nachbarn grenzt, und er hat jetzt einen Zaun errichtet, der über die Grundstücksgrenze hinausgeht. Ich habe ihm gesagt, dass es so nicht rechtens ist, aber er ignoriert meine Warnungen. Jetzt frage ich mich, ob ich rechtlich dagegen vorgehen kann.\n\nFall-Text (gekürzt):\nTenor I. Auf die Beschwerde des Antragsgegners wird der Beschluss des Amtsgerichts Familiengericht Brühl vom [DATE] [REF] teilweise abgeändert und wie folgt neu gefasst: Die eheliche Wohnung, das Haus I-Straße 0 in XXXXX F., wird der Antrag-stellerin zur alleinigen Nutzung mit der gemeinsamen Tochter B. X. bis zum [DATE] zugewiesen. Der Antragsgegner hat die Wohnung zu räumen. Die Kosten des gesamten Verfahrens werden gegeneinander aufgehoben. II. Der Antragstellerin wird zur Verteidigung im Beschwerdeverfahren ratenfreie Prozesskostenhilfe bewilligt und Rechtsanwalt O. , F., beigeordnet.\nDas Amtsgericht hat gemäß [REF] der Antragstellerin die Ehewohnung für die Dauer des Getrenntlebens zur alleinigen Nutzung zusammen mit der gemeinsamen Tochter der Parteien zugewiesen, im Wesentlichen aus Gründen des Kindeswohls.\nBei der Ehewohnung handelt es sich um ein im alleinigen Eigentum des Antragsgegners stehendes Haus, das dieser auf einem Grundstück errichtet hat, das ihm sein Vater zu diesem Zweck geschenkt hatte.\nNicht zu beanstanden ist allerdings die Entscheidung des Amtsgerichts, dass ein Getrenntleben der Parteien im gemeinsamen Haus zusammen mit der 0 Jahre alten Tochter aus Gründen des Kindeswohls nicht mehr zu verantworten ist.\nSo stellt der Antragsgegner die entscheidenden Vorfälle als solche und auch die psychische Belastung der Tochter nicht in Abrede, meint aber, die Vorfälle seien von der Antragstellerin provoziert worden und die Tochter werde von ihr instrumentalisiert. Dies spielt allerdings für die Entscheidung, ob ein Getrenntleben im gemeinsamen Haus im Hinblick auf das Kindeswohl noch möglich ist, keine Rolle. Eine sofortige räumliche Trennung der Eltern war erforderlich.\nIm Wesentlichen wendet sich der Antragsgegner deshalb dagegen, dass er und nicht die Antragstellerin des Hauses verwiesen wurde, weil sein Eigentumsrecht dadurch missachtet worden sei.\nWie sich aus dem Gesamtgefüge des [REF] ergibt, ist die Frage, wem die Ehewohnung zuzuweisen ist, nach einer umfassenden Billigkeitsabwägung aller Umstände des Einzelfalls zu beantworten.\nZu den zu berücksichtigenden Umständen gehören nicht nur die Verletzung bzw. Bedrohung des einen Ehegatten durch den anderen, sondern auch eine eventuelle Provokation und auch Eigentumsrechte. Allerdings trifft das Gesetz insoweit eine Grundentscheidung, indem in [REF] normiert ist, dass die Wohnung i. d. R. dem verletzten oder bedrohten Ehegatten zur alleinigen Benutzung zu überlassen ist.\nNach dem eigenen Vortrag des Antragstellers ist es für die gemeinsame Tochter wegen des gesamten sozialen Umfelds von Bedeutung, in gewisser räumlicher Nähe zur Ehewohnung bleiben zu können. Zur Zeit ist auch die Antragstellerin die Hauptbezugsperson der Tochter, so dass als notwenige Sofortmaßnahme nur der Verbleib der Antragstellerin mit der Tochter in Betracht gekommen ist.\nEs ist auch aus Gründen des Kindeswohls kein Grund erkennbar, weshalb sich die Antragstellerin nicht in räumlicher Nähe zur Ehewohnung eine neue eigene Wohnung soll suchen müssen. Keinesfalls muss dem Antragsgegner aus Gründen des Kindeswohls zugemutet werden, eine unbestimmte und leider auch manipulativ verlängerbare Zeit auf sein Haus zu verzichten. Das Wohl der immerhin jetzt schon 0 Jahre alten Tochter gebietet es nicht, dass sie unbedingt in der bisherigen Ehewohnung die letzten Jahre bis zur Volljährigkeit bzw. bis zum Ende ihrer Schulzeit zubringt.\nZudem ist diese Möglichkeit nicht verschlossen. Der Antragsgegner ist jederzeit bereit, der Tochter diese Möglichkeit zu geben. Aber darauf kommt es nicht entscheidend an.\nDer Antragstellerin muss es bei gehörigem Bemühen ohne Weiteres möglich sein, bis zum [DATE] eine neue Wohnung in der Nähe der bisherigen Ehewohnung zu finden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zur Zuweisung der Ehewohnung aus Kindeswohlgründen; Familienrecht, nicht Nachbarrecht/Grenzverlauf/Zaun. Keine Aussage zu Ansprüchen (§ 1004/985 BGB) gegen Nachbarn."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Kostenentscheidung beruht auf § 0a Abs. 0 Satz 0, Abs. 0 SGG i.V.m. [REF] . Die Beteiligten sind im vorliegenden Erstattungsstreit nicht von den Gerichtskosten freigestellt . Der Beigeladene hat sich am Verfahren nicht durch eine Antragstellung beteiligt; deshalb bestand keine Veranlassung, diesem Kosten zuzusprechen oder aufzuerlegen . [DATE]\n\nFall-Text (gekürzt):\nNachdem der Antragsgegner mit Schriftsatz vom [DATE] seine Beschwerde gegen den Beschluss des Verwaltungsgerichtes Halle 0. Kammer vom [DATE] zurückgenommen hatte, war das Beschwerdeverfahren analog [REF] einzustellen. 0 Eine Kostenentscheidung nach [REF] bedurfte es nicht, weil ein Verfahren auf Erlass einer verwaltungsgerichtlichen Zwischenentscheidung einschließlich des zugehörigen Beschwerdeverfahrens keine eigenständige Kostenfolge auslöst, sondern die Kosten des Beschwerdeverfahrens Kosten des vorläufigen Rechtsschutzverfahrens darstellen , und demzufolge die Festsetzung eines Streitwertes obsolet ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Kosten im Beschwerde-/Eilverfahren (keine eigenständige Kostenfolge), jedoch nicht SGG/Erstattungsstreit und keine Aussage zu Beigeladenen-Kosten. Daher nur teilweise einschlägig."
+  }
+}

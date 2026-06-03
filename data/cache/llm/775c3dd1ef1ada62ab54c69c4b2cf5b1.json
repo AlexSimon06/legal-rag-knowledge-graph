@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nLetzte Woche erhielt ich einen Bescheid, dass mein Antrag auf Baugenehmigung für einen Anbau abgelehnt wurde, da die Stadtverwaltung meint, dass es das Ortsbild stört. Ich habe die Nachbarn gefragt, die alle mit meinem Bauvorhaben einverstanden sind. Zudem habe ich alle gesetzlichen Vorgaben beachtet und fühle mich benachteiligt.\n\nFall-Text (gekürzt):\nTenor Der angefochtene Beschluß wird mit Ausnahme der Streitwertfestsetzung geändert. Der Antrag wird abgelehnt. Der Antragsteller trägt die Kosten des Verfahrens erster und zweiter Instanz. Der Streitwert wird auch für das Beschwerdeverfahren auf 0, DM festgesetzt.\nDer Antrag ist unzulässig, soweit er darauf gerichtet ist, \"die angebrachten Siegelmarken ... zu entfernen\". Insoweit ist der Antragsteller schon nicht beschwert, weil wie die Beteiligten auf Nachfrage des Senats übereinstimmend bestätigt haben die Baustelle zu keiner Zeit versiegelt war.\nDie angefochtene, auf [REF] NW gestützte Stillegungsverfügung ist offensichtlich rechtmäßig. Nach der genannten Vorschrift kann die Bauaufsichtsbehörde nach pflichtgemäßem Ermessen die erforderlichen Maßnahmen treffen. Diese Voraussetzungen liegen hier in dem von der Ordnungsverfügung ausgesprochenen Umfang vor. Sie ist tragend mit der formell illegalen Errichtung des gesamten Bauvorhabens des Antragstellers begründet worden. Dies begegnet insbesondere auch unter dem Gesichtspunkt der Verhältnismäßigkeit keinen Bedenken.\nDie Baumaßnahme des Antragstellers ist insgesamt nicht von der erteilten Baugenehmigung vom [DATE] gedeckt und damit formell baurechtswidrig, weil die Bauausführung was zwischen den Beteiligten unstreitig ist hinsichtlich der Dachform von den genehmigten Bauvorlagen abweicht.\nEine Baugenehmigung nach [REF] NW rechtfertigt die Errichtung eines Baukörpers nur in dem von ihr gesteckten Rahmen, weil Regelungsgegenstand der Genehmigung das einheitliche Ganze ist und sie auf einer Prüfung aller baurechtlich erheblichen Fragen einheitlich für das gesamte zur Genehmigung gestellte Vorhaben beruht. Weicht der Bauherr von der Baugenehmigung ab, ist somit die ganze Anlage formell illegal, wenn die Abweichung nicht ausnahmsweise einen rechtlich abtrennbaren Teil der Genehmigung betrifft.\nDer Antragsteller als Bauherr hat die Errichtung eines Einfamilienhauses als eines konzeptionell als Einheit zu begreifendes Vorhaben zur Genehmigung gestellt. Vom Inhalt der erteilten Genehmigung ist der Antragsteller bei der Bauausführung unstreitig abgewichen, indem er statt des genehmigten Einfamilienhauses mit Satteldach eines mit Krüppelwalmdach errichten läßt. Diese nach außen deutlich in Erscheinung tretende Abweichung betrifft keinen im o.g. Sinne abtrennbaren Teil der Baugenehmigung, denn die für das geplante Gebäude erteilte Genehmigung kann nicht gedanklich aufgeteilt werden in mehrere Baugenehmigungen jeweils für das Dach und den übrigen Baukörper, weil jeder Teilbereich technisch nicht ohne den anderen existieren kann und die durch die Baugenehmigung bewirkte Sanktionierung des Objekts auf der Grundlage des Existierens aller Teilbereiche in der beantragten Form erfolgt und nur auf dieser Grundlage wirksam ist. Da die Abweichung aufgrund Art und Umfang den Rahmen dessen verläßt, was noch als durch die Baugenehmigung mit abgedeckt angesehen werden kann, ist es ermessensgerecht, die weitere Ausführung des formell illegalen Bauvorhabens einstweilen zu unterbinden.\nDas öffentliche Interesse an der Effektivität des bauaufsichtlichen Verfahrens, das in der Begründung der Anordnung der Sofortvollziehung im einzelnen zutreffend ausgelegt ist, rechtfertigt die sofortige Vollziehung der offensichtlich rechtmäßigen Stillegungsverfügung. Jeder weitere Baufortschritt verfestigt den formell baurechtswidrigen Zustand und fordert deshalb eine umgehende Durchsetzung der behördlichen Anordnung auch dann, wenn die Dachabdeckung als solche bereits fertiggestellt ist.\nWenn der Antragsteller sein Vorhaben abweichend von der ihm erteilten Baugenehmigung errichten will, so ist es seine Sache, eine von der ursprünglichen abweichende Genehmigung zu beantragen und ggf. gerichtlich zu erstreiten; eigenmächtiges Handeln ist insoweit jedenfalls nicht gerechtfertigt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betraf Stilllegung wegen formell illegaler Bauausführung (Abweichung vom genehmigten Dach), nicht die Versagung einer Baugenehmigung wegen Störung des Ortsbilds. Daher nicht einschlägig."
+  }
+}

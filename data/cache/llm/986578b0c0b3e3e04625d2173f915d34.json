@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch im Übrigen erschließt sich nicht, dass das Verwaltungsgericht, das den Kläger zweimal persönlich angehört hat und auf dessen Ausführungen vor dem Bundesamt zurückgreifen konnte, den Sachverhalt nicht ausreichend aufgeklärt hätte bzw. hier eine Überraschungsentscheidung vorliegen könnte. Das Recht auf rechtliches Gehör begründet keine Pflicht des Gerichts, die Beteiligten vorab auf seine Rechtsauffassung oder die mögliche Würdigung des Sachverhalts hinzuweisen, weil sich die tatsächliche und rechtliche Einschätzung regelmäßig erst aufgrund der abschließenden Entscheidungsfindung nach Schluss der mündlichen Verhandlung ergibt. Eine gerichtliche Hinweispflicht ‒ zur Vermeidung einer Überraschungsentscheidung ‒ besteht nur dann, wenn auch ein gewissenhafter und kundiger Prozessbeteiligter nach dem bisherigen Prozessverlauf nicht mit einer bestimmten Bewertung seines Sachvortrags durch das Verwaltungsgericht zu rechnen braucht.\n\nFall-Text (gekürzt):\nFür die Darlegung des Revisionszulassungsgrundes der Erforderlichkeit einer Entscheidung des Bundesfinanzhofs zur Fortbildung des Rechts als Unterfall der Grundsatzrevision muss der Beschwerdeführer u.a. schlüssig und substantiiert vortragen, weshalb die für bedeutsam gehaltene Rechtsfragen im Allgemeininteresse klärungsbedürftig und im Streitfall klärbar sind. An der Klärungsbedürftigkeit fehlt es, wenn die Rechtsfragen anhand der gesetzlichen Grundlagen und der bereits vorliegenden Rechtsprechung beantwortet werden können und keine neuen Gesichtspunkte erkennbar sind, die eine erneute Prüfung und Entscheidung der Rechtsfragen durch den BFH geboten erscheinen lassen.\nZu den von den Klägern und Beschwerdeführern herausgestellten Rechtsfragen betreffend die Voraussetzungen von Absetzungen für außergewöhnliche Abnutzung ist keine höchstrichterliche Entscheidung zur Rechtsfortbildung nötig. Denn es ist stets anhand der tatsächlichen Verhältnisse durch tatrichterliche Würdigung festzustellen, ob im Einzelfall die Voraussetzungen von AfaA eingetreten sind . Die in diesem Zusammenhang aufgeworfenen Fragen sind vom Finanzgericht unter Berücksichtigung der Umstände des Einzelfalles beantwortet worden. Hat das FG wie im Streitfall die maßgeblichen Umstände erwogen, kommt der Entscheidung keine Bedeutung für die Allgemeinheit mehr zu .\nDie Kläger machen auch zu Unrecht geltend, das FG habe ihren Anspruch auf rechtliches Gehör durch Erlass einer sog. Überraschungsentscheidung und die gerichtliche Hinweispflicht verletzt .\nEine Überraschungsentscheidung liegt vor, wenn das FG sein Urteil auf einen bis dahin nicht erörterten rechtlichen oder tatsächlichen Gesichtspunkt stützt und damit dem Rechtsstreit eine Wendung gibt, mit der auch ein gewissenhafter und kundiger Prozessbeteiligter selbst unter Berücksichtigung der Vielzahl vertretbarer Auffassungen nach dem bisherigen Verlauf der Verhandlung nicht rechnen musste . Andererseits verpflichtet das Gebot, rechtliches Gehör zu gewähren, das Gericht nicht, die für die Entscheidung maßgeblichen Gesichtspunkte mit den Beteiligten umfassend zu erörtern und ihnen die einzelnen für die Entscheidung maßgebenden Gesichtspunkte im Voraus anzudeuten oder das Ergebnis einer Gesamtwürdigung einzelner Umstände offenzulegen . Auch verlangt das Recht auf Gehör vom Gericht nicht, der von einem Beteiligten vertretenen Rechtsansicht zu folgen .\nDanach liegt im Streitfall keine Überraschungsentscheidung vor. Denn der als Rechtsanwalt, Notar und Steuerberater tätige und mithin selbst sachkundige Kläger war wie schon der Beklagte und Beschwerdegegner in seiner Beschwerdeerwiderung ausgeführt hat gehalten, alle vertretbaren rechtlichen Gesichtspunkte von sich aus in Betracht zu ziehen und seinen Vortrag darauf einzurichten .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Deckungsgleich zu Query: Definition/Abgrenzung Überraschungsentscheidung und rechtliches Gehör (keine Vorabhinweispflicht; Maßstab „gewissenhafter, kundiger Beteiligter“). Trotz BFH übertragbar."
+  }
+}

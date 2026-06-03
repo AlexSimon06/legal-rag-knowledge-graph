@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe erfahren, dass ich ein Erbe antreten soll, aber ich weiß, dass der Erblasser viele Schulden hatte. Muss ich die Schulden auch übernehmen?\n\nFall-Text (gekürzt):\nTenor Die sofortige Beschwerde des Schuldners vom [DATE] gegen den Beschluss des Amtsgerichts Köln vom [DATE] wird kostenpflichtig zurückgewiesen. Die Rechtsbeschwerde wird nicht zugelassen.\nDer Eröffnungsantrag des Schuldners vom [DATE] ist unzulässig, weil eine Bescheinigung über einen außergerichtlichen Einigungsversuch, die den Anforderungen des [REF] entspricht, nicht vorgelegt wurde.\nVoraussetzung eines zulässigen Eröffnungsantrages ist eine Bescheinigung, die von einer geeigneten Person oder Stelle auf der Grundlage persönlicher Beratung und eingehender Prüfung der Einkommens und Vermögensverhältnisse des Schuldners ausgestellt ist, [REF] .\nDie Bescheinigung vom [DATE] ist von einem Rechtsanwalt ausgestellt, der aufgrund seiner berufsrechtlichen Stellung ohne weiteres als geeignete Person im Sinne des [REF] anzusehen ist.\nDem Beschwerdeführer ist weiterhin zuzugeben, dass es nicht erforderlich ist, dass der bescheinigende Rechtsanwalt die außergerichtlichen Verhandlungen über eine Einigung mit den Gläubigern selbst geführt oder bei der Planerstellung mitgewirkt hat .\nUnabdingbar ist indes nach dem Wortlaut des [REF] , dass die Bescheinigung auf der Grundlage persönlicher Beratung und eingehender Prüfung erteilt wird. Diesem Erfordernis wird die hier vorgelegte Bescheinigung nicht gerecht.\nHinter der Vorschrift des [REF] steht der gesetzgeberische Wille, die Insolvenzgerichte zu entlasten, indem die Überprüfungspflicht auf die formelle Richtigkeit der Bescheinigung beschränkt wird, eine inhaltliche Prüfung des Gegenstandes der Bescheinigung aber ausgeschlossen ist. Die bezweckte Entlastung des Insolvenzgerichtes von dieser Prüfung ist aber nur gerechtfertigt, wenn kumulativ einerseits die Bescheinigung von einer geeigneten Person oder Stelle ausgestellt wird und andererseits zur Vermeidung eines Drehtüreffektes der Bescheinigung eine Analyse der Finanz und Vermögenssituation vorausgeht, die nach dem gesetzgeberischen Willen durch den Bescheinigenden persönlich zu erbringen ist.\nZu Recht ist daher das Amtsgericht mit seiner Auflagenverfügung den offenkundigen Zweifel an der Persönlichkeit der Beratung und Prüfung nachgegangen, nachdem eine solche Beratungsleistung aufgrund der räumlichen Distanz und der offenbaren Mitwirkung eines nicht anerkannten Schuldnerberatungsvereines äußerst unwahrscheinlich war. Eine inhaltliche Prüfung zum Gegenstand der Bescheinigung ist damit nicht verbunden.\nEine persönliche Beratung und Prüfung durch den bescheinigenden Rechtsanwalt hat nicht stattgefunden. Sie wurde vielmehr von Frau G0 in Bergisch-Gladbach vom Verein T e.V. durchgeführt, wobei letzterer unstreitig keine Anerkennung als geeignete Stelle im Sinne des [REF] besitzt.\nSoweit der bescheinigende Rechtsanwalt und Verfahrensbevollmächtigte des Schuldners in diesem Zusammenhang einwendet, er sei in die Beratungsprozesse der Schuldnerberater “regelmäßig eingebunden“, ist eine solche Einbindung wie auch immer sie ausgesehen haben mag einer persönlichen Beratung durch den Rechtsanwalt nicht gleichgestellt. Allein der Umstand, dass der bescheinigende Rechtsanwalt die Schuldnerberater mindesten einmal jährlich schule, machten deren Beratung nicht zu einer persönlichen Beratung des Rechtsanwaltes, der es ansonsten auf diesem Wege in der Hand hätte am Anerkennungsverfahren nach AGInsO vorbei einem Verein rein faktisch die Leistungen nach [REF] zu ermöglichen. Entscheidend ist letztlich, dass ein Rechtsanwalt allein aufgrund seiner juristischen Befähigung und seinen berufsrechtlichen Vorgaben als sog. geborene geeignete Person anzusehen ist, ohne dass es einer besonderen staatlichen Anerkennung bedarf. Aus diesem Grund aber kann der Rechtsanwalt die von [REF] geforderten Beratungsleistungen aber nur in eigener Person erbringen, denn nur in seiner Person sind diese Voraussetzungen der Geeignetheit erfüllt. Für die übrigen Stellen, die etwa als juristische Personen oder Personenmehrheiten die Beratungsleistungen naturgemäß nicht in eigener Person erbringen können, ist ein besonderes staatliches Anerkennungsverfahren vorgesehen. Das Vorgenannte bringt deshalb mit sich, dass und hiermit argumentiert der Beschwerdeführer in der Sache eine Delegation der Beratungspflicht von geborenen geeigneten Personen auf nicht anerkannte Stellen ausgeschlossen ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Verbraucherinsolvenz und Bescheinigung nach § 305 InsO; keine Aussage zur Erbenhaftung, Erbausschlagung oder Nachlassinsolvenz."
+  }
+}

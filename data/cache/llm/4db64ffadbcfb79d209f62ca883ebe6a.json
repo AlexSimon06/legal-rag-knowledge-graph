@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie drei Betriebe sind bauplanungsrechtlich zusammen zu betrachten. Dies folgt bereits daraus, dass die Änderung der Nutzung der drei Teilflächen im Erdgeschoss des auf dem Baugrundstück vorhandenen Gebäudes trotz formaler Aufspaltung in drei Verfahren bauplanungsrechtlich einheitlich als ein Vorhaben zu behandeln ist. Zwar ist es Sache des Bauherrn festzulegen, was Bestandteil seines zur Genehmigung gestellten Vorhabens ist dies gilt aber nur „soweit er sich dabei innerhalb der Grenzen hält, die einer Zusammenfassung oder Trennung objektiv gesetzt sind“ . In diesem Sinne hängt es von den Umständen des Einzelfalls ab, ob eine Änderung einer zuvor einheitlichen Nutzung mehrere „selbstständige Nutzungseinheiten“ entstehen lässt, die jeweils für sich zu betrachten sind, oder ob es sich bei etwaigen neu geschaffenen Nutzungseinheiten um Teile einer „betrieblichen Einheit“ handelt, die als ein einheitliches Vorhaben zu behandeln sind . Maßgeblich sind dabei „bauliche und betrieblich-funktionale Gesichtspunkte, die für oder gegen einen selbständigen Betrieb sprechen“ . Für die Annahme einer betrieblichen Einheit genügt zwar nicht schon die Belegenheit unter einem Dach . Eine „räumlich-funktionale Verknüpfung“ spricht allerdings durchaus für die Annahme einer betrieblichen Einheit, und zwar insbesondere auch bei einer bautechnischen Trennung mehrerer Spielhallen, „wenn diese Spielhallen darauf angelegt sind, zusammen einen größeren, überörtlichen Einzugsbereich zu besitzen, ein größeres und allgemeines Publikum zu erreichen und sie den Kunden als durch ein gemeinsames Konzept und durch Kooperation miteinander verbunden, d.h. als ein Spielhallenzentrum erscheinen“ . Diesem Beispiel vergleichbar verhält es sich auch hier. Bei einer „natürlichen Betrachtungsweise“ sowie insbesondere aus „Kundensicht“, wie sie in diesem Zusammenhang geboten ist , erscheinen die vorliegend insgesamt drei parallel geplanten Betriebe räumlich miteinander verknüpft und durch ein gemeinsames Konzept und durch Kooperation miteinander verbunden. Denn sie befinden sich im selben Geschoss desselben Gebäudes. Bei einer Belegenheit mehrerer Betriebe im selben Gebäude spricht zudem schon die Zugänglichkeit über ein und denselben Eingangsbereich bzw. über eine gemeinsame Freifläche innerhalb des Gebäudes für die Einheitlichkeit der Nutzung . Dies ist auch vorliegend der Fall. Denn die hier zu betrachtenden drei Betriebe sind über eine gemeinsame Treppe und eine gemeinsame überdachte Freifläche erreichbar, wo der Kunde die drei Eingangstüren fast unmittelbar nebeneinander findet. Dass sie hier als betriebliche Einheit erscheinen, ergibt sich darüber hinaus aus der Parallelität ihrer Angebote. Schon eine einheitliche Art der Nutzung benachbarter Nutzungseinheiten kann für das Vorliegen einer einheitlichen Nutzung sprechen . Erst recht wirken mehrere Nutzungseinheiten als durch ein gemeinsames Konzept und durch Kooperation verbundene Teile eines einheitlichen Betriebs, wenn sie wie hier je für sich nur eine kleine unscheinbare Fläche einnehmen, auf der die Kunden immer dieselbe Angebotsstruktur aus jeweils drei Geldspielgeräten zuzüglich eines beschränkten gastronomischen Angebots finden. Dies gilt wiederum noch umso mehr, wenn für die Kunden eine Möglichkeit zum „wechselnden Aufenthalt“ in den einzelnen Räumlichkeiten besteht, die die Attraktivität des Standorts mit seinem Gesamtangebot erhöht; auch dies kann grundsätzlich ein Indiz für die Einheitlichkeit der Nutzung sein . Vorliegend spricht auch dieser Aspekt für das Vorliegen eines einheitlichen Vorhabens, denn in den hier zu beurteilenden Betrieben können jedenfalls solche Kunden, die ihren Thekenkonsum bereits bezahlt haben oder nichts von der Theke konsumieren und nur spielen, leicht zwischen den benachbarten Gasträumen wechseln, um eine der dort verteilten Spielmöglichkeiten zu nutzen. Potenzielle Kunden werden den Standort der drei Betriebe zudem gerade auch wegen der dortigen Häufung von Spielmöglichkeiten aufsuchen. Unabhängig davon ist anzunehmen, dass die Häufung von insgesamt neun Spielgeräten gerade auch wegen deren Konzentration auf engem Raum als Einheit wahrgenommen wird. Dies gilt umso mehr, insofern die drei Betriebe nach ihrem Geldspielangebot darauf angelegt sind, einen größeren, überörtlichen Einzugsbereich zu besitzen und ein größeres und allgemeines Publikum zu erreichen, was sich daraus ergibt, dass die Zahl der insgesamt neun Geldspielgeräte einer kerngebietstypischen Vergnügungsstätte entspricht . Die bei natürlicher Betrachtung und insbesondere aus Kundensicht bestehende betriebliche Einheit würde schließlich auch durch die von der Klägerin geltend gemachten geringfügigen Unterschiede des gastronomischen Angebots an den einzelnen Theken und die unterschiedliche Gestaltung der Räume nicht beseitigt, denn auch innerhalb einheitlicher gastronomischer Betriebe und Vergnügungsstätten ist eine solche Varianz nicht unüblich. Unabhängig hiervon sprechen schließlich auch die Vorgehensweise und die Beziehungen der Kläger zueinander für die Unselbstständigkeit und Zusammengehörigkeit der von ihnen geplanten Nutzungseinheiten, d.h. für deren betriebliche Einheit und damit für das Vorliegen eines einheitlichen Vorhabens. Zwar ist die bauplanungsrechtliche Zulässigkeit grundsätzlich nicht personen oder verhaltens-, sondern grundstücks und vorhabenbezogen zu beurteilen. Auch aus der „Historie der Bauantragstellung“ oder einer etwaigen Betreiberidentität können sich aber Indizien für die Annahme einer als Einheit beantragten Nutzung ergeben . So kann es etwa für das Vorliegen eines einheitlich zu beurteilenden Vorhabens sprechen, wenn es wirtschaftlich uninteressant wäre, nur eine von mehreren beantragten Spielflächen unabhängig von den anderen zu realisieren . Das Fehlen eines Interesses an einer isolierten Realisierung der einzelnen Nutzungseinheiten kann gerade an der Verfahrenshistorie und an den beteiligten Personen sowie ihren Beziehungen zueinander deutlich werden. So verhält es sich hier. Denn die hiesige Verfahrensgeschichte und die Interessenlage der Kläger zeigt, dass die drei Betriebe nicht losgelöst voneinander, sondern gerade als einheitliches Vorhaben geplant sind. So wurde der erste Baugenehmigungsantrag für alle drei Betriebe von einem der Kläger allein gestellt. Diese Verfahrensweise wurde erst später auf eine Antragstellung durch drei unterschiedliche Personen umgestellt, die allerdings miteinander eng verwandt bzw. verschwägert sind, sich unter Angabe derselben ladungsfähigen Anschrift an das Gericht wandten, sich während des Genehmigungs-, des Widerspruchs und des gerichtlichen Verfahrens immer einheitlich durch dieselben Anwälte vertreten ließen und sich auch desselben Planungsbüros bedienten. Zwar führte der Klägervertreter in der mündlichen Verhandlung aus, die Existenz der Betriebe solle unabhängig voneinander gesichert sein und die Rechnungsführung sowie der Einkauf in jedem Betrieb separat erfolgen. Allerdings räumte er auch ein, dass das Kerninteresse an der Realisierung aller drei Betriebe bestehe, dass es auch mit zwei von ihnen interessant wäre, dass aber ein einziger Betrieb unter Umständen wirtschaftlich nicht funktioniere. Außerdem verwies er zwar darauf, dass zwei der drei Betriebe für deren Inhaber als Abschreibungsobjekt dienlich wären. Es blieb aber letztlich unaufgeklärt und zweifelhaft, ob diese Abschreibungsmöglichkeit nur einen Schadensbegrenzungs-Aspekt darstellt oder inwiefern sich schon allein daraus ein Interesse an jedem einzelnen Betrieb, losgelöst von den anderen ergeben könnte. Darüber hinaus räumte der Klägervertreter außerdem ein, dass eine Nützlichkeit des einzelnen Betriebs als Abschreibungsobjekt für die Klägerin nicht besteht. Bezüglich ihres Betriebs ist insofern erst recht nicht ersichtlich, weshalb er losgelöst von den anderen geplant sein könnte, obwohl die Wirtschaftlichkeit eines einzigen Betriebs für sich zweifelhaft ist. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die bauplanungsrechtliche Betrachtung mehrerer Betriebe als einheitliches Vorhaben.",
+    "bm25_query": "Bauplanungsrecht Nutzungseinheiten betriebliche Einheit",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bauplanungsrecht",
+      "Nutzungseinheit",
+      "betriebliche Einheit",
+      "Genehmigungsverfahren",
+      "Baugenehmigung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bauplanungsrecht",
+      "Nutzungsänderung",
+      "Baugenehmigung und Verfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

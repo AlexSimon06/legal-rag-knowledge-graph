@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas als allein statthafte Anhörungsrüge auszulegende Rechtsmittel des Klägers ist gemäß § 0a Abs. 0 Satz 0 VwGO als unzulässig zu verwerfen, weil es nicht in der gesetzlichen Form erhoben ist. Der Antragsteller hat entgegen § 0a Abs. 0 Satz 0 VwGO nicht dargelegt, dass der Senat in dem Beschluss vom [DATE] ‒ [REF] seinen Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat.\n\nFall-Text (gekürzt):\nDer Senat versteht die als \"Zurückweisung, Rechtsbeschwerde und Gegenvorstellung\" bezeichnete Eingabe des Antragstellers in entsprechender Anwendung des § 0 VwGO als Anhörungsrüge nach § 0a VwGO. Ob daneben eine Gegenvorstellung noch statthaft ist, lässt der Senat offen, weil auch eine solche erfolglos bliebe.\nNach § 0a Abs. 0 Satz 0 VwGO ist die Rüge als unzulässig zu verwerfen, wenn sie nicht in der gesetzlichen Form erhoben ist. Hierzu gehört nach § 0a Abs. 0 Satz 0 VwGO, dass sie das Vorliegen eines entscheidungserheblichen Gehörsverstoßes im Sinne des § 0a Abs. 0 Satz 0 Nr. 0 VwGO darlegt. Diese Voraussetzung erfüllt die Eingabe des Antragstellers nicht. Er wiederholt darin vielmehr lediglich seine Auffassungen über den angeblichen Fortbestand des \"0ten Deutschen Reiches\", welche der Senat bereits im angefochtenen Beschluss als juristisch abwegig gewertet hat. Mit welchen Ausführungen oder in welcher sonstigen Weise der Senat das rechtliche Gehör des Antragstellers verletzt haben soll, geht daraus nicht hervor.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Direkt einschlägig: Anhörungsrüge nach § 152a VwGO als unzulässig verworfen, weil kein entscheidungserheblicher Gehörsverstoß dargelegt wurde – entspricht genau der Query."
+  }
+}

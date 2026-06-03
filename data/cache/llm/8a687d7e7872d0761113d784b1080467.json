@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch wurde vor kurzem gekündigt, nachdem ich mich über unfaire Praktiken in der Firma beschwert habe. Mein Chef hat gesagt, dass ich nicht ins Team passe und andere Ausreden gefunden. Ich habe den Verdacht, dass die Kündigung aufgrund meiner Beschwerde erfolgt ist und möchte wissen, ob das rechtlich möglich ist.\n\nFall-Text (gekürzt):\nTenor Auf die Beschwerde der Klägerin wird der Beschluss des Arbeitsgerichts Aachen vom [DATE] [REF] h teilweise abgeändert. Der Klägerin wird unter Zurückweisung im Übrigen für die erste Instanz ratenfreie Prozesskostenhilfe unter Beiordnung von Herrn Rechtsanwalt H , W 0, He , bewilligt, soweit sie den Fortbestand des Arbeitsverhältnisses bis zum [DATE] geltend gemacht hat.\nEntgegen der Ansicht des Arbeitsgerichts war der bereits mit der Klageschrift gestellte Prozesskostenhilfeantrag nicht mit der Begründung zurückzuweisen, die Klägerin habe trotz Hinweises in der letzten mündlichen Verhandlungen am [DATE] keinerlei Unterlagen beigebracht, die zur PKH-Bewilligung zwingend erforderlich seien. Das Arbeitsgericht hat es pflichtwidrig unterlassen, der Klägerin eine angemessene Nachfrist zu setzen. Stattdessen hat es nach seinem Hinweis zunächst überhaupt nicht reagiert, keine Auflagen erteilt und sodann ohne Vorankündigung mit der angefochtenen Entscheidung die beantragte Prozesskostenhilfe zurückgewiesen. Diese Vorgehensweise lässt sich mit der aus [REF] gebotenen Hinweispflicht nicht in Einklang bringen. Bei der Bestimmung der Reichweite der Hinweispflicht des Gerichts sind die aus [REF] folgenden verfassungsrechtlichen Vorgaben zu berücksichtigen. Nach ständiger Rechtsprechung des Bundesverfassungsgerichts gebietet das Grundgesetz eine weitgehende Angleichung der Situation von Bemittelten und Unbemittelten bei der Verwirklichung des Rechtsschutzes. Das Gebot der Rechtsschutzgleichheit von Bemittelten und Unbemittelten erfordert bei Ablehnung eines Prozesskostenhilfeantrags, dass hinsichtlich richterlicher Hinweispflichten ein ebenso strenger Maßstab anzulegen ist wie in einem Hauptsacheverfahren. Über einen rechtzeitig eingereichten Prozesskostenhilfeantrag kann noch nach Abschluss der Instanz bzw. des Verfahrens ausnahmsweise positiv entschieden werden, wenn das Gericht einen rechtlich gebotenen Hinweis mit Fristsetzung unterlassen hat und die fehlenden Unterlagen und Belege nachgereicht werden .\nDie Kündigungsschutzklage hat hinreichende Aussicht auf Erfolg geboten, soweit die Klägerin den Fortbestand des Arbeitsverhältnisses bis zum [DATE] geltend gemacht hat, im Übrigen bestand keine Erfolgsaussicht im Sinne des [REF] .\nHinsichtlich der mit Schreiben vom [DATE] ausgesprochenen fristlosen Kündigung war das Vorliegen eines wichtigen Grundes wegen \"unsachgemäßen dominanten und freundlichen Auftretens\" im Sinne des [REF] zweifelhaft.\nDas Arbeitsverhältnis bestand seit dem [DATE] . Es war eine sechsmonatige Probezeit mit zweiwöchiger Kündigungsfrist vereinbart, § 0 Ziffer 0. des Anstellungsvertrages vom [DATE] , [REF] . Die Kündigung vom [DATE] war der Klägerin am [DATE] zugegangen, so dass anders als im Kündigungsschreiben mitgeteilt, die Beendigung des Arbeitsverhältnisses nicht dem [DATE] , sondern mit dem [DATE] eintrat.\nSoweit die Klägerin Kündigungsschutz über diesen Zeitpunkt hinaus begehrt hat, konnte mangels Erfolgsaussicht keine Prozesskostenhilfebewilligung erfolgen. Es sind keinerlei potentielle Unwirksamkeitsgründe für die ausgesprochene Kündigung erkennbar. Das Arbeitsverhältnis unterlag insbesondere nicht den Schutzbestimmungen des KSchG. Die Wahl des unzutreffenden Kündigungszeitpunkts führt jedenfalls nicht wegen Verstoßes gegen das Bestimmtheitsgebot zur Unwirksamkeit der Kündigungserklärung, denn aus dem Kündigungsschreiben war hinreichend für die Klägerin zu erkennen, dass die Beklagte die Kündigung hilfsweise fristgerecht erklären wollte . Die Klägerin konnte mit einem einfachen Rechenschritt selbst die zweiwöchige Kündigungsfrist in der Probezeit berechnen.\nAufgrund der im Beschwerdeverfahren nachgereichten Unterlagen steht fest, dass die Klägerin aufgrund ihrer persönlichen und wirtschaftlichen Verhältnisse nach [REF] keinen eigenen Beitrag zu den Kosten der Prozessführung beizutragen hat, so dass kein einzusetzendes Einkommen i.S.d. [REF] vorhanden ist. Die Beiordnung beruht auf [REF] .\nGegen diesen Beschluss ist ein weiteres Rechtsmittel nicht gegeben. Die gesetzlichen Voraussetzungen zur Zulassung der Rechtsbeschwerde nach den [REF] liegen nicht vor.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft vor allem Prozesskostenhilfe und formale Kündigungsfragen (Probezeit, Frist, KSchG). Keine Aussage zum Maßregelungsverbot/Retaliation wegen Beschwerde. Nur randständiger Bezug zum Kündigungsschutz."
+  }
+}

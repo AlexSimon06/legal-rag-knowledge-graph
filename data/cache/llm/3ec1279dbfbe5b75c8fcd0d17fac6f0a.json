@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch arbeite seit 3 Jahren in einem Büro und mein Chef hat mir vor kurzem ein Arbeitszeugnis ausgestellt, das sehr negativ ist. Darin steht, ich wäre unzuverlässig, was nicht stimmt. Ich habe immer meine Arbeit gemacht und frage mich, wie ich gegen dieses schlechte Zeugnis vorgehen kann.\n\nFall-Text (gekürzt):\nDas Verwaltungsgericht hat die nach [REF] für die Bewilligung von Prozesskostenhilfe erforderliche hinreichende Erfolgsaussicht der Verpflichtungsklage zu Recht verneint. Der Kläger erfüllt gegenwärtig nicht die Voraussetzungen zum Führen der Berufsbezeichnung \"Rettungsassistent\".\nNach [REF] darf sich der Antragsteller \"nicht eines Verhaltens schuldig gemacht , aus dem sich die Unzuverlässigkeit zur Ausübung des Berufs ergibt\". Unzuverlässigkeit setzt ein Verhalten voraus, das nach Art, Schwere und Anzahl von Verstößen insbesondere gegen Berufspflichten die zu begründende Prognose rechtfertigt, der Betroffene biete aufgrund der begangenen Verfehlungen nicht die Gewähr, in Zukunft die berufsspezifischen Vorschriften und Pflichten zu beachten. Dabei sind die gesamte Persönlichkeit des Betroffenen und seine Lebensumstände zu würdigen, so dass auch nicht berufsbezogene Verfehlungen die Unzuverlässigkeit begründen können . Rettungsassistenten haben nach [REF] die Aufgabe, \"am Notfallort bis zur Übernahme der Behandlung durch den Arzt lebensrettende Maßnahmen bei Notfallpatienten durchzuführen, die Transportfähigkeit solcher Patienten herzustellen, die lebenswichtigen Körperfunktionen während des Transports zum Krankenhaus zu beobachten und aufrechtzuerhalten sowie kranke, verletzte und sonstige hilfsbedürftige Personen, auch soweit sie nicht Notfallpatienten sind, unter sachgerechter Betreuung zu befördern\". Im Mittelpunkt ihrer Berufspflichten steht daher die sachgerechte Wahrnehmung der genannten medizinischen Tätigkeiten. Daneben muss ein Rettungsassistent auch die Gewähr dafür bieten, anlässlich seiner medizinischen Hilfstätigkeit insbesondere die Patienten, aber auch den Arbeitgeber und die Kostenträger im Rettungswesen nicht finanziell, d.h. etwa durch falsche Abrechnungen oder Zugriff auf fremde Gelder, zu schädigen. 0 Hieran gemessen ist der Kläger \"unzuverlässig\", weil jedenfalls zur Zeit noch die Gefahr besteht, dass er bei einer Tätigkeit als Rettungsassistent fremde Vermögensinteressen schädigt. Der Kläger ist wiederholt wegen Betruges und ergänzend wegen Urkundenfälschung verurteilt worden, und zwar zuletzt mit Urteil des Amtsgerichts Goslar vom [DATE] . Die damals ausgesprochene Freiheitsstrafe von drei Monaten ist im zweiten Rechtszug \"unter Zurückstellung erheblicher Bedenken\" zur Bewährung ausgesetzt worden. Aus den Akten ergibt sich nicht, dass die Bewährungsfrist inzwischen erfolgreich verstrichen und die Strafe nach [REF] erlassen worden ist. Der Kläger hat seine Straftaten auch unter Ausnutzung des ihm vom Deutschen Roten Kreuz und von Verwandten entgegen gebrachten Vertrauens zu deren Lasten begangen. Mit ursächlich für diese Straftaten war jeweils die schlechte wirtschaftliche Situation des Klägers, die sich bislang nicht grundlegend gebessert hat. Der Kläger befindet sich im Verfahren der Verbraucherinsolvenz. Dieses Verfahren soll frühestens im Jahr [DATE] abgeschlossen sein. Nach der Anlage zu seinem Antrag auf Bewilligung von Prozesskostenhilfe hat der Kläger während des Insolvenzverfahrens weitere Schulden gemacht. Der Beklagte befürchtet daher zu Recht, der Kläger könne der Versuchung erliegen, bei seiner Tätigkeit als Rettungsassistent Vermögensdelikte etwa bei der Einsatzabrechnung zum Nachteil eines künftigen Arbeitgebers oder der ihm anvertrauten Patienten zu begehen. Dieser Einschätzung stehen auch nicht die für den Kläger günstigen Zeugnisse über seine Tätigkeit als Rettungssanitäter im Jahr [DATE] und als Rettungsassistent im Anerkennungsjahr entgegen. Denn sie beziehen sich nicht auf die hier umstrittene eigenständige Tätigkeit als Rettungsassistent, d.h. ohne Aufsicht eines weiteren Rettungsassistenten, und decken zudem angesichts der Vielzahl und der Dauer der vom Kläger in der Vergangenheit begangenen Straftaten noch einen zu kurzen Zeitraum der beruflichen und privaten Bewährung ab. Vielmehr wird insoweit zumindest der Abschluss des Insolvenzverfahrens abzuwarten zu sein. Eine weitergehende zeitliche Konkretisierung ist nicht möglich . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Verwaltungsrechtlicher Fall zur Unzuverlässigkeit bei Berufszulassung (Rettungsassistent) und PKH; kein Bezug zu Arbeitsrecht/Arbeitszeugnis. Für Anfechtung eines negativen Arbeitszeugnisses nicht einschlägig."
+  }
+}

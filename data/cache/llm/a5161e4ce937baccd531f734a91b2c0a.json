@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\n„Es ist inzwischen bereits mehrfach mit überzeugender Begründung obergerichtlich entschieden worden, dass entgegen der mit der Rechtsbeschwerdebegründung angeführten und für den Senat nicht bindenden Entscheidung des Saarländischen Verfassungsgerichtshofs vom [DATE] die nicht erfolgende Speicherung von Rohmessdaten und die entsprechend unterbliebene Überlassung entsprechender Unterlagen für sich genommen weder eine Verletzung des rechtlichen Gehörs noch einen Verstoß gegen das faire Verfahren darstellen , Beschluss vom [DATE] 0 Ss 0/0 , juris), und es sich bei dem vorliegend eingesetzten Messgerät „PoliScan Speed“ nach wie vor um ein standardisiertes Messverfahren handelt, hinsichtlich dessen ungeachtet der Frage einer erfolgenden Speicherung sämtlicher Rohmessdaten eine Verwertung der erlangten Messergebnisse uneingeschränkt zulässig ist 0 Ss-OWi 0/0 , juris).\n\nFall-Text (gekürzt):\nTenor Die Rechtsbeschwerde gegen den Beschluss der 0. Zivilkammer des Landgerichts Verden vom [DATE] wird auf Kosten der Schuldnerin als unzulässig verworfen. Beschwerdewert: 0 €. Gründe\nGegen die Beschwerdeentscheidung des Landgerichts über den Kostenansatz des Gerichtsvollziehers ist die Rechtsbeschwerde zum Bundesgerichtshof nicht statthaft.\nFür die Erinnerung und die Beschwerde gegen den Kostenansatz des Gerichtsvollziehers gelten nach § 0 Abs. 0 Satz 0 GVKostG die Regelungen in [REF] entsprechend. Nach [REF] findet eine Beschwerde an einen obersten Gerichtshof des Bundes nicht statt. Damit ist auch eine Rechtsbeschwerde an den Bundesgerichtshof ausgeschlossen .\nDieser Ausschluss gilt auch hinsichtlich des Ansatzes von Gerichtsvollzieherkosten, wenn es sich dabei wie im vorliegenden Fall um Vollstreckungskosten handelt. Durch den Verweis in § 0 Abs. 0 Satz 0 GVKostG auf [REF] wird allein die Zuständigkeit für die Entscheidung über die Erinnerung geregelt. Der Rechtsmittelweg gegen Entscheidungen über die Erinnerung richtet sich dagegen nach den gemäß § 0 Abs. 0 Satz 0 GVKostG entsprechend anzuwendenden Regelungen in [REF] .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Gerichtsvollzieherkosten und Rechtsmittelweg (GVKostG), nicht Verkehrs-OWi, Rohmessdaten oder PoliScan Speed."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor einer Woche ein neues Smartphone online bestellt. Am Tag der Lieferung stellte ich fest, dass das Gerät defekt war und sich nicht einschalten ließ. Ich habe den Verkäufer kontaktiert und die Rücksendung beantragt, doch er weigert sich, das Gerät zurückzunehmen, weil ich es bereits ausgepackt habe. Jetzt weiß ich nicht, ob er das Recht dazu hat.\n\nFall-Text (gekürzt):\nTenor Die Klage wird abgewiesen. Die Kosten des Rechtsstreits trägt der Kläger. Das Urteil ist vorläufig vollstreckbar. Der Kläger kann die Vollstreckung durch Sicherheitsleistung in Höhe von 0 % des aufgrund des Urteils vollstreckbaren Betrags abwenden, wenn nicht die Beklagte zuvor Sicherheit in gleicher Höhe leistet.\nDie Parteien schlossen am [DATE] einen Vertrag über eine fondsgebundene Lebensversicherung . Den Versicherungsschein nebst den Informationen nach § 0 a VAG a.F. übersandte die Beklagte am [DATE] . Mit Anwaltsschreiben vom [DATE] widersprach der Kläger dem Zustandekommen dieses Vertrages und fordert nach Erstattung des Rückkaufwerts nunmehr die verzinsliche Rückzahlung sämtlicher eingezahlter Beträge.\nDer Kläger ist der Ansicht, dass [REF] gemeinschaftsrechtlichen Vorgaben nicht genüge und ein Widerruf daher unbefristet möglich sei. Er meint zudem, Anspruch auf Rückabwicklung des Vertrages aufgrund der \"Kick-Back-Rechtsprechung\" des BGH zu haben.\ndie Beklagte zu verurteilen, an ihn 0 € nebst Zinsen in Höhe von 0 Prozentpunkten aus monatlich jeweils 0 € seit dem [DATE] bis zum [DATE] bei einer dynamischen jährlichen Erhöhung von 0 % sowie vorgerichtliche Anwaltskosten in Höhe von 0 € nebst Zinsen in Höhe von 0 Prozentpunkten über dem Basiszinssatz ab Rechtshängigkeit zu zahlen.\nEin wirksamer Widerruf des streitgegenständlichen Versicherungsvertrages liegt nicht vor. [REF] a.F. verstößt im Einklang mit der ganz herrschenden Rechtsprechung auch nach Auffassung des erkennenden Gerichts nicht gegen europäisches Gemeinschaftsrecht . Der Widerspruch des Klägers war daher verfristet, nachdem der Kläger die erforderlichen Unterlagen im [DATE] erhalten hat. Im Übrigen wäre die Vorlage nach [REF] auch dann nicht statthaft, wenn das Gericht die Bedenken des Klägers teilen würde. Eine Vorlage kann nämlich nur dann erfolgen, wenn die zu entscheidende Frage für den Erlass des Urteils erforderlich ist. [REF] a.F. regelt aber das Widerrufsrecht im Fall einer unzureichenden Aufklärung des Versicherungsnehmers, an der es hier fehlt, da dem Kläger unstreitig alle nach § 0a VAG erforderlichen Unterlagen zugegangen sind. Dass die Informationen erst nach Vertragsabschluss übermittelt wurden führt entgegen der Ansicht des Klägers nicht dazu, dass ein Widerruf unbefristet möglich wäre, sondern hat lediglich zur Folge, dass die Widerrufsfrist nach [REF] erst mit Überlassung der notwendigen Informationen zu laufen beginnt. Im Übrigen wäre das Widerrufsrecht nach [REF] a.F. spätestens ein Jahr nach Zahlung der ersten Prämie verfristet.\nAuch ein Schadensersatzanspruch mangels Aufklärung über Kick-Back-Zahlungen besteht nicht. Abgesehen davon, dass zu dessen tatsächlichen Voraussetzungen auch nach Hinweis schon nicht ausreichend vorgetragen ist , findet die entsprechende BGH-Rechtsprechung nach Auffassung des Gerichts auf Versicherungsvertragsverhältnisse keine Anwendung. Zudem würde es jedenfalls am Verschulden der Beklagten fehlen. Letztlich würde aber auch der von der Beklagten erhobene Verjährungseinwand Erfolg haben. Soweit der Kläger seine Ansprüche alternativ zu dem erfolgten Widerruf auf Fehlberatung stützen will, kann dies nur Erfolg haben, soweit ein Vertragsverhältnis zwischen den Parteien vorlag oder sich in Anbahnung befand. Ein solcher Anspruch ist aber unzweifelhaft ein Anspruch aus dem Versicherungsverhältnis, der nach [REF] a.F. fünf Jahre nach dem Schluss des Jahres, in welchem die Leistung verlangt werden kann, verjährt. Ein Anspruch wegen Fehlberatung wäre im Jahre [DATE] entstanden, so dass Verjährung mit dem [DATE] eingetreten ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Widerruf bei Lebensversicherung und Kick-Backs, nicht Rückgabe/ Gewährleistung bei Online-Kauf defekter Ware. Keine Aussage zu Fernabsatz-Widerruf oder Sachmängelhaftung beim Smartphone."
+  }
+}

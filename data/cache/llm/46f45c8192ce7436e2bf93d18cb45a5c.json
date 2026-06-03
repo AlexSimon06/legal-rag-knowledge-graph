@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch bin auf dem Weg zur Arbeit in einen Autounfall verwickelt worden, bei dem der andere Fahrer einfach weggefahren ist. Jetzt bekomme ich ständig Post von der Polizei und der Versicherung, weil sie nach dem Fahrer suchen und ich befürchte, dass ich für die Schäden aufkommen muss.\n\nFall-Text (gekürzt):\nTenor Der Beklagte zu 0) wird verurteilt, an den Kläger 0 € nebst 0 % Zinsen über dem Basiszinssatz seit dem [DATE] zu zahlen. Die Kostenentscheidung bleibt der Schlussentscheidung vorbehalten. Das Urteil ist vorläufig vollstreckbar. Der Beklagte zu 0) kann die Zwangsvollstreckung durch Sicherheitsleistung in Höhe von 0 % des vollstreckbaren Betrages abwenden, wenn nicht der Kläger vor der Zwangsvollstreckung Sicherheit in Höhe von 0 % des jeweils zu vollstreckenden Betrages leistet.\nDer Kläger buchte bei dem auf Wohnmobilreisen spezialisierten Reiseveranstalter B., deren Inhaberin die Beklagte zu 0) ist, für die Zeit vom [DATE] bis [DATE] für einen Urlaub in Argentinien ein Wohnmobil. Er erhielt hierfür sog. Voucher, die vor Ort zur Einlösung vorgelegt werden sollten. In der Buchung war auch ein Zuschlag von 0 € dafür enthalten, dass der Kläger das Wohnmobil an einer anderen Stelle zurückgeben konnte, als er es entliehen hatte. Es war vereinbart, dass er den Betrag für den Fall der Weitervermietung vor Ort zurückerhalten sollte. Neben diesem Rückzahlungsanspruch macht der Kläger folgende Ansprüche wegen eines unstreitigen Defekts der Heizung des Camping Kits geltend: Rückzahlung wegen defekten Camping Kits 0 €, Nutzungsausfall für 0 Tag: 0 €.\nDer Kläger ist der Ansicht, der Beklagte zu 0) hafte aus Rechtsscheinsgesichtspunkten; er habe durch das Platzieren seines Namens auf der Buchung einen eindeutigen Rechtsschein gesetzt, dass er auch Inhaber der Firma sei.\nGegen die Beklagte zu 0) wurde am [DATE] das Insolvenzverfahren eröffnet. Mit Beschluss vom [DATE] wurde vom Amtsgericht Neuss festgestellt, dass das Verfahren gegen die Beklagte zu 0) unterbrochen ist.\nDie zulässige Klage ist in dem Umfang, in dem nach Unterbrechung des Verfahrens gegen die Beklagte zu 0) am [DATE] über sie entschieden werden konnte, begründet.\nDer Beklagte zu 0) ist passivlegitimiert. Er haftet für die Forderung in Höhe von 0 €, deren Entstehen unstreitig ist und die sich aus dem zugrunde liegenden Vertrag i. v. m. [REF] ergibt, aufgrund eines von ihm erzeugten Rechtsscheins. Denn nach Ansicht des Gerichts hat der Beklagte zu 0) in zurechenbarer Weise den Anschein erweckt, Inhaber des Betriebs zu sein.\nTritt ein Vertreter des Inhabers gegenüber einem Geschäftspartner in der Weise auf, dass er den Eindruck erweckt, er sei selber Träger des Unternehmens, so muss er sich gegenüber dem auf den damit zurechenbar gesetzten Rechtsschein gutgläubig Vertrauenden so behandeln lassen, als entspräche der Schein der Wirklichkeit.\nDies war vorliegend anzunehmen, da die an den Kläger übersandte Rechnung/Bestätigung vom [DATE] von diesem nur dahingehend verstanden werden konnte, dass sowohl die Beklagte zu 0) als tatsächliche Inhaberin als auch der Beklagte zu 0) beide gleichermaßen Inhaber des Unternehmens seien. Auf der Rechnung befindet sich die Firmenbezeichnung D., während ein bestimmter Inhaber oder eine Inhaberin nicht namentlich genannt ist. Im gesamten Text ist stets in der Mehrzahl von ,,Wir“ die Rede. Der Text endet mit der Unterschriftsleiste, unter der die Namen der Beklagten zu 0) und des Beklagten zu 0) gleichermaßen genannt sind, so dass beide offenbar gleichberechtigt nebeneinander stehen und in den Geschäftsbetrieb von B. involviert sind. Dies konnte, ausgehend vom Empfängerhorizont, allein derart verstanden werden, dass beide Personen Firmeninhaber sind und nicht, dass nur eine Person Inhaberin ist, während die andere Person lediglich in einem Angestelltenverhältnis tätig ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Zivilfall zu Reisevertrag/Rechtsscheinhaftung eines (scheinbaren) Firmeninhabers; kein Bezug zu Verkehrsunfall, Unfallflucht oder Kfz-Versicherungsrecht."
+  }
+}

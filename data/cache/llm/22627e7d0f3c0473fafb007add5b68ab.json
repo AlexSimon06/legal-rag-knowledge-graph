@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nAuch im Übrigen erschließt sich nicht, dass das Verwaltungsgericht, das den Kläger zweimal persönlich angehört hat und auf dessen Ausführungen vor dem Bundesamt zurückgreifen konnte, den Sachverhalt nicht ausreichend aufgeklärt hätte bzw. hier eine Überraschungsentscheidung vorliegen könnte. Das Recht auf rechtliches Gehör begründet keine Pflicht des Gerichts, die Beteiligten vorab auf seine Rechtsauffassung oder die mögliche Würdigung des Sachverhalts hinzuweisen, weil sich die tatsächliche und rechtliche Einschätzung regelmäßig erst aufgrund der abschließenden Entscheidungsfindung nach Schluss der mündlichen Verhandlung ergibt. Eine gerichtliche Hinweispflicht ‒ zur Vermeidung einer Überraschungsentscheidung ‒ besteht nur dann, wenn auch ein gewissenhafter und kundiger Prozessbeteiligter nach dem bisherigen Prozessverlauf nicht mit einer bestimmten Bewertung seines Sachvortrags durch das Verwaltungsgericht zu rechnen braucht.\n\nFall-Text (gekürzt):\nDer Anspruch auf rechtliches Gehör umfasst vor allem das Recht der Verfahrensbeteiligten, sich vor Erlass einer Entscheidung zu den entscheidungserheblichen Tatsachen und Beweisergebnissen zu äußern. Sie haben einen Anspruch darauf, dem Gericht auch in rechtlicher Hinsicht alles vortragen zu können, was sie für wesentlich halten. Diesen Ansprüchen entspricht die Pflicht des Gerichts, die Ausführungen der Prozessbeteiligten zur Kenntnis zu nehmen und in Erwägung zu ziehen. Weiterhin hat das Gericht seine Entscheidung zu begründen, wobei aus seiner Begründung erkennbar sein muss, dass eine Auseinandersetzung mit dem wesentlichen Vorbringen der Verfahrensbeteiligten stattgefunden hat . Diese richterliche Pflicht geht jedoch nicht so weit, dass sich das Gericht mit jedem Vorbringen in den Entscheidungsgründen ausdrücklich befassen müsste, da davon auszugehen ist, dass das Gericht das Vorbringen der Beteiligten auch zur Kenntnis genommen hat . Es darf das Vorbringen außer Acht lassen, das nach seiner Auffassung unerheblich oder unsubstantiiert ist. Das rechtliche Gehör ist erst dann verletzt, wenn sich aus den besonderen Umständen des Einzelfalles deutlich ergibt, dass das Gericht ein tatsächliches Vorbringen entweder überhaupt nicht zur Kenntnis genommen oder bei seiner Entscheidung ersichtlich nicht in Erwägung gezogen hat.\nDie Klägerin führt aus, das FG habe nicht ihrem Antrag auf Beiziehung der \"kompletten Akten des Zivilverfahrens\" entsprochen. Insoweit ist nicht ersichtlich, dass das FG dieses Begehren nicht zur Kenntnis genommen hätte. Das FG hat in seinem Urteil ausdrücklich auf die nach seiner Rechtsauffassung entgegenstehende materielle Rechtskraft der ablehnenden Entscheidung des Amtsgerichts hingewiesen. Vor diesem Hintergrund war eine inhaltliche Auseinandersetzung mit den Entscheidungsgründen des Urteils des AG und daher auch mit dem Verlauf des zivilgerichtlichen Verfahrens aus maßgeblicher Sicht des FG entbehrlich.\nMit der Rüge, das FG habe zu Unrecht die Klage mangels Feststellungsinteresses abgewiesen, macht die Klägerin sinngemäß einen Verfahrensfehler nach [REF] geltend . Diese Rüge führt im Streitfall nicht zur Zulassung der Revision, weil die Klägerin sie nicht schlüssig erhoben hat. Denn aus dem Vortrag muss sich ergeben, inwiefern das angefochtene Urteil auf dem Verfahrensmangel beruht, es also ohne den Verfahrensmangel möglicherweise anders ausgefallen wäre . Zwar hat das FG die Feststellungsklage als unzulässig abgewiesen. Das FG hat aber ausgeführt, dass die Klage im Übrigen auch unbegründet wäre. Nach Auffassung des FG hat jedenfalls nicht \"die GmbH den PKW erworben\", so dass sie der Klägerin die Verfügungsmacht an dem PKW auch nicht habe verschaffen können. Das FG wäre folglich auch bei Annahme der Zulässigkeit des Feststellungsbegehrens zu keinem anderen Ergebnis gekommen .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt rechtliches Gehör (Kenntnisnahme, Begründungspflicht, keine Pflicht zur Auseinandersetzung mit jedem Vorbringen). Keine Aussagen zur Hinweispflicht/Überraschungsentscheidung wie in der Query."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEin Anspruch der Kläger speziell der zu 0) und 0) auf Leistungen nach § 0 AsylbLG folgt auch nicht aus dem Umstand, dass der Vater der Klägerin zu 0) britischer Staatsangehöriger ist. Denn daraus leitet sich nicht eine britische Staatsangehörigkeit der Klägerin zu 0) selbst und daraus wieder abgeleitet ein Freizügigkeitsrecht der Kläger nach dem FreizügG/EU ab. Nach den im Internet unter www.ukba.homeoffice.gov.uk abrufbaren Informationen \"BN 0 BRITISH CITIZENSHIP CHILDREN BORN OUTSIDE THE UNITED KINGDOM SINCE 0 JANUARY [DATE] \" des Homeoffice der Regierung von Großbritannien kann Kindern, die wie die Klägerin zu 0) im Zeitraum vom [DATE] bis [DATE] außerhalb des Vereinigten Köngigreichs geboren sind, nur die Mutter eine britische Staatsangehörigkeit weitergeben, sofern sie diese besitzt; die Mutter der Klägerin zu 0) die Klägerin zu 0) hatte und hat jedoch nicht die britische Staatsangehörigkeit. Vom Vater wird die britische Staatsangehörigkeit in diesem Fall nur dann abgeleitet, wenn er mit der Mutter zum Zeitpunkt der Geburt des Kindes verheiratet war; dies war hier nicht der Fall. Ein Erwerb der britischen Staatsangehörigkeit käme allenfalls dann in Betracht, wenn die Eltern noch heiraten würden. Dies ist aber bisher nicht geschehen . Darüber hinaus ist für die aus Nigeria stammenden Klägerin zu 0) auch nicht ersichtlich, dass ihr die Staatsangehörigkeit eines sonstigen Mitgliedstaates der Europäischen Union durch irgendwelche anderen Umstände vermittelt worden sein könnte. Angesichts der derzeitigen Verschollenheit des Vaters der Klägerin zu 0) ist zudem aktuell nicht weiter aufklärbar und nicht nachgewiesen, dass die Voraussetzungen für ein Freizügigkeitsrecht der Klägerin zu 0) und damit möglicherweise auch ein abgeleitetes Freizügigkeitsrecht der Klägerin zu 0) mit Blick auf den Vater der Klägerin 0) besteht. Aus der von den Klägern zitierten Entscheidung des EuGH vom [DATE] folgt nichts anderes; diese Entscheidung erkennt ein Aufenthaltsrecht nur \"unter den Umständen des Ausgangsverfahrens\" an; die dortige Klägerin war als Staatsangehörige Somalias mit einem dänischen Staatsbürger verheiratet, der sich wiederum in Großbritannien aufhielt. Die vier Kinder der Eheleute besaßen im Übrigen die dänische Staatsangehörigkeit. Ob sich der Vater der Klägerin zu 0) überhaupt in Großbritannien oder einem sonstigen Mitgliedstaat der EU aufhält, ist demgegenüber nicht feststellbar, und auch eine Staatsangehörigkeit der Klägerin zu 0) zu einem Mitgliedsstaat ist gerade nicht feststellbar. Deshalb lässt sich auch aus der weiteren von den Klägern erwähnten Entscheidung des VGH Baden-Württemberg vom [DATE] nichts für den mit der Klage verfolgten Anspruch der Kläger herleiten. Schließlich hat auch das Ausländeramt der Beklagten mitgeteilt, dass eine Aufenthaltsbescheinigung/EU nach dem FreizügG/EU für die Klägerinnen zu 0) und 0) derzeit nicht in Betracht kommt. Denn weder die Klägerin zu 0) noch ihre Mutter, die Klägerin zu 0), sind Familienangehörige eines Unionsbürgers im Sinne von [REF] /EU sind; der Vater der Klägerin zu 0) lebt seit [DATE] von ihr und der Klägerin zu 0) getrennt; seit [DATE] ist der Vater unbekannten Aufenthaltes. Eine Anwendung des [REF] /EU käme nur in Betracht, wenn die Klägerin zu 0) ihr Aufenthaltsrecht bereits in der Vergangenheit von ihrem Vater abgeleitet hätte; dies ist jedoch nie der Fall gewesen. Ein Aufenthaltsrecht der Klägerin zu 0) nach [REF] /EU als Unionsbürgerin aus ihrer eigenen Person heraus kommt nicht in Betracht, da wie oben ausgeführt ihre britische Staatsangehörigkeit nicht nachgewiesen ist.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt komplexe Fragen zu Staatsangehörigkeit und Freizügigkeitsrecht. Daher werden alle Tools aktiviert.",
+    "bm25_query": "Staatsangehörigkeit Freizügigkeitsrecht AsylbLG",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Freizügigkeitsrecht",
+      "Staatsangehörigkeit",
+      "Asylbewerberleistungsgesetz",
+      "EU-Recht",
+      "Familienangehörige Unionsbürger"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Staatsangehörigkeitsrecht",
+      "Aufenthaltsrecht in der EU",
+      "Asylrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

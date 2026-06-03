@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDass die Beitragsbescheide vor dem Hintergrund des von den Antragstellern in Bezug genommenen Beschlusses des Bundesverfassungsgerichts vom [DATE] [REF] auch zur Überzeugung der Kammer rechtlichen Bedenken begegnen können, rechtfertigt gleichwohl die jeweilige Anordnung der aufschiebenden Wirkung des Widerspruchs nicht . 0 Entscheidungserheblich kommt es zwar darauf an, ob der Antragsgegner auch in zeitlicher Hinsicht berechtigt ist, die streitbefangenen Beiträge geltend zu machen, wenn wie hier die beitragsauslösende Maßnahme bereits im Jahr [DATE] abgeschlossen war, jedoch die erste wirksame Beitragssatzung sich Wirkung auf den [DATE] zumisst. Denn es ist davon auszugehen, dass sich die Ausführungen des Bundesverfassungsgerichts zum BayKAG auf die Rechtslage nach dem KAG LSA übertragen lassen. Betrachtet man die Regelung des [REF] LSA zusammen mit den Vorschriften über die Verjährung in [REF] unvollständig sein. Nach [REF] LSA entsteht die sachliche Beitragspflicht bei leitungsgebundenen Einrichtungen sobald das Grundstück an die Einrichtung angeschlossen werden kann, frühestens mit Inkrafttreten der ersten wirksamen Beitragssatzung , wobei die Satzung sogar einen späteren Zeitpunkt bestimmen kann , ohne dass insoweit eine zeitliche Obergrenze für die Beitragserhebung im vom Bundesverfassungsgericht aufgezeigten Sinne normiert ist. Damit sind auch in Sachsen-Anhalt Fälle denkbar, für die das Gesetz keine zeitliche Grenze für die Beitragserhebung gewährleistet, zumal eine ausdrückliche rechtliche Verpflichtung des Satzungsgebers, die erste wirksame Beitragssatzung rückwirkend auf den Zeitpunkt des Inkrafttretens der ersten Beitragssatzung in Kraft zu setzen, nicht besteht. Eine Beitragserhebung wäre danach noch \"nach Jahr und Tag\" und jedenfalls auch derzeit noch möglich. Eine solche gesetzliche Reglung ist unvereinbar mit dem verfassungsrechtlichen Rechtsstaatsprinzip in seiner vom Bundesverfassungsgericht konkretisierten Ausprägung als der Rechtssicherheit dienendes Gebot der Belastungsklarheit und vorhersehbarkeit.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Beitragsbescheide Bundesverfassungsgericht Widerspruch Beitragssatzung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Beitragsbescheid",
+      "Widerspruch",
+      "Beitragssatzung",
+      "Rechtsstaatsprinzip",
+      "Verjährung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Öffentliches Recht und Beitragsrecht",
+      "Verfassungsrecht und Rechtssicherheit"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Senat teilt die Auffassung des Verwaltungsgerichts, dass in erster Linie von der speziellen Anspruchs bzw. Ermächtigungsgrundlage für die Geltendmachung von Abschiebungskosten hier also von § 0 Abs. 0 i.V.m. [REF] auszugehen ist. [REF] bestimmt generell, dass für Amtshandlungen nach diesem Gesetz damit u.a. auch für Abschiebungen überhaupt Kosten erhoben werden, für den hier nicht strittigen Bereich der Gebühren überlässt es der Gesetzgeber der Bundesregierung, durch Rechtsverordnung nach [REF] die gebührenpflichtigen Tatbestände zu regeln. In diesem Zusammenhang steht [REF] , wonach das Verwaltungskostengesetz Anwendung findet, soweit das AuslG „keine abweichenden Vorschriften enthält“. Dabei kann offen bleiben ob diese Verweisung nur die gebührenrechtlichen Regelungen oder was näher liegen dürfte auch die Auslagenproblematik betrifft; in beiden Fällen ändert sich an dem vom Verwaltungsgericht gefundenen Ergebnis nichts. Was die hier streitigen im Zusammenhang mit der Abschiebung entstandenen Kosten angeht, so handelt es sich um „Auslagen“ im Sinn des [REF] , die hinsichtlich des Kostenschuldners spezialgesetzlich in [REF] und hinsichtlich des Umfangs der Kostenhaftung spezialgesetzlich in [REF] geregelt sind; insofern enthält das Ausländergesetz gegenüber dem Verwaltungskostengesetz in beiden Bereichen „abweichende Vorschriften“ im Sinn von [REF] . Ein Rückgriff auf allgemeine Regelungen des Verwaltungskostengesetzes insbesondere auf das den Kostenschuldner betreffende Veranlasserprinzip des § 0 Abs. 0 Nr. 0 VwKostG ist danach nicht zulässig. Zwar geht auch der Senat davon aus, dass die Bestimmung des [REF] , wonach die durch die Abschiebung entstehenden Kosten „der Ausländer zu tragen“ hat, Ausfluss des genannten Prinzips ist ; das bedeutet aber nicht, dass über die Spezialregelungen des [REF] hinaus ein Ausländer mithilfe des allgemeinen Veranlasserprinzips des § 0 Abs. 0 Nr. 0 VwKostG zu Kosten herangezogen werden darf, die im Zusammenhang mit der Abschiebung eines anderen Ausländers stehen. [REF] bestimmt nämlich spezialgesetzlich nicht nur die Haftung des Ausländers für Kosten seiner eigenen Abschiebung, sondern enthält auch Vorschriften, die die Heranziehung zu Abschiebungskosten dritter Personen betreffen; dies gilt etwa für die Kostentragungspflicht desjenigen, der gegenüber der Ausländerbehörde eine entsprechende Verpflichtung übernommen hat , und außerdem für die Kostentragung durch den Beförderungsunternehmer , den Arbeitgeber und den Schleuser . Die hier detailliert erfolgte Spezialregelung für die Heranziehung von Personen für Kosten der Abschiebung Dritter schließt nicht nur hinsichtlich der dort spezialgesetzlich genannten Personengruppen einen Rückgriff auf § 0 Abs. 0 Nr. 0 VwKostG und das dort allgemein geregelte Veranlasserprinzip aus, sondern ist insgesamt als „abweichende“ Regelung der Auslagenerstattung im Sinn des [REF] zu verstehen. Auch sonst wird allgemein die ausländerrechtliche Kostenspezialregelung etwa die Regelung des [REF] über die Höhe der Abschiebungskosten als abschließend gegenüber dem Verwaltungskostengesetz aufgefasst . Dass für eine in der Praxis durchaus bedeutsame Gruppe die Abschiebung Minderjähriger die Möglichkeit der Kostenüberwälzung auf die Eltern als die in aller Regel wirtschaftlich leistungsfähigeren Schuldner fehlt , ist daher eine Gesetzeslücke, die nicht durch den Rückgriff auf die bereits nach [REF] zurücktretende allgemeine Regelung des VwKostG geschlossen werden kann. Dass der Gesetzgeber mit der Neuregelung in §§ 0 ff. früher bestehende Haftungslücken schließen wollte steht dem nicht entgegen; diese gerade in den neu geschaffenen Spezialregelungen zum Ausdruck kommende Absicht des Gesetzgebers gestattet es nicht, entgegen dem [REF] eindeutig zu entnehmenden Wortlaut den Kreis der Kostenschuldner zu erweitern. 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die rechtlichen Grundlagen der Kostentragung bei Abschiebungen, daher sind spezifische Begriffe und Themen relevant.",
+    "bm25_query": "Abschiebungskosten Kostentragung Ausländerrecht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Abschiebungskosten",
+      "Kostentragungspflicht",
+      "Verwaltungskostenrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Ausländerrecht und Abschiebungskosten",
+      "Verwaltungskostenrecht",
+      "Rechtsvorschriften zur Kostentragung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

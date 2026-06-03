@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nDie allein auf die Grundsatzrüge gestützte Beschwerde des Klägers gegen die Nichtzulassung der Revision im Berufungsurteil ist zulässig, aber unbegründet.\nDer Verwaltungsgerichtshof hat in Abänderung des erstinstanzlichen Urteils die Klage gegen die Anordnung einer erkennungsdienstlichen Behandlung des Klägers auf der Grundlage von [REF] abgewiesen und die Revision nicht zugelassen. Der Kläger hält demgegenüber die Rechtsfrage für grundsätzlich klärungsbedürftig, zu welchem Zeitpunkt die Rechtmäßigkeit der Anordnung einer vollzogenen erkennungsdienstlichen Maßnahme zu beurteilen sei, nämlich dem Zeitpunkt der Vornahme der Maßnahme oder dem Zeitpunkt der letzten mündlichen Verhandlung vor dem Verwaltungsgericht.\nDie Grundsatzrüge ist unbegründet [REF] . Die vom Kläger aufgeworfene Rechtsfrage bedarf nicht der grundsätzlichen Klärung in einem Revisionsverfahren, weil sie in der Rechtsprechung des Bundesverwaltungsgerichts bereits beantwortet ist. Nach [REF] dürfen Lichtbilder und Fingerabdrücke des Beschuldigten auch gegen seinen Willen aufgenommen und Messungen und ähnliche Maßnahmen an ihm vorgenommen werden, soweit es für die Zwecke des Erkennungsdienstes notwendig ist. Die mit der Grundsatzrüge angesprochene Frage nach dem maßgeblichen Zeitpunkt für die Beurteilung der Rechtmäßigkeit der Anordnung einer vollzogenen erkennungsdienstlichen Maßnahme betrifft denkbarer Weise zwei Tatbestandsmerkmale in [REF] , nämlich die Stellung des Pflichtigen als \"Beschuldigter\" und die \"Notwendigkeit\" der Maßnahme.\nSoweit es für die Rechtmäßigkeit des Bescheids nach [REF] auf die Eigenschaft als Beschuldigter ankommt, ist nach der Rechtsprechung des Bundesverwaltungsgerichts auf den Zeitpunkt des Erlasses des Bescheids abzustellen. Grundlage einer erkennungsdienstlichen Behandlung nach [REF] die funktional keine Verfahrenshandlung im Rahmen eines Strafverfahrens, sondern eine Verwaltungsmaßnahme darstellt ist die als Verwaltungsakt ergehende Anordnung der erkennungsdienstlichen Behandlung, durch die die gesetzliche Pflicht des Betroffenen zur Duldung von erkennungsdienstlichen Maßnahmen präzisiert und die im Einzelfall konkret beabsichtigte erkennungsdienstliche Behandlung bestimmt wird. Dies folgt aus der in [REF] normierten Duldungspflicht des Betroffenen als Beschuldigter eines gegen ihn gerichteten Strafverfahrens. Voraussetzung der Anordnung einer erkennungsdienstlichen Behandlung ist daher, dass ein Straf oder Ermittlungsverfahren gegen den Betroffenen schwebt; nur während der Anhängigkeit eines solchen Verfahrens kann die Anordnung ergehen . Ist die Anordnung der erkennungsdienstlichen Behandlung nach [REF] gegenüber dem Beschuldigten getroffen worden, so wird ihre Rechtmäßigkeit im Gegensatz zur Rechtmäßigkeit von Maßnahmen nach [REF] nicht dadurch berührt, dass der Betroffene nach Abschluss des Verwaltungsverfahrens und vor dem Vollzug des Verwaltungsakts die Beschuldigteneigenschaft verliert .\nNach [REF] dürfen die nach dieser Vorschrift zulässigen Maßnahmen vorgenommen werden, soweit es für die Zwecke des Erkennungsdienstes notwendig ist. Auch insoweit ist die Frage nach dem entscheidungserheblichen Zeitpunkt der Beurteilung der Rechtmäßigkeit in der Rechtsprechung des Bundesverwaltungsgerichts beantwortet. Die Vorschrift stellt hinsichtlich der Notwendigkeit der Maßnahmen nicht auf den Zeitpunkt des Erlasses der Anordnung, sondern auf den Zeitpunkt der tatsächlichen Vornahme dieser Maßnahmen ab .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt erkennungsdienstliche Maßnahmen und den maßgeblichen Beurteilungszeitpunkt, nicht Streitwertfestsetzung oder Herabsetzung des Auffangstreitwerts im Eilverfahren."
+  }
+}

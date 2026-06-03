@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Chef hat mir einfach das Gehalt gekürzt und mir nicht gesagt, warum. Ist das erlaubt?\n\nFall-Text (gekürzt):\nDer Antrag auf Zulassung der Berufung, mit dem der Kläger ernstliche Zweifel an der Richtigkeit des Urteils , besondere rechtliche Schwierigkeiten der Rechtssache und eine grundsätzliche Bedeutung der Rechtssache geltend macht, hat keinen Erfolg.\nErnstliche Zweifel im Sinne von [REF] sind zu bejahen, wenn bei der Überprüfung im Zulassungsverfahren, also aufgrund der Begründung des Zulassungsantrags und der angefochtenen Entscheidung des Verwaltungsgerichts, gewichtige, gegen die Richtigkeit der Entscheidung sprechende Gründe zutage treten, aus denen sich ergibt, dass ein Erfolg der erstrebten Berufung mindestens ebenso wahrscheinlich ist wie ein Misserfolg. Das ist der Fall, wenn ein einzelner tragender Rechtssatz oder eine erhebliche Tatsachenfeststellung mit schlüssigen Gegenargumenten in Frage gestellt wird . Die Richtigkeitszweifel müssen sich auch auf das Ergebnis der Entscheidung beziehen; es muss also mit hinreichender Wahrscheinlichkeit anzunehmen sein, dass die Berufung zur Änderung der angefochtenen Entscheidung führen wird .\nGemessen hieran liegen ernstliche Richtigkeitszweifel an der Entscheidung des Verwaltungsgerichts, die gegen die Kürzung der Sonderzahlung für die Jahre [DATE] bis [DATE] gemäß § 0 Abs. 0 Satz 0 BSZG gerichtete Klage abzuweisen, nicht vor. 0 Nach der Rechtsprechung des Bundesverfassungsgerichts gehört die Sonderzahlung nicht zu dem Teil der Besoldung, die zur Wahrung des verfassungsrechtlich durch [REF] geschützten Alimentationsprinzips zu zahlen ist; vielmehr kann die Sonderzahlung ohne Verstoß gegen [REF] für die Zukunft gemindert oder gestrichen werden . Insoweit begegnet die Kürzung der Sonderzahlung nach § 0 Abs. 0 Satz 0 BSZG für die Jahre [DATE] bis [DATE] keinen verfassungsrechtlichen Bedenken.\nDer Kläger kann sich auch nicht darauf berufen, die Kürzung sei wegen ihrer Auswirkung auf den nach dem Alimentationsprinzip vom Dienstherrn zu sichernden angemessenen Unterhalt als verfassungsrechtlich unzulässig anzusehen. Stellen Einschnitte in nicht durch [REF] geschützte Besoldungsbestandteile wie die Kürzung der Sonderzahlung die Amtsangemessenheit der Alimentation in Frage, so ist verfassungsrechtlich nicht die Anpassung dieser Besoldungsbestandteile hier im Sinne einer Aufhebung bzw. einer Nichtanwendung der Kürzungsvorschrift der Sonderzahlung , sondern eine entsprechende Korrektur der Besoldungsgesetze geboten, die das Alimentationsprinzip konkretisieren . Dis gilt auch dann, wenn dem gekürzten Besoldungsbestandteil als Berechnungsfaktor für die Ermittlung des Nettoeinkommens und damit für die Feststellung, ob dem Beamten der angemessene Unterhalt gewährt wird, mittelbar Bedeutung zukommt. Infolge dessen können den Beamten aufgrund des besoldungsrechtlichen Vorbehalts des Gesetzes und des Gestaltungsspielraums des Gesetzgebers auch dann, wenn die Verfassungsmäßigkeit ihrer Alimentation in Frage steht, keine Besoldungsleistungen zugesprochen werden, die gesetzlich nicht vorgesehen sind. Vielmehr sind sie darauf verwiesen, ihren Alimentationsanspruch dadurch geltend zu machen, dass sie Klagen auf Feststellung erheben, ihr Nettoeinkommen sei verfassungswidrig zu niedrig bemessen .\nIn Anbetracht dessen kann der Kläger die Zahlung einer ungekürzten Sonderzahlung nicht verlangen und erweist sich insoweit das klageabweisende Urteil als richtig.\nDie Rechtssache weist mit Blick auf die dargestellte Rechtsprechung keine besonderen rechtlichen Schwierigkeiten auf, da sich die Beantwortung der Frage, ob durch die Kürzung der Sonderzahlung die amtsangemessene Alimentation des Klägers unterschritten wird, nicht in entscheidungserheblicher Weise in einem Berufungsverfahren stellen würde. Diese Frage wäre allein im Rahmen einer auf Feststellung einer nicht amtsangemessenen Alimentation des Klägers gerichteten Klage zu beantworten.\nSchließlich weist die Rechtssache eine grundsätzliche Bedeutung im Sinne von [REF] nicht auf, da die entscheidungserheblichen Rechtsfrage der Zulässigkeit der Kürzung einer Sonderzahlung hinreichend geklärt ist und sich die Frage der Unterschreitung der amtsangemessenen Alimentation nicht in dem hier anhängigen Verfahren stellt.\nMit der Ablehnung des Zulassungsantrags wird das angefochtene Urteil rechtskräftig . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft gesetzliche Kürzung von Sonderzahlungen im Beamtenbesoldungsrecht, nicht arbeitsrechtliche, einseitige Gehaltskürzung durch Arbeitgeber oder Begründungspflichten. Daher nicht einschlägig."
+  }
+}

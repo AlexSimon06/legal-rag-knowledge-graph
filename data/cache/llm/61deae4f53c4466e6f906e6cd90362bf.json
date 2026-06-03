@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas Beschwerdegericht ist somit befugt und gehalten, ohne Begrenzung auf die im Beschwerdeverfahren rechtzeitig dargelegten Erwägungen über den Antrag auf Gewährung von Abschiebungsschutz zu entscheiden. Die begehrte einstweilige Anordnung ist zu erlassen, um wesentliche Nachteile für den Antragsteller abzuwenden . Es besteht ein Anordnungsgrund, da der Antragsteller vollziehbar ausreisepflichtig ist , ihm die Abschiebung gemäß [REF] in der Verfügung vom [DATE] angedroht worden ist und die Antragsgegnerin zudem angekündigt hat, den Antragsteller nach Ghana abschieben zu wollen; der konkrete Abschiebungstermin darf gemäß [REF] dem Ausländer nicht mehr angekündigt werden. Der Antragsteller hat ferner einen Anordnungsanspruch glaubhaft gemacht. Es kommt zumindest ernsthaft in Betracht, dass seine Abschiebung im Hinblick auf die Gewährleistungen aus [REF] aus rechtlichen Gründen unmöglich ist und ihm daher jedenfalls gemäß [REF] ein Anspruch auf Erteilung einer Duldung zusteht. Ob ein entsprechender Anspruch besteht, bedarf einer näheren Prüfung der Auswirkungen einer Trennung des Antragstellers von seiner Tochter und für den Fall, dass eine Trennung nicht zumutbar sein sollte, einer Prüfung, ob der Antragsteller und seine Tochter bzw. deren Mutter darauf verwiesen werden können, die Lebensgemeinschaft außerhalb Deutschlands fortzuführen. Diese Prüfung ist vorliegend im Hinblick auf die insoweit notwendigen Ermittlungen im Hauptsacheverfahren durchzuführen. In dieser Situation ist die einstweilige Anordnung zu erlassen, weil dem Antragsteller eine erhebliche, über Randbereiche hinausgehende Verletzung in seinen Rechten aus [REF] droht, die durch die Entscheidung in der Hauptsache nicht mehr beseitigt werden könnte, und dem auch nicht ausnahmsweise überwiegende, besonders gewichtige Gründe entgegenstehen . 0 0. Der Antragsteller hat trotz der biologischen Vaterschaft in Bezug auf seine Tochter ... nicht die rechtliche Stellung eines Vaters. Die rechtliche Stellung des Vaters hat vorliegend aufgrund der wirksamen Vaterschaftsanerkennung allein Herr ...; neben ihrer Mutter stammt ... nur von Herrn ... im Rechtssinne ab. Mit Herrn ..., nicht aber mit dem Antragsteller ist ... im Rechtsinne verwandt . Herr ... und nicht der Antragsteller kann zudem Träger des Elternrechts aus [REF] sein. Träger des Elternrechts aus [REF] können nur eine Mutter und ein Vater sein. Der rechtliche Vater eines Kindes, der für dieses Elternverantwortung wahrnimmt, ist Träger des Elternrechts aus [REF] und verliert dieses Recht sowie die damit verbundene Stellung als Vater nicht allein dadurch, dass sich ein anderer Mann als leiblicher Vater des Kindes herausstellt. Die gesetzliche Bestimmung der Vaterschaft ist konstitutiv für die Möglichkeit, als Elternteil überhaupt für das Kind tatsächlich umfassend Sorge zu tragen. Sie eröffnet den Zugang zur Elternverantwortung und ist Voraussetzung für die Wahrnehmung der grundrechtlich geschützten Elternposition. Erst der Wegfall der Stellung als rechtlicher Vater entlässt diesen wieder aus der Trägerschaft des Elternrechts und aus der Verantwortung für das Kind. Auch die leibliche Vaterschaft bedarf daher der rechtlichen Anerkennung, damit aus ihr das in [REF] geschützte Elternrecht geltend gemacht werden kann . 0 Sofern wie vorliegend geltend gemacht zwischen dem biologischen Vater und seinem Kind eine sozial-familiäre Beziehung besteht, gehört der biologische Vater zur Familie des Kindes . Familie ist die tatsächliche Lebens und Erziehungsgemeinschaft zwischen Kindern und Eltern, die für diese Verantwortung tragen; die Anerkennung von Familie ist stärker von faktischen Elementen bestimmt als die stärker verrechtlichte Entstehung der Ehe oder des Elternrechts; auch die Zugehörigkeit zu zwei Familien ist möglich . Allerdings kann einer solchen Familie wegen der fehlenden Rechtsbeziehung zwischen dem Vater und dem Kind jederzeit die Basis entzogen werden. Auch in einem solchen Fall folgt aus dem nachwirkenden grundrechtlichen Schutz ein Recht des biologischen Vaters auf Umgang mit seinem Kind, jedenfalls dann, wenn dieser Umgang dem Wohl des Kindes dient . 0 Auch in der vorliegenden Konstellation einer gelebten familiären Lebensgemeinschaft zwischen einem Kind und deren Mutter, die beide die deutsche Staatsgenhörigkeit besitzen, und dem ausländischen leiblichen Vater, der nicht rechtlicher Vater ist, ist daher bei aufenthaltsrechtlichen Entscheidungen, die den Umgang mit einem Kind berühren, maßgeblich auch auf die Sicht des Kindes abzustellen und im Einzelfall zu untersuchen, ob tatsächlich eine persönliche Verbundenheit besteht, auf deren Aufrechterhaltung das Kind zu seinem Wohl angewiesen ist. Dabei sind die Belange des Vaters und des Kindes im Einzelfall umfassend zu berücksichtigen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Beschwerdegericht Abschiebungsschutz Anordnungsgrund Anordnungsanspruch Vaterschaft",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Abschiebungsschutz",
+      "Anordnungsanspruch",
+      "Vaterschaftsanerkennung",
+      "Elternrecht",
+      "Umgangsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und Abschiebung",
+      "Familienrecht und Vaterschaft",
+      "Aufenthaltsrecht und Duldung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

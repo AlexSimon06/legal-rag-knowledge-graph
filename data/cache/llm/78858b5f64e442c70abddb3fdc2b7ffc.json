@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Verwaltungsgericht Freiburg ist örtlich zuständig. Nach [REF] ist im Beschlussverfahren das Gericht zuständig, in dessen Bezirk die Dienststelle liegt. Daraus folgt, dass bei der Verselbständigung einer Nebenstelle oder eines Teils einer Dienststelle nach [REF] in der Regel der Sitz der Nebenstelle oder des Teils der Dienststelle für die Bestimmung der örtlichen Zuständigkeit entscheidend ist. Neben der Zuständigkeit des Verwaltungsgerichts am Sitz der Nebenstelle oder des Dienststellenteils ist von der Zuständigkeit des Verwaltungsgerichts an dem Sitz der Dienststelle auszugehen. Bei einer örtlichen Zuständigkeit mehrerer Verwaltungsgerichte besteht ein Wahlrecht des jeweiligen Antragstellers, welches Gericht er anruft . Dieses Wahlrecht haben die Antragsteller im vorliegenden Verfahren dergestalt ausgeübt, dass sie das Verwaltungsgericht Freiburg angerufen haben.0\n\nFall-Text (gekürzt):\nNach [REF] hat das Verwaltungsgericht Hannover den zu ihm beschrittenen Verwaltungsrechtsweg für unzulässig zu erklären. Das Rechtsverhältnis, aus dem der Anspruch des Klägers auf Aufnahme in die von dem Beklagten betriebene Grundschule hergeleitet wird, ist ausschließlich privatrechtlicher Natur und löst daher keine öffentlich-rechtliche Streitigkeit im Sinne [REF] aus. Das gilt auch dann, wenn es sich bei der von dem Beklagten betriebenen Schule um eine anerkannte Ersatzschule im Sinne von § 0 NSchG handeln sollte, was bisher noch nicht geklärt ist. Der Status einer anerkannten Ersatzschule verpflichtet die Schule in freier Trägerschaft zwar, bei der Aufnahme von Schülerinnen und Schülern die für öffentliche Schulen geltenden Bestimmungen zu beachten . Das bedeutet aber nur, dass sie die für öffentliche Schulen geltenden Rechtssätze und Verwaltungsvorschriften anwenden muss, soweit diese der Aufnahme eines Kindes entgegenstehen. Die auf Abschluss eines Beschulungsvertrags gerichtete, rein privatrechtliche Forderung auf Begründung eines Schulrechtsverhältnisses zwischen dem Träger der Privatschule und den Schülerinnen und Schülern sowie deren Erziehungsberechtigten wird davon aber nicht berührt. Die Streitfrage, ob der Träger einer anerkannten Ersatzschule im Rahmen der Privatautonomie verpflichtet ist, eine bestimmte Schülerin oder einen bestimmten Schüler aufzunehmen, bezeichnet vielmehr eine allgemeine Zivilsache, die in Anbetracht des wirtschaftlichen Klageinteresses den Amtsgerichten zugewiesen ist, [REF] , 0 Nr. 0 GVG. Der Rechtsstreit ist daher an das gemäß § 0, 0 Abs. 0 ZPO örtlich zuständige Amtsgericht Hannover zu verweisen. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Abgrenzung Verwaltungsrechtsweg vs. Zivilgerichte bei Aufnahme an Privatschule; keine Aussage zur örtlichen Zuständigkeit von Verwaltungsgerichten im Beschlussverfahren/Dienststelle."
+  }
+}

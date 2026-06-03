@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nSchließlich begegnet die im Kostenfestsetzungsbeschluss erfolgte Anrechnung der Geschäftsgebühr auf die Verfahrensgebühr auch ihrer Höhe nach hier mit einem Gebührensatz von 0 keinen Bedenken. Nach Teil 0 Vorbemerkung 0 Abs. 0 VV-RVG wird, soweit wegen desselben Gegenstands eine Geschäftsgebühr nach den Nummern 0 bis 0 entsteht, diese Gebühr zur Hälfte, jedoch höchstens mit einem Gebührensatz von 0, auf die Verfahrensgebühr des gerichtlichen Verfahrens angerechnet. Die Geschäftsgebühr beträgt nach Nr. 0 VV-RVG 0 bis 0. Es handelt sich bei ihr um eine Rahmengebühr, deren Höhe der Rechtsanwalt im Einzelfall unter Berücksichtigung aller Umstände, vor allem des Umfangs und der Schwierigkeit der anwaltlichen Tätigkeit, der Bedeutung der Angelegenheit sowie der Einkommens und Vermögensverhältnisse des Auftraggebers nach billigem Ermessen zu bestimmen hat . Dass die Bestimmung der Höhe der Geschäftsgebühr danach im Ermessen des Rechtsanwalts steht und daher grundsätzlich nicht durch das Gericht erfolgen kann, hat zur Folge, dass die Höhe der erstattungsfähigen Verfahrensgebühr im Kostenfestsetzungsverfahren nur dann nach Maßgabe der Anrechnungsregelung in Teil 0 Vorbemerkung 0 Abs. 0 VV-RVG konkret ermittelt werden kann, wenn der Rechtsanwalt Angaben zu der Höhe der von ihm bestimmten Geschäftsgebühr gemacht hat. Unterbleiben in Kostenfestsetzungsverfahren trotz der Nachfrage des Urkundsbeamten der Geschäftsstelle wie im vorliegenden Fall diesbezügliche Angaben, weiß der Urkundsbeamte der Geschäftsstelle nämlich nicht, in welcher Höhe die Geschäftsgebühr entstanden ist; kennt er die Höhe dieser Gebühr aber nicht und darf er sie wie bereits ausgeführt auch nicht selbst bestimmen, ist er nicht in der Lage, die Anrechnung der Geschäftsgebühr auf die Verfahrensgebühr konkret nach Maßgabe von Teil 0 Vorbemerkung 0 Abs. 0 VV-RVG vorzunehmen, weil er die Hälfte der Geschäftsgebühr nicht ermitteln kann und daher auch nicht feststellen kann, ob die Hälfte dieser Gebühr den maximal anzurechnenden Gebührensatz von 0 überschreitet oder unterschreitet. In einem derartigen Fall ist die Verfahrensgebühr bei der Kostenfestsetzung zu Lasten des Erstattungsberechtigten unter Berücksichtigung des maximalen Anrechnungssatzes von 0 in Ansatz zu bringen . Nach [REF] ist es nämlich Sache des Erstattungsberechtigten, die festzusetzenden Kosten und damit auch das Bestehen einer höheren als der sich bei einer maximalen Anrechung der Geschäftsgebühr ergebenden Verfahrensgebühr glaubhaft zu machen und damit auch darzulegen, was hier nicht geschehen ist. Abgesehen davon ist die von dem Urkundsbeamten der Geschäftsstelle vorgenommene maximale Anrechung der Geschäftsgebühr auf die Verfahrensgebühr zu Lasten des Klägers auch deshalb gerechtfertigt, weil das dafür ursächliche Fehlen von Angaben zur Höhe der von dem Prozessbevollmächtigten des Klägers bestimmten Geschäftsgebühr allein in die Sphäre des Klägers und nicht in die des erstattungspflichtigen Beklagten fällt. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=MWRE0&psml=bsndprod.psml&max=true\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Anrechnung von Gebühren im Kostenfestsetzungsverfahren, daher sind spezifische Begriffe und Themen relevant.",
+    "bm25_query": "Kostenfestsetzung Anrechnung Geschäftsgebühr Verfahrensgebühr",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kostenfestsetzungsverfahren",
+      "Anrechnung von Gebühren",
+      "Geschäftsgebühr",
+      "Verfahrensgebühr",
+      "Erstattungsfähigkeit"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Kostenrecht",
+      "Gebührenrecht",
+      "Rechtsanwaltsvergütung"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

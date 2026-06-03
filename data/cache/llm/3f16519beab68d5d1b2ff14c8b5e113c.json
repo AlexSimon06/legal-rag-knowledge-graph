@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nWährend des rechtlichen Bestehens eines Arbeitsverhältnisses ist einem Arbeitnehmer grundsätzlich jede Konkurrenztätigkeit zum Nachteil seines Arbeitgebers untersagt . Dies gilt auch dann, wenn der Arbeitsvertrag keine Regelungen hierüber enthält. Die für Handlungsgehilfen geltende Regelung des [REF] konkretisiert einen allgemeinen Rechtsgedanken. Der Arbeitgeber soll vor Wettbewerbshandlungen eines Arbeitnehmers geschützt werden. Deshalb schließt der Arbeitsvertrag für die Dauer seines Bestehens über den persönlichen und sachlichen Anwendungsbereich des [REF] hinaus ein Wettbewerbsverbot ein. Das Wettbewerbsverbot verbietet dem Arbeitnehmer für die Dauer des Arbeitsverhältnisses jede Tätigkeit, die für seinen Arbeitgeber Konkurrenz bedeutet . Der Arbeitnehmer darf Dienste und Leistungen nicht Dritten im Marktbereich seines Arbeitgebers anbieten. Dadurch soll erreicht werden, dass dem Arbeitgeber der Marktbereich voll und ohne die Gefahr der nachteiligen, zweifelhaften oder zwielichten Beeinflussung durch den Arbeitnehmer offensteht . Allerdings darf der Arbeitnehmer, wenn ein nachvertragliches Wettbewerbsverbot nach [REF] nicht vereinbart ist, schon vor Beendigung des Arbeitsverhältnisses für die Zeit nach seinem Ausscheiden die Gründung eines eigenen Unternehmens oder den Wechsel zu einem Konkurrenzunternehmen vorbereiten . Verboten ist lediglich die Aufnahme einer werbenden Tätigkeit, zB durch Vermittlung von Konkurrenzgeschäften oder aktives Abwerben von Kunden. Bloße Vorbereitungshandlungen, die in die Interessen des Arbeitgebers nicht unmittelbar eingreifen, erfüllen diese Voraussetzung nicht . Die Verletzung eines für die Dauer des Arbeitsverhältnisses bestehenden Wettbewerbsverbotes kann an sich einen wichtigen Grund für eine außerordentliche Kündigung darstellen . Das entspricht der Rechtsprechung der erkennenden Kammer . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere Aspekte des Wettbewerbsverbots im Arbeitsrecht.",
+    "bm25_query": "Wettbewerbsverbot Arbeitnehmer Arbeitsverhältnis",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Wettbewerbsverbot",
+      "Kündigungsgrund",
+      "Arbeitsverhältnis",
+      "Konkurrenztätigkeit",
+      "Vorbereitungshandlungen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arbeitsrecht und Wettbewerbsverbot",
+      "Kündigungsrecht und Wettbewerbsverbot"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

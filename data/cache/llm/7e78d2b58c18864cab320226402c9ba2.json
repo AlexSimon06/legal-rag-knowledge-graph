@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch bin auf dem Weg zur Arbeit in einen Autounfall verwickelt worden, bei dem der andere Fahrer einfach weggefahren ist. Jetzt bekomme ich ständig Post von der Polizei und der Versicherung, weil sie nach dem Fahrer suchen und ich befürchte, dass ich für die Schäden aufkommen muss.\n\nFall-Text (gekürzt):\nAus einem Verkehrsunfall vom [DATE] , an dem der beim Beklagten versicherte Pkw #0-# sowie der Pkw #0-## des Klägers beteiligt waren, ist der Beklagte unstreitig zum vollen Schadensersatz verpflichtet. Bis auf mit der Klage geltend gemachte 0 DM Kreditkosten hat der Beklagte alle Ansprüche erfüllt.\nDurch Kreditinanspruchnahme habe er die Entstehung eines weit höheren Schadens, nämlich Mietwagenkosten, vermieden. Zu Unrecht berufe sich der Beklagte darauf, er habe den mit Schreiben vom [DATE] angeforderten Schadensbetrag von 0, DM worin unstreitig keine Kreditkosten genannt sind bereits am [DATE] bezahlt.\nDer Kläger habe gegen seine Schadensminderungspflicht verstoßen. Mit Schreiben vom [DATE] hätten die Bevollmächtigten des Klägers den Schaden dem Grunde nach angemeldet und um Anerkennung bis zum [DATE] gebeten. In dieser Zeit sei keine Rede davon gewesen, daß er nicht in der Lage sei, die Reparaturkosten vorzulegen. Bereits mit Schreiben vom [DATE] sei dem Kläger mitgeteilt worden, daß der gesamte angeforderte Betrag gezahlt sei. Der Kläger habe nicht darauf hingewiesen, daß er eine Kreditaufnahme beabsichtige.\nDie Klage ist nach dem unstreitigen Sachverhalt nicht gerechtfertigt. Mit dem Beklagten ist das Gericht der Auffassung, daß der Kläger seine Obliegenheit, den ihm entstandenen Schaden aus dem Verkehrsunfall vom [DATE] zu mindern, nicht erfüllt hat, so daß 0 DM Kreditkosten unnötig erfallen sind. Der Kläger hat insbesondere nicht dargetan, daß er versucht habe, seine Ersatzforderung gegen den Beklagten an die Firma T GmbH & Co KG, ; die seinen durch den Unfall beschädigten Wagen repariert hat, abzutreten, um auf diese Weise eine Stundung der Reparaturkostenrechnung zu erreichen. Hierdurch hätte er möglicherweise ein Zahlungsziel von 0 Monat bekommen, währenddessen der Beklagte den Schaden reguliert hätte.\nDem Kläger fällt auch zur Last, daß er sich unstreitig erstmalig mit Anwaltsschreiben vom [DATE] an den Beklagten wandte, obwohl der Unfall bereits am [DATE] . geschehen war. Zudem hat er den beschädigten Wagen ausweislich der in Kopie vorliegenden Rechnung der Firma T vom [DATE] erst am Mittwoch, den [DATE] , d. h. 0 Tage nach dem Unfall in Reparatur gegeben. Dies spricht gegen seine Behauptung, er habe nur die Wahl zwischen Inanspruchnahme eines Mietwagens oder eines Kredits gehabt.\nNach alledem wäre es unbillig, dem Beklagten, der den mit Schreiben der Bevollmächtigten des Klägers vom [DATE] geltend gemachten Schaden unstreitig außerordentlich rasch reguliert hat, weitere Kosten aufzubürden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung betrifft nur Schadensminderung/Kreditkosten nach Unfall; keine Aussagen zu Fahrerflucht, Ermittlung des Fahrers oder eigener Haftung. Daher nur randständig zur Query."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nUm eine derartige Konkurrenzsituation zwischen zwei Spielhallen, die sich jeweils nicht auf einen Härtefall berufen können, auflösen zu können, bedarf es einer von dem Kläger insbesondere in dem Verfahren [REF] begehrten Auswahlentscheidung . 0\n\nFall-Text (gekürzt):\nTenor 0. Die Revision des Klägers gegen das Urteil des Hessischen Landesarbeitsgerichts vom [DATE] [REF] wird als unzulässig verworfen. 0. Der Kläger hat die Kosten der Revision zu tragen. 0. Der Wert des Revisionsverfahrens wird auf 0 Euro festgesetzt. Gründe\nDie Parteien streiten über Vergütung wegen Annahmeverzugs. Das Arbeitsgericht hat der Klage im Wesentlichen stattgegeben. Das Landesarbeitsgericht hat die Klage teilweise abgewiesen, weil es mit Urteil vom [DATE] die Kündigung vom 0./ [DATE] zum [DATE] als wirksam angesehen und deshalb das Bestehen eines Arbeitsverhältnisses im Zeitraum Juli bis [DATE] verneint hat. Das Bundesarbeitsgericht hat die Revision gegen das im Kündigungsschutzverfahren ergangene Urteil durch Beschluss vom [DATE] zugelassen. Die Revision ist unter dem Aktenzeichen [REF] geführt worden. Im vorliegenden Verfahren hat das Landesarbeitsgericht die Revision ebenfalls nicht zugelassen. Auf die Beschwerde des Klägers hat der Senat mit Beschluss vom [DATE] [REF] die Revision für den Kläger zugelassen und zugleich den Rechtsstreit bis zum rechtskräftigen Abschluss des beim Bundesarbeitsgericht unter dem Aktenzeichen [REF] anhängigen Verfahrens ausgesetzt. Im Kündigungsschutzverfahren ist durch am [DATE] verkündetes Urteil die Revision des Klägers zurückgewiesen worden.\nMit Schriftsatz vom [DATE] hat der Kläger den vorliegenden Rechtsstreit für erledigt erklärt. Die Beklagte habe zwischenzeitlich das restliche Gehalt gezahlt. Die Beklagte hat der Erledigungserklärung unter Verwahrung gegen die Kostenlast zugestimmt.\nNach [REF] beträgt die Frist für die Begründung der Revision zwei Monate. Wird auf eine Nichtzulassungsbeschwerde hin die Revision zugelassen, beginnt die Revisionsbegründungsfrist gemäß [REF] mit der Zustellung der Entscheidung.\nDa der vorliegende Rechtsstreit nach [REF] bis zum rechtskräftigen Abschluss des Verfahrens zum Aktenzeichen [REF] ausgesetzt wurde, begann die zweimonatige Revisionsbegründungsfrist mit Eintritt der Rechtskraft des Urteils im Kündigungsschutzverfahren am [DATE] zu laufen. Die Rechtskraft trat mit der Verkündung des Urteils ein , denn ein Rechtsmittel war gegen diese Entscheidung des Bundesarbeitsgerichts nicht statthaft.\nEine Entscheidung nach [REF] ist nicht zu treffen. Eine Beendigung des Rechtsstreits durch übereinstimmende Erledigungserklärungen beider Parteien ist in der Rechtsmittelinstanz nur wirksam möglich, wenn das jeweilige Rechtsmittel zur Zeit der Erledigungserklärung zulässig ist . Dies war am [DATE] nicht mehr der Fall.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Arbeitsrechtlicher Fall zu Revision/Fristen und Erledigungserklärungen; keine Bezüge zu Spielhallen, Auswahlentscheidungen oder Glücksspielrecht."
+  }
+}

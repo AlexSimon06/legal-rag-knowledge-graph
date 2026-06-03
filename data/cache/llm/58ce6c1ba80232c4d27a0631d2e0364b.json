@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Nachbar hat ohne Vorwarnung auf seinem Grundstück mit dem Bau eines neuen Carports angefangen. Darf er das einfach so?\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Verfahrens einschließlich der außergerichtlichen Kosten der Beigeladenen, die erstattungsfähig sind. Der Wert des Streitgegenstands wird auch für das Beschwerdeverfahren auf 0 Euro festgesetzt.\nDas Verwaltungsgericht hat im Wesentlichen ausgeführt, die Interessenabwägung falle zulasten der Antragstellerin aus, weil die angefochtene Baugenehmigung nach summarischer Prüfung keine Rechte der Antragstellerin verletze. Das hiergegen gerichtete Beschwerdevorbringen, auf das die Überprüfung durch den Senat gemäß § 0 Abs. 0 Satz 0 VwGO grundsätzlich beschränkt ist, führt nicht zu einer Änderung des angegriffenen Beschlusses.\nEs ist im vorliegenden Verfahren von vornherein unerheblich, soweit es sich auf die objektive Rechtmäßigkeit des Vorhabens konzentriert. Maßgebend sind im vorliegenden Baunachbarstreit nur Verstöße gegen nachbarschützende Regelungen.\nSoweit die Antragstellerin der Sache nach einen Gebietsgewährleistungsanspruch behauptet, weil das Vorhaben der Beigeladenen wegen seines Umfangs und der überbauten Grundstücksfläche den von Grundstücken mit großzügigen Gärten im rückwärtigen Bereich geprägten Charakter des Wohngebiets verändere, führt dies nicht zu einer anderen Beurteilung. Der Gebietsgewährleistungsanspruch begründet kein Abwehrrecht gegen eine Verdichtung der Wohnbebauung in einem bisher durch Wohnhäuser mit großzügigen Grundstücken geprägten Wohngebiet.\nDem Maß der baulichen Nutzung und den weiteren Gesichtspunkten für das „Einfügen“ im Sinne des Gesetzes als solchen kommt im nicht überplanten Innenbereich nach [REF] keine nachbarschützende Wirkung zu.\nAus dem Beschwerdevorbringen ergibt sich auch nicht, dass das Vorhaben gegen das Rücksichtnahmegebot verstößt. Insbesondere hat die Antragstellerin nicht nachvollziehbar dargelegt, weshalb aus einem städtebaulichen Planungserfordernis hier ein Verstoß gegen das Rücksichtnahmegebot folgen soll. Das Gleiche gilt für die Rüge, das Vorhaben beeinträchtige das Ortsbild und sei nicht mit gesunden Wohn und Arbeitsverhältnissen vereinbar. Gegenüber der Antragstellerin resultiert eine Rücksichtslosigkeit im Rechtssinne auch nicht aus den vom Vorhaben der Beigeladenen ausgehenden Einsichtsmöglichkeiten. In einem bebauten innerstädtischen Wohngebiet müssen Nachbarn hinnehmen, dass Grundstücke innerhalb des durch das Bauplanungs und das Bauordnungsrecht vorgegebenen Rahmens baulich ausgenutzt werden und es dadurch zu Einsichtsmöglichkeiten kommt, die in einem bebauten Gebiet üblich sind.\nDie Annahme einer erdrückenden Wirkung des Vorhabens auf das Wohnhaus der Antragstellerin ist entgegen ihrer Befürchtung angesichts des Maßes und der Lage des Vorhabens und der Grundstückszuschnitte des Vorhabengrundstücks und des Grundstücks der Antragstellerin offensichtlich fernliegend.\nDie Kostenentscheidung folgt aus § 0 Abs. 0, [REF] ; es entspricht der Billigkeit, der Antragstellerin auch die außergerichtlichen Kosten der Beigeladenen aufzuerlegen, weil diese einen Antrag gestellt und sich damit selbst einem Kostenrisiko ausgesetzt hat .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Baunachbarstreit und nachbarschützende Normen/Rücksichtnahme, aber keine Aussagen speziell zu Carport, Genehmigungspflicht oder Mitteilungspflichten – daher nur teilweise einschlägig."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas als allein statthafte Anhörungsrüge auszulegende Rechtsmittel des Klägers ist gemäß § 0a Abs. 0 Satz 0 VwGO als unzulässig zu verwerfen, weil es nicht in der gesetzlichen Form erhoben ist. Der Antragsteller hat entgegen § 0a Abs. 0 Satz 0 VwGO nicht dargelegt, dass der Senat in dem Beschluss vom [DATE] ‒ [REF] seinen Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat.\n\nFall-Text (gekürzt):\nTenor Die Anhörungsrüge des Antragstellers gegen den Beschluss des Senats vom [DATE] wird verworfen. Der Antragsteller trägt die Kosten des Verfahrens.\nDer Antragsteller hat entgegen § 0a Abs. 0 Satz 0 VwGO nicht dargelegt, dass der Senat in dem Beschluss vom [DATE] 0 E 0/0 seinen Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat. Er hat nicht aufgezeigt, dass der Senat entscheidungserhebliches Vorbringen in dem Beschwerdeverfahren gegen die Ablehnung von Prozesskostenhilfe für das erstinstanzliche Verfahren des vorläufigen Rechtsschutzes nicht zur Kenntnis genommen oder nicht in Erwägung gezogen hat. Soweit sich aus der Anhörungsrüge ergibt, dass der Antragsteller die angegriffene Entscheidung in der Sache für unrichtig hält, führt dies nicht auf eine Gehörsverletzung. Der Anspruch auf rechtliches Gehör ist nicht verletzt, wenn das Gericht dem zur Kenntnis genommenen und in Erwägung gezogenen Vorbringen nicht folgt, sondern aus Gründen des materiellen Rechts oder des Prozessrechts zu einem anderen Ergebnis gelangt, als der Beteiligte es für richtig hält.\nDer Senat sieht davon ab, die von dem Antragsteller ausdrücklich als solche bezeichnete Anhörungsrüge insoweit als außerordentlichen Rechtsbehelf der Gegenvorstellung zu behandeln. Ungeachtet der Frage der Statthaftigkeit einer solchen Gegenvorstellung neben der gesetzlich geregelten Anhörungsrüge nach § 0a VwGO,\nvgl. hierzu BVerwG, Beschlüsse vom [DATE] 0 KSt [DATE] NVwZ-RR [DATE] , 0 = juris, Rn. 0 f., vom [DATE] 0 B [DATE] , juris, Rn. 0, und vom [DATE] 0 B [DATE] , juris, Rn. 0 f., Wysk, in: ders. , VwGO, 0. Auflage [DATE] , § 0 Rn. 0,\nhätte eine solche jedenfalls deshalb keinen Erfolg, weil keine der Gründe von dem Antragsteller geltend gemacht oder sonst ersichtlich sind, aus denen in der Rechtsprechung die Gegenvorstellung gegen rechtskräftige Entscheidungen für denkbar gehalten wird.\nDie angegriffene Entscheidung widerspricht insbesondere nicht offensichtlich dem Gesetz, weil sie ‒ wie der Antragsteller meint ‒ nicht berücksichtigt habe, dass die Rechtsverteidigung zweifelsfrei notwendig sei, nachdem er im Verfahren vor dem Landgericht zu etwas aufgefordert worden sei, was von niemandem erfüllt werden könne. Dieser Einwand ist auf dem ordentlichen Rechtsweg, naheliegenderweise als Antwort auf die auf dem Verwaltungsrechtsweg nicht angreifbare richterliche Verfügung in einem aktienrechtlichen Verfahren vor dem Landgericht, geltend zu machen. Eine Notwendigkeit der Rechtsverteidigung vor den hierzu nicht berufenen Verwaltungsgerichten ergibt sich daraus nicht.\nIn diesem Zusammenhang weist der Senat zum einen darauf hin, dass die Kostenentscheidung in dem angegriffenen Beschluss den gesetzlichen Vorgaben entspricht , zum anderen darauf, dass bei einer wie hier Verwerfung der Beschwerde gegen die Versagung von Prozesskostenhilfe für das erstinstanzliche Verfahren eine Gerichtsgebühr in Höhe von 0 EUR anfällt .\nDie Kostenentscheidung beruht auf § 0 Abs. 0 VwGO. Auch insoweit gibt das Vorbringen des Antragstellers Anlass zu dem Hinweis, dass bei einer wie hier vollständigen Verwerfung oder Zurückweisung einer Anhörungsrüge nach § 0a VwGO ebenfalls eine Gerichtsgebühr in Höhe von 0 EUR anfällt .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Beschluss verwirft die allein statthafte Anhörungsrüge mangels Darlegung einer entscheidungserheblichen Gehörsverletzung (§ 0a VwGO); entspricht exakt der Query-Konstellation."
+  }
+}

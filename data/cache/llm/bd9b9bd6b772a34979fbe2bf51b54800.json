@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor einigen Monaten eine Nebenkostenabrechnung von meinem Vermieter erhalten, die fast doppelt so hoch war wie im Vorjahr. Viele Positionen sind mir unklar und ich habe das Gefühl, dass einige Kosten nicht rechtmäßig sind. Ich habe bereits Widerspruch eingelegt, aber keine Antwort erhalten. Was kann ich tun?\n\nFall-Text (gekürzt):\nTenor 0. Es wird festgestellt, dass das Vertragsverhältnis der Parteien über den Telefonanschluss Call & Surf Comfort /Standard zunächst unter der Adresse A. Weg in N., dann Istraße in N. am [DATE] durch Kündigung beendet worden ist und 0. Durch den Umzug des Klägers vom A. Weg in N. in die Istr. in N. kein neues Vertragsverhältnis begründet worden ist, 0. Die Beklagte wird verurteilt, 0 EUR an Nebenkosten an den Kläger zu zahlen. 0. Die Beklagte trägt die Kosten des Rechtsstreits. 0. Das Urteil ist vorläufig vollstreckbar.\nEs wird festgestellt, dass das Vertragsverhältnis der Parteien über den Telefonanschluss Call & Surf Comfort /Standard zunächst unter der Adresse A. Weg in N., dann Istraße in N. am [DATE] durch Kündigung beendet worden ist und\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft die Kündigung eines Telefonvertrags, nicht mietrechtliche Nebenkostenabrechnungen. Daher für die gestellte Frage nicht einschlägig."
+  }
+}

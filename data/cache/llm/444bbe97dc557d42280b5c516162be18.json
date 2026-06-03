@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe online ein paar gebrauchte Schuhe gekauft, die als kaum getragen beschrieben wurden. Bei der Ankunft war ich schockiert, wie abgenutzt sie tatsächlich waren. Der Verkäufer behauptet, ich hätte beim Kauf das Risiko akzeptiert und kann mir nicht entgegenkommen.\n\nFall-Text (gekürzt):\nTenor 0. Auf die Revision des Angeklagten wird das Urteil des Landgerichts Frankfurt am Main vom [DATE] , soweit er verurteilt wurde, im Strafausspruch mit den zugehörigen Feststellungen aufgehoben. 0. Im Umfang der Aufhebung wird die Sache zu neuer Verhandlung und Entscheidung, auch über die Kosten des Rechtsmittels und die der Nebenklägerin insoweit entstandenen notwendigen Auslagen, an eine allgemeine Strafkammer des Landgerichts zurückverwiesen. 0. Die weiter gehende Revision wird verworfen. Gründe\nDas Landgericht hat den Angeklagten wegen gefährlicher Körperverletzung zu einer Freiheitsstrafe von fünf Jahren und neun Monaten verurteilt und im Übrigen freigesprochen. Es hat zudem bestimmt, dass für die \"überlange Verfahrensdauer\" vier Monate Freiheitsstrafe als vollstreckt gelten. Gegen die Verurteilung richtet sich die auf die Verletzung formellen und materiellen Rechts gestützte Revision des Angeklagten. Das Rechtsmittel führt zur Aufhebung des Strafausspruchs; im Übrigen ist es unbegründet .\nDa die Revision mit der Sachrüge hinsichtlich des Strafausspruchs durchdringt, bedarf es keiner Entscheidung über die nicht weitergehenden Verfahrensrügen.\nDas Urteil unterliegt im Strafausspruch der Aufhebung. Die getroffenen Feststellungen belegen die Voraussetzungen einer gefährlichen Körperverletzung gemäß [REF] , nicht hingegen gemäß [REF] .\nIm Ausgangspunkt zutreffend hat das Landgericht ausgeführt, dass ein Straßenschuh von üblicher Beschaffenheit regelmäßig als gefährliches Werkzeug anzusehen sei, wenn damit einem Menschen gegen den Kopf getreten wird . Ob diese Voraussetzungen hier gegeben sind, lässt sich den Urteilsgründen nicht zweifelsfrei entnehmen. Einerseits stellt die Strafkammer ohne weitere Beschreibung fest, der Angeklagte habe der nach vorn gebeugten Geschädigten mit dem \"beschuhten Fuß” ins Gesicht getreten, worauf sie nach hinten umgefallen sei; andererseits führt das Landgericht im Rahmen der rechtlichen Würdigung aus, dass \"davon auszugehen\" sei, die Schuhe des Angeklagten \"in Form von Lederslippern\" hätten \"die Gefährlichkeit des wuchtigen Tritts mit dem Fuß noch erhöht [...], weil das schwungvolle Auftreten der festen Sohle auf das Gesicht/den Kopf [...] geeignet ist, gefährliche Verletzungen hervorzurufen\". Weder die Beschaffenheit der vom Angeklagten getragenen Schuhe noch deren konkreter Einsatz ist somit nachvollziehbar belegt.\nAuf den Schuldspruch wirkt sich dieser Rechtsfehler nicht aus. Das Landgericht hat den Angeklagten rechtsfehlerfrei der gefährlichen Körperverletzung gemäß [REF] schuldig gesprochen. Da die Strafkammer jedoch sowohl bei der Strafrahmenwahl als auch bei der konkreten Strafe zu Lasten des Angeklagten berücksichtigt hat, beide Tatbestandsvarianten der gefährlichen Körperverletzung verwirklicht zu haben, ist das Urteil im Strafausspruch aufzuheben.\nDie Kompensationsentscheidung, die keinen Rechtsfehler zum Nachteil des Angeklagten erkennen lässt, wird von der Teilaufhebung des Urteils nicht erfasst .\nEin die Zuständigkeit des Schwurgerichts begründender Tatvorwurf steht nicht mehr in Frage; der Senat verweist die Sache entsprechend [REF] deshalb an eine allgemeine Strafkammer des Landgerichts zurück. Fischer Roggenbuck Eschelbach Zeng Bartel\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Strafrechtlicher Fall (gefährliche Körperverletzung/Strafausspruch). Keine Aussage zu Kaufrecht, Gewährleistung oder Täuschung beim Online-Kauf gebrauchter Schuhe."
+  }
+}

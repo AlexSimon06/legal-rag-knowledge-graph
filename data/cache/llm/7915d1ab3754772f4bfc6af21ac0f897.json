@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDas Ausschlusskriterium „Siedlungsbereiche “ hält rechtlicher Überprüfung ebenso stand wie das Ausschlusskriterium „Naturschutzgebiete“. Erstgenanntes bedarf keiner weiteren Begründung. Dass neben dem Ausschlusskriterium „Siedlungsbereiche “ mit einem Mindestabstand von 0 m das weitere Ausschlusskriterium „ Einzelhäuser und Splittersiedlungen “ mit einem Mindestabstand von 0 m festgesetzt wurde, letztere also anders und wie Einzelhäuser behandelt werden, ist entgegen der Annahme der Antragstellerin rechtlich nicht zu beanstanden. Der Antragsgegner hat hierzu auf S. 0 seines Fachbeitrags ausgeführt, bei den im Landkreis anzutreffenden Splitter und Streusiedlungen wäre ein Abstand von 0 m zum Siedlungsbereich zu weit reichend, zumal die Regelungen des BauGB dazu beitrügen, dass derartige Ansiedlungen nicht ausgebaut und fortentwickelt würden. Mit diesen Abstandskriterien bewegt sich der Antragsgegner im Rahmen des Anerkannten und Vertretbaren . Zum Ausschlusskriterium „Naturschutzgebiete“ weist der Antragsgegner in seiner Begründung zutreffend darauf hin, dass Windenergieanlagen in hohem Maße geeignet sind, verschiedene Schutzgüter von Naturschutzgebieten zu beschädigen oder gar zu zerstören, in Naturschutzgebieten indes Handlungen, die etwa zu einer Zerstörung oder Beschädigung des Gebiets oder seiner Bestandteile führen können, nach Maßgabe näherer Bestimmungen verboten sind . Eine von der Antragstellerin geforderte Einzelfallprüfung ist insoweit nicht geboten. Entsprechendes gilt in Bezug auf Vorranggebiete für Natur und Landschaft. Wie der Antragsgegner zutreffend ausführt , sind Errichtung und Betrieb von Windenergieanlagen in einem ausgewiesenen Vorranggebiet für Natur und Landschaft mit der Zweckbestimmung der Gebietsausweisung nicht vereinbar.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt rechtliche Kriterien für Windenergieanlagen in Bezug auf Siedlungs- und Naturschutzgebiete.",
+    "bm25_query": "Ausschlusskriterien Windenergieanlagen Siedlungsbereiche Naturschutzgebiete",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Windenergieanlagen",
+      "Naturschutzgebiete",
+      "Baugesetzbuch",
+      "Abstandskriterien",
+      "Vorranggebiete"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Umweltrecht und Naturschutz",
+      "Bau- und Planungsrecht",
+      "Erneuerbare Energien und Windkraft"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

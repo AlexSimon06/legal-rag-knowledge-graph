@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor Auf die Rechtsbeschwerde des Klägers wird der Beschluss der 0. Zivilkammer des Landgerichts Essen vom [DATE] aufgehoben. Die Sache wird zur erneuten Entscheidung, auch über die Kosten des Rechtsbeschwerdeverfahrens, an das Berufungsgericht zurückverwiesen. Der Wert des Rechtsbeschwerdeverfahrens beträgt 0 €. Gründe I.\nDas Amtsgericht hat die Klage abgewiesen und den Streitwert auf 0 € festgesetzt. Eine Entscheidung über die Zulassung der Berufung hat das Amtsgericht nicht getroffen.\nDas Landgericht hat die Berufung des Klägers als unzulässig verworfen. Zur Begründung hat es ausgeführt, die Beschwer des Klägers betrage allenfalls 0 € und übersteige damit den in [REF] vorgeschriebenen Wert des Beschwerdegegenstandes von 0 € nicht. Denn der Sache nach handele es sich um eine Klage auf Mängelbeseitigung, bei der die Beschwer dem dreieinhalbfachen Jahresbetrag der angemessenen Mietminderung entspreche. Dieser Betrag übersteige hier die Wertgrenze von 0 € nicht.\nDie Rechtsbeschwerde ist gemäß § 0 Abs. 0 Satz 0, [REF] statthaft. Sie ist auch nach [REF] zulässig, weil gemäß den nachstehenden Ausführungen die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des Rechtsbeschwerdegerichts erfordert.\nDie Rechtsbeschwerde ist begründet. Das Berufungsgericht hat die Berufung des Klägers zu Unrecht nach [REF] als unzulässig verworfen, weil es die Entscheidung des Amtsgerichts, ob die Voraussetzungen für die Zulassung der Berufung nach [REF] erfüllt sind, nicht nachgeholt hat.\nHat das erstinstanzliche Gericht keine Veranlassung gesehen, die Berufung nach [REF] zuzulassen, weil es den Streitwert auf über 0 € festgesetzt hat und deswegen davon ausgegangen ist, dass der Wert des Beschwerdegegenstandes nach [REF] für die unterlegene Partei überschritten ist, hält aber das Berufungsgericht diesen Wert für nicht erreicht, hat das Berufungsgericht, das insoweit nicht an die Streitwertfestsetzung des Erstgerichts gebunden ist, die Entscheidung über die Zulassung der Berufung nachzuholen. Denn die unterschiedliche Bewertung der Beschwer darf nicht zu Lasten der Partei gehen .\nSo verhält es sich im Streitfall. Das Amtsgericht hat den Streitwert auf 0 € festgesetzt und hatte daher aus seiner Sicht keine Veranlassung, über die Zulassung der Berufung zu befinden. Da das Landgericht den Wert des Beschwerdegegenstandes gemäß [REF] für nicht erreicht hält, hätte es die Entscheidung des Amtsgerichts über die Zulassung der Berufung nachholen müssen.\nNach allem kann der angefochtene Beschluss keinen Bestand haben. Er ist aufzuheben, um dem Berufungsgericht Gelegenheit zu geben, über die Zulassung der Berufung zu entscheiden. Dr. Milger Dr. Achilles Dr. Schneider Dr. Bünger Kosziol\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Zivilprozess (Berufungszulassung/Beschwer nach ZPO), nicht Verwaltungsrecht. Keine Aussage zum Auffangstreitwert im vorläufigen Rechtsschutz oder zur VGH BW‑Rechtsprechung."
+  }
+}

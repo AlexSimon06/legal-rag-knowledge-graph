@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nNach Erkenntnissen des Hohen Flüchtlingskommissars der Vereinten Nationen und der christlichen Hilfsorganisation Open Doors führt eine öffentliche Konversion zum Christentum im Irak wahrscheinlich zu Ausgrenzung und/oder Gewalt durch die Gemeinschaft, die Familie des Betroffenen oder seinen Stamm , ferner durch islamistische bewaffnete Gruppen. Konvertiten würden ihre Konversion in Anbetracht der ihnen gegenüber weit verbreiteten Feindseligkeit geheim halten, zumal Familien und Stämme die Konversion eines ihrer Mitglieder wahrscheinlich als Verletzung ihrer kollektiven „Ehre“ ansähen. Sie würden riskieren, ihre Erbschaftsrechte zu verlieren sowie das Recht auf und die Mittel für eine Eheschließung. Es wird weitergehend angeführt, dass im [DATE] ein Konvertit zum Christentum von seinem Schwiegervater getötet worden sei, nachdem dieser von seiner Konversion Kenntnis erlangt habe , Anfragebeantwortung zum Irak: Rechtliche Folgen bei Konversion eines Sunniten zu christlicher Gemeinschaft [...] [a-0], [DATE] ).\n\nFall-Text (gekürzt):\nTenor Die Beklagte wird unter Aufhebung von Ziffer 0 des Bescheides des Bundesamtes vom [DATE] verpflichtet, festzustellen, dass beim Kläger die Voraussetzungen des [REF] hinsichtlich Syriens vorliegen.Die Kosten des Verfahrens, in dem Gerichtskosten nicht erhoben werden, trägt die Beklagte.Das Urteil ist hinsichtlich der Kosten vorläufig vollstreckbar.Die Beklagte kann die Vollstreckung durch Sicherheitsleistung oder Hinterlegung eines Betrages in Höhe von 0 % des auf Grund des Urteils vollstreckbaren Betrages abwenden, wenn nicht der Kläger zuvor Sicherheit in Höhe von 0% des jeweils beizutreibenden Betrages leistet.\nDer Kläger ist syrischer Staatsangehöriger christlichen Glaubens, der im [DATE] in das Bundesgebiet einreiste. Er stellte am [DATE] seinen Asylantrag und wurde am [DATE] in Dortmund vom Bundesamt angehört.\nMit Bescheid vom [DATE] lehnte die Beklagte den Asylantrag ab, stellte aber zugleich fest, dass hinsichtlich Syriens ein Abschiebungsverbot nach [REF] vorliege. Zur Begründung wird bezogen auf [REF] lediglich ausgeführt, dass gemessen am Vorbringen des Klägers dessen Voraussetzungen nicht vorlägen.\ndie Beklagte unter teilweiser Aufhebung des Bescheides des Bundesamtes vom [DATE] zu verpflichten festzustellen, dass die Voraussetzungen des [REF] es in der Person des Klägers vorliegen.\nWegen der weiteren Einzelheiten des Sach und Streitstandes wird auf den Inhalt der Gerichtsakten und des beigezogenen Verwaltungsvorgangs der Beklagten Bezug genommen.\nDie zulässige Klage, über die trotz Ausbleibens der ordnungsgemäß geladenen Beklagten in der mündlichen Verhandlung nach Maßgabe des [REF] entschieden werden kann, ist begründet.\nDer Kläger hat zu dem gemäß [REF] maßgeblichen Zeitpunkt der mündlichen Verhandlung einen Anspruch auf die Feststellung, dass in seiner Person die Voraussetzungen auf Zuerkennung der Flüchtlingseigenschaft gemäß [REF] , 0 Abs. 0 AsylVfG vorliegen .\nDie Kammer schließt sich bei dieser Entscheidung der Rechtsprechung des Oberverwaltungsgerichts für das Land Nordrhein-Westfalen in tatsächlicher Hinsicht an und geht davon aus, dass syrische Asylantragsteller bei Rückkehr nach Syrien beachtlich wahrscheinlich der Gefahr von Folter oder unmenschlicher oder erniedrigender Behandlung ausgesetzt sind,\nAllerdings schließt sich die Kammer nicht der rechtlichen Bewertung in der Rechtsprechung des 0. Senats an, wonach die drohende Misshandlung keine politische Verfolgung darstelle.\ndie misshandelnde Inanspruchnahme eines Menschen als bloße Auskunftsperson politischer Verfolgung darstellt, wenn sich der handelnde Staat von dieser Person Informationen über Personen oder Gruppen erhofft, die ihrerseits Objekte politischer Verfolgung sind.\nwonach zwar Misshandlungen beachtlich wahrscheinlich seien, es aber lebensfremd sei anzunehmen, der syrische Staat, dessen Machthaber gegen Aufständische um das politische und physische Überleben kämpfen und dabei bereits die Kontrolle über erhebliche Landesteile verloren haben, hätte Veranlassung und Ressourcen, alle zurückgeführten unpolitischen Asylbewerber ohne erkennbaren individuellen Grund aus den in [REF] genannten Gründen zu verfolgen. Insbesondere ist nicht ersichtlich, aus welchen nicht asylrelevanten Gründen die Verfolgungshandlungen gegenüber rückkehrenden Asylantragstellern vorgenommen werden sollen.\nUnabhängig hiervon kann die Argumentation auch strukturell nicht überzeugen, weil in nicht nachvollziehbarer Weise der Aspekt vorhandener Ressourcen mit der Verfolgungsmotivation verknüpft wird.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Betrifft Syrien und allgemeine asylrechtliche Bewertung politischer Verfolgung; keine Aussage zu Irak oder zur Lage von Konvertiten. Nur entfernte thematische Nähe."
+  }
+}

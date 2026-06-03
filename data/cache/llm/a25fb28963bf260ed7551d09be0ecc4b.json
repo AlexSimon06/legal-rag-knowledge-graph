@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch wollte meine Wohnung untervermieten, weil ich für ein paar Monate ins Ausland gehe. Mein Vermieter hat jedoch ohne Begründung abgelehnt, obwohl ich das Anrecht auf Untervermietung gemäß dem Mietvertrag habe. Jetzt fühle ich mich in meiner Entscheidungsfreiheit eingeschränkt und frage mich, ob das rechtens ist.\n\nFall-Text (gekürzt):\nTenor 0. Der Streitwert für das Berufungsverfahren wird auf 0 € festgesetzt. 0. Der Senat beabsichtigt, die Berufung der Beklagten durch Beschluss gemäß [REF] zurückzuweisen. Ihr wird Gelegenheit zur Stellungnahme und zur eventuellen Rücknahme der Berufung aus Kostengründen binnen 0 Wochen ab Zustellung dieses Beschlusses gegeben. Gründe\nDie Rechtssache dürfte keine grundsätzliche Bedeutung haben und eine Entscheidung des Berufungsgerichts zur Fortbildung des Rechts oder der Sicherung einer einheitlichen Rechtsprechung nicht erforderlich sein.\nDie Berufung hat nach vorläufiger Beurteilung aus den auch dem Berufungsvorbringen gegenüber zutreffenden Gründen des angefochtenen Urteils auch keine Aussicht auf Erfolg:\nDie Beklagte wendet sich nicht gegen die Mängelbeseitigungskosten von 0 € netto, sondern allein gegen die Zuerkennung auch der Umsatzsteuer in Höhe von 0 €. Sie beruft sich insoweit auf eine im Mietrecht ergangene Entscheidung des Kammergerichts sowie eine Entscheidung des 0. Zivilsenats des OLG München, wonach Umsatzsteuer bei fiktiver Abrechnung ohne tatsächliche Durchführung der Mangelbeseitigung nach [REF] n. F. nicht beansprucht werden könne.\nEs besteht jedoch weder Anlass, die angefochtene Entscheidung des Landgerichts abzuändern, noch durch Urteil zu entscheiden und die Revision zuzulassen. 0 Die im Mietrecht ergangene Entscheidung des Kammergerichts , selbst wenn ihr zu folgen wäre, hat jedenfalls im Werkvertragsrecht keine Bedeutung. Soweit im Werkvertragsrecht nämlich der Ersatz der Kosten für die vom Werkunternehmer unterlassene Mangelbeseitigung geltend gemacht wird, geht es der Sache nach um die Herstellung der vertraglich geschuldeten Leistung. [REF] n. F., der die Geltendmachung der Umsatzsteuer ausschließt, wenn die Reparatur noch nicht durchgeführt ist, also abstrakt nach Kostenvoranschlag oder Schadensgutachten abgerechnet wird, bezieht sich nach seinem eindeutigen Wortlaut dagegen nur auf Sachbeschädigungen. Nach der ständigen Senatsrechtsprechung ist die Umsatzsteuer daher bei der Ermittlung der voraussichtlichen Mangelbeseitigungskosten im Werkvertragsrecht, sofern der Bauherr nicht vorsteuerabzugsberechtigt ist, auch nach Inkrafttreten des [REF] mit einzubeziehen. Diese Senatsrechtssprechung steht im Einklang mit der Rechtsprechung anderer Oberlandesgerichte, die, soweit ersichtlich, in Urteilsanmerkungen und in der Kommentarliteratur, durchweg Zustimmung erfahren hat . 0 Soweit das OLG Frankfurt nach seinem Leitsatz Nr. 0 im Urteil vom [DATE] die gegenteilige Auffassung zu vertreten scheint, kam es in dem dortigen Fall allerdings nicht darauf an, sodass es auch an einer Begründung fehlt . Soweit der 0. Zivilsenat des OLG München, worauf die Beklagte sich beruft, ebenfalls die gegenteilige Auffassung vertreten hatte , ist die unter Bezug genommene Kommentarliteratur und damit auch die vom 0. Zivilsenat gegebene Begründung überholt . Nach alledem sieht der Senat keinen Anlass, durch eine Entscheidung durch Berufungsurteil die Revision zu ermöglichen.\nHierzu besteht im Übrigen schon deshalb kein Anlass, weil es um Ansprüche aus einem Bauvertrag aus dem Jahre [DATE] bzw. um Mängel an einem im [DATE] fertig gestellten Bauvorhaben geht, mithin das \"alte Recht\" vor dem Inkrafttreten des [REF] n. F. anzuwenden ist. Nach altem Recht ist die Mehrwertsteuer aber ohnehin geschuldet . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Umsatzsteuer bei fiktiver Mängelbeseitigung im Werkvertragsrecht; kein Bezug zum mietrechtlichen Recht auf Untervermietung oder zur Verweigerung der Zustimmung."
+  }
+}

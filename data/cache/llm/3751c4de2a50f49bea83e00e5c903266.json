@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine E-Mail bekommen, in der steht, ich habe gewonnen, aber ich muss vorher Geld überweisen. Ist das seriös?\n\nFall-Text (gekürzt):\nNachdem die Beschwerdeführerin dem Bundeswahlleiter mit E-Mails vom 0. und [DATE] ihre Teilnahme an der Wahl zum 0. Deutschen Bundestag angezeigt hatte, entschied der Bundeswahlausschuss am [DATE] , dass sie nicht als Partei anerkannt werde. Die formellen Voraussetzungen des [REF] seien nicht erfüllt, da die Beteiligungsanzeige weder form noch fristgerecht eingereicht worden sei. Satzung und Programm seien nicht vorgelegt worden.\nHiergegen hat die Beschwerdeführerin mit E-Mail vom [DATE] \"Verfassungsbeschwerde\" erhoben, deren Begründung sie mit einem Fax vom [DATE] und einer E-Mail vom selben Tag wiederholte und teilweise ergänzte.\nDas Schriftformerfordernis des [REF] verlangt, dass aus dem Schriftstück der Inhalt der Erklärung, die abgegeben werden soll, und die Person, von der sie ausgeht, hinreichend zuverlässig entnommen werden können. Nicht unbedingt notwendig ist die handschriftliche Unterzeichnung; der Urheber der Erklärung kann auch auf andere Weise angegeben werden . Die Übermittlung eines verfahrenseinleitenden Antrags per E-Mail genügt diesem Formerfordernis nicht .\nDanach fehlt es vorliegend an der Einhaltung des Schriftformerfordernisses, weil die Beschwerde zum einen am [DATE] per E-Mail erhoben wurde und zum anderen aus ihr auch nicht hervorgeht, von welcher die Beschwerdeführerin vertretenden natürlichen Person diese herrührt. Auch die weiteren nach Ablauf der Beschwerdefrist des [REF] eingegangenen Eingaben der Beschwerdeführerin vom [DATE] sind weder unterschrieben, noch lassen sie den Urheber dieser Erklärungen in sonstiger Weise erkennen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zum Schriftformerfordernis im Verfassungsprozess; kein Bezug zu Betrugs-E-Mails oder angeblichen Gewinnbenachrichtigungen."
+  }
+}

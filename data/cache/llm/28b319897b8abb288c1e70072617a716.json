@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nTenor Auf die sofortige Beschwerde der Schuldner wird der Durchsuchungsbeschluß des Amtsgerichts Hildesheim vom [DATE] auf Kosten der Gläubigerin geändert. Der Antrag der Gläubigerin auf Durchsuchung der Wohnung und der Behältnisse der Schuldner gem. [REF] vom [DATE] wird zurückgewiesen. Die Rechtsbeschwerde wird zugelassen. Gründe\nDie sofortige Beschwerde ist nach zutreffender Auffassung zulässig und begründet, weil jedenfalls die Vollstreckungsvoraussetzungen gem. [REF] , 0 ZPO fehlen.\nOb die Vollstreckungsvoraussetzungen vorliegen, ist im Rahmen der Prüfung eines Antrags auf Durchsuchung nach [REF] zu prüfen . Voraussetzung der Zwangsvollstreckung ist, daß gem. [REF] , 0 ZPO eine vollstreckbare Ausfertigung des Leistungsbescheides hergestellt wird. Inhalt und Form der Vollstreckungsklausel bestimmen sich dabei nach [REF] . Den dort genannten Anforderungen wird der vorliegende Leistungsbescheid nicht gerecht. 0 Die Vollstreckungsklausel ist zwar unterschrieben, aber nicht in zulässiger Weise gesiegelt. Gem. [REF] ist die Vollstreckungsklausel mit Dienstsiegel zu versehen. Dabei sind gewöhnliche Schwarzstempel zureichend, aber auch notwendig; ein nur eingedrucktes Siegel erfüllt die Voraussetzungen des [REF] nicht . Der Urkundsbeamte führt das Siegel bzw. den Stempel zum äußeren Zeichen seiner Vollmacht ; fehlt selbst ein einfacher Stempelabdruck, sind Zweifel an der Befugnis nicht auszuschließen. Nach Auffassung der Kammer gilt dies umso mehr, als unter Zuhilfenahme heute üblicher Computertechnik es keine Schwierigkeiten bereitet, ein eingedrucktes Siegel herzustellen; der Beweiswert eines solchen gedruckten Siegels geht damit völlig verloren. Soweit aufgrund einer weithin maschinellen Bearbeitung der Computer oder Formulardruck eines Siegels ausreichen soll, bedarf dies einer ausdrücklichen gesetzlichen Anordnung ; eine solche ist für den vorliegenden Regelungsbereich indes nicht ersichtlich. Als nicht erheblich sieht die Kammer damit den Einwand der Gläubigerin an, daß auch ohne Siegel in jedem Falle volle Gewißheit über die Herkunft der Urkunde bestehe und damit eine Siegelung im Wortsinne entbehrlich sei. Nach Auffassung der Kammer nämlich geht es nicht primär um die „Herkunft“ der Urkunde, sondern um den Nachweis, daß der jeweilig Unterzeichnende zur Herstellung einer vollstreckbaren Ausfertigung befugt ist und im Rahmen seiner Befugnis handelt. Die Handhabung der Gläubigerin reduziert die Siegelung auf eine Formalie, der keinerlei praktische Bedeutung mehr zukommen soll, soweit die Echtheit bzw. Herkunft von Urkunde und Klausel im übrigen außer Frage stehen. Nach der Argumentation der Gläubigerin könnte dann auf eine Siegelung ganz und stets verzichtet werden, weil sie eine überflüssige Förmelei darstellt. Eine solche Sichtweise entspricht offenkundig aber nicht der gesetzgeberischen Wertung. 0 [REF] sieht zudem vor, daß mit der Vollstreckungsklausel diejenige Partei ausdrücklich bezeichnet wird, zu deren Gunsten die vollstreckbare Ausfertigung erteilt wird; eine solche Angabe fehlt jedoch . Zwar meint die Kammer, daß im Interesse einer klaren und unmißverständlichen Handhabung auf die Angabe des begünstigten Gläubigers nicht verzichtet werden kann. Hierauf kommt es vor dem Hintergrund der unzureichenden Siegelung indes nicht entscheidend an.\nOffen bleiben kann letztlich auch, ob die Durchsuchung unverhältnismäßig erscheint. Aus Sicht der Kammer spricht allerdings viel dafür. Dabei unterstellt die Kammer nicht zu Gunsten der Schuldner, daß diese keinerlei Wertgegenstände besitzen, sondern gibt nur zu Bedenken, daß etwaige Wertgegenstände sich angesichts der schweren Erkrankung der Schuldner und deren Wohnung bei den Eltern nicht im Alleingewahrsam der Schuldner befinden werden, eine Pfändung daher nur nach Maßgabe des [REF] wird erfolgen können. Mit Blick auf die schweren gesundheitlichen Beeinträchtigungen, die nach Darstellung der Schuldnervertreter allein durch die Durchsuchung drohen, erscheint eine Durchsuchung dann nicht verhältnismäßig.\nDie Kosten der Beschwerde sind in analoger Anwendung des [REF] von der Gläubigerin zu tragen. Die Rechtsbeschwerde wird gem. [REF] wegen der grundsätzlichen Bedeutung der Rechtsfrage zugelassen. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=JURE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall zur Zwangsvollstreckungs-Durchsuchung nach ZPO (Vollstreckungsklausel/Siegel). Die Query betrifft polizeiliche Durchsuchung wegen Straftat nach StPO. Andere Rechtsgrundlage/Rechtsfrage."
+  }
+}

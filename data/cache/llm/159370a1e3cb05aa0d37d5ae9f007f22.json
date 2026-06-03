@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nInzwischen habe auch das BVA im Verfahren der Festlegungen für das Jahr [DATE] die vom Wissenschaftlichen Beirat erhobene Kritik als gerechtfertigt bezeichnet. Lediglich aufgrund einer Weisung des Bundesministeriums für Gesundheit habe das BVA das Berechnungsverfahren zum Umgang mit unvollständigen Versichertenepisoden in den Festlegungen nicht geändert. Der RSA als \"lernendes System\" rechtfertige es nach der Rechtsprechung des Bundessozialgerichts jedoch nicht, dass wissenschaftlich-mathematische Standards außer Acht gelassen und Berechnungsfehler fortgeschrieben werden, obwohl über Notwendigkeit und Art der Behebung des Fehlers wissenschaftlich Einigkeit bestehe. Das \"lernende System\" gehe gerade davon aus, dass Schwächen nach und nach beseitigt bzw. reduziert werden. Methodenfehler müssten deshalb, sobald sie erkannt sind, korrigiert werden. Sie könnten auch nicht deshalb zurückgestellt werden, weil die Bundesregierung möglicherweise andere Korrekturen beabsichtige und diese ggf. später zusammen mit der Frage der Annualisierung regeln wolle , denn es liege nicht im Ermessen des BVA, wann die Korrektur des Methodenfehlers gemäß [REF] vorzunehmen ist. Anders als es nach ihrer Ansicht der Senat im Urteil vom [DATE] L [REF] KL getan habe, könne einer Kasse nicht entgegengehalten werden, dass sie oder ihr Verband im Festlegungsverfahren der Jahre [DATE] und [DATE] den Methodenfehler nicht gerügt habe. Die Beklagte ging von der Rechtmäßigkeit der seinerzeit streitigen Zuweisungen für das Jahr [DATE] aus. Die dieser zu Grunde liegenden Festlegungen verstießen nicht gegen [REF] . Das BVA habe zur Klärung der Frage, wie die Ausgaben von Versicherten, die nicht an allen Tagen des Berichtsjahres versichert waren, in der Regression behandelt werden sollen, in einer Analyse verschiedene Varianten im Hinblick auf die Prognosegüte des Modells verglichen. Es seien vier Varianten jeweils alternativ mit Monats und Tageswerten durchgerechnet worden, nämlich a) mit Annualisierung, b) ohne Annualisierung mit Ganzjahreszuweisungen, c) mit Annualisierung und Kappung des Ausgaben bei 0 Euro und schließlich d) entsprechend den späteren Festlegungen. Das statistische Bestimmtheitsmaß R² habe den besten Wert für die Ganzjahreszuweisung erbracht; von dieser Berechnungsweise habe man aus rechtlichen Gründen Abstand genommen. Von den verbliebenen Varianten sei die in den Festlegungen gewählte mit den damals zur Verfügung stehenden Daten aus dem Jahr [DATE] geringfügig besser gewesen. Die ersten Festlegungen für das Ausgleichsjahr [DATE] , nach denen die Ausgaben Verstorbener nicht annualisiert worden seien, da es ansonsten zu einer Überschätzung der von ihnen verursachten Ausgaben gekommen wäre, seien auch von allen Anhörungspartnern mitgetragenen worden. Der Diskussion sei insbesondere auch in dieser Thematik eine intensive fachliche Auseinandersetzung über die in Betracht kommenden Umsetzungsmöglichkeiten vorausgegangen; von keinem Anhörungspartner sei die vom BVA vorgeschlagene Verfahrensweise infrage gestellt worden sei. Mit der Beschränkung der Hochrechnung auf die Leistungsausgaben von nicht verstorbenen Versicherten habe auch der Wissenschaftliche Beirat in seinem Gutachten zur Krankheitsauswahl vom [DATE] im Übrigen ein identisches Annualisierungsverfahren empfohlen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche über verschiedene Tools.",
+    "bm25_query": "BVA Festlegungen Kritik Berechnungsverfahren Methodenfehler",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Berechnungsverfahren",
+      "Methodenfehler",
+      "Versichertenepisoden",
+      "Prognosegüte",
+      "Krankheitsauswahl"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Sozialrecht und Gesundheitswesen",
+      "Verwaltungsrecht und Festlegungen",
+      "Statistik und Berechnungsverfahren im Sozialrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

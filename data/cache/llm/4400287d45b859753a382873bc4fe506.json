@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nGemäß [REF] ist mit einem Vermögensverfall eines Rechtsanwalts grundsätzlich eine Gefährdung der Interessen der Rechtssuchenden verbunden . Die Annahme der Gefährdung von Rechtssuchenden ist regelmäßig schon im Hinblick auf den Umgang des Rechtsanwalts mit Fremdgeldern und den darauf möglichen Zugriff von Gläubigern gerechtfertigt 0/0).\n\nFall-Text (gekürzt):\nTenor Der Antrag des Antragsgegners auf Gewährung von Wiedereinsetzung in den vorigen Stand gegen die Versäumung der Frist zur Einlegung des Einspruchs gegen den Versäumnisbeschluss vom [DATE] wird zurückgewiesen.\nDer Antrag des Antragsgegners vom [DATE] auf Wiedereinsetzung in den vorigen Stand war zurückzuweisen, weil der Antragsgegner nicht unverschuldet gehindert war, die Einspruchsfrist einzuhalten.\nDem Antragsgegner ist das Verschulden seines Prozessbevollmächtigten zuzurechnen. Dieser war verpflichtet, in eigener Verantwortung die Rechtsbehelfsmöglichkeiten zu prüfen und das Rechtsmittel form und fristgerecht einzulegen. Hieran war er auch nicht durch die unzweifelhaft fehlerhafte Rechtsmittelbelehrung des Versäumnisbeschlusses gehindert. Nach seine eigenen Angaben war ihm aufgefallen, \" dass entgegen der bisherigen Übung kein Einspruch möglich sein sollte\". Dies hätte ihn veranlassen müssen, die Richtigkeit der Rechtsmittelbelehrung zu prüfen und den für den Mandanten sichersten Weg zu wählen.\nAuch wenn die Fristversäumung auf einem Rechtsirrtum beruht, kann Wiedereinsetzung in den vorigen Stand nur bewilligt werden, wenn der Irrtum unverschuldet ist . Das war vorliegend nicht der Fall.\nGegen diesen Beschluss ist das Rechtsmittel der Beschwerde gegeben, wenn der Wert des Beschwerdegegenstandes 0 Euro übersteigt oder wenn das Gericht des ersten Rechtszugs die Beschwerde zugelassen hat. Beschwerdeberechtigt ist derjenige, dessen Rechte durch den Beschluss beeinträchtigt sind. Die Beschwerde ist bei dem Amtsgericht Familiengericht Krefeld, Nordwall 0, 0 Krefeld schriftlich in deutscher Sprache durch einen Rechtsanwalt einzulegen.\nDie Beschwerde muss spätestens innerhalb eines Monats nach der schriftlichen Bekanntgabe des Beschlusses bei dem Amtsgericht Familiengericht Krefeld eingegangen sein. Die Frist beginnt mit der schriftlichen Bekanntgabe des Beschlusses, spätestens mit Ablauf von fünf Monaten nach Erlass des Beschlusses. Fällt das Ende der Frist auf einen Sonntag, einen allgemeinen Feiertag oder Sonnabend, so endet die Frist mit Ablauf des nächsten Werktages.\nDie Beschwerde muss die Bezeichnung des angefochtenen Beschlusses sowie die Erklärung enthalten, dass Beschwerde gegen diesen Beschluss eingelegt wird. Sie ist zu unterzeichnen.\nDarüber hinaus muss der Beschwerdeführer einen bestimmten Sachantrag stellen und diesen begründen. Die Frist hierfür beträgt zwei Monate und beginnt mit der schriftlichen Bekanntgabe des Beschlusses, spätestens mit Ablauf von fünf Monaten nach Erlass des Beschlusses. Innerhalb dieser Frist müssen der Sachantrag sowie die Begründung unmittelbar bei dem Beschwerdegericht Oberlandesgericht Düsseldorf, Cecilienallee 0, 0 Düsseldorf eingegangen sein.\nDem Anwaltszwang unterliegen nicht Behörden und juristische Personen des öffentlichen Rechts einschließlich der von ihnen zur Erfüllung ihrer öffentlichen Aufgaben gebildeten Zusammenschlüsse sowie Beteiligte, die durch das Jugendamt als Beistand vertreten sind.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu Wiedereinsetzung/Fristversäumung und Zurechnung von Anwaltsverschulden; keine Thematik Vermögensverfall von Rechtsanwälten oder Gefährdung der Mandanteninteressen."
+  }
+}

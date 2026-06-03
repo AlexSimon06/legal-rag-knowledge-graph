@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEntgegen der Auffassung des Arbeitsgerichts und der Beklagten ist der Anspruch auch nicht verwirkt. 0 Zwar gelten auch im Arbeitsverhältnis die allgemeinen Grundsätze der Verwirkung ; es handelt sich um eine Einwendung die vom Arbeitsgericht von Amts wegen zu berücksichtigen ist. Danach verstößt die Geltendmachung eines Rechts dann gegen Treu und Glauben, 0 wenn der Gläubiger längere Zeit zu gewartet hat , 0 wenn der Schuldner nach dem Verhalten des Gläubigers davon ausgehen konnte, Ansprüche würden nicht mehr gestellt werden , und 0 er sich darauf eingestellt hat, nicht mehr in Anspruch genommen zu werden bzw. ihm aufgrund sonstiger besonderer Umstände nicht zuzumuten ist, sich auf den nunmehr geltenden Anspruch einzulassen ; vgl. BAG [DATE] , EZA § 0 BAT, zusätzliche Alters und Hinterbliebenenversorgung, 0; [DATE] , EZA [REF] erwirkung, Nr. 0; Schäfer, die Abwicklung des beendeten Arbeitsverhältnisses, Rz. 0 ff.; Dörner-Luczek-Wildschütz, Handbuch Arbeitsrecht, 0. Auflage, [DATE] , Rz. 0, S. 0). 0 Zwar kann zunächst davon ausgegangen werden, dass im Hinblick auf den Zeitablauf des so genannten Zeitmoment gegeben ist, weil die Klägerin in der Tat lange Zeit zugewartet hat, bis sie den Anspruch geltend gemacht hat. Allein aus dem Vorliegen des Zeitmoments folgt aber gerade nicht auch zusätzlich das Vorliegen des Umstandsmomentes. Die dritte Kammer des Landesarbeitsgerichts Rheinland-Pfalz hat im Verfahren [REF] durch Beschluss vom [DATE] völlig zu Recht darauf hingewiesen, dass für einen Rückschluss hinsichtlich des Umstandsmomentes das Vorbringen der Klägerin in der Klageschrift keinen Anhaltspunkt bietet. Auch das Vorbringen der Beklagten enthält danach keinen Hinweis auf ein Verhalten der Klägerin, dass einen Vertrauenstatbestand der Beklagten dahingehend hätte begründen können, die Klägerin werde von der Geltendmachung entsprechender Ansprüche absehen. Die Beklagte und die ihr folgend das erstinstanzliche Gericht leiten das Umstandsmoment allein aus der Zeitspanne der Beendigung des Arbeitsverhältnisses und der erstmaligen Geltendmachung des Anspruchs her. Dies mag im Einzelfall einmal zulässig sein , trifft vorliegend aber nicht zu. Die Klägerin war bei Beendigung des Arbeitsverhältnisses mit der Beklagten noch sehr jung. In diesem Alter machen sich die wenigsten Arbeitnehmer Gedanken über ihre Altersversorgung. Derartige Überlegungen setzen häufig erst im rentennahen Alter ein. Kein Arbeitgeber, der eine Altersversorgung schuldet, kann deshalb darauf vertrauen, ein auch lange Jahre insoweit untätig gebliebener Arbeitnehmer werde auf etwaige Versorgungsansprüche verzichten. Vorliegend kommt hinzu, dass der Beklagten aufgrund der Entscheidungen des Arbeitsgerichts Bonn und des Landesarbeitsgerichts Köln bekannt war, dass sie mit der Inanspruchnahme durch ehemalige Arbeitnehmer rechnen musste und die entsprechenden Ansprüche tatsächlich begründet waren. Von daher bestand aufgrund dieser Urteile keinerlei Veranlassung dafür, sich darauf einzustellen, nicht mehr in Anspruch genommen zu werden; es sind auch keine sonstigen besonderen Umstände gegeben, wonach es der Beklagten nicht zumutbar wäre, sich auf die nunmehr geltend gemachten Ansprüche einzulassen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query behandelt die Verwirkung von Ansprüchen im Arbeitsrecht, daher sind relevante Konzepte und Themen wichtig.",
+    "bm25_query": "Verwirkung Arbeitsrecht Anspruch Treu und Glauben",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Verwirkung",
+      "Treu und Glauben",
+      "Anspruchsverwirkung",
+      "Arbeitsrecht",
+      "Altersversorgung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Arbeitsrecht und Verwirkung",
+      "Anspruchsrecht im Arbeitsverhältnis"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

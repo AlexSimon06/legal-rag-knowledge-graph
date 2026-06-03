@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer Feststellungsantrag ist als sog. Globalantrag statthaft, denn er ist von einer abgeschlossenen Maßnahme losgelöst und auf die umfassende und alle denkbaren Fallgestaltungen einbeziehende gerichtliche Klärung einer Rechtsfrage gerichtet .\n\nFall-Text (gekürzt):\nDie Beschwerde der Klägerin und Beschwerdeführerin hat keinen Erfolg. Die Voraussetzungen für eine Zulassung der Revision wegen grundsätzlicher Bedeutung der Rechtssache nach [REF] oder wegen des Erfordernisses einer Entscheidung des Bundesfinanzhofs zur Sicherung einer einheitlichen Rechtsprechung nach [REF] oder wegen eines Verfahrensmangels gemäß [REF] liegen nicht vor oder sind nicht entsprechend den Anforderungen des [REF] dargelegt worden.\nSoweit die Klägerin die grundsätzliche Bedeutung daraus herzuleiten sucht, dass der Berichterstatter des entscheidenden Senats des Finanzgerichts im Erörterungstermin zum Ausdruck gebracht habe, die Klage werde Erfolg haben, während der Senat des FG die Klage anschließend abgewiesen habe, so ergibt sich die behauptete Äußerung des Berichterstatters nicht aus der Niederschrift zu dem Erörterungstermin.\nIm Übrigen ist in der Rechtsprechung geklärt, dass grundsätzlich keine unzulässige Überraschungsentscheidung vorliegt, wenn das FG in der abschließenden Entscheidung von der Rechtsauffassung des Berichterstatters abweicht, die dieser im Erörterungstermin geäußert hat .\nDie behauptete Divergenz zu dem BFH-Urteil vom [DATE] [REF] liegt nicht vor. Das FG ist entgegen der Ansicht der Klägerin nicht von dem Rechtssatz \"Die Arbeitsgemeinschaft kann keine Unternehmerin sein, wenn die tatsächliche Durchführung des Vertrages durch die Gesellschafter der Arbeitsgemeinschaft erfolgt\" ausgegangen.\nWird die Nichtzulassungsbeschwerde auf einen solchen Mangel gestützt, so bedarf es hierfür eines Vortrags der Tatsachen, die den Mangel schlüssig ergeben. Außerdem muss dargelegt werden, dass die angefochtene Entscheidung ausgehend von der insoweit maßgebenden materiell-rechtlichen Auffassung des FG auf dem geltend gemachten Verfahrensmangel beruhen kann, sie also ohne den Verfahrensmangel möglicherweise anders ausgefallen wäre .\nDie zahlreichen von der Klägerin als Verfahrensmängel gerügten Fehler sind entweder keine Verfahrensmängel i.S. von [REF] oder sie wurden nicht entsprechend den vorstehenden Anforderungen dargelegt oder sie liegen offensichtlich nicht vor.\nMit dem Vorbringen, das FG habe zu Unrecht die Steuerschuldnerschaft der Klägerin bejaht, es sei entgegen der Auffassung des FG Festsetzungsverjährung eingetreten und das FG habe Fehler bei der Beweiswürdigung begangen, macht die Klägerin keinen Zulassungsgrund i.S. von [REF] geltend. Denn eine etwaige fehlerhafte Rechtsanwendung im Einzelfall gehört nicht zu den dort aufgezählten Zulassungsgründen.\nGemäß [REF] wird von einer weiteren Begründung abgesehen, weil sie nicht geeignet ist, zur Klärung der Voraussetzungen beizutragen, unter denen eine Revision zuzulassen ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zur Nichtzulassungsbeschwerde im Steuerrecht; behandelt Zulassungsgründe/Verfahrensmängel, nicht die Statthaftigkeit eines Feststellungsantrags als Globalantrag."
+  }
+}

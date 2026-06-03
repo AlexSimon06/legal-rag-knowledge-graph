@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine neue Stelle angefangen und nach zwei Monaten heißt es, ich solle meine Überstunden aufschreiben, damit ich sie bezahlt bekomme. Ich habe in der ersten Zeit bereits viele Überstunden gemacht, aber mein Chef weigert sich, die Zahlungen zu leisten und sagt, ich solle einfach die Stunden nach vorne planen. Was kann ich dagegen tun?\n\nFall-Text (gekürzt):\nTenor 0. Die Berufung des Klägers gegen das Urteil des Arbeitsgerichts Köln vom [DATE] [REF] wird zurückgewiesen. 0. Der Kläger hat die Kosten der Berufung zu tragen. 0. Die Revision wird nicht zugelassen.\nDie Parteien streiten über Vergütungsansprüche für die Monate April bis [DATE] aus einem beendeten Arbeitsverhältnis. Von einer erneuten Darstellung des Sachverhalts wird gem. [REF] abgesehen. Das Arbeitsgericht hat die Klage mit Urteil vom [DATE] abgewiesen. Wegen seiner Begründung wird auf Blatt 0 ff. d. A. Bezug genommen.\nDas Rechtsmittel hat jedoch in der Sache keinen Erfolg. Dem Kläger stehen die geltend gemachten Vergütungsansprüche gegen die Beklagte nicht zu. Er hat gem. [REF] gegen die Beklagte keinen Anspruch auf Zahlung von 0 EUR brutto für die Zeit vom [DATE] . bis [DATE] .\nDas Arbeitsgericht hat zu Recht offengelassen, ob die Arbeitsverträge der Parteien vom [DATE] und [DATE] wirksam zustande gekommen sind oder wie beklagtenseits behauptet wird, nur zum Schein abgeschlossen wurden. Denn der geltend gemachte Vergütungsanspruch des Klägers scheitert bereits an der fehlenden Darlegung einer entsprechenden Arbeitsleistung durch den Kläger.\nDas Arbeitsgericht ist zutreffend davon ausgegangen, dass zunächst grundsätzlich der Arbeitgeber unter dem Gesichtspunkt der Einrede des nichterfüllten Vertrages gem. [REF] für seine Behauptung, der Arbeitnehmer habe innerhalb irgendwelcher Zeiträume nicht gearbeitet, die Darlegungs und Beweislast im Bestreitensfalle trägt. Es hat jedoch weiter zutreffend ausgeführt, dass dieser Grundsatz dann nicht eingreift, wenn es wie im vorliegenden Fall darum geht, ob der Kläger überhaupt für die Beklagte gearbeitet hat. In diesem Fall habe der Kläger zunächst substantiiert darzulegen, ob, was, wo und in welchem zeitlichen Umfang er für die Beklagte tätig gewesen sei. All dies lasse sich dem äußerst pauschalen Sachvortrag des Klägers jedoch nicht entnehmen.\nDieser zutreffenden Begründung des Arbeitsgerichts schließt sich das Berufungsgericht in vollem Umfang an. Die gegenteilige Rechtsauffassung des Klägers, allein die Beklagte sei darlegungs und beweisbelastet, und habe darlegen und beweisen müssen, dass der Kläger nicht gearbeitet habe, überzeugt nicht. Der Kläger beruft sich insoweit auf die vom Arbeitsgericht zutreffend angeführte grundsätzliche Beweislastverteilung bei der Berufung einer Partei auf die Einrede des [REF] . Verweigert der Arbeitgeber unter Berufung auf eine unzureichende Arbeitsleistung des Arbeitnehmers gem. [REF] die Zahlung der Vergütung, so ist er für die teilweise Nichterfüllung des Arbeitnehmers darlegungs und beweisbelastet . Dies gilt jedoch nicht einschränkungslos. Vielmehr kommt insoweit eine abgestufte Darlegungs und Beweislast zum Tragen. Wendet der Arbeitgeber ein, der Arbeitnehmer habe überhaupt keine Arbeit für ihn geleistet, so ist es Aufgabe des Arbeitnehmers, seine Arbeitsleistung nach Art, Ort und Umfang näher zu beschreiben oder zumindest konkrete Arbeitsangebote darzulegen. Erst danach muss sodann der Arbeitgeber auf der zweiten Stufe diesen Sachvortrag des Arbeitnehmers widerlegen und letztlich seinerseits darlegen und beweisen, an welchen Tagen der Arbeitnehmer nicht gearbeitet hat .\nDiesen Anforderungen genügt der Sachvortrag des Klägers auch in zweiter Instanz nicht. Der Kläger hat im Rahmen der Berufungsbegründung seinen pauschalen und unsubstantiierten Sachvortrag aus erster Instanz lediglich schlagwortartig wiederholt, ohne diesen trotz des Hinweises in der erstinstanzlichen Urteilsbegründung näher zu konkretisieren. Nach wie vor bleibt unklar, welche Arbeiten er an welchen Tagen in dem streitbefangenen Zeitraum für die Beklagte erbracht haben will. Dabei ist im Rahmen der abgestuften Darlegungs und Beweislastverteilung zu Lasten des Klägers im vorliegenden Fall zusätzlich zu berücksichtigen, dass er nach seinem eigenen Sachvortrag keine festen Arbeitszeiten hatte und auch das wöchentliche Stundenvolumen zwischen den Parteien nicht festgeschrieben war. Insbesondere bei einer derart freien Gestaltung der Vertragsbedingungen obliegt dem Kläger bei der Geltendmachung seiner Vergütungsansprüche eine gesteigerte Darlegungslast bezüglich der von ihm erbrachten Tätigkeiten. Schließlich war dem klägerischen Prozessbevollmächtigten auch trotz eines entsprechenden Hinweises des Gerichts in der mündlichen Verhandlung auf die nach wie vor fehlende Substantiierung seines Sachvortrages die Angabe weiterer konkreter Sachumstände bezüglich der behaupteten Arbeitsleistung des Klägers nicht möglich.\nDie Revision war gem. [REF] nicht zuzulassen. Insbesondere hatte die Rechtssache keine grundsätzliche Bedeutung, weil die Entscheidung auf den besonderen Umständen des Einzelfalles beruht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Regelt Darlegungs-/Beweislast bei Vergütungsansprüchen: Arbeitnehmer muss Zeiten/Tätigkeiten konkret darlegen. Trifft aber Überstundenvergütung/Freizeitausgleich nicht spezifisch."
+  }
+}

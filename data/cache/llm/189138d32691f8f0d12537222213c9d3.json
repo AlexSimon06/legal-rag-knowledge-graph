@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe vor zwei Wochen einen Bußgeldbescheid wegen Falschparkens bekommen, allerdings war ich zu der Zeit gar nicht in der Stadt, sondern auf Geschäftsreise. Ich habe nachgefragt, ob die Beamten einen Beweis für meine angebliche Tat haben, aber ich habe bisher keine Antwort erhalten. Nun möchte ich Widerspruch einlegen, weil ich mir sicher bin, dass es ein Fehler ist, weiß aber nicht genau, wie ich das machen soll.\n\nFall-Text (gekürzt):\nDem Betroffenen wird zur Last gelegt: \"Fehlender Nachweis über den Wesenstest für Ihren Hund des Gesetzes zur Vorsorge gegen die von Hunden ausgehenden Gefahren v. [DATE] in z.Zt.gültiger Fassung\" hat die Bußgeldbehörde gegen den Betroffenen folgende Bußgeldbescheide erlassen:\n[REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 € [REF] [DATE] 0 €\nDas Gericht entscheidet aufgrund des geltenden Opportunitätsprinzips nach pflichtgemäßem Ermessen unter Berücksichtigung des Verhältnismäßigkeitsgrundsatzes; eine Verpflichtung zur Anordnung von Erzwingungshaft besteht nicht ; KK-OWiG/Mitsch OWiG § 0 Rn. 0, zit.nach BeckOK OWiG/Nestler, 0. Ed. [DATE] , OWiG § 0 Rn. 0).\nHier steht der Anordnung von Erzwingungshaft wegen aller nach dem ersten Bußgeldbescheid angeordneten weiteren Bußgelder der Verhältnismäßigkeitsgrundsatz entgegen.\nGemäß § 0 Abs.0 HundeG LSA in der Fassung vom [DATE] darf ein Hund nach § 0 Abs. 0 gehalten werden, wenn die Hundehalterin oder der Hundehalter durch einen Wesenstest gemäß § 0 gegenüber der zuständigen Behörde nachgewiesen hat, dass der Hund zu sozialverträglichem Verhalten in der Lage ist, so dass von dem Hund keine Gefahren für die öffentliche Sicherheit ausgehen. Der Nachweis über den Wesenstest ist der zuständigen Behörde unbeschadet des § 0 Abs. 0 innerhalb von sechs Monaten ab Beginn der Haltung des Hundes vorzulegen. Über die Vorlage des Nachweises über den Wesenstest erteilt die zuständige Behörde eine Bescheinigung.\nGemäß § 0 Abs.0 Nr.0 HundeG LSA handelt ordnungswidrig, wer vorsätzlich oder fahrlässig entgegen § 0 Abs. 0 in Verbindung mit § 0 Abs. 0 Satz 0 einen gefährlichen Hund nach § 0 Abs. 0 Satz 0 ohne Nachweis eines Wesenstests hält.\nDie mit dem Bußgeldbescheid vom [DATE] geahndete Ordnungswidrigkeit endet erst mit dem Nachweis des Wesenstests gegenüber der Behörde oder der Beendigung des Hundehaltens; es handelt sich damit um eine Dauerordnungswidrigkeit, die grundsätzlich nur einmal zu ahnden ist. Allerdings wird die Auffassung vertreten, ein rechtskräftiges Urteil oder ein rechtskräftiger Bußgeldbescheid unterbreche die Dauerordnungswidrigkeit. Erfülle der Täter auch jetzt nicht seine Verpflichtung, beginne eine neue Tat, die wiederum geahndet werden könne . Diese Auffassung ist allerdings auf Kritik gestoßen.\nSo führt Schickedanz, Dauerordnungswidrigkeit und Verwaltungszwang, NJW [DATE] , 0, beck-online, zur Nichterfüllung verwaltungsrechtlicher Pflichten zutreffend aus: \"Es besteht die Möglichkeit, die Erfüllung der Pflichten durch Zwangsmaßnahmen nach den Verwaltungsvollstreckungsgesetzen zu erzwingen. Im Vordergrund der Verwaltungstätigkeit steht die Wahrung der Rechtsordnung mittels Herbeiführen und Aufrechterhalten rechtmäßiger Zustände; die Behörde darf sich nicht nach dem Prinzip “dulde und liquidiere” auf das Erlassen von Bußgeldbescheiden beschränken. Die Behörde hat vorrangig die Möglichkeiten der Verwaltungsvollstreckung zu nutzen. Andernfalls würde das Ahndungsmittel Bußgeld umfunktioniert zum Zwangsmittel; es handelt sich um eine zweckmissbräuchliche Ahndung, wenn die Verwaltungsbehörde als Bußgeldbehörde wiederholt tätig wird, wo sie als Erzwingungsbehörde nicht auf Ahndung, sondern auf Rechtsgeltung hinwirken müsste. Die Nichterfüllung verwaltungsrechtlicher Pflichten kann daher nur einmal geahndet oder bestraft werden, die Wiederherstellung der Rechtsordnung für die Zukunft hat nach dem Verwaltungsvollstreckungsrecht zu erfolgen. [REF] regelt das Verhältnis des Vollstreckungsrechts zum Straf und Bußgeldrecht dahin, dass Zwangsmittel auch neben Strafen oder Geldbußen festgesetzt werden können\nDas Halten eines sog. Listenhundes rechtfertigt die Annahme einer konkreten Gefahr . Während Maßnahmen zur Beseitigung der Gefahr naheliegen, liegt das Generieren von Bußgeldern bei einer solchen Gefahrenlage eher fern.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft HundeG/Wesenstest, Dauerordnungswidrigkeit und Erzwingungshaft; keine Relevanz für Falschparken oder das Einspruchsverfahren gegen einen Bußgeldbescheid."
+  }
+}

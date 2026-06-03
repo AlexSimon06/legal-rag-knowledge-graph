@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Versicherung hat meinen Schaden abgelehnt. Kann ich da noch etwas tun?\n\nFall-Text (gekürzt):\nTenor Auf die Berufung des Klägers wird das Urteil des Amtsgerichts Duisburg vom [DATE] [REF] abgeändert: Die Beklagte wird verurteilt, an den Kläger 0 DM nebst 0 % Zinsen seit dem [DATE] zu zahlen. Die Kosten des Rechtsstreits trägt die Beklagte.\nDer Kläger begehrt Restschadens nach einem Verkehrsunfall, den unstreitig der Versicherungsnehmer der Beklagten verschuldet hat. Die Beklagte hat dem Kläger lediglich Reparaturkosten und Wertminderung ersetzt. Der Kläger ist der Ansicht, er könne auf Neuwagenbasis abrechnen, was die Beklagte mit der Begründung ablehnt, es liege keine erhebliche Beschädigung vor.\nDas Amtsgericht hat die Klage nach Beweisaufnahme mit der Begründung abgewiesen, es handele sich um einen Schaden der bei einem Weiterverkauf nicht hätte offenbart werden müssen. In einem solchem Fall sei der Schaden nicht so erheblich, dass eine Abrechnung auf Neuwagenbasis möglich sei.\nMit seiner gegen dieses Urteil gerichteten, rechtzeitig eingelegten und begründeten Berufung verfolgt der Kläger unter Wiederholung und Ergänzung seines früheren Vorbringens seinen Antrag erster Instanz weiter.\nDer Kläger hat gegen die Beklagte einen Schadensersatzanspruch in Höhe von 0 DM. Entgegen der Ansicht des Amtsgerichts kann der Kläger nämlich auf Neuwagenbasis abrechnen.\nGrundsätzlich ist eine Abrechnung auf Neuwagenbasis möglich, wenn ein \"fast neuwertiges Fahrzeug\" aufgrund Kilometerleistung und Gebrauchsdauer vorliegt und ein erheblicher Schaden gegeben ist .\nDie ersten beiden Kriterien liegen bei der Kilometerleistung von 0 km und 0-tägigem Gebrauch vor, was zwischen den Parteien auch nicht streitig ist. Entgegen der Ansicht des Amtsgerichts liegt auch ein erheblicher Schaden vor.\nDie Grenze zwischen erheblichem und nicht erheblichem Schaden ist dort zu ziehen, wo beim Wiederverkauf auch ohne Frage des Käufers eine Offenbarungspflicht über Art und Umfang der Schäden besteht, d. h. bei solchen Beschädigungen, die ihrer Art nach beim Käufer deshalb für den Kaufabschluss maßgebend sind, weil sie das Risiko unfallbedingter, unentdeckter oder unzureichend reparierter Mängel erhöhen. Hiervon ist nach den Ausführungen des Sachverständigen bei seiner Anhörung vor dem Amtsgericht auszugehen. Der Sachverständige hat nämlich bekundet, dass es für die Reparatur erforderlich sei, erhebliche Eingriffe in die Rohkarosserie vorzunehmen. Es müssten nämlich unter anderem das Heckblech ausgebrannt sowie Schäden am Bodenblech und an der Seitenwand durch Herausziehen und Richten beseitigt werden. Auch wenn der Sachverständige weiter ausführt, dass die Instandsetzung durch eine entsprechende Fachwerkstatt einwandfrei durchgeführt werden kann, ist bei solchen Schweiß und Richtarbeiten das Risiko unfallbedingter Mängel, die unentdeckt bleiben oder unzureichend repariert werden, nicht auszuschließen, weshalb sie bei einem Weiterverkauf auch in Anbetracht dessen, dass die Reparaturkosten nach dem Sachverständigen 0 DM ausmachen und ein Minderwert von 0 DM festzustellen ist ohne Fragen zu offenbaren sind.\nDa der Restschaden von 0 DM von der Beklagten in seiner Höhe nicht bestritten worden ist, hat somit der Kläger einen Anspruch auf Schadenersatz in dieser Höhe.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Urteil zur Neuwagenabrechnung nach Verkehrsunfall; klärt „erheblicher Schaden“ und zeigt, dass Ablehnung der Haftpflichtversicherung unbegründet sein kann. Allgemeine Frage nur teilweise beantwortet."
+  }
+}

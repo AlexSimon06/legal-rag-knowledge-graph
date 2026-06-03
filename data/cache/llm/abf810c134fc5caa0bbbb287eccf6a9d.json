@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe eine Reise zu einem Konzert gebucht, aber das Konzert wurde aufgrund von Covid-19 abgesagt. Ich habe die Agentur kontaktiert und um eine Erstattung gebeten, doch sie bieten mir nur einen Gutschein an. Ich möchte mein Geld zurück und weiß nicht, ob ich das verlangen kann.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Antragstellerin gegen den Beschluss des Verwaltungsgerichts Hannover 0. Kammer vom [DATE] wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Beschwerdeverfahrens. Der Wert des Streitgegenstandes wird auf 0 Euro festgesetzt. Gründe\ndie Antragsgegnerin unter Aufhebung des Beschlusses des Verwaltungsgerichts Hannover im Wege der einstweiligen Anordnung zu verpflichten, die Antragstellerin von der Verpflichtung zur Teilnahme am Präsenzunterricht zu befreien und sie am Homeschooling teilnehmen zu lassen,\nDer für den Erlass der einstweiligen Anordnung erforderliche Anordnungsgrund, der von dem Antragsteller bzw. der Antragstellerin im Verfahren der einstweiligen Anordnung glaubhaft zu machen ist , liegt zum maßgeblichen Zeitpunkt der Entscheidung des Senats nicht vor. Nachdem die Antragsgegnerin unter dem [DATE] schriftlich zugesichert hat, der Antragstellerin aufgrund des im Landkreis E. erreichten Inzidenzwerts von 0 und mehr Neuinfektionen/0 Einwohnern mit dem COVID-0 Virus eine Befreiung vom Präsenzunterricht auf der Grundlage der Nr. 0b der neuen Vorgaben des F. zur Befreiung vom Präsenzunterricht im Härtefall zu erteilen, ist weder ersichtlich noch glaubhaft gemacht, dass die im einstweiligen Anordnungsverfahren begehrte Regelung notwendig ist, um wesentliche Nachteile abzuwenden. Da die Antragsteller eine prozessbeendende Erklärung auch nach rechtlichem Hinweis nicht abgegeben haben, ist die Entscheidung über die Beschwerde geboten.\nDie Streitwertfestsetzung beruht auf [REF] i.V.m. Ziffer 0 des Streitwertkatalogs für die Verwaltungsgerichtsbarkeit . Unter Berücksichtigung der mit dem Antrag verbundenen teilweisen Vorwegnahme der Hauptsache erachtet der Senat danach den Ansatz des vollen Auffangwertes von 0 Euro für angemessen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Verwaltungsrechtliche Entscheidung zur Befreiung vom Präsenzunterricht wegen COVID-19; keine Aussage zu Reiserecht, Erstattungsansprüchen oder Gutscheinlösung bei Konzert-/Reisebuchungen."
+  }
+}

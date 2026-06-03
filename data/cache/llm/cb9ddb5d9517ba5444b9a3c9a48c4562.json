@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nAuch die von der Klägerin befürchteten Kollisionen von Schiffen mit den Windenergieanlagen, in deren Folge es beispielsweise zu Ölverschmutzungen auch an den Stränden der Insel W. kommen könne, begründen keine Abwehrrechte der Klägerin. Zwar umfasst [REF] auch den Schutz vor Beeinträchtigungen des Rechts zum Betrieb öffentlicher Einrichtungen, soweit hierbei Angelegenheiten der örtlichen Gemeinschaft betroffen sind. Es ist aber bereits zweifelhaft, ob ein Strand der Inselgemeinde eine kommunale Einrichtung darstellt, welche durch ein Schiffsunglück in ihrer Funktionsfähigkeit erheblich in Mitleidenschaft gezogen werden könnte . Dies kann jedoch dahinstehen. Selbst unter Zugrundelegung der von der Klägerin vertretenen Auffassung, dass der Inselstrand als kommunale Einrichtung zu betrachten sei, ergibt sich keine Klagebefugnis. Denn bei einer Havarie und nachfolgenden Verschmutzung der Gewässer und der Strände durch potentiell schädliche Fracht ist das Risiko den Schiffen zuzuordnen. Nur die Ladung dieser Schiffe und nicht die Materialien der Windenergieanlagen führen im Falle einer Kollision zur Verunreinigung der Strände, so dass das Gefahrenpotential des Offshore-Windparks nicht mit demjenigen von anderen gefährlichen Anlagen zu vergleichen ist, welche ihr Gefahrgut in sich tragen, wie etwa Abfalldeponien . Die Windenergieanlagen liegen zudem außerhalb des Fahrwassers für große Schiffe, welche im flachen Wasser des Riffbereichs nicht fahren können. Auch enthalten die Nebenbestimmungen für die Errichtung der Anlagen Vorgaben, um eine mögliche Schiffsgefährdung noch weiter zu minimieren. Der Windpark wäre wegen fehlendem inneren Zusammenhang auch kein Zweckveranlasser eines möglichen Unglücks, da die einzelnen Windenergieanlagen fernab der Schifffahrtsstraßen errichtet werden sollen, so dass die befürchteten Folgen eines Zusammenstoßes allein den kollidierenden Schiffen angelastet werden können. Eine Erhöhung des Unfallrisikos ist dem Windpark nicht zurechenbar . Ob die Daten des von der Klägerin vorgelegten Schifffahrtsgutachtens hinsichtlich einer erheblichen Havariegefahr zutreffend sind, mag daher offen bleiben. Neben der mangelnden Zurechenbarkeit eines solchen Unglücks würde eine mögliche Verschmutzung der Strände überdies nicht, wie die Klägerin geltend macht, zu einem dauerhaften Erliegen des Tourismusbetriebes führen, sondern würde wenn überhaupt lediglich zu kurzfristigen, reversiblen Einschränkungen der Strandbenutzbarkeit führen und damit nicht zu einer nachhaltigen Entwicklungsstörung der Gemeinde. 0 0) Schließlich lässt sich eine Klagebefugnis auch nicht aus dem einfachen Recht unter Bezugnahme auf [REF] herleiten. Im Rahmen der ordnungsgemäß erfolgten Öffentlichkeitsbeteiligung und der Auslegung der Unterlagen in der Zeit vom [DATE] bis zum [DATE] hat die Klägerin die Möglichkeit zur Erhebung verschiedener Einwendungen genutzt. Einen Verstoß gegen das bauordnungsrechtliche Verunstaltungsverbot hat sie ausdrücklich nicht gerügt. Erhebt eine Gebietskörperschaft Einwendungen, so muss sie aber insbesondere deutlich machen, welche ihrer eigenen Rechtspositionen sie als gefährdet ansieht und welche Beeinträchtigungen sie befürchtet . Denn das Vorbringen muss so konkret sein, dass die Genehmigungsbehörde erkennen kann, in welcher Weise sie bestimmte Belange einer näheren Betrachtung unterziehen soll.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt Klagebefugnis und Umweltschutz im Kontext von Windenergieanlagen und Schiffsverkehr.",
+    "bm25_query": "Klagebefugnis Windenergieanlagen Umweltschutz",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Klagebefugnis",
+      "Umweltschutzrecht",
+      "Windenergieanlagen",
+      "Schiffsverkehr",
+      "Ölverschmutzung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Umweltrecht und Windenergie",
+      "Klagebefugnis im Umweltrecht",
+      "Schifffahrtsrecht und Umweltschutz"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

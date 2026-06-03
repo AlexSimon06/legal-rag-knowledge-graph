@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Krankenkasse hat die Übernahme der Kosten für eine notwendige Behandlung abgelehnt, weil die Therapie nicht im Leistungskatalog steht. Ich habe jedoch eine ärztliche Bescheinigung, dass diese Behandlung für meine Genesung wichtig ist. Ich weiß nicht, wie ich gegen die Entscheidung vorgehen kann.\n\nFall-Text (gekürzt):\nNach [REF] ist die Revision u.a. zuzulassen, wenn die Fortbildung des Rechts oder die Sicherung einer einheitlichen Rechtsprechung eine Entscheidung des Bundesfinanzhofs erfordert oder ein Verfahrensmangel geltend gemacht wird und vorliegt, auf dem die Entscheidung beruhen kann . Die Nichtzulassung kann mit der Beschwerde angefochten werden . In der Beschwerdebegründung müssen die Voraussetzungen des [REF] dargelegt werden .\nDie Klägerin und Beschwerdeführerin hat einen Zulassungsgrund nach [REF] nicht hinreichend dargelegt. Hierfür muss der Beschwerdeführer tragende und abstrakte Rechtssätze aus dem angefochtenen Urteil des Finanzgerichts einerseits und aus der behaupteten Divergenzentscheidung des Gerichtshofs der Europäischen Gemeinschaften und des BFH andererseits herausarbeiten und einander gegenüberstellen, um so eine Abweichung zu verdeutlichen . Die Behauptung der Klägerin, das angefochtene Urteil stehe im \"vollständigen Widerspruch\" zu den BFH-Urteilen vom [DATE] [REF] , vom 0. November 0 [REF] und vom [DATE] [REF] , reicht hierfür nicht aus.\nDer Grundsatz des rechtlichen Gehörs verpflichtet das Gericht, Ausführungen der Verfahrensbeteiligten zur Kenntnis zu nehmen und in Erwägung zu ziehen. Aus der Begründung seiner Entscheidung muss erkennbar werden, dass das Gericht dieser Verpflichtung, das wesentliche tatsächliche Vorbringen der Beteiligten zur Kenntnis zu nehmen und in Erwägung zu ziehen, nachgekommen ist. Indes muss sich das Gericht nicht mit jedem Vorbringen der Beteiligten in den Entscheidungsgründen ausdrücklich befassen. Im Allgemeinen ist davon auszugehen, dass das Gericht das Vorbringen der Beteiligten auch zur Kenntnis genommen hat. Nur wenn sich aus den besonderen Umständen des Falls deutlich ergibt, dass das Gericht wesentliche Ausführungen eines Beteiligten bei seiner Entscheidung ersichtlich nicht berücksichtigt hat, ist das rechtliche Gehör verletzt .\nIm Streitfall hat das FG entgegen dem Vorbringen der Klägerin die im Schriftsatz vom [DATE] beigefügten höchstrichterlichen Entscheidungen zur Kenntnis genommen und in den Entscheidungsgründen gewürdigt. Diese Entscheidungen betreffen das Bestreiten des Zugangs eines Steuerbescheids bzw. einer Einspruchsentscheidung und waren daher, wie das Gericht auf Seite 0 seines Urteils dargelegt hat, nicht entscheidungserheblich. Denn die Klägerin bestritt nicht den Zugang des Steuerbescheids überhaupt, sondern behauptete lediglich, ihn nicht innerhalb des Dreitageszeitraums erhalten zu haben.\nSoweit die Klägerin geltend macht, die Aufhebung des Vorbehalts der Nachprüfung sei willkürlich und unzulässig gewesen, und der Beklagte und Beschwerdegegner habe insoweit gegen das Übermaßgebot verstoßen, hat sie keinen Verfahrensmangel des FG bezeichnet, sondern sich nur mit dem behaupteten Fehlverhalten des FA befasst. Verfahrensmängel i.S. des [REF] sind Verstöße des FG gegen das Gerichtsverfahrensrecht, die das Gericht bei der Handhabung seines Verfahrens begeht und die zur Folge haben, dass eine ordnungsgemäße Grundlage für die Entscheidung im Urteil fehlt .\nAuch das Vorbringen der Klägerin, es sei der Eindruck einer Voreingenommenheit des Richters und demzufolge einer Scheinverhandlung entstanden, begründet keinen Verfahrensfehler. Ausweislich des Sitzungsprotokolls vom [DATE] hat die sachkundig vertretene Klägerin weder einen Befangenheitsantrag gestellt noch weitere Sachaufklärung angeregt. Dem Protokoll ist auch nicht zu entnehmen, dass das FG von der Aufnahme bestimmter Äußerungen und Vorgänge ins Protokoll abgesehen hat .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Steuerverfahren (Nichtzulassungsbeschwerde, Verfahrensmängel). Keine Aussagen zur GKV-Leistungspflicht oder zum Vorgehen gegen Krankenkassenentscheidungen nach SGB V."
+  }
+}

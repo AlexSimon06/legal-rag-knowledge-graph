@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor 0. Der Beschluss des Sozialgerichts Neubrandenburg vom [DATE] S [REF] verletzt die Beschwerdeführerinnen in ihrem Grundrecht aus [REF] es. Der Beschluss wird aufgehoben und die Sache zur erneuten Entscheidung an das Sozialgericht Neubrandenburg zurückverwiesen. 0. Das Land Mecklenburg-Vorpommern hat den Beschwerdeführerinnen ihre notwendigen Auslagen für das Verfassungsbeschwerdeverfahren zu erstatten. 0. Der Wert des Gegenstandes der anwaltlichen Tätigkeit für das Verfassungsbeschwerdeverfahren wird auf 0 € festgesetzt. Gründe I.\nDie Beschwerdeführerinnen stehen im Bezug von Leistungen zur Sicherung des Lebensunterhalts nach dem Sozialgesetzbuch Zweites Buch . Einen Antrag auf Übernahme einer Heizkostennachforderung lehnte der SGB II-Träger ab. Die hiergegen gerichtete Klage hatte vor dem Sozialgericht Erfolg. Das Sozialgericht verpflichtete zudem den SGB II-Träger, den Beschwerdeführerinnen ihre außergerichtlichen Kosten zu erstatten und ließ die Berufung zu. Den für das Klageverfahren gestellten Prozesskostenhilfeantrag der Beschwerdeführerinnen lehnte das Sozialgericht mit der Begründung ab, der Antrag habe sich mit dem stattgebenden Urteil erledigt.\nMit ihrer fristgerecht erhobenen Verfassungsbeschwerde rügen die Beschwerdeführerinnen eine Verletzung von [REF] . Das Sozialgericht habe die Anforderungen an die Bewilligung von Prozesskostenhilfe überspannt und dadurch den Zweck der Prozesskostenhilfe deutlich verfehlt. Die Kostenerstattungspflicht des SGB II-Trägers aus dem stattgebenden Urteil sichere ihnen aufgrund der Berufungszulassung keine geschützte Rechtsposition zu, da nicht auszuschließen sei, dass diese im Berufungsverfahren keinen Bestand haben werde.\nDie Kammer nimmt die Verfassungsbeschwerde zur Entscheidung an und gibt ihr statt. Die Voraussetzungen des [REF] liegen vor. Das Bundesverfassungsgericht hat die hier maßgeblichen verfassungsrechtlichen Fragen bereits entschieden. Die Verfassungsbeschwerde ist danach offensichtlich begründet.\nDer Beschluss des Sozialgerichts vom [DATE] verkennt hinsichtlich der Voraussetzungen für die Gewährung von Prozesskostenhilfe den Gehalt des Rechts auf Rechtsschutzgleichheit und verletzt die Beschwerdeführerinnen dadurch in ihrem Grundrecht aus [REF] .\nNach ständiger Rechtsprechung des Bundesverfassungsgerichts gebietet das Grundgesetz mit [REF] eine weitgehende Angleichung der Situation von Bemittelten und Unbemittelten bei der Verwirklichung des Rechtsschutzes.\nDas Sozialgericht hat das Gebot der Rechtsschutzgleichheit verkannt. Zwar wird weithin vertreten, dass das Rechtsschutzbedürfnis für einen Prozesskostenhilfeantrag entfällt, wenn der Verfahrensgegner kostenerstattungspflichtig ist, oder dass die persönlichen und wirtschaftlichen Gründe für die Bewilligung von Prozesskostenhilfe fehlen, da Unbemittelte bereits durch die Kostenerstattung Bemittelten gleichgestellt werden . Dies kann jedoch nur gelten, wenn das Kostenrisiko tatsächlich vollständig entfallen ist. So liegt es, wenn sich der Verfahrensgegner freiwillig zur Kostenübernahme verpflichtet, aber daran fehlt es bei der Verpflichtung des Verfahrensgegners zur Kostenübernahme durch eine anfechtbare Hauptsacheentscheidung, da diese im Rechtsmittelverfahren aufgehoben werden kann, woraufhin die zunächst begünstigte Partei ihre Kosten für das erstinstanzliche Verfahren letztlich selbst zu tragen hat. Dies hat das Sozialgericht verkannt. Der angegriffene Beschluss lässt eine grundsätzlich unrichtige Anschauung von der Bedeutung der grundrechtlich verbürgten Rechtsschutzgleichheit erkennen, auf der die Entscheidung auch beruht.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Prozesskostenhilfe und Rechtsschutzgleichheit (SGB II), nicht die Streitwertfestsetzung im verwaltungsgerichtlichen Eilrechtsschutz oder die VGH Baden‑Württemberg‑Rechtsprechung."
+  }
+}

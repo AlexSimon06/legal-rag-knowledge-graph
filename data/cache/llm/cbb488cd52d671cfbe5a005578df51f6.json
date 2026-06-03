@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Ex-Frau und ich haben uns vor einem halben Jahr getrennt. Sie wollte immer das alleinige Sorgerecht für unsere Kinder, und ich habe schließlich eingewilligt, weil ich keinen Streit wollte. Jetzt bedauere ich diese Entscheidung, weil ich das Gefühl habe, von den Kindern entfremdet zu werden und keine Rechte mehr zu haben.\n\nFall-Text (gekürzt):\nTenor 0. Es wird festgestellt, dass sich der Nachprüfungsantrag durch Rücknahme erledigt hat. 0. Die Antragstellerin trägt a) die Kosten des Verfahrens vor der Vergabekammer und des Beschwerdeverfahrens, b) die der Antragsgegnerin in beiden Rechtszügen entstandenen notwendigen Auslagen, c) die der Beigeladenen im Beschwerdeverfahren entstandenen notwendigen Auslagen. 0. Der Beschwerdewert wird auf 0 EUR festgesetzt. Gründe I.\nNachdem die Beigeladene gegen den dem Nachprüfungsantrag der Antragstellerin vom [DATE] hinsichtlich einzelner Rügen stattgebenden, die Antragsgegnerin zur Wiederholung der Prüfung des Angebots der Antragstellerin verpflichtenden Beschluss der Vergabekammer Rheinland-Pfalz vom [DATE] form und fristgerecht sofortige Beschwerde eingelegt hatte, hat die Antragstellerin nach einem rechtlichen Hinweis des Senats mit Schriftsatz ihres Verfahrensbevollmächtigten vom [DATE] den Nachprüfungsantrag zurückgenommen.\nDie auch in der Beschwerdeinstanz noch mögliche Rücknahme ist mit Eingang der Einwilligung der Antragsgegnerin beim Senat am [DATE] wirksam geworden ; einer Einwilligung der Beigeladenen bedurfte es nicht .\nDamit haben der Nachprüfungsantrag und auch das Nachprüfungsverfahren wegen des Wegfalls einer Verfahrensvoraussetzung ihre Erledigung gefunden mit der Folge, dass die Entscheidung der Vergabekammer einschließlich der über die Kosten des Verfahrens wirkungslos und die hiergegen gerichteten Rechtsmittel der Beigeladenen und Antragstellerin gegenstandslos geworden sind.\nMangels eines anderen als Kostenschuldner in Frage kommenden Beteiligten hat die Antragstellerin gemäß [REF] i.V.m. § 0 Abs. 0 Nr. 0 VwKostG die für die Tätigkeit der Vergabekammer anfallenden Kosten zu tragen.\nGemäß [REF] RP hat die Antragstellerin nach billigem Ermessen die der Antragsgegnerin im Verfahren vor der Vergabekammer entstandenen notwendigen Auslagen zu erstatten, weil ihr Nachprüfungsantrag mit hoher Wahrscheinlichkeit wegen Vorliegens eines zwingenden Angebotsausschlussgrundes nach § 0 Nr. 0 Abs. 0 lit. b, 0 Nr. 0 Abs. 0 Satz 0 VOB/A erfolglos geblieben wäre.\nEiner Entscheidung über die Notwendigkeit der Hinzuziehung eines Rechtsanwalts oder sonstigen Bevollmächtigten durch die Antragsgegnerin im Verfahren vor der Vergabekammer bedarf es nicht, weil die Antragsgegnerin in diesem Verfahrensabschnitt anwaltlich nicht vertreten war. 0 0. Eine Erstattung der der Beigeladenen im Verfahren vor der Vergabekammer entstandenen außergerichtlichen Kosten findet nicht statt . Anders als [REF] regelt das hier anzuwendende Recht des Landes Rheinland-Pfalz lediglich Erstattungsansprüche des Antragstellers gegen den Antragsgegner und umgekehrt, nicht aber anderer Beteiligter. Eine entsprechende Anwendung des [REF] kommt nicht in Betracht, weil es an einer planwidrigen Regelungslücke fehlt, die für die Heranziehung der Grundsätze über die Analogie notwendig wäre. Es ist vielmehr davon auszugehen, dass der Gesetzgeber eine abschließende Regelung getroffen hat und eine Kostenerstattung nur in den ausdrücklich geregelten Fällen stattfinden soll . Dafür spricht insbesondere, dass der Landesgesetzgeber auch die jüngste, am [DATE] in Kraft getretene Änderung des AGVwGO nicht zum Anlass genommen hat, die Erstattungsfähigkeit von Auslagen anderer Beteiligter zu regeln, obwohl seit langem bekannt ist, dass die geltende Regelung die im übrigen hinsichtlich der Beigeladenen [REF] entspricht nicht unumstritten ist .\nDie Antragstellerin hat in entsprechender Anwendung des [REF] neben den Verfahrenskosten die im Beschwerdeverfahren entstandenen notwendigen Auslagen der Antragsgegnerin und der Beigeladenen zu tragen . III.\nGemäß [REF] beträgt der Beschwerdewert 0 v.H. der Bruttoauftragssumme und zwar des Angebots, das durch das Nachprüfungsverfahren eine Zuschlagschance haben soll . Bei einer Bruttoangebotssumme der Antragstellerin von 0 EUR ergibt sich ein Beschwerdewert von 0 EUR.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Vergaberechtliche Kostenentscheidung nach Rücknahme eines Nachprüfungsantrags; kein Bezug zu Sorgerecht, Umgang oder Abänderung einer Sorgerechtsregelung."
+  }
+}

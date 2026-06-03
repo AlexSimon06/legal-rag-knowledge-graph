@@ -1,0 +1,102 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Beschwerde ist gemäß [REF] statthaft und zulässig. Über das Rechtsmittel hat der Senat gemäß [REF] als Kollegialgericht zu entscheiden, weil die Strafkammer die angefochtene Entscheidung in entsprechender Besetzung erlassen hat. In der Sache hat die Beschwerde aber keinen Erfolg. 0. 0 Der Beschluss vom [DATE] ist zwar formell nicht ordnungsgemäß ergangen, da nach [REF] der Einzelrichter für die Entscheidung zuständig gewesen wäre. Eine nach [REF] mögliche Übertragung der Sache auf die Strafkammer ist nicht erfolgt. Soweit die Strafkammer die Auffassung vertritt, in Strafsachen sei das Kollegialgericht in der Besetzung von drei Richtern ungeachtet der ausdrücklichen Regelung in [REF] wegen [REF] funktionell zur Entscheidung zuständig , vermag der Senat dem nicht zu folgen. Dies widerspricht nicht nur dem klaren Wortlaut des [REF] , sondern auch der mit der Einführung der Einzelrichterzuständigkeit verfolgten gesetzgeberischen Intention, den mit einer Entscheidung durch das Richterkollegium verbundenen personellen Aufwand gemessen an der Bedeutung der kostenrechtlichen Rechtsmittelverfahren in Grenzen zu halten . Darüber hinaus stehen auch keine strafprozessualen Prinzipien der in [REF] vorgesehenen originären Zuständigkeit des Einzelrichters entgegen. Ein Grundsatz, demzufolge die Rechtsmittelgerichte stets mit drei Berufsrichtern zu besetzen sind, gilt in Strafsachen nicht. So sind für das Verfahren vor den Landgerichten nach [REF] und für das Verfahren vor den Oberlandesgerichten gemäß [REF] durchaus andere Spruchkörperbesetzungen zugelassen . 0 Der Verstoß gegen die funktionelle Zuständigkeit ist hier nicht anders als im Fall des [REF] jedoch unschädlich. Dies gilt umso mehr, als nach [REF] die erfolgte oder unterlassene Übertragung eines Verfahrens von dem Einzelrichter auf das Richterkollegium ausdrücklich von einer Anfechtung ausgenommen ist . 0.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Zuständigkeit im Strafverfahren und die Rolle des Einzelrichters vs. Kollegialgericht.",
+    "bm25_query": "Zuständigkeit Einzelrichter Kollegialgericht Strafverfahren",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Einzelrichterzuständigkeit",
+      "Kollegialgericht",
+      "Strafprozessordnung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Strafrecht und Zuständigkeit",
+      "Rechtsmittel im Strafverfahren"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

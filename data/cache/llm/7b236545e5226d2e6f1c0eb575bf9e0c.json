@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Klägerin verletzt ihre Pflicht zur Mitwirkung bei der Sachverhaltsermittlung in erheblicher Weise, wenn sie ihre finanzielle und wirtschaftliche Situation, obgleich sie dazu wiederholt aufgefordert wurde, nicht darlegt. Ihre Einkommens und Vermögensverhältnisse stellen tatsächliche Umstände dar, die allein in ihrer Wissens und Einflusssphäre liegen, so dass die Folgen der entsprechenden Kenntnislücken des beklagten Hauptzollamtes zu ihren Lasten gehen. Es ist nicht ermessensfehlerhaft, wenn das beklagte Hauptzollamt einen Billigkeitserlass wegen persönlicher Unbilligkeit ablehnt, weil der Steuerschuldner seine Einkommens und Vermögensverhältnisse so wie hier nicht hinreichend dargelegt hat .\n\nFall-Text (gekürzt):\nTenor Die Beschwerde wird zurückgewiesen. Die Antragstellerin trägt die Kosten des Beschwerdeverfahrens einschließlich der außergerichtlichen Kosten der Beigeladenen, die erstattungsfähig sind. Der Streitwert wird auch für das Beschwerdeverfahren auf 0. € festgesetzt.\nDie Beschwerdebegründung stellt die Annahme des Verwaltungsgerichts, das streitige Vorhaben füge sich hinsichtlich der Geschossigkeit und der Bauweise in die Eigenart der näheren Umgebung i. S. v. [REF] ein, nicht durchgreifend in Frage. Hinsichtlich der Geschossigkeit verweist die Beschwerdebegründung selbst auf viergeschossige Bebauung in der näheren Umgebung, nämlich sowohl südwestlich an der C. straße wie auch nordöstlich an der Gereonstraße. Der Senat vermag nach der hier allein möglichen summarischen Prüfung auch nicht zu erkennen, dass ‑ wie die Antragstellerin meint ‑ der durch die geschlossene Bauweise geprägte Bereich an der Giebelseite des Hauses C. straße 0 endet. Dass bei geschlossener Bebauung von Grundstücksflächen, die von mehreren öffentlichen Straßen umgeben sind, ein oder mehrere Grundstücke freigehalten werden müssen, um gleichsam eine Schneise für Belichtung und Belüftung zu bilden, ist weder bauplanungsrechtlich noch bauordnungsrechtlich vorgegeben. Eine abweichende Beurteilung früherer Bauanträge durch die Antragsgegnerin, die in der Beschwerdebegründung geltend gemacht wird, ist insoweit irrelevant.\nUngeachtet dessen vermitteln die Merkmale „Maß der baulichen Nutzung“ sowie „Bauweise“ in [REF] für sich genommen keinen Nachbarschutz. Ein solcher Schutz kann sich allein unter dem Gesichtspunkt des Rücksicht-nahmegebotes ergeben, das hier indes summarischer Prüfung zufolge nicht verletzt ist.\nDies gilt zunächst im Hinblick auf die von der Antragstellerin angesprochenen Giebelfenster, wie es das Verwaltungsgericht u.a. unter Hinweis auf Rechtsprechung des beschließenden Gerichts,\nrichtig ausgeführt hat. Namentlich kann der grenzständigen Bebauung des Grundstücks C. straße 0 nicht entgegengehalten werden, dass die Giebelfenster genehmigt worden sind und deshalb Bestandsschutz genießen. Bei den Giebelfenstern handelt es sich auch nicht um notwendige Fenster im Sinne von [REF] .\nDass die Einbuße eines Stellplatzes auf der öffentlichen Straße kein nachbarliches Abwehrrecht begründet, hat das Verwaltungsgericht ebenfalls zutreffend dargetan.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall betrifft Bauplanungsrecht (§ 34 BauGB, Nachbarschutz), nicht Steuerrecht/Billigkeitserlass oder Mitwirkungspflichten ggü. dem Hauptzollamt. Keine Überschneidung mit der Query."
+  }
+}

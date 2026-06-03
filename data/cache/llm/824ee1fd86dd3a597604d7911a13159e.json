@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDie Festsetzung des Streitwerts folgt aus [REF] ; für eine Herabsetzung des Auffangstreitwerts im Verfahren des vorläufigen Rechtsschutzes besteht in Übereinstimmung mit der seit [DATE] ständigen Rechtsprechung des Verwaltungsgerichtshofs Baden-Württemberg kein Anlass .\n\nFall-Text (gekürzt):\nTenor Der Antrag nach [REF] wird zurückgewiesen. Der Antragsteller trägt die Kosten des Verfahrens. Der Wert des Streitgegenstands wird auf 0 EUR festgesetzt. Gründe 0\nDer Antrag auf Änderung des Beschlusses des Verwaltungsgerichtshofs Baden-Württemberg vom [DATE] ist nach [REF] zulässig. Mit diesem Beschluss hat der Verwaltungsgerichtshof auf die Beschwerde des Antragsgegners einen Beschluss der Kammer geändert, durch den die aufschiebende Wirkung der Klage eines Fußball-Bundesligavereins gegen die Untersagung der Werbung für Sportwetten wiederhergestellt worden war, und den Antrag auf Wiederherstellung der aufschiebenden Wirkung abgelehnt. 0\nDie Zulässigkeit des Antrags folgt daraus, dass sich die Antragstellerin auf eine Rechtsänderung beruft, die es grundsätzlich möglich erscheinen lässt, dass die frühere Entscheidung änderungsbedürftig geworden ist . Das Verwaltungsgericht ist als Gericht der Hauptsache für die Entscheidung zuständig. Soweit vom Antragsteller im Rahmen des Änderungsbegehrens weitere in einem verfahrensmäßigen und inhaltlichen Kontext mit dem angegriffenen Beschluss stehende Entscheidungen des Verwaltungsgerichtshofs benannt werden, sieht die Kammer bei sachdienlicher Auslegung darin lediglich einen informatorischen Hinweis zur verfahrensmäßigen und inhaltlichen Vollständigkeit, nicht aber einen auch hierauf bezogenen förmlichen Änderungsantrag. Ein solcher wäre auch nicht zulässig, da Bezugspunkt für eine Entscheidung nach [REF] ausschließlich die letzte Entscheidung im Rahmen eines Verfahrens nach [REF] sein kann. 0\nDer Antrag ist aber unbegründet. Denn durch das Inkrafttreten des Glücksspielstaatsvertrags zum [DATE] und des baden-württembergischen Ausführungsgesetzes hierzu vom [DATE] hat sich keine Änderung der bislang maßgeblichen Rechtslage ergeben. Vielmehr sind die zentralen insbesondere europarechtlichen Probleme im Wesentlichen unverändert geblieben. Die Kammer hat hierzu in einem Parallelverfahren ausgeführt: 0\n„Die Kammer hat durch Beschlüsse vom [DATE] mehrere Klageverfahren, die vergleichbare Untersagungsverfügungen betreffen, ausgesetzt und den Europäischen Gerichtshof zur Vorabentscheidung verschiedener im vorliegenden Kontext relevanter gemeinschaftsrechtlicher Fragen ersucht, weil sie durchgreifende Bedenken gegen die Vereinbarkeit des Sportwettenmonopols mit dem Gemeinschaftsrecht hat. Mit Rücksicht hierauf hat das Gericht das hier zugrunde liegende Hauptsacheverfahren durch Beschluss vom heutigen Tag in entsprechender Anwendung des [REF] bis zur Entscheidung des Europäischen Gerichtshofs ausgesetzt, da sich wie im Aussetzungsbeschluss näher ausgeführt die maßgeblichen Fragen auch unter Berücksichtigung des seit [DATE] geltenden Glücksspielstaatsvertrags , der nunmehr als Rechtsgrundlage Anwendung finden dürfte , weiterhin stellen. ...“ 0\nDer Umstand, dass die Kammer in der zitierten Entscheidung, die ein Verfahren nach [REF] betraf, zur Anordnung der aufschiebenden Wirkung gelangte, kann sich allerdings im vorliegenden Fall des [REF] nicht zugunsten des Antragstellers auswirken. Denn im vorliegenden Verfahren ist allein maßgeblich, ob gegenüber dem Bezugspunkt der letzten Entscheidung des Verwaltungsgerichtshofs Baden-Württemberg neue Umstände vorliegen. Dies ist aber wie ausgeführt nicht der Fall . 0\nAuch der vom Antragsteller gegebene Hinweis auf eine Berufungszulassung in einem Parallelverfahren führt nicht auf einen neuen Umstand, der geeignet wäre, dem Antrag nach [REF] zum Erfolg zu verhelfen. Denn durch diesen Beschluss wird lediglich im Rahmen eines Hauptsacheverfahrens der Weg zur inhaltlichen Überprüfung des erstinstanzlichen Urteils freigemacht; für die Einschätzung der Interessenabwägung im Rahmen des vorläufigen Rechtsschutzes ergeben sich hieraus unmittelbar keine Folgerungen. 0\nOb schließlich dem genannten Berufungszulassungsbeschluss Ansätze zu einer Änderung der Rechtsauffassung des Verwaltungsgerichtshofs entnommen werden könnten, kann offen bleiben, da eine bloße Änderung der Rechtsauffassung des Gerichts kein im Rahmen des [REF] maßgeblicher Umstand wäre . 0\nFür eine Änderung des angegriffenen Beschlusses des Verwaltungsgerichtshofs Baden-Württemberg vom [DATE] von Amts wegen im Rahmen des [REF] sieht die Kammer keinen Anlass. 0\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Änderung eines Eilbeschlusses (§80 Abs. 7 VwGO) im Glücksspielkontext; keine Ausführungen zur Streitwertfestsetzung oder Herabsetzung des Auffangstreitwerts."
+  }
+}

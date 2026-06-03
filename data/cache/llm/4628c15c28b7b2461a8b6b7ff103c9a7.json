@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIndem das Oberlandesgericht dem Beschwerdeführer die Stellungnahme des Justizministeriums im Rechtsbeschwerderechtszug nicht zugänglich gemacht hat, hat es allerdings sein Recht auf rechtliches Gehör verletzt. Die Verfahrensbeteiligten müssen grundsätzlich Gelegenheit haben, sich zu Stellungnahmen der Gegenseite in tatsächlicher und rechtlicher Hinsicht zu äußern . Der Anspruch auf rechtliches Gehör ist daher regelmäßig verletzt, wenn das Gericht einem Verfahrensbeteiligten, bevor es eine für ihn ungünstige Entscheidung trifft, keine Gelegenheit gibt, zu der im Verfahren abgegebenen Stellungnahme der Gegenseite Stellung zu nehmen . Dies gilt auch wenn der Gehörsverstoß nach der Rechtsprechung des Bundesverfassungsgerichts zur Aufhebung der ergangenen Entscheidung nur unter der Voraussetzung führt, dass sie auf dem Verstoß beruht grundsätzlich unabhängig davon, ob unter den gegebenen Umständen von der Möglichkeit auszugehen ist, dass eine mögliche Gegenstellungnahme Einfluss auf das Entscheidungsergebnis gewinnt, oder nicht. Denn der grundrechtliche Anspruch auf rechtliches Gehör dient nicht nur der Gewährleistung sachrichtiger Entscheidungen, sondern auch der Wahrung der Subjektstellung der Beteiligten im gerichtlichen Verfahren . Hierauf und auf die Rechtsprechung des Europäischen Gerichtshofs für Menschenrechte die für die Feststellung einer Verletzung des Rechts auf ein faires Verfahren , das den Anspruch auf rechtliches Gehör einschließt, ausdrücklich der Beruhensfrage keine entscheidende Bedeutung zumisst, sofern der Anspruch auf rechtliches Gehör in seiner Funktion als Grundlage für das Vertrauen der Verfahrensbeteiligten in die Arbeit der Justiz berührt ist hat das Bundesverfassungsgericht angesichts einer verbreiteten Praxis der Gerichte, Strafgefangenen die Stellungnahme der Gegenseite wegen deren rein rechtsbezogenen Inhalts oder wegen aus sonstigen Gründen unterstellter mangelnder Entscheidungserheblichkeit möglicher Erwiderungen regelmäßig nicht zur Kenntnis zu geben, mehrfach hingewiesen . Die betreffenden Beschlüsse sind jedoch erst nach den angegriffenen Beschlüssen des Oberlandesgerichts ergangen. Es kann daher auch keine Rede davon sein, dass Verfahrensrechte des Beschwerdeführers sehenden Auges nicht beachtet worden wären.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt das rechtliche Gehör und Verfahrensrechte, daher sind alle Tools relevant.",
+    "bm25_query": "rechtliches Gehör Verfahrensrechte Oberlandesgericht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Recht auf rechtliches Gehör",
+      "Verfahrensbeteiligte",
+      "Gegenseitige Stellungnahme"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verfahrensrecht",
+      "Recht auf ein faires Verfahren",
+      "Gerichtsverfahren und Gehörsrechte"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.5,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

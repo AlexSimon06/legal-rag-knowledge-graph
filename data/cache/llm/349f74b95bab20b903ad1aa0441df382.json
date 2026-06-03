@@ -1,0 +1,106 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer Antragsgegner räumt ein, dass er bei der Aufstellung der Teilfortschreibung des Regionalplans den vom Bundesverwaltungsgericht gestellten Anforderungen nicht gerecht geworden sei. Er hält dies allerdings für unbedenklich, weil die Ausschlussgründe bereits durch den LEP als Ziele der Raumordnung festgeschrieben worden seien und die Regionalplanung daran gebunden gewesen sei. Diese Auffassung ist zwar im Grundsatz nicht zu beanstanden, denn Regionalpläne sind gemäß [REF] aus dem Raumordnungsplan für das Landesgebiet zu entwickeln. Die Regionalplanung darf die im LEP als Ziele der Raumordnung festgesetzten Ausschlussgründe aber nur dann zu Grunde legen, wenn es sich bei den oben genannten Vorschriften des LEP um rechtmäßig festgesetzte Ziele der Raumordnung handelt . Maßgeblich ist vor allem, dass die Landesplanungsbehörde bei der Festlegung von Tabuzonen, die nicht bereits zwingend aus tatsächlichen oder rechtlichen Gründen folgen, die gemäß [REF] erforderliche Abwägung durchgeführt hat. Wenn für das gesamte Land Tabukriterien als Ziele der Raumplanung festgeschrieben werden, die für die Regionalplanung verbindlich sein sollen, müssen auf dieser Ebene die vom Bundesverwaltungsgericht für die Flächennutzungsplanung und die Regionalplanung benannten Grundsätze angewendet werden, denn für den Landesraumordnungsplan gilt das Abwägungsgebot ebenso wie für Regionalpläne. Entgegen der Auffassung des Antragsgegners betreffen diese Grundsätze nicht nur Planungen von Kollegialgremien, sondern auch solche, die wie bei der Regionalplanung in Schleswig-Holstein unmittelbar von staatlichen Behörden vorgenommen werden. Der Grund für die Trennung und Dokumentierung der harten von den weichen Tabukriterien gilt gleichermaßen für staatliche Behörden. Auch diese müssen sich bei der Regelung von hier landesweiten Ausschlussgebieten Klarheit darüber verschaffen, aus welchen tatsächlichen und rechtlichen Gründen die Ausschlüsse vorgenommen werden und bei nicht zwingenden Ausschlussgründen die für einen generellen Ausschluss sprechenden Gründe gegen das Interesse, dort Windenergie zu erzeugen, abwägen. Diesen Anforderungen ist die Landesplanung bei der Aufstellung des LEP nicht gerecht geworden. Die bei der Aufstellung des LEP entstandenen Abwägungsfehler sind beachtlich, obwohl die Mängel nicht gemäß [REF] innerhalb eines Jahres nach Bekanntmachung gerügt worden sind. Der Antragsgegner hat bei der Inkraftsetzung des LEP nämlich nicht gemäß [REF] auf diese Frist hingewiesen. 0 Die Landesplanung hat bei Regelung der Ausschlussgebiete gemäß Ziffer 0 Abs. 0 LEP sowie der Anordnung der Anwendbarkeit der Runderlasse zur Planung von Windenergieanlagen in Ziffer 0 Abs. 0 LEP, die wegen der darin enthaltenen Abstandsregeln ebenfalls Tabuzonen festsetzen, die oben genannten Grundsätze nicht beachtet. Sie hat hierbei nicht nach harten und weichen Tabukriterien differenziert. Weder die Planbegründung noch der Umweltbericht oder sonstige Planungsvorgänge weisen auf eine solche Differenzierung hin. Es hat auch keine, jedenfalls keine dokumentierte, für den Senat nachvollziehbare Abwägung stattgefunden. Diese Verfahrensweise wäre nur dann unbedenklich, wenn, wie der Antragsgegner meint, die festgelegten Ausschlussgebiete ausschließlich auf harten Tabukriterien beruhen würden. Dies trifft jedoch nicht zu. 0 So beruhen die im Erlass vom [DATE] vorgesehenen Abstandsregelungen, die bei der Entscheidung über den LEP noch anwendbar waren, nicht auf harten Tabukriterien. Dasselbe gilt für die durch Erlass vom [DATE] geänderten Abstandsregelungen, die aufgrund der in Ziffer 0 Abs. 0 LEP erfolgten dynamischen Verweisung bei der Entscheidung über die Teilfortschreibung des Regionalplans zu Grunde gelegt wurden. Diese Abstände gehen über das rechtlich zwingend Notwendige hinaus und werden im Erlass vom [DATE] auch als Vorsorgeabstände bezeichnet. Die landeseinheitliche Regelung derartiger Abstandsvorschriften mag zwar sinnvoll sein. Da ihre Festsetzung nicht auf zwingendem Recht beruht, hätte die Landesplanungsbehörde aber unter Berücksichtigung aller Belange die Entscheidung über das Ob und das Ausmaß derartiger einheitlicher Mindestabstandsregelungen abwägen müssen . Dies ist nicht geschehen. Der LEP hat die im Erlass vorgesehenen Abstände vielmehr ohne weiteres übernommen. Die Auffassung des Antragsgegners, die aus den Runderlassen folgenden Abstandsvorschriften seien harte Tabukriterien, weil die Landesplanung innerbehördlich an diese Erlasse gebunden sei, ist nicht richtig. Sofern eine innerbehördliche Bindungswirkung besteht, ist sie rechtswidrig und im Außenrechtsverhältnis nicht maßgeblich. Eine solche Bindungswirkung würde nämlich das Abwägungserfordernis des [REF] vollständig unterlaufen . Eine rechtmäßige Übernahme derartiger Abstandsregelungen anderer Behörden setzt voraus, dass die Landesplanungsbehörde zuvor eine Abwägung der widerstreitenden Belange vornimmt. Dies ist bereits deshalb nicht geschehen, weil die Landesplanungsbehörde von einer strikten Verbindlichkeit dieser Abstandsregelungen für die Landesplanung ausgegangen ist. Selbst wenn die Landesplanungsbehörde bei der Entscheidung über den LEP die damals nach dem Erlass vom [DATE] maßgeblichen Abstände ordnungsgemäß abgewogen hätte, so führt jedenfalls die in Ziffer 0 Abs. 0 LEP erfolgte dynamische Verweisung zu einer rechtswidrigen Regionalplanung. Mit der angeordneten Dynamik hat sie sich von vornherein der Abwägung begeben und ihre planerische Entscheidung in die Hände anderer Behörden gegeben. Durch die in Ziffer 0. Abs. 0 LEP erfolgte Bindung der Regionalplanung an die zukünftigen Erlasse und die Anwendung des nach Inkrafttreten des LEP geänderten Erlasses vom [DATE] im Regionalplanverfahren ist die gebotene Abwägung vollständig ausgeblieben.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte der Regionalplanung.",
+    "bm25_query": "Regionalplanung LEP Abwägung Tabuzonen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Regionalplanung",
+      "LEP",
+      "Tabuzonen",
+      "Abwägung",
+      "Windenergie",
+      "Ausschlussgebiete"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Raumordnungsrecht",
+      "Planungsrecht",
+      "Umweltrecht"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

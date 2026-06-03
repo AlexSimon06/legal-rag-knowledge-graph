@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nOb ein Heranwachsender zum Tatzeitpunkt noch einem Jugendlichen gleichstand, ist im Wesentlichen Tatfrage, wobei dem Jugendgericht bei der Beurteilung der Reife des Heranwachsenden grundsätzlich ein erheblicher Ermessensspielraum eingeräumt wird . Um die Entscheidung hinsichtlich der im Einzelfall vorgenommenen Anwendung von Jugendrecht oder allgemeinem Strafrecht für das Revisionsgericht nachprüfbar zu machen, bedarf es einer detaillierten Darlegung der Entscheidungsgründe. Es müssen die Tatsachen und rechtlichen Schlussfolgerungen dargelegt werden, auf denen die jeweils konkrete Entscheidung beruht. In einer Gesamtschau sind alle für die Entwicklung maßgeblichen Umstände eingehend zu würdigen . Diesen Anforderungen genügt das angefochtene Urteil schon deswegen nicht, weil der Inhalt des in Bezug genommenen Berichts der Jugendgerichtshilfe nicht mitgeteilt wird. Auch lässt sich nicht erkennen, welche einzelnen entwicklungsrelevanten tatsächlichen Umstände in die „Gesamtwürdigung“ eingeflossen sind.\n\nFall-Text (gekürzt):\nTenor 0. Auf die sofortige Beschwerde der Staatsanwaltschaft Kaiserslautern vom [DATE] wird der Beschluss des Amtsgerichts Kaiserslautern vom [DATE] aufgehoben. 0. Die Sache wird zur erneuten Entscheidung über den Strafbefehlsantrag an das Amtsgericht Kaiserslautern zurückverwiesen. Gründe\nDie Zustellung des Beschlusses erfolgte am [DATE] . Die hiergegen gerichtete Beschwerdeschrift der Staatsanwaltschaft ging am [DATE] beim Landgericht Kaiserslautern ein. Da somit die Frist für eine sofortige Beschwerde gemäß [REF] eingehalten ist, braucht der Streit, wie im Falle der örtlichen Unzuständigkeit zu entscheiden ist und welches Rechtsmittel gegen diese Entscheidung statthaft ist, nicht entschieden zu werden.\nDie Beschwerde hat auch in der Sache einen vorläufigen Erfolg, da die örtliche Zuständigkeit des Amtsgerichts Kaiserslautern gegeben ist. 0 Mit dem Strafbefehlsantrag vom [DATE] hat die Staatsanwaltschaft das ihr gemäß [REF] zustehende Ermessen ausgeübt. Diese Ermessensentscheidung ist grundsätzlich von den Gerichten nicht überprüfbar . Eine Überprüfung kann lediglich daraufhin erfolgen, ob der Staatsanwaltschaft Ermessensfehler unterlaufen sind und die Entscheidung daher nicht mehr von sachlich gerechtfertigten Gründen getragen wird . Bei dieser Prüfung ist jedoch ein strenger Maßstab anzulegen. Auf keinen Fall darf das Gericht das eigene Ermessen an die Stelle der Überlegungen der Staatsanwaltschaft stellen.\nGemessen an diesen Maßstäben ist die Entscheidung der Staatsanwaltschaft nicht zu beanstanden. Diese hat zur Begründung ausgeführt, dass der Angeklagte zur Tatzeit in zwei Fällen Heranwachsender und in einem Fall Erwachsener gewesen sei. Im Hinblick darauf, dass er zur Tatzeit bereits Abiturient bzw. eingeschriebener Student gewesen sei, sei er als Erwachsener abzuurteilen. Der Tatort liege außerdem im Bezirk des Amtsgerichts Kaiserslautern. In dieser Begründung ist ein Ermessensfehler, der die Auswahl des Gerichts als nicht mehr vertretbar erscheinen lassen würde, nicht zu erkennen. Insbesondere liegt auch nicht der seltene Fall einer Ermessensreduktion auf Null vor. Insoweit handelt es sich um einen anderen Sachverhalt als im Beschluss des Landgerichts Augsburg vom [DATE] Jug Qs 0/0 , wo einem Heranwachsenden Erschleichen von Beförderungsleistungen in 0 Fällen bei einfachster Beweislage vorgeworfen wurde, während vorliegend dem den Tatvorwurf bestreitenden beschuldigten Studenten der Technischen Universität Kaiserslautern Betrug durch ungerechtfertigten Bezug von BAföG-Leistungen in einer Höhe von 0 EUR angelastet wird.\nDa das Landgericht jedoch keine Strafbefehle erlassen darf, war die Sache entgegen der Regel des [REF] an das Erstgericht zur erneuten Entscheidung nach [REF] zurück zu verweisen .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Fall betrifft Heranwachsenden, aber nur Ermessensentscheidung der Staatsanwaltschaft/örtliche Zuständigkeit; keine Aussagen zu Begründungsanforderungen bei Reifeprüfung oder Anwendung von Jugend-/Erwachsenenrecht."
+  }
+}

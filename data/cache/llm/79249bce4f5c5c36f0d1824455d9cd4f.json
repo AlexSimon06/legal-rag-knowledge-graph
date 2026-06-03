@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Nachbar hat einen riesigen Schimmelbefall in seiner Wohnung, der auch zu mir rüberzieht. Er sagt, der Vermieter reagiert nicht auf seine Beschwerden und unternimmt nichts dagegen. Ich mache mir Sorgen um meine Gesundheit und möchte wissen, ob ich rechtliche Schritte gegen den Vermieter einleiten kann, auch wenn ich kein direkter Mieter bin.\n\nFall-Text (gekürzt):\nTenor 0. Die Beklagten werden als Gesamtschuldner verurteilt, an den Kläger 0 € nebst 0 % Zinsen über dem Basiszinssatz auf 0, € seit dem [DATE] und auf 0 € seit dem [DATE] zu zahlen. 0. Die Kosten des Rechtsstreits haben die Beklagten zu tragen. 0. Das Urteil ist vorläufig vollstreckbar.\nEs ist zwar unstreitig, dass im Eingangsbereich ein Kinderwagen der Mitmieter NN. abgestellt wird und dieser Kinderwagen, wie die Fotos, die im Termin eingesehen wurden, belegen, zu einer gewissen Beeinträchtigung der Nutzung dieses Flurbereichs führt, jedoch ist diese Beeinträchtigung nicht so wesentlich, dass darauf ein Minderungsanspruch gestützt werden könnte.\nGem. [REF] ist eine Mietminderung dann berechtigt, wenn die Mietsache über einen Mangel verfügt, der ihre Tauglichkeit zum vertragsgemäßen Gebrauch aufhebt.\nDas Abstellen des Kinderwagens im Eingangsbereich ist nach Auffassung des Gerichtes zwar eine Beeinträchtigung der übrigen Mieter und damit auch der Beklagten, da ein ungehinderter Zugang zum Keller nicht mehr ständig gewährleistet ist, da zuvor der Kinderwagen ein Stück an die Seite gestellt werden muss, jedoch ist nach Auffassung des Gerichtes diese Beeinträchtigung der Beklagten so geringfügig, dass nur von einer unerheblichen Minderung der Tauglichkeit des Mietobjektes ausgegangen werden kann. Dies gilt unabhängig davon, ob im Rahmen der Hausordnung, die Vertragsbestandteil des Mietvertrages der Beklagten mit dem Kläger geworden ist, das Abstel\nlen von Kinderwagen im Flureingangsbereich untersagt ist. Auch wenn die Beklagten mehrmals täglich den Kellerbereich aufsuchen müssen und dabei jeweils, soweit der Kinderwagen im Eingangsbereich abgestellt ist, diesen beiseite schieben müssen, stellt es insgesamt noch keine so wesentliche Beeinträchtigung dar, die im Rahmen des\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Behandelt Mietminderung wegen Kinderwagen im Flur; keine Aussage zu Schimmel oder Ansprüchen eines Nichtmieters gegen den Vermieter des Nachbarn. Für die gestellte Frage nicht einschlägig."
+  }
+}

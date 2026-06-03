@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie Anfechtungsklage der i. S. d. [REF] bedürftigen Klägerin bietet hinreichende Aussicht auf Erfolg. Die Klägerin ist in dem angefochtenen Bescheid vom [DATE] voraussichtlich zu Unrecht als bestattungspflichtig angesehen worden. 0 Nach § 0 Abs. 0 Nr. 0 BestattG hat für die Bestattung des am [DATE] verstorbenen Vaters der Klägerin, Herrn E. F., vorrangig Frau G. F. als dessen Ehefrau zu sorgen. Nach § 0 Abs. 0 Satz 0 BestattG hat die Klägerin die ersatzweise von der Beklagten übernommenen Bestattungskosten nur dann zu tragen, wenn diese Kosten von Frau F. als vorrangig Bestattungspflichtige nicht zu \"erlangen\" sind. Dies setzt voraus, dass gegen Frau F. ein entsprechender Leistungsbescheid ergangen und eine Vollstreckung daraus erfolglos geblieben oder ersichtlich aussichtslos ist . Diese Voraussetzungen für eine nachrangige Inanspruchnahme der Klägerin sind bislang nicht gegeben. 0 Offenbar wegen der Annahme, Frau F. sei leistungsunfähig bzw. von ihr seien die Bestattungskosten nicht zu erlangen, ist ihr gegenüber zu Unrecht schon kein Leistungsbescheid erlassen worden. Außerdem steht nach dem bisherigen Verfahrensstand auch nicht fest, dass von ihr die Bestattungskosten nicht zu erlangen sind. Sie hat der Beklagten zwar eine Reihe von Unterlagen zu ihren Einkommensverhältnissen vorgelegt. Diese Unterlagen enthalten jedoch keine vollständigen Angaben über ihre Einkommens und Vermögensverhältnisse, wie sie etwa in einem Verzeichnis nach [REF] wVG oder [REF] enthalten sein müssen, und rechtfertigen deshalb nicht die Annahme, von Frau F. seien die streitigen Bestattungskosten nicht zu erlangen. Selbst wenn Frau F. aus ihrem eigenen laufenden Einkommen sowie aus ihrem Vermögen die Bestattungskosten nicht tragen könnte, stünde im Übrigen noch nicht fest, dass von ihr die Bestattungskosten nicht zu erlangen sind. Denn insoweit kommt grundsätzlich ein Anspruch nach [REF] in Betracht. Dass ein solcher Anspruch durch den Bescheid des Landkreises Gifhorn vom [DATE] abgelehnt worden ist, ändert hieran nichts. Nach der Begründung ist die Ablehnung nur vorläufig erfolgt. Im Übrigen erscheint sehr zweifelhaft, ob Frau F. insoweit auch nur vorläufig zu Recht die Beweislast dafür auferlegt worden ist, dass der Verstorbene nicht über Erben oder Unterhaltsverpflichtete verfüge, die zivilrechtlich vorrangig verpflichtet und in der Lage seien, die Bestattungskosten zu tragen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Anfechtungsklage Bestattungspflicht Klägerin",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Bestattungspflicht",
+      "Anfechtungsklage",
+      "Leistungsbescheid",
+      "Ehefrau",
+      "Bestattungskosten"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Bestattungsrecht",
+      "Verwaltungsrecht und Klageverfahren",
+      "Familienrecht und Unterhaltspflichten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine Erhöhung des Streitwerts wegen der beruflichen Bedeutung der Fahrerlaubnis für deren Inhaber kommt nicht in Betracht. Mit der Befugnis, den Streitwert nach richterlichem Ermessen zu bestimmen, ist dem Gericht im Interesse der Rechtssicherheit und der Gleichbehandlung die Möglichkeit eingeräumt, den Wert des Streitgegenstands zu schätzen; eine weitgehende Schematisierung und Typisierung vergleichbarer Streitigkeiten ist dabei im Interesse der Rechtssicherheit und der Gleichbehandlung zulässig und geboten. Für eine gleichmäßige und vorhersehbare Ausübung dieses Bewertungsermessens orientieren sich die Verwaltungsgerichte regelmäßig an den Empfehlungen des Streitwertkatalogs für die Verwaltungsgerichtsbarkeit. Als Handreichung für eine möglichst einheitliche Wertfestsetzung in der gerichtlichen Praxis enthält dieser Katalog zwar lediglich Empfehlungen; die Aufgabe des Gerichts, bei der Streitwertfestsetzung im jeweiligen Einzelfall das ihm eingeräumte Ermessen auszuüben, bleibt hiervon unberührt. Angesichts der Tatsache, dass den Empfehlungen des Streitwertkatalogs eine Gesamtschau der bundesweiten Verwaltungsrechtsprechung zugrunde liegt, kommt ihnen jedoch zur Gewährleistung einer weitestmöglichen Gleichbehandlung besonderes Gewicht zu . Die aktuelle Fassung des Streitwertkatalogs aus dem Jahr [DATE] sieht eine Erhöhung des Streitwerts bei beruflicher Nutzung der Fahrerlaubnis anders als noch Nr. 0 der Fassung des Streitwertkatalogs des Jahres [DATE] nicht mehr vor. Hierdurch wird insbesondere dem Umstand Rechnung getragen, dass die Grenze zwischen einer privaten Nutzung und einer beruflichen Nutzung nicht immer klar gezogen werden kann und auch der zusätzliche wirtschaftliche Wert einer beruflichen Nutzung der Fahrerlaubnis je nach Einzelfall von verschiedenen Faktoren abhängt. Darauf, dass der Antragsteller nach seinen bislang allerdings nicht belegten Angaben als Testfahrer auf die Fahrerlaubnis beruflich angewiesen ist, kommt es mithin nicht an .0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "Erhöhung Streitwert Fahrerlaubnis",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Streitwertkatalog",
+      "Fahrerlaubnis",
+      "Bewertungsermessen",
+      "Verwaltungsgerichtsbarkeit",
+      "Gleichbehandlung"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Streitwertfestsetzung",
+      "Fahrerlaubnisrecht und Ermessensspielraum"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

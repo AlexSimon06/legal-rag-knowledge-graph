@@ -1,0 +1,24 @@
+{
+  "source": "prepare_from_files",
+  "dataset": "gerlerb",
+  "collection_path": "/Users/alex/Downloads/15745124/corpus.trec.gz",
+  "refmap_path": null,
+  "splits": [
+    {
+      "name": "test",
+      "queries": "/Users/alex/Downloads/15745124/topics.txt",
+      "qrels": "/Users/alex/Downloads/15745124/qrels.txt"
+    }
+  ],
+  "counts": {
+    "name": "gerlerb",
+    "splits": {
+      "test": {
+        "queries": 367,
+        "qrels": 367
+      }
+    },
+    "collection_rows": 90848,
+    "collection_unique_cases": 89813
+  }
+}

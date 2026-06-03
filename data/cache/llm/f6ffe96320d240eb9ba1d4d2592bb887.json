@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Ex-Frau und ich haben uns vor einem halben Jahr getrennt. Sie wollte immer das alleinige Sorgerecht für unsere Kinder, und ich habe schließlich eingewilligt, weil ich keinen Streit wollte. Jetzt bedauere ich diese Entscheidung, weil ich das Gefühl habe, von den Kindern entfremdet zu werden und keine Rechte mehr zu haben.\n\nFall-Text (gekürzt):\nAuf die Beschwerde des Antragstellers wird die als Beschluss zu wertende Verfügung des Amtsgerichts Familiengericht Bad Kreuznach vom [DATE] , auf die „Anregungen“ des Antragstellers vom [DATE] keine entsprechenden Verfahren einzuleiten, aufgehoben. Das Verfahren wird zur Entscheidung über die Anträge des Antragstellers an das Amtsgericht Familiengericht Bad Kreuznach zurückverwiesen. Gerichtskosten für das Beschwerdeverfahren werden nicht erhoben. Gründe\nMit Schreiben vom [DATE] hat der Antragsteller Anträge zum Umgangs und Sorgerecht, das gemeinsame Kind der Beteiligten ...[A] betreffend, bei dem zuständigen Amtsgericht gestellt. Mit Verfügung vom [DATE] hat das Amtsgericht dem Antragsteller mitgeteilt, dass seine Anträge rechtlich als Anregungen nach [REF] einzuordnen seien und das Gericht keine Gründe sehe, auf die Anregungen hin etwas zu veranlassen.\nMit Schreiben vom [DATE] hat der Antragsteller an seinen Anträgen festgehalten und diese weiter begründet. Auf Anfrage des Gerichts hat der Antragsteller darum gebeten, seine gegen die Verfügung vom [DATE] erhobenen Einwände als Beschwerde gegen die Nichteinleitung der betreffenden Verfahren anzusehen. 0 Die Beschwerde ist nach [REF] zulässig, nachdem das erstinstanzliche Gericht in der angefochtenen Verfügung, die als ablehnender Beschluss in Bezug auf die vom Antragsteller gestellten Anträge zu werten ist, entschieden hat, die „angeregten“ Verfahren nicht einzuleiten. Insoweit stellt die Verfügung des Gerichts für den Antragsteller, zumindest ihrer Wirkung nach, eine Endentscheidung zum Umgangs und Sorgerecht dar , die der Anfechtung unterliegt.\nDem steht nicht entgegen, dass es sich bei Umgangs und Sorgerechtsverfahren um Amtsverfahren handelt, zu deren Einleitung es eines Antrags nicht bedarf. Dies ist allein dem Umstand geschuldet, dass ein Gericht, soweit es um das Wohl eines Kindes geht, auch dann tätig werden soll und unter Umständen auch muss, wenn dies das Kindeswohl gebietet, und zwar unabhängig von Anträgen, insbesondere auch der Sorgeberechtigten. Folgt das Gericht einer Anregung nicht, besteht lediglich eine Pflicht zur Mitteilung nach [REF] . Diese ist vielfach nicht anfechtbar, da der das Verfahren „Anregende“ regelmäßig nicht in seinen Rechten betroffen ist.\nEine abweichende Beurteilung ist indes dann geboten, wenn durch die Verweigerung von Amts wegen zu treffender Maßnahmen in Rechte eines Beteiligten eingegriffen wird . Davon ist zumindest dann auszugehen, wenn in die Rechte von Sorge und Umgangsberechtigten wie hier eingegriffen wird. Denn in diesen Fällen ist das Elternrecht, [REF] , unmittelbar betroffen.\nDie mithin zulässige Beschwerde hat auch einen vorläufigen Erfolg. Der ablehnende Beschluss in Form der erlassenen Verfügung ist aufzuheben und das Verfahren zur Entscheidung über die Anträge an das Amtsgericht zurückzuverweisen, nachdem dieses in der Sache noch nicht entschieden hat. 0 Das Amtsgericht hat entschieden, ohne zuvor die zur Sachentscheidung notwendigen Verfahren nach [REF] , 0 Abs. 0 FamFG einzuleiten und die notwendigen Ermittlungen zu den Voraussetzungen für die begehrten Abänderungen anzustellen. Insoweit ist zumindest in Kindschaftssachen die Einleitung eines förmlichen Verfahrens dann geboten, wenn durch das „angeregte“ Verfahren Elternrechte unmittelbar betroffen sind, da durch die Gestaltung des Verfahrens der Grundrechtsschutz des betroffenen Elternteils sicherzustellen ist . Daher ist zumindest die Einleitung eines förmlichen Verfahrens unter Beteiligung der durch die Entscheidung unmittelbar Betroffenen erforderlich, hier also des anderen Elternteils. Auch ist das Jugendamt zu beteiligen. Gegebenenfalls bedarf es auch der Bestellung eines Verfahrensbeistands. Das betroffene Kind wird regelmäßig anzuhören sein. Erst unter Berücksichtigung der entsprechenden Stellungnahmen kann das Gericht sachgerecht darüber entscheiden, ob die tatbestandlichen Voraussetzungen für die beantragte Sachentscheidung gegeben sind oder nicht.\nDa das Gericht die entsprechenden Verfahren noch nicht eingeleitet hat, ist die Sache unter Aufhebung des angefochtenen Beschlusses an das Amtsgericht zurückzugeben. Weil das Amtsgericht dann die vorgenannten Beteiligten an dem Verfahren zu beteiligen hat, hat der Senat davon abgesehen, diese „vorab“ bereits am Beschwerdeverfahren zu beteiligen, zumal deren Beteiligung am Beschwerdeverfahren eine unnötige Verzögerung der einzuleitenden Verfahren zur Folge gehabt hätte.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Regelt die Pflicht des Gerichts, bei Anträgen zu Umgang/Sorgerecht ein Verfahren einzuleiten. Beantwortet aber nicht die materielle Frage der Rückübertragung des Sorgerechts/Entfremdung."
+  }
+}

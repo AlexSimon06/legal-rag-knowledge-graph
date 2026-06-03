@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nLetztlich kann dies offen bleiben, denn die von der Beteiligten zu 0. dargelegte Befürchtung ist unbegründet. Anders als in dem der von der Beteiligten zu 0. zitierten Entscheidung des Landgerichts Bonn zu Grunde liegenden Fall , geht es vorliegend nicht um eine eigenmächtige bzw. lediglich auf Anforderung des Bestattungsunternehmens oder der Ordnungsbehörde vorgenommene Auszahlung des Kontoguthabens seitens des Kreditinstituts zwecks Begleichung der Bestattungskosten. In derartigen Fällen kommt in der Tat ein Anspruch der Erben gegen das Kreditinstitut in Betracht . Ausschließlich jene Fälle sind auch im Hinweisschreiben des Freistaats Sachsen, vertreten durch den SIB, gemeint, wie die Bezugnahme auf das Urteil des Landgerichts Bonn vom [DATE] zeigt. 0 Demgegenüber handelt es sich hier um eine ausdrückliche Anweisung des Nachlassgerichts durch Beschluss. Die aufgrund dieser Weisung vorgenommene Auszahlung führt dazu, dass das Kreditinstitut, hier die Beteiligte zu 0., von ihrer Leistungspflicht gegenüber den Erben frei wird . 0 Zur Prüfung der Rechtmäßigkeit der Auszahlungsanweisung des Nachlassgerichts im Einzelfall ist das angewiesene Kreditinstitut grundsätzlich weder berufen noch verpflichtet. Ob dies allenfalls dann anders sein könnte, wenn das Nachlassgericht zu entsprechenden Maßnahmen offensichtlich und unter jedweden Umständen nicht befugt wäre und daher das Kreditinstitut, wenn es sich dem sehenden Auges verschließt, Haftungsansprüchen ausgesetzt sein könnte, kann dahinstehen, denn dieser Fall liegt ersichtlich nicht vor. Vielmehr ist das Nachlassgericht gem. [REF] originär zur Sicherung des Nachlasses befugt und bei bestehendem Fürsorgebedürfnis im Rahmen der Voraussetzungen des [REF] zur Anordnung der notwendigen Maßnahmen berechtigt und verpflichtet. Dabei hat das Nachlassgericht bezüglich der Auswahl der Mittel Ermessen; die in [REF] genannten Maßnahmen stellen insofern nur Beispiele dar und sind nicht abschließend. Insbesondere ist dem Nachlassgericht auch eine unmittelbare Verfügungs und Verpflichtungsbefugnis eingeräumt, indem es in dringenden Fällen bis zur Bestellung eines Nachlasspflegers oder bei dessen Verhinderung selbst an dessen Stelle die erforderlichen Maßnahmen treffen darf . Es handelt dann in unmittelbarer Vertretung der Erben und kann mit unmittelbarer Wirkung für und gegen die Erben über Nachlassgegenstände verfügen und Verbindlichkeiten eingehen . Soweit die Beteiligte zu 0. meint, dies könne grundsätzlich nicht für die Anweisung der Auszahlung vom Erblasserkonto zwecks Begleichung der Kosten der bereits durchgeführten Bestattung bzw. zum Ausgleich der bereits ausgelegten Bestattungskosten gelten, da es hierfür am Fürsorgebedürfnis im Sinne von [REF] mangele, so trifft dies in dieser Allgemeinheit und Pauschalität nicht zu. Vielmehr ist in der erbrechtlichen Fachliteratur die für die Praxis als sehr bedeutsam angesehene Befugnis des Nachlassgerichts anerkannt, insbesondere bei wie hier geringfügigen Nachlässen, den Beteiligten für die Fortführung des Haushalts, des Geschäfts und Wirtschaftsbetriebs sowie zur Erfüllung dringender Nachlassverbindlichkeiten, namentlich zur Bestreitung der Beerdigungskosten, eine bestimmte Geldsumme zu überlassen mit der Verpflichtung, später mit den Erben abzurechnen. Das Nachlassgericht ist dadurch insbesondere berechtigt, Geldinstitute anzuweisen, vom Erblasserkonto Geldbeträge an bestimmte Personen zur Auszahlung zu bringen. Bei geringfügigen Nachlässen kann damit auch die Ausstellung eines Erbscheines entbehrlich und der kostenträchtige \"Umweg\" einer Nachlasspflegerbestellung vermieden werden .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt die Befugnisse des Nachlassgerichts und die Auszahlung von Nachlassmitteln.",
+    "bm25_query": "Nachlassgericht Auszahlung Erbschaft",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Nachlassgericht",
+      "Erben",
+      "Bestattungskosten",
+      "Erbschein",
+      "Nachlasspfleger"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Erbrecht und Nachlassverwaltung",
+      "Nachlassrecht und Erben",
+      "Bestattungskosten und Nachlassverbindlichkeiten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

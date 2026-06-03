@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nEr trägt vor, entgegen der Rechtsprechung des erkennenden Senats bestehe kein Vorrang der Absenkungsregelung nach [REF] gegenüber der Versagung gemäß [REF] . Dies ergebe sich aus dem Urteil des Bundessozialgerichts vom [DATE] im Verfahren B [REF] . Überdies sei von einem schlichten Meldeversäumnis nicht mehr auszugehen, wenn der Betroffene sich generell weigere, sich untersuchen zu lassen. Dann könne auf [REF] zurückgegriffen werden. So liege der Fall hier. Soweit der Antragsteller formale Fehler im Verwaltungsverfahren behaupte, sei festzustellen, dass gerade der angefochtene Entziehungsbescheid eine hinreichende und notwendige Ermessensausübung erkennen lasse. Es liege auch eine einzelfallbezogene hinreichende Rechtsfolgenbelehrung vor. Er habe nicht nur den Gesetzestext wiedergegeben, sondern dem Antragsteller konkret und zutreffend aufgezeigt, welche Rechtsfolgen ein Verstoß nach sich ziehen könne.\n\nFall-Text (gekürzt):\nTenor Die Beschwerde der Klägerin wegen Nichtzulassung der Revision gegen das Urteil des Finanzgerichts Berlin-Brandenburg vom [DATE] [REF] wird als unbegründet zurückgewiesen. Die Kosten des Beschwerdeverfahrens hat die Klägerin zu tragen. Gründe\nDie Voraussetzungen für eine Zulassung der Revision gemäß [REF] sind nicht gegeben. Die Revision ist weder wegen grundsätzlicher Bedeutung noch zur Sicherung einer einheitlichen Rechtsprechung zuzulassen. Denn die von der Klägerin und Beschwerdeführerin aufgeworfene Frage ist durch die Rechtsprechung des Bundesfinanzhofs bereits geklärt.\nDie Klägerin macht für die von ihr angenommene grundsätzliche Bedeutung und Sicherung einer einheitlichen Rechtsprechung geltend, dass die sich aus [REF] es ergebende Voraussetzung der \"Anknüpfung an den Besitz eines zum Kindergeldbezug berechtigenden Aufenthaltstitels\" nicht nur von grundsätzlicher Bedeutung sei, sondern auch in der Rechtsprechung uneinheitlich beurteilt werde.\nDemgegenüber hat der BFH in seiner jüngeren Rechtsprechung bereits ausdrücklich entschieden, dass es kindergeldrechtlich keine Rückwirkung hat, wenn die Ausländerbehörde rückwirkend einen Aufenthaltstitel erteilt, der nach [REF] zur Inanspruchnahme von Kindergeld berechtigt, da für den Anspruch auf Kindergeld der \"Besitz\" eines solchen Aufenthaltstitels erforderlich ist, was voraussetzt, dass der Kindergeldberechtigte den Titel im maßgeblichen Anspruchszeitraum tatsächlich in den Händen hält .\nSoweit die Klägerin meint, die Grundsätze des BFH-Urteils in BFHE 0, 0, BStBl II [DATE] , 0 seien entgegen dem Urteil des Finanzgerichts im Streitfall nicht anwendbar, rügt sie lediglich eine unzutreffende Rechtsanwendung, die eine Revisionszulassung nicht rechtfertigt .\nFür das Erfordernis der Sicherung einer einheitlichen Rechtsprechung kann sich die Klägerin auch nicht auf die Vorlagen des Niedersächsischen FG vom [DATE] und vom [DATE] [REF] , [REF] , [REF] , [REF] , [REF] , [REF] an das Bundesverfassungsgericht berufen. Denn der BFH hat sich bereits in seinem Urteil in BFHE 0, 0, BStBl II [DATE] , 0 auch hierzu geäußert und eine Aussetzung des Verfahrens abgelehnt, da es in den Vorlageverfahren u.a. um eine langjährige \"Dauerduldung\" gehe. An dieser fehlte es nicht nur in der dem BFH-Urteil in BFHE 0, 0, BStBl II [DATE] , 0 zugrunde liegenden Fallgestaltung, sondern auch im Streitfall.\nDaher ergibt sich im Streitfall auch aus der Bezugnahme der Klägerin auf einen der Vorlagebeschlüsse des Niedersächsischen FG kein Grund für die Zulassung der Revision. Denn mangels langjähriger \"Dauerduldung\" unterscheidet sich der vom FG beurteilte Sachverhalt in so bedeutsamer und wesentlicher Weise von dem Sachverhalt der angeblichen Divergenzentscheidung, dass das Erfordernis der Sicherung einer einheitlichen Rechtsprechung nicht besteht .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "BFH-Entscheidung zu Kindergeld und Aufenthaltstitel/Nichtzulassung der Revision. Die Query betrifft SGB-Leistungssanktionen/Versagung, Meldeversäumnis und BSG. Keine Überschneidung der Rechtsfrage."
+  }
+}

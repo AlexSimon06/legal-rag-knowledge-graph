@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nGegen belastende Nebenbestimmungen eines Verwaltungsakts ist die Anfechtungsklage gegeben. Dies gilt insbesondere für einem begünstigenden Verwaltungsakt beigefügte Auflagen oder Auflagenvorbehalte. Ob diese Klage zur isolierten Aufhebung der Nebenbestimmung führen kann, hängt davon ab, ob der begünstigende Verwaltungsakt ohne die Nebenbestimmung sinnvoller und rechtmäßigerweise bestehen bleiben kann; dies ist eine Frage der Begründetheit und nicht der Zulässigkeit des Anfechtungsbegehrens, sofern nicht eine isolierte Aufhebbarkeit offenkundig von vornherein ausscheidet . Letzteres ist der Fall, wenn die fragliche Bestimmung den Regelungsgehalt des Hauptverwaltungsaktes in Form einer Inhaltsbestimmung definiert oder modifiziert . Die isolierte Aufhebung von Nebenbestimmungen ist nicht schon offensichtlich und von vornherein ausgeschlossen, wenn sie Voraussetzungen für den Erlass der begünstigenden Hauptregelung sichern sollen oder als Teil einer einheitlichen Ermessensentscheidung erlassen wurden . Ein Ausnahmefall liegt hier nicht vor. Die angefochtenen Auflagen sind nicht als Inhalts-, sondern als Nebenbestimmungen einzuordnen, weil sie von der Hauptregelung zu unterscheidende, zusätzliche Regelungen treffen. Eine isolierte Anfechtung von belastenden Nebenbestimmungen ist auch bei glücksspielrechtlichen Erlaubnissen grundsätzlich statthaft . [DATE]\n\nFall-Text (gekürzt):\nTenor Der sinngemäß gestellte Antrag der Klägerin auf Bewilligung von Prozesskostenhilfe und Beiordnung eines Rechtsanwalts für ein beabsichtigtes Verfahren auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Düsseldorf vom [DATE] wird abgelehnt. Gerichtsgebühren werden für das Prozesskostenhilfebewilligungsverfahren nicht erhoben; außergerichtliche Kosten werden nicht erstattet.\nIn Anwendung von [REF] legt der Senat das Begehren der im Rechtsmittelverfahren anwaltlich nicht vertretenen Klägerin trotz ihrer Ausführungen im Schriftsatz vom [DATE] ,\n„Zunächst stelle ich den Antrag auf PKH. ... Ich bitte über den Antrag im vorhinein zu entscheiden, da ich ansonsten nicht in der Lage bin mich durch einen Anwalt vertreten zu lassen.\",\nvor dem Hintergrund, dass als zulässiges Rechtsmittel hier allein ein Antrag auf Zulassung der Berufung in Betracht kommt und das Vertretungserfordernis aus [REF] zu wahren ist, dahingehend aus, dass sie für einen beabsichtigten, durch einen Rechtsanwalt einzulegenden, formgerechten Antrag auf Zulassung der Berufung gegen das Urteil des Verwaltungsgerichts Düsseldorf vom [DATE] Prozesskostenhilfe unter Beiordnung eines Rechtsanwalts begehrt.\nDer so verstandene Antrag kann keinen Erfolg haben. Denn ein noch anwaltlich zu stellender Zulassungsantrag böte entgegen [REF] keine hinreichende Aussicht auf Erfolg.\nDa die Antragsfrist für einen Zulassungsantrag mit Blick auf den nachweislichen Zugang des Urteils bei dem Prozessbevollmächtigten der Klägerin am [DATE] bereits mit Ablauf des [DATE] verstrichen ist, käme ein Erfolg nur dann in Betracht, wenn Wiedereinsetzung in diese Frist gewährt werden könnte. Zwar ist einem Rechtsschutzsuchenden, der es versäumt hat, innerhalb der Rechtsbehelfsfrist in der nach [REF] vorgeschriebenen Form den Rechtsbehelf einzulegen, grundsätzlich Wiedereinsetzung zu gewähren, wenn er zunächst Prozesskostenhilfe unter Beiordnung eines Rechtsanwalts beantragt hat und nicht vernünftigerweise mit einer Ablehnung rechnen musste. Voraussetzung dafür ist aber, dass noch innerhalb der Rechtsbehelfsfrist ein vollständiges Prozesskostenhilfegesuch eingereicht worden ist. Dazu gehört die auf dem eingeführten Vordruck abzugebende Erklärung über die persönlichen und wirtschaftlichen Verhältnisse, [REF] .\nVgl. dazu etwa Bundesverwaltungsgericht, Beschluss vom [DATE] 0 PKH 0/0 , NVwZ [DATE] , 0, mit weiteren Nachweisen; ferner OVG für das Land Nordrhein-Westfalen, Beschlüsse vom [DATE] [REF] , NVwZ-RR [DATE] , 0, vom [DATE] [REF] , vom [DATE] 0 A 0/0 und vom [DATE] [REF] ; Seibert, in: Sodan/Ziekow, VwGO, 0. Aufl. [DATE] , § 0a Rn 0 und 0 f.; Bier, in: Schoch/Schmidt-Aßmann/Pietzner, VwGO, Stand: [DATE] , § 0 Rn. 0, und Meyer-Ladewig/\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft PKH/Wiedereinsetzung bei Zulassungsantrag; keine Aussagen zur Anfechtung belastender Nebenbestimmungen oder deren isolierter Aufhebbarkeit (auch nicht im Glücksspielrecht)."
+  }
+}

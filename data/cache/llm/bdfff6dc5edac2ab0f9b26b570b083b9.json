@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Vermieter hat eine neue Regel eingeführt, dass wir keine Haustiere mehr halten dürfen. Darf er das einfach so?\n\nFall-Text (gekürzt):\nGegen den Betroffenen sind am [DATE] , [DATE] und [DATE] Bußgeldbescheide wegen Nichtentrichtung von Monatsprämien bei der privaten Krankenversicherung ergangen. Diese Bußgeldbescheide sind mangels Einspruchseinlegung durch den Betroffenen rechtskräftig geworden.\nAm [DATE] beantragte der Betroffene die Wiederaufnahme dieser drei Ordnungswidrigkeitenverfahren mit der Begründung, dass er zum Zeitpunkt des Erlasses der Bußgeldbescheide zahlungsunfähig gewesen sei. Am [DATE] habe er einen Offenbarungseid geleistet. Im Übrigen habe ihm bei Nichtzahlung der Beträge der subjektive Tatbestand hinsichtlich der verletzten Vorschriften gefehlt. Schließlich sei die Höhe der Bußgelder völlig unverhältnismäßig. Letztlich hätten ihn auch seine Depressionen zeitweise daran gehindert, sachgerechte Entscheidungen zu treffen.\nDer Antrag des Betroffenen war gemäß [REF] , 0 StPO als unzulässig zu verwerfen, da keine Wiederaufnahmegründe im Sinne des [REF] vorliegen. Dabei kann offen bleiben, ob der Betroffene bei Verwirklichung der Tatbestände aus den Bußgeldbescheiden vorsätzlich, fahrlässig oder ohne subjektiven Tatbestand gehandelt hat. Da diese Tatsachen bereits bei Erlass der Bußgeldbescheide feststanden, handelt es sich nicht um \"neue\" Tatsachen gemäß [REF] . Ein Irrtum über die Rechtslage ist bereits keine Tatsache.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Wiederaufnahme von OWi-Verfahren wegen PKV-Prämien; kein Bezug zu Mietrecht oder Haustierverboten."
+  }
+}

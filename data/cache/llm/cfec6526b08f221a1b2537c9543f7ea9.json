@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Anbau für mein Haus beantragt, der alle Bauvorschriften erfüllt. Die Stadt hat jedoch meinen Antrag abgelehnt, ohne mir eine klare Begründung zu geben. Ich habe bereits alle notwendigen Unterlagen eingereicht und weiß nicht, was ich jetzt tun soll.\n\nFall-Text (gekürzt):\nDer Kläger ist ein gemeinnütziger Verein und Träger eines Heimes an einer Werkstatt für behinderte Menschen in L.. Er betreut den M. geborenen Beigeladenen stationär, wobei die Beklagte diesem Sozialhilfe gewährt.\nMit Schreiben vom [DATE] forderte die Beklagte vom Kläger vorgebliche Überzahlungen in Höhe von 0 Euro für die Jahre [DATE] bis [DATE] , da diese ohne Rechtsgrund erbracht worden seien. Das Schreiben enthielt keine Rechtsbehelfsbelehrung.\nGegen das Schreiben legte er am [DATE] Widerspruch ein, welchen er damit begründete, dass die Erstattungsforderung ein Verwaltungsakt sei. Die Regelung in Landesrahmenvertrag, nach dem bei Überschreiten von 0 Tagen Abwesenheit eine Erstattung stattzufinden habe, sei rechtswidrig.\nDie Platzgeldzahlung sei im Landesrahmenvertrag geregelt. Die Schreiben seien Informationsschreiben gewesen, mit denen die Vertragserfüllung geltend gemacht worden sei. Der Kläger sei durch die Schreiben nicht beschwert.\nDie Schreiben stellten anfechtbare Verwaltungsakte dar. Die Regelung in Landesrahmenvertrag, nach dem bei Überschreiten von 0 Tagen Abwesenheit eine Erstattung stattzufinden habe, sei rechtswidrig. Die Berechnung der Abwesenheitstage treffe nicht zu.\nHinsichtlich des weiteren Vorbringens der Beteiligten wird auf das Protokoll der mündlichen Verhandlung, den Inhalt der Gerichtsakte und die beigezogenen Verwaltungsvorgänge Bezug genommen. Entscheidungsgründe\nDie Statthaftigkeit einer Anfechtungsklage setzt gemäß [REF] voraus, dass diese sich gegen einen Verwaltungsakt richtet . 0 Nach [REF] ist Verwaltungsakt jede Verfügung, Entscheidung oder andere hoheitliche Maßnahme, die eine Behörde zur Regelung eines Einzelfalls auf dem Gebiet des öffentlichen Rechts trifft und die auf unmittelbare Rechtswirkung nach außen gerichtet ist.\nNur eine hoheitliche Maßnahme kann einen Verwaltungsakt darstellen, wobei dieses Tatbestandsmerkmal die Einseitigkeit der Regelung umschreibt . Ein Verwaltungsakt setzt ferner eine Regelung voraus, mit der die Behörde eine verbindliche Rechtsfolge setzt . Dies beinhaltet, dass die Maßnahme nach dem Willen der Verwaltung darauf gerichtet sein muss, einseitig und mit Anspruch auf Verbindlichkeit eine unmittelbare Rechtswirkung zu erzeugen und subjektive Rechte zu begründen, aufzuheben, zu beeinträchtigen, zu ändern, abzulehnen oder festzustellen .\nKennzeichnend für die Regelung ist der Regelungswille der Behörde. Dabei ist zunächst auf die Bezeichnung als Bescheid oder Verfügung und eine Rechtsbehelfsbelehrung abzustellen, wobei es auf den subjektiven Willen des Sachbearbeiters nicht ankommt . Es ist auf den objektiven Erklärungsinhalt abzustellen . 0 Eine Mahnung im Sinne von [REF] stellt eine unselbständige Vorbereitungshandlung dar und enthält keine Regelung . 0 Ferner bedarf es zur Annahme einer hoheitlichen Regelung eines Über und Unterordnungsverhältnisses zwischen den Beteiligten . Zwischen den Beteiligten besteht hier aber ein Gleichordnungsverhältnis, da beide Vertragspartner nach [REF] sind. Die Beklagte hat damit im konkreten Fall nicht die Befugnis, durch Verwaltungsakt einseitig zu handeln, weil gerade die Frage der Vergütung Bestandteil des Landesrahmenvertrages war. In diesem Bereich wurde explizit die Ebene der Gleichordnung gewählt.\nDie Kostenentscheidung folgt aus [REF] , 0 Absatz 0 VwGO entsprechend. Der Kläger ist als Heimträger gemäß [REF] nicht kostenprivilegiert. Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=JURE0&psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft sozialhilferechtliche Erstattungsforderungen und die Einordnung von Schreiben als Verwaltungsakt; kein Bezug zu Baugenehmigungen oder Ablehnung eines Bauantrags."
+  }
+}

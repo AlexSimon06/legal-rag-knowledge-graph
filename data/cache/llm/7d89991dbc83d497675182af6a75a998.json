@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDie tatbestandlichen Voraussetzungen des [REF] liegen vor. Die Klägerin ist als Verursacherin des Eingriffs dem Grunde nach gemäß [REF] zur Leistung einer Ersatzgeldzahlung verpflichtet. Die von der Klägerin beantragte und mittlerweile vollzogene Errichtung und der Betrieb der 0 jeweils 0 m hohen WEA stellen einen Eingriff in das Landschaftsbild dar, dessen Beeinträchtigungen nicht vollständig zu vermeiden bzw. nicht in angemessener Frist auszugleichen oder zu ersetzten sind. Dies ist zwischen den Beteiligten unstreitig und wird auch in dem von der Klägerin vorgelegten LBP im Einzelnen ausgeführt. Ob die auf Seite 0 des LBP in Bezug genommenen Ausführungen im den von der Arbeitsgruppe „Naturschutz und Windenergie“ beim Niedersächsischen Landkreistag NLT entwickelten \"Hinweise zur Berücksichtigung des Naturschutzes und der Landschaftspflege sowie zur Durchführung der Umweltprüfung und Umweltverträglichkeitsprüfung bei Standortplanung und Zulassung von Windenergieanlagen\" , wonach ein Eingriff in das Landschaftsbild durch WEA in der Regel nicht ausgleichbar ist, da sich eine Wiederherstellung des Landschaftsbildes oder eine landschaftsgerechte Neugestaltung gemäß dem vorherigen Zustand nicht erreichen lässt, in dieser Allgemeinheit zutreffend sind, bedarf im Rahmen dieses Verfahrens keiner Entscheidung . Denn jedenfalls ist in dem hier vorliegenden Einzelfall in Übereinstimmung mit den Beteiligten davon auszugehen, dass der durch den Bau und den Betrieb der 0 WEA bewirkte Eingriff in das Landschaftsbild nicht vollständig ausgeglichen werden kann .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt spezifische rechtliche Aspekte zu Windenergieanlagen und Naturschutz.",
+    "bm25_query": "Eingriff Landschaftsbild Windenergieanlagen",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Ersatzgeldzahlung",
+      "Eingriff in das Landschaftsbild",
+      "Umweltprüfung",
+      "Umweltverträglichkeitsprüfung",
+      "Naturschutz",
+      "Windenergieanlagen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Umweltrecht und Naturschutz",
+      "Windenergie und Landschaftsschutz"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

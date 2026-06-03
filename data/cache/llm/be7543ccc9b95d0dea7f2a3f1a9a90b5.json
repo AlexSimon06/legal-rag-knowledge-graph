@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nWenn jemand stirbt und das Geld an die Kinder vererbt, müssen die Kinder dann Steuern zahlen? Wie funktioniert das?\n\nFall-Text (gekürzt):\nDer Kläger und Beschwerdeführer macht die grundsätzliche Bedeutung der Rechtssache geltend wegen behaupteter Verfassungswidrigkeit des [REF] , jeweils in der am [DATE] geltenden Fassung. Dabei geht es ihm um die Rechtsfrage, ob eine Lebensversicherung, die zur Absicherung für den Todesfall und zur Altersversorgung eines Freiberuflers/Selbständigen nach altem Recht abgeschlossen wurde, steuerschädlich werden kann, wenn nur für einen kurzen Zeitraum ein kleiner Teil der Versicherungssumme vom Versicherungsnehmer als Policendarlehen in Anspruch genommen worden ist, auch wenn hiermit vorübergehend Verbindlichkeiten bedient worden sind, die sich aus der Bewirtschaftung eines ebenfalls zur Altersversorgung dienenden und im Privatvermögen gehaltenen Mietshauses ergaben.\nWird mit der Nichtzulassungsbeschwerde die Verfassungswidrigkeit einer vom Finanzgericht angewendeten Vorschrift geltend gemacht, muss sich die Begründung mit der einschlägigen Rechtsprechung des Bundesfinanzhofs und gegebenenfalls des Bundesverfassungsgerichts auseinander setzen . Dem ist nicht dadurch genügt, dass der Kläger wie hier die Verfassungsmäßigkeit einer gesetzlichen Vorschrift ohne Bezugnahme auf konkrete Normen des Grundgesetzes pauschal bestreitet und zudem die einschlägige höchstrichterliche Rechtsprechung außer Betracht lässt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Lebensversicherungsbesteuerung und prozessuale Rügen, nicht Erbschaftsteuer bzw. Steuerpflicht der Kinder beim Erbe."
+  }
+}

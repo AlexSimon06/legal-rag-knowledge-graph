@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe im Internet etwas gekauft, das nicht funktioniert. Der Anbieter reagiert aber nicht. Was soll ich tun?\n\nFall-Text (gekürzt):\nTenor Der Beklagte wird verurteilt, an die Kläger 0 DM nebst 0 % Zinsen seit dem [DATE] zu zahlen. Die Kosten des Rechtsstreits werden dem Beklagten auferlegt. Das Urteil ist gegen Sicherheitsleistung in Höhe von 0. DM vorläufig vollstreckbar.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Nur formelhafter Tenor ohne Sachverhalt/Begründung; keine Aussage zu Mängelrechten beim Onlinekauf oder zum Vorgehen bei Verkäuferreaktionslosigkeit."
+  }
+}

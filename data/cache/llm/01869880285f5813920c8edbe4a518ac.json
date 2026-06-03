@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas als allein statthafte Anhörungsrüge auszulegende Rechtsmittel des Klägers ist gemäß § 0a Abs. 0 Satz 0 VwGO als unzulässig zu verwerfen, weil es nicht in der gesetzlichen Form erhoben ist. Der Antragsteller hat entgegen § 0a Abs. 0 Satz 0 VwGO nicht dargelegt, dass der Senat in dem Beschluss vom [DATE] ‒ [REF] seinen Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat.\n\nFall-Text (gekürzt):\nDie Anhörungsrüge bleibt ohne Erfolg. Die Antragsteller legen nicht dar, dass der Senat ihren Anspruch auf rechtliches Gehör in entscheidungserheblicher Weise verletzt hat. Sie haben daher keinen Anspruch nach [REF] auf Fortsetzung des Verfahrens.\nDie Antragsteller werfen dem Senat vor, eine Gehörsrüge übergangen zu haben. Sie hatten moniert, dass der Verwaltungsgerichtshof die Versorgungslage durch drei Märkte mit jeweils 0 qm Verkaufsfläche unberücksichtigt gelassen habe, und daraus einen \"Verstoß gegen die Aufklärungspflicht gegebenenfalls auch unter dem Gesichtspunkt des Verstoßes gegen den Anspruch auf rechtliches Gehör \" abgeleitet . Der Senat hat zu der Aufklärungsrüge Stellung genommen . Die Gehörsrüge hat er zur Kenntnis genommen, aber nicht gesondert beschieden, weil sie ersichtlich neben der Sache liegt. Der Verwaltungsgerichtshof hat die drei Einzelhandelsbetriebe in der Nähe des Plangebiets nicht \"unberücksichtigt\" gelassen, sondern hat sich ihnen im Rahmen der Thematik gewidmet, ob trotz ihrer Existenz die Erweiterung des Lebensmittelmarktes im Planbereich noch zur Sicherung der verbrauchernahen Grundversorgung geboten ist .\nDer Senat hat dem angefochtenen Urteil nicht die Feststellung entnehmen können, dass die Antragsteller in absehbarer Zeit auf eine Verbesserung der derzeitigen Immissionssituation hoffen könnten, wenn die umstrittene Planung unterbliebe . Dem halten die Antragsteller zu Unrecht entgegen, die vermisste Feststellung habe der Verwaltungsgerichtshof auf den Seiten 0, 0 und 0 des Normenkontrollurteils getroffen. Auf Seite 0 hat der Verwaltungsgerichtshof den Inhalt eines Schreibens der Antragsgegnerin an die Antragsteller, auf den Seiten 0 und 0 Prozessvortrag der Antragsteller wiedergegeben.\nDie Antragsteller rügen, dass der Senat entscheidungserhebliches Beschwerdevorbringen zur Divergenzrüge nicht berücksichtigt habe. Die Kritik ist unberechtigt. Der Senat hält daran fest, dass sein Urteil vom [DATE] BVerwG [REF] keinen Rechtssatz des Inhalts enthält, ein Ausschluss von grundlegenden Alternativplanungen wie im Fall der vorab festgelegten Standortwahl müsse eine Vorbelastung verursachen, welche ein sachgerechtes Abwägen auch unter Berücksichtigung entgegenstehender Interessen generell ausschließt . Die Antragsteller weisen auch in der Anhörungsrüge den behaupteten Rechtssatz nicht nach, sondern deuten das Ergebnis der Subsumtion des Sachverhalts unter zuvor formulierte Rechtssätze eigenständig in einen Rechtssatz um.\nAuf den weiteren Vortrag der Antragsteller geht der Senat nicht ein, weil er entweder unsubstantiiert ist oder nicht den Anforderungen an seine Verständlichkeit und Nachvollziehbarkeit genügt.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Behandelt direkt die Anforderungen an die Anhörungsrüge (VwGO), v.a. die substantiierte Darlegung einer entscheidungserheblichen Gehörsverletzung; Rüge ohne Erfolg/teils unzulässig mangels Form/Begründung."
+  }
+}

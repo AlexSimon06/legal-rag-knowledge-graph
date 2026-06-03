@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDabei ergeben sich im vorliegenden Fall zunächst Besonderheiten schon deshalb, weil es der Sache nach auch um die Versagung einer Begünstigung geht, nämlich der Zuerkennung der Flüchtlingseigenschaft, ggf. auch des subsidiären Schutzstatus . Vorrangig ist daher die von der Beklagten zu Recht aufgeworfene Frage zu beantworten, ob der Senat verpflichtet ist, die Sache spruchreif zu machen . Ungeachtet der hier noch offen zu lassenden Frage, ob mittlerweile, wie die Beklagte meint, der Sache nach sog. Zweitanträge im Sinne des [REF] vorliegen, verneint der Senat dieses . Selbst wenn hier mittlerweile Zweitanträge vorlägen , so bestünde gleichwohl keine Verpflichtung zur Spruchreifmachung und zu einer Entscheidung hierüber. Abgesehen davon, dass die Rechtsprechung des Bundesverwaltungsgericht aus der Sicht des Senats ohnehin erheblichen Bedenken begegnet, auf die das Verwaltungsgericht im angegriffenen Urteil bereits zutreffend hingewiesen hat, bestehen schon gegenüber der zugrunde liegenden Folgeantragssituation nach [REF] zusätzliche grundlegende Unterschiede, die zu den Einwänden gegen eine Verpflichtung zur Spruchreifmachung im Falle eines Folgeantrags noch hinzutreten. Geht man sachgerecht davon aus, dass die von den Klägern am [DATE] eingereichten Asylanträge sinngemäß unter allen denkbaren Gesichtspunkten, also auch unter dem Aspekt eines möglichen Folgeschutzgesuchs, gestellt worden waren, konnten diese Anträge zum Zeitpunkt der Entscheidung der Beklagten am [DATE] wegen der Zuständigkeit Polens keine Zweitanträge im Sinne des [REF] sein und wurden auch nicht als solche beschieden. Des Weiteren kann nicht außer Acht gelassen werden, dass in einem Zweitantragsverfahren umfangreichere Verfahrensgarantien bestehen, insbesondere auch nach [REF] jedenfalls in der Regel eine Anhörung stattzufinden hat, bei der sich das Bundesamt auch der Grundlagen des notwendigerweise in einem anderen Mitglied oder Vertragsstaat durchgeführten Erstverfahrens zu vergewissern hat . Auch ist originär und nicht nur in einem Wiederaufnahmeverfahren in Bezug auf den Herkunftsstaat über das Bestehen nationaler Abschiebungsverbote nach [REF] zu entscheiden, um das unionsrechtliche und völkerrechtliche Refoulement-Verbot zu sichern. Diese Aufgabe ist zuvörderst dem mit besonderem Sachverstand ausgestatteten Bundesamt zugewiesen . Weiter ist zu bedenken, dass das Verfahren im Falle der negativen Vorprüfen der Asylrelevanz wie auch im Falle einer negativen Sachprüfung auf eine Aufenthaltsbeendigung in den Herkunftsstaat gerichtet ist, was insofern anders als im Folgeverfahren zwingend den erstmaligen Erlass einer Abschiebungsandrohung nach sich ziehen muss . Nicht anders als in den Fällen der zu Unrecht erfolgten Behandlung eines Asylantrags nach § 0 oder [REF] gebietet der in [REF] niedergelegte Grundsatz, wonach die Verwaltungsgerichte grundsätzlich verpflichtet sind, den Rechtsstreit spruchreif zu machen, im vorliegenden Fall eine Entscheidung zur Sache durch den Senat nicht, wenn wesentliche Verfahrensgrundlage aufgrund der früher vorgenommenen Weichenstellung bislang ungeklärt geblieben sind . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt komplexe Asylverfahren und rechtliche Verpflichtungen, daher alle Tools aktivieren.",
+    "bm25_query": "Asylverfahren Flüchtlingseigenschaft Zweitantrag",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Flüchtlingsschutz",
+      "Asylrecht",
+      "Folgeantrag",
+      "Zweitantrag",
+      "Verwaltungsverfahren"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Asylrecht und Flüchtlingsschutz",
+      "Verwaltungsrecht und Verfahrensgarantien"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

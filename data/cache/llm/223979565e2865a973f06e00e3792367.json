@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Brief von der Stadt bekommen, in dem mir ein Verstoß gegen die Parkordnung vorgeworfen wird, aber ich habe dort nie geparkt. Was kann ich tun?\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Klägers wegen Nichtzulassung der Revision gegen das Urteil des Finanzgerichts Düsseldorf vom [DATE] [REF] E wird als unbegründet zurückgewiesen. Die Kosten des Beschwerdeverfahrens hat der Kläger zu tragen. Gründe\nWie aus der gerichtlichen Akte sowie aus Tatbestand und Entscheidungsgründen ersichtlich ist, hat das Finanzgericht umfangreich versucht, die streitigen Besteuerungsgrundlagen hinsichtlich des Gewinns aus einem privaten Veräußerungsgeschäft zu ermitteln. Das FG hat teilweise Sachverständigengutachten zur Bewertung der streitigen Grundstücke eingeholt. Zudem konnten der Kläger und der Beklagte und Beschwerdegegner hinsichtlich der streitigen Besteuerungsgrundlagen keine weitergehenden Angaben mehr machen. Eine vom FG angestrebte tatsächliche Verständigung kam nicht zustande. Da weitere Ermittlungsmaßnahmen insbesondere wegen der Nichtaufklärbarkeit der zutreffenden Höhe von Absetzungen für Abnutzungen zu keinem nachvollziehbaren und in Form eines geänderten Einkommensteuerbescheids umsetzbaren Ergebnis geführt hätten, hat das FG von seiner Schätzungsbefugnis Gebrauch gemacht.\nIm Hinblick auf die umfangreichen Aufklärungsmaßnahmen des FG genügt das Vorbringen des Klägers, das FG hätte zur Überprüfung seines Wertansatzes eine weitere Beweisaufnahme über den Verkehrswert und der tatsächlichen Entwicklung des Grundstücksmarkts durchführen müssen, zur Darlegung der Rüge der fehlenden Sachaufklärung nicht. Denn der fachkundig vertretene Kläger hat auf die mündliche Verhandlung verzichtet und damit zu erkennen gegeben, dass er selbst eine weitere Beweisaufnahme, die eine mündliche Verhandlung voraussetzt, nicht für erforderlich hält .\nSoweit der Kläger vorbringt, das FG habe die zur Aufteilung des Kaufpreises in einen steuerbaren und nicht steuerbaren Teil ergangene Rechtsprechung des BFH nicht berücksichtigt , wendet er sich gegen die tatsächliche Würdigung des streitigen Sachverhalts durch das FG. Damit kann die Zulassung der Revision nicht erreicht werden .\nDer vom Kläger gerügte Verstoß gegen Denkgesetze führt ebenfalls nicht zur Zulassung der Revision. Ein Verstoß gegen Denkgesetze liegt nur vor, wenn der vom FG gezogene Schluss schlechthin unmöglich ist, d.h. wenn nach dem festgestellten Sachverhalt nur eine Folgerung möglich, jede andere jedoch denkgesetzlich ausgeschlossen ist und das Gericht die in diesem Sinne allein denkbare Folgerung nicht gezogen hat. Ein Verstoß gegen Denkgesetze ist dem materiellen Recht zuzurechnen und deshalb der Prüfung im Rahmen einer nur auf Verfahrensmängel gestützten Nichtzulassungsbeschwerde entzogen .\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Steuerrechtlicher BFH-Beschluss zur Schätzung und Nichtzulassungsbeschwerde; kein Bezug zu Parkverstößen oder kommunalen Ordnungswidrigkeiten."
+  }
+}

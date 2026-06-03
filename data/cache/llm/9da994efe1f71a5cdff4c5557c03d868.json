@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nVor zwei Tagen hat die Polizei meine Wohnung ohne Vorwarnung durchsucht, weil sie nach gestohlenen Gegenständen suchten. Ich war völlig überrascht und weiß nicht, was ich jetzt tun soll, weil ich nichts mit dem Diebstahl zu tun habe.\n\nFall-Text (gekürzt):\nDie Gegenvorstellung der Kläger, Beschwerdeführer, Antragsteller und Rügeführer ist unzulässig, weil sie nicht statthaft ist. Eine Gegenvorstellung kann nur noch gegen eine vorliegend nicht gegebene abänderbare Entscheidung des Gerichts erhoben werden . Im Übrigen wäre die Gegenvorstellung, selbst wenn ihre Statthaftigkeit unterstellt würde, nur zulässig, wenn substantiiert dargelegt würde, die angegriffene Entscheidung beruhe auf schwerwiegenden Grundrechtsverstößen oder sie entbehre jeder gesetzlichen Grundlage. Hiervon ist im Streitfall auch jetzt nicht auszugehen.\nDie Anhörungsrüge ist unbegründet und zurückzuweisen . Der Anspruch der Kläger auf Gewährung rechtlichen Gehörs wurde im Verfahren [REF] nicht verletzt.\nDer Anspruch auf rechtliches Gehör i.S. von [REF] es und [REF] verpflichtet das Gericht, die Beteiligten über den Verfahrensstoff zu informieren und ihnen Gelegenheit zur Äußerung zu geben, die Ausführungen der Beteiligten zur Kenntnis zu nehmen, in Erwägung zu ziehen und sich mit dem entscheidungserheblichen Kern des Vorbringens auseinanderzusetzen. [REF] und [REF] sind erst dann verletzt, wenn sich aus den besonderen Umständen des Einzelfalls ergibt, dass das Gericht Vorbringen entweder überhaupt nicht zur Kenntnis genommen oder doch bei seiner Entscheidung ersichtlich nicht in Erwägung gezogen hat. Hiervon kann im Streitfall nicht ausgegangen werden.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft nur Gegenvorstellung/Anhörungsrüge und rechtliches Gehör; keine Aussagen zu polizeilichen Wohnungsdurchsuchungen oder Rechtsbehelfen hiergegen."
+  }
+}

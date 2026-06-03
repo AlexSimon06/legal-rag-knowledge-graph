@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDas Zulassungsbegehren kann auch nicht mit Erfolg auf [REF] gestützt werden. Eine Rechtssache hat grundsätzliche Bedeutung im Sinne dieser Vorschrift, wenn sie eine konkrete noch nicht geklärte Rechts oder Tatsachenfrage aufwirft, deren Beantwortung sowohl für die Entscheidung des Verwaltungsgerichts von Bedeutung war als auch für die Entscheidung im Berufungsverfahren erheblich sein wird, und die über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Zur Darlegung des Zulassungsgrundes ist die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird.\n\nFall-Text (gekürzt):\nTenor Der Antrag wird abgelehnt.Das beklagte Land trägt die Kosten des Zulassungsverfahrens.Der Streitwert wird für das Zulassungsverfahren auf bis 0 Euro festgesetzt.\nEine Rechtssache hat grundsätzliche Bedeutung , wenn sie eine im Berufungsverfahren klärungsbedürftige und für die Entscheidung dieses Verfahrens erhebliche Rechts oder Tatsachenfrage aufwirft, deren Beantwortung über den konkreten Fall hinaus wesentliche Bedeutung für die einheitliche Anwendung oder Weiterentwicklung des Rechts hat. Dabei ist zur Darlegung dieses Zulassungsgrundes die Frage auszuformulieren und substantiiert auszuführen, warum sie für klärungsbedürftig und entscheidungserheblich gehalten und aus welchen Gründen ihr Bedeutung über den Einzelfall hinaus zugemessen wird. Diesen Darlegungsanforderungen genügt das Zulassungsvorbringen nicht.\nhat das beklagte Land schon nicht dargelegt, weshalb sie klärungsbedürftig ist. Es scheint im Übrigen den rechtlichen Ansatzpunkt der diesbezüglichen Ausführungen des Verwaltungsgerichts zu verkennen. Es hat darauf abgestellt, dass der Einzelne nach der Rechtsprechung des EuGH unter bestimmten Voraussetzungen und mit bestimmten Maßgaben unmittelbar aus [REF] des Europäischen Parlaments und des Rates vom [DATE] über bestimmte Aspekte der Arbeitszeitgestaltung einen Anspruch auf Urlaubsabgeltung geltend machen kann. Richtlinien bedürfen zwar grundsätzlich der Umsetzung durch den dafür zuständigen nationalen Gesetzgeber, um innerstaatliche Verbindlichkeit für den Bürger zu erlangen. Für den Fall der nicht fristgerechten oder unvollständigen Umsetzung einer Richtlinie durch den Mitgliedstaat hat nach der ständigen Rechtsprechung des EuGH der Einzelne das Recht, sich vor den nationalen Gerichten gegenüber dem Staat trotz entgegenstehenden nationalen Rechts auf durch die Richtlinie auferlegte Verpflichtungen zu berufen, wenn diese klar und unbedingt sind und zu ihrer Anwendung keines Ausführungsakts mehr bedürfen. Bei einer nicht fristgerechten Umsetzung einer Richtlinie sind Behörden und Gerichte aufgrund des Anwendungsvorrangs des Unionsrechts gehalten, die Vorgaben der Richtlinie zu befolgen und entgegenstehendes nationales Recht unangewendet zu lassen. Diese Voraussetzungen hat der EuGH für [REF] /EG bejaht.\nwill das beklagte Land im Kern geklärt wissen, ob die Beendigung des Beamtenverhältnisses durch eine Entlassung auf Antrag mithin wie hier „auf eigenen Wunsch“ des Beamten eine Beendigung des Arbeitsverhältnisses im Sinne des [REF] /EG ist. Insoweit hat das beklagte Land indes nicht, wie es erforderlich gewesen wäre, dargelegt, dass dieser Frage eine über den Einzelfall hinausgehende Bedeutung zugemessen wird. Es hat sich vielmehr auf die Feststellung beschränkt, dass die „vorliegende Fallkonstellation und die damit verbundene Rechtsfrage noch nicht Gegenstand der obergerichtlichen Rechtsprechung“ sei.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 2,
+    "reason": "Entscheidung definiert „grundsätzliche Bedeutung“ und die Darlegungsanforderungen für den Zulassungsgrund und verneint sie mangels Substantiierung. Damit direkt einschlägig zur Query."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe gestern beim Autofahren einen anderen Fahrer ausgebremst, weil ich unsicher war, ob er mir die Vorfahrt nehmen wollte. Jetzt zeigt er mich wegen Nötigung im Straßenverkehr an und ich mache mir große Sorgen, was das für meinen Führerschein bedeutet.\n\nFall-Text (gekürzt):\nTenor 0. Auf die Revision des Angeklagten W. wird das Urteil des Landgerichts Zwickau vom [DATE] auch soweit es die Mitangeklagte B. betrifft nach [REF] mit den zugehörigen Feststellungen aufgehoben. 0. Die Sache wird zu neuer Verhandlung und Entscheidung, auch über die Kosten des Rechtsmittels, an eine andere Strafkammer des Landgerichts zurückverwiesen. Gründe\nDas Landgericht hat den Angeklagten W. wegen Raubes in Tateinheit mit gefährlicher Körperverletzung und wegen besonders schweren Raubes in Tateinheit mit gefährlicher Körperverletzung zu einer Gesamtfreiheitsstrafe von drei Jahren und drei Monaten verurteilt; die nichtrevidierende Mitangeklagte B. hat es wegen Raubes in zwei Fällen jeweils in Tateinheit mit gefährlicher Körperverletzung zu einer Gesamtfreiheitsstrafe von einem Jahr und neun Monaten verurteilt und deren Vollstreckung zur Bewährung ausgesetzt. Die auf die Sachrüge gestützte Revision des Angeklagten hat Erfolg.\nNach den Feststellungen besuchten am [DATE] der Angeklagte W. und die Angeklagte B. , die von ihrer Tochter und deren Freund, dem gesondert Verfolgten S. begleitet wurde, die geschädigten Eheleute F. in deren Wohnung. Über ein als unangemessen gewertetes Ansinnen erbost versetzte zunächst die Angeklagte B. , sodann der ebenfalls verärgerte Angeklagte W. dem Geschädigten Schläge in das Gesicht. Im Bewusstsein ihrer körperlichen Überlegenheit und in Ansehung des durch die Schläge deutlich eingeschüchterten Geschädigten kamen der Angeklagte W. und S. spontan überein, aus der Wohnung der Eheleute brauchbare Gegenstände wegzunehmen. Unter dem Eindruck der erhaltenen Schläge ließ es der Geschädigte F. widerstandslos zu, dass der Angeklagte W. und S. Gegenstände im Gesamtwert von ca. 0 € zusammenpackten. Dieses Tun billigte die Angeklagte B. , in deren Wohnung das Stehlgut anschließend verbracht wurde .\nDrei Tage später suchten der Angeklagte W. , die Angeklagte B. , ihre Tochter und S. erneut die Eheleute F. auf. Wiederum erzürnte sich die Angeklagte B. und schlug dem Geschädigten mehrfach in das Gesicht. Der Angeklagte W. und S. schlossen sich diesen Tätlichkeiten an. Weiterhin brachte der Angeklagte W. dem Geschädigten an den Händen mit einer glimmenden Zigarette Brandwunden bei. Nachdem es dem Geschädigten gelungen war, in ein anderes Zimmer der Wohnung zu flüchten, entwendeten der Angeklagte W. und S. aus der Wohnung der Eheleute F. \"ungestört in Ausnutzung der fortwirkenden Gewalt\" Gegenstände im Gesamtwert von ca. 0 €. Die Angeklagte B. machte sich die Wegnahme zu eigen, indem sie half, die entwendeten Sachen in ihre Wohnung zu tragen .\nDiese Feststellungen tragen die Verurteilung des Angeklagten W. wegen Raubes und besonders schweren Raubes nicht. Nach ständiger Rechtsprechung muss zwischen der Drohung mit oder dem Einsatz von Gewalt und der Wegnahme beim Raub eine finale Verknüpfung bestehen; Gewalt oder Drohung müssen das Mittel zur Ermöglichung der Wegnahme sein. An einer solchen Verknüpfung fehlt es, wenn eine Nötigungshandlung nicht zum Zwecke der Wegnahme vorgenommen wird, sondern der Täter den Entschluss zur Wegnahme erst nach Abschluss dieser Handlung fasst . Hier hatte sich der Angeklagte nach den Feststellungen jeweils erst nach seiner letzten Gewaltanwendung zur Wegnahme entschlossen. Eine Äußerung oder sonstige Handlung des Angeklagten vor der Wegnahme, die eine auch nur konkludente Drohung mit weiterer Gewalt beinhaltete, ist nicht festgestellt. Allein der Umstand, dass die Wirkungen eines ohne Wegnahmeabsicht eingesetzten Nötigungsmittels noch andauern und der Täter dies ausnutzt, genügt für die Annahme eines Raubes nicht . Das bloße Ausnutzen der Angst eines der Einwirkung des Täters schutzlos ausgelieferten Opfers reicht nicht aus .\nDie Sache bedarf deshalb insgesamt neuer Verhandlung und Entscheidung, da nicht ausgeschlossen werden kann, dass das Landgericht in neuer Hauptverhandlung Feststellungen zu treffen vermag, die eine Verurteilung wegen Raubdelikten stützen.\nDa der aufgezeigte materiellrechtliche Fehler des Urteils die nicht revidierende Mitangeklagte B. in gleicher Weise betrifft, ist die Aufhebung auf sie zu erstrecken, nachdem sie zum Antrag des Generalbundesanwalts auf Entscheidung nach [REF] über ihren Verteidiger angehört einer solchen Erstreckung nicht widersprochen hat. Basdorf Sander Schneider Berger Bellay\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Urteil betrifft Raub/gefährliche Körperverletzung (finale Verknüpfung bei Raub). Keine Aussage zu Nötigung im Straßenverkehr oder fahrerlaubnisrechtlichen Folgen."
+  }
+}

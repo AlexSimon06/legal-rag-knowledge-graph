@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDer als Zusicherung in Betracht kommenden E-Mail des Herrn XXX vom [DATE] fehlt es bereits an der vorgeschriebenen Form. Nach [REF] bedarf eine Zusicherung zu ihrer Wirksamkeit der schriftlichen Form. Die Schriftform kann durch die elektronische Form ersetzt werden, [REF] . Dieser genügt gemäß [REF] ein elektronisches Dokument, das mit einer qualifizierten elektronischen Signatur versehen ist. Hieraus ergibt sich, dass eine einfache E-Mail ohne qualifizierte elektronische Signatur die Schriftform nicht ersetzen kann, eine solche „Zusicherung“ also unwirksam ist . § 0 Abs. 0 Satz 0 LKrO stellt für Verpflichtungserklärungen des Landkreises sogar höhere Formerfordernisse auf, indem er für die elektronische Form eine dauerhaft überprüfbare elektronische Signatur verlangt. Die hier vorliegende E-Mail des Herrn XXX weist keine qualifizierte elektronische Signatur auf. 0\n\nFall-Text (gekürzt):\nTenor Die Beschwerde des Klägers gegen den Beschluss des Sozialgerichts Düsseldorf vom [DATE] wird als unzulässig verworfen. Außergerichtliche Kosten haben die Beteiligten einander nicht zu erstatten.\nMit dem angefochtenen Beschluss hat das Sozialgericht den Rechtsstreit an das als zuständig angesehene Landgericht Düsseldorf verwiesen. Hiergegen richtet sich die Beschwerde des Klägers vom [DATE] , die per e-mail an das Landessozialgericht Nordrhein-Westfalen versandt worden ist. Auf den Hinweis vom [DATE] , dass Bedenken gegen die Art und Weise der Beschwerdeeinlegung bestehen, hat der Kläger nicht reagiert.\nDie grundsätzlich statthafte Beschwerde, bei der eine Abhilfe bzw. Nichtabhilfeentscheidung durch das Sozialgericht nicht getroffen wird , ist unzulässig, da sie nicht formgerecht innerhalb der gesetzlich vorgeschriebenen Frist eingelegt worden ist.\nNach [REF] , 0 SGG ist die Beschwerde gegen einen Verweisungsbeschluss binnen eines Monats nach Bekanntgabe der Entscheidung beim Sozialgericht schriftlich oder zur Niederschrift des Urkundsbeamten der Geschäftsstelle einzulegen. Die Beschwerdefrist ist auch gewahrt, wenn die Beschwerde innerhalb der Frist bei dem Landessozialgericht schriftlich oder zur Niederschrift des Urkundsbeamten der Geschäftsstelle eingelegt wird. Auf diese Erfordernisse ist in der Rechtsmittelbelehrung des angefochtenen Beschlusses hingewiesen worden.\nGleichwohl hat der Kläger die Beschwerde lediglich per e-mail und damit nicht formgerecht eingereicht. Eine Heilung des Formverstoßes ist wegen des zwischenzeitlichen Ablaufes der Beschwerdefrist nicht mehr möglich.\nBei einer e-mail handelt es sich um ein elektronisches Dokument , das dem Schriftformerfordernis nur dann entspricht, wenn aus dem Schriftstück der Inhalt der Erklärung und die Person, die sie abgibt, zuverlässig entnommen werden können und außerdem, dass es sich nicht um einen Entwurf handelt, sondern um eine Erklärung, die mit Wissen und Willen des Beteiligten dem Gericht zugeleitet worden ist. Dem kann am Besten durch Unterschrift Rechnung getragen werden . Die einfache, weder mit einer eingescannten Unterschrift noch mit einer qualifizierten Signatur versehene e-mail des Klägers entspricht diesem Erfordernis nicht .\nZwar können nach [REF] die Beteiligten dem Gericht elektronische Dokumente übermitteln, soweit dies für den jeweiligen Zuständigkeitsbereich durch Rechtsverordnung der Bundesregierung oder der Landesregierungen zugelassen worden ist . Für Dokumente, die einem schriftlich zu unterzeichnenden Schriftstück gleichstehen, ist eine qualifizierte elektronische Signatur nach [REF] es vorzuschreiben .\n[REF] es verlangt insoweit elektronische Signaturen, die auf einem zum Zeitpunkt ihrer Erzeugung gültigen qualifizierten Zertifikat beruhen und mit einer sicheren Signaturerstellungseinheit erzeugt werden.\nJedoch ist eine solche Rechtsverordnung in Nordrhein-Westfalen bislang nicht erlassen worden, zudem genügte die E-Mail des Klägers vom [DATE] nicht dem vorgeschriebenen bzw. vorzuschreibenden Signaturerfordernis.\nWiedereinsetzung in den vorigen Stand nach [REF] kommt nicht in Betracht, weil der Kläger noch innerhalb der ablaufenden Beschwerdefrist auf das zu ihrer Wahrung Erforderliche hingewiesen worden ist und gleichwohl nichts unternommen hat. Damit war er nicht im Sinne von [REF] ohne Verschulden verhindert, eine gesetzliche Verfahrensfrist einzuhalten.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Formanforderungen an E‑Mails/qualifizierte Signatur im Gerichtsverfahren (SGG), nicht Zusicherung/Verpflichtungserklärung nach LKrO. Nur analog für Schriftformerfordernis relevant."
+  }
+}

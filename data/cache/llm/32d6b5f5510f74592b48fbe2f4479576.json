@@ -1,0 +1,103 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nWICHTIG — Laien-Queries:\nDie Suchanfrage kann in Alltagssprache formuliert sein, OHNE juristische\nFachbegriffe. Identifiziere den zugrunde liegenden juristischen\nSachverhalt und übersetze ihn in passende Fachbegriffe — sowohl für\ndie BM25-Reformulierung als auch für die Concept-Auswahl.\nBeispiel: \"Mein Vermieter will mich rauswerfen, obwohl ich immer\npünktlich gezahlt habe\" →\n  bm25_query: \"Kündigung Mietverhältnis Eigenbedarfskündigung\"\n  Concepts: [\"Kündigungsschutz\", \"Eigenbedarfskündigung\", \"Mietvertrag\"]\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEs kann dahinstehen, ob damit genügend Tatsachen bezeichnet sind und auch vorliegen, die ggf. nach weiterer Prüfung der im genannten Urteil des VG Regensburg verwerteten Tatsachen zu begründen vermögen, dass die Anerkennungs bzw. Feststellungsvoraussetzungen i. S. d. [REF] weggefallen sind. Lediglich anzumerken ist, dass der Senat im Ergebnis die Zumutbarkeit des „Reiseweges“ und auch des Aufenthalts in dem völkerrechtlich weiterhin zur Republik Aserbaidschan gehörenden Gebiet Berg-Karabach annimmt . Selbst wenn der Ansicht des Klägers zu folgen wäre, dass die entgegenstehenden Annahmen zur Zumutbarkeit der Erreichbarkeit und des Aufenthalts in Berg-Karabach lediglich einer geänderten Beurteilung der Lage entspringen, ließe dies die Rechtmäßigkeit des angefochtenen Bescheides vom [DATE] unberührt. Entgegen der im Schriftsatz des Klägers vom [DATE] vertretenen Ansicht kann der auf einen Widerruf nach [REF] gestützte Bescheid in eine Rücknahme nach [REF] umgedeutet werden . 0 0. Anders als in den Fällen der [REF] stehen Widerruf und Rücknahme nicht im Ermessen der Behörde, sondern sind nach [REF] gleichermaßen gebundene Entscheidungen. Eine Ermessensentscheidung nach [REF] war im vorliegenden Fall nicht zu treffen, denn die Beklagte hat im Falle des Klägers Aufhebungsgründe erstmals ab [DATE] und damit vor Ablauf der Frist nach [REF] geprüft. Zuvor hatte eine solche Prüfung nicht stattgefunden. Soweit eine solche nach [REF] „spätestens nach Ablauf von drei Jahren nach Unanfechtbarkeit der Entscheidung zu erfolgen“ hatte, d. h. bis Ende [DATE] , ist diese Zeitvorgabe im öffentlichen Interesse gesetzt worden und nicht im Interesse des Klägers. Eine Ermessensentscheidung über Widerruf und Rücknahme wäre erst eröffnet, nachdem die Beklagte solche Entscheidungen in dem seit dem [DATE] vorgeschriebenen Verfahren sachlich geprüft und verneint hat . Das ist vorliegend nicht erfolgt. Sind somit sowohl ein Widerruf als auch eine Rücknahme nur als gebundene Entscheidungen der Beklagten möglich, ist eine Umdeutung der einen in die andere Entscheidung zulässig, zumal die Rechtsfolgen in beiden Fällen identisch sind , Stand [DATE] , [REF] Rn. 0).\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Anfrage behandelt rechtliche Aspekte von Widerruf und Rücknahme von Bescheiden, daher umfassende Suche.",
+    "bm25_query": "Widerruf Rücknahme Bescheid",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Widerruf von Verwaltungsakten",
+      "Rücknahme von Verwaltungsakten",
+      "Ermessensentscheidung",
+      "Verwaltungsrecht"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Bescheidserlass",
+      "Verwaltungsrecht und Ermessensspielraum"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 2.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch lebe in einer WG und meine Mitbewohnerin zahlt ständig ihre Miete zu spät. Was kann ich tun?\n\nFall-Text (gekürzt):\nDer Antrag ist zulässig, da der Antragsteller mit dem Widerspruch einen Antrag auf Aussetzung der Vollziehung gestellt hat, den der Antragsgegner abgewiesen hat.\nGemäß [REF] kann das Gericht die aufschiebende Wirkung des Widerspruchs oder der Klage ganz oder teilweise anordnen. Bei öffentlichen Abgaben und Kosten soll diese Anordnung erfolgen, wenn ernstliche Zweifel an der Rechtmäßigkeit des angegriffenen Verwaltungsaktes bestehen oder wenn die Vollziehung für den Abgaben oder Kostenpflichtigen eine unbillige, nicht durch überwiegende öffentliche Interessen gebotene Härte zur Folge hätte .\nBei der in diesem Verfahren nur möglichen summarischen Überprüfung der Sach und Rechtslage bestehen keine ernstlichen Zweifel an der Rechtmäßigkeit des angefochtenen Bescheides.\nDie Zweitwohnungssteuer ist eine Aufwandsteuer i.S.d. [REF] . Eine derartige örtliche Aufwandssteuer erfasst den besonderen, über die Befriedigung des allgemeinen Lebensbedarfs hinausgehenden Aufwand für die persönliche Lebensführung. Die Aufwandssteuer besteuert die in der Einkommensverwendung zum Ausdruck kommende wirtschaftliche Leistungsfähigkeit des Inhabers der Zweitwohnung . Auf die Dauer des Innehabens kommt es dabei generell nicht an. Auch der vorübergehende Gebrauch stellt einen steuerpflichtigen Aufwand dar, wenn er der persönlichen Lebensführung dient . Unter Berücksichtigung des Grundsatzes, dass nur der konsumtive Aufwand für den persönlichen Lebensbedarf Gegenstand der Zweitwohnungssteuer sein darf, ist der Nutzungsberechtigte einer Wohnung dann zweitwohnungssteuerpflichtig, wenn er in seiner Person die Wohnung zu Zwecken der persönlichen Lebensführung nutzt. Dann betreibt er den besteuerbaren Aufwand .\nEin besteuerbarer konsumtiver Aufwand liegt bei einer Zweitwohnung dagegen nicht vor, wenn es sich um eine reine Kapitalanlage handelt, weil die Wohnung dann zu keinem Zeitpunkt zur persönlichen Lebensführung dient und keine Verwendung von Einkommen und Vermögen zur Befriedigung eines über den allgemeinen Lebensbedarf hinausgehenden Aufwands darstellt. Nur solche von ihrem Inhaber als reine Geld oder Vermögensanlage in der Form des Immobilienbesitzes also ausschließlich zur Einkommenserzielung gehaltenen Wohnungen lösen die Zweitwohnungssteuerpflicht nicht aus . Diese Rechtsprechung stimmt überein mit der Rechtsprechung des BVerfG, nach der es verfassungsrechtlich nicht zu beanstanden ist, Wohnungen, die keine reine Kapitalanlage darstellen, der Zweitwohnungssteuer zu unterwerfen .\nEin besteuerbarer Aufwand liegt dagegen auch dann vor, wenn jemand eine Wohnung erwirbt und sie dann, ohne daraus nennenswerte Einkünfte zu erzielen, leer stehen lässt. Zur reinen Kapitalanlage gehört auch die Absicht, sie möglichst gewinnbringend zu nutzen, z.B. durch möglichst ganzjährige Vermietung an Feriengäste. Der Aufwand erscheint in diesem Fall sogar besonders deutlich. Denn während derjenige, der eine Wohnung zeitweilig selbst benutzt, in dieser Zeit Kosten, die er für eine anderweitige Unterbringung am Ort aufbringen müsste, spart und dadurch den mit den Erwerbskosten getätigten Aufwand mindert, wird der Aufwand für eine weitgehend leerstehende Wohnung nahezu in vollem Umfang vom Inhaber selbst getragen. 0 Danach kann hier nicht von einer reinen Kapitalanlage ausgegangen werden. Der Antragsteller hat zwar vorgetragen, dass er sein Haus nicht selber nutzt, sondern nur als Kapitalanlage habe. Zugleich ergibt sich aber aus seinem Vorbringen, dass er sich kaum oder gar nicht um eine Nutzung des Hauses bemüht hat. Das Haus steht vielmehr nach dem Vortrag des Antragstellers offensichtlich nahezu das ganze Jahr leer. Eine Vermietung hat in den Jahren lediglich in einem derart untergeordneten Maße stattgefunden, dass von einer Gewinnerzielungsabsicht keine Rede sein kann. In der Mehrzahl der Jahre hat nach den Unterlagen der Kurverwaltung lediglich eine einzige Überlassung der Wohnung an Dritte in der Regel ein Ehepaar ... stattgefunden, die weniger als 0 Tage betraf. Im Übrigen stand die Wohnung leer. Bemühungen um eine weitere Vermietung der Wohnung sind nicht vorgetragen und nicht erkennbar. Die Kündigung des Vermietungsauftrages durch den Antragsteller gegenüber der mit der Vermietung beauftragten ... Ende [DATE] kann hier nicht zugunsten des Antragstellers gewertet werden, da er bereits ein halbes Jahr später mit dieser einen neuen Vertrag abschloss, also ihre Bemühungen im Endeffekt als ausreichend betrachtet hat.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Fall zu Zweitwohnungssteuer/Aussetzung der Vollziehung (Verwaltungsrecht); die Query betrifft Mietrecht und Mitbewohnerin im Zahlungsverzug. Keine Überschneidung der Rechtsfragen."
+  }
+}

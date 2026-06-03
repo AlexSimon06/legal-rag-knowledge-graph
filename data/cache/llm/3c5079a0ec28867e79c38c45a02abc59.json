@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer nach § 0 Abs. 0 VwKostG M-V in Verbindung mit § 0 Abs. 0 Satz 0 SOG M-V maßgebliche, weil bei Beendigung der gebührenpflichtigen Amtshandlung geltende Gebührentarif war der VwVKVO M-V in der Fassung der ersten Verordnung zu ihrer Änderung vom [DATE] zu entnehmen. Die im Leistungsbescheid und/bzw. im Widerspruchsbescheid aufgeführten Tarifstellen 0 und 0, auf die [REF] M-V u. a. wegen der in Absatz 0 Satz 0 Nr. 0 der Vorschrift angeordneten Gebührenpflichtigkeit der Anwendung unmittelbaren Zwangs verweist, legen jeweils eine Gebührenerhebung nach der Dauer der jeweiligen Amtshandlung, eine Zeitgebühr im Sinne von § 0 Var. 0 VwKostG M-V, fest. Hiermit war der finanzielle Aufwand, der für einen Personaleinsatz der öffentlichen Hand anfällt und der im Sinne von § 0 Abs. 0 Satz 0 VwKostG M-V der durch einen Pflichtigen gegebenen Veranlassung zuzurechnen ist, auf der Grundlage von Gebührenerlassen, die die Landesfinanzverwaltung zu dem in § 0 Abs. 0 VwKostG M-V bezeichneten Zweck der Verordnunggebung nach § 0 Abs. 0 Satz 0 VwKostG M-V vorgegeben hatte und die „Eckwert-Berechnungen“ zu Jahreseinkommen enthalten, bezogen auf Einsatzstunden pauschal geregelt; es war gleichzeitig vorgegeben, dass der abstrakt-generell auf eine Einsatzstunde entfallende Betrag vom Pflichtigen als Gebühr zu refinanzieren ist, sobald jeweils eine Einsatzstunde angebrochen ist. Diese mit Pauschalsätzen arbeitende gebührenrechtliche Kostenabwicklung unterscheidet sich damit grundlegend von den Sachlagen in den klägerseits, auch in den Parallelfällen, zitierten Gerichtsentscheidungen. In den Urteilen des S-H OVG vom 0. März und vom [DATE] [REF] und [REF] ging es nämlich um Vorschriften des Polizeirechts, nach denen ohne nähere Spezifizierung die Verantwortlichen zum Ersatz von „Kosten“ verpflichtet waren, die durch die unmittelbare Ausführung einer polizeilichen Maßnahme entstanden; die hiernach gesetzlich vorgegebene Prüfung der „Kostenentstehung“ offenbarte Zurechnungs und Abgrenzungsprobleme in Bezug auf im Laufe des Polizeieinsatzes angefallene allgemeine Personalkosten und sonstige sog. Fix oder Sowiesokosten , was die hier anzuwendenden Gebührentarife jedoch vermeiden. In ähnlicher Weise wie Mecklenburg-Vorpommern, dabei in Details jedoch durchaus unterschiedlich, schreiben andere Bundesländer die Erhebung von Gebühren für die Anwendung unmittelbaren Zwangs als typisierend-pauschalierenden Kostenausgleich für diese die Einsatzkräfte typischerweise besonders beanspruchende Zwangsmaßnahme vor, wobei Bedenken gegen die Vereinbarkeit mit höherrangigem Recht jeweils nicht ersichtlich sind. So wird in unterschiedlicher Weise auf die Zahl der eingesetzten Bediensteten abgestellt: In Baden-Württemberg beträgt nach [REF] LVwVGKO vom [DATE] die Gebühr 0 € für jeden bei der Anwendung unmittelbaren Zwangs eingesetzten Bediensteten je angefangene Stunde; wird gegen mehrere Pflichtige, die nicht Gesamtschuldner sind, bei derselben Gelegenheit vollstreckt, so werden nach [REF] KO die Gebühren „auf die beteiligten Pflichtigen angemessen verteilt“. In Sachsen schreibt das Neunte Sächsische Kostenverzeichnis vom [DATE] in Lfd. Nr. 0, Tarifstelle 0 Abs. 0 und 0 für den Einsatz von Polizeikräften bei der Anwendung unmittelbaren Zwangs zur Durchsetzung eines Verwaltungsakts eine Gebühr von 0 € je angefangene halbe Stunde und je eingesetzten Bediensteten vor; nach einer Anmerkung werden allerdings für unmittelbaren Zwang, der lediglich einfache körperliche Gewalt beinhaltet und keinen bedeutsamen polizeilichen Mehraufwand verursacht, keine Kosten erhoben. In Sachsen-Anhalt legt [REF] vom [DATE] für die Anwendung unmittelbaren Zwangs eine Gebühr von 0 € je angefangene Stunde für jeden einzelnen Bediensteten fest; § 0 Abs. 0 schreibt — gegensätzlich zu Baden-Württemberg — vor, dass bei einer Vollstreckung gegen mehrere Personen die Gebühren von jeder Person zu erheben sind, auch wenn der Vollstreckungsbeamte bei derselben Gelegenheit mehrere Vollstreckungshandlungen vornimmt. In Thüringen legt die Tarifstelle 0 der Verwaltungskostenordnung zum Thüringer Verwaltungszustellungs und Vollstreckungsgesetz ThürVwZVGKostO vom [DATE] für die Anwendung unmittelbaren Zwangs die Erhebung einer Zeitgebühr fest, wobei nach der gemäß [REF] vom [DATE] , Tarifstelle 0, je angefangene Viertelstunde des Einsatzes eines Beschäftigten, der nicht zum gehobenen oder höheren Dienst gehört, 0 € und bei Beamten des gehobenen Dienstes 0 € anfallen. [REF] KostO schreibt — wieder — eine angemessene Verteilung der Gebühren auf die beteiligten Vollstreckungsschuldner vor. In Schleswig-Holstein schließlich beträgt gemäß § 0 Satz 0, § 0 Satz 0 bzw. § 0 Satz 0 der Vollzugs und Vollstreckungskostenverordnung vom [DATE] die Gebühr für die Wegnahme oder Vorführung einer Person, für die Sicherstellung einer Sache oder die Zwangsräumung bzw. für die Anwendung unmittelbaren Zwangs gegen Sachen und Tiere jeweils 0 € für den Einsatz eines Mitarbeiters je angefangene Stunde. Andere Bundesländer rechnen, mit unterschiedlicher Flexibilität, „fallweise“ ab: In Hessen legt die Verwaltungskostenordnung für den Geschäftsbereich des Ministeriums des Innern und für Sport vom [DATE] für die Anwendung unmittelbaren Zwangs nach § 0 des Hessischen Gesetzes über die öffentliche Sicherheit und Ordnung in Tarifstelle 0/0 bei bis zu einstündiger Dauer fallbezogen eine Pauschalgebühr von 0 € fest und schränkt zudem die Gebührenfreiheit von Bagatellfällen auf solche Fälle ein, in denen es nicht um das Wegtragen von Personen geht. Mit im Einzelfall ermessensgerecht und adäquat zu bestimmenden Rahmengebühren arbeiten Bayern , Rheinland-Pfalz , das Saarland und Sachsen . Auch vor diesem Hintergrund begegnet die hiesige Regelung, die relativ geringfügige Stundensätze vorsieht , welche im Interesse der Praktikabilität der Gebührenerhebung nicht in kürzere Zeiträume zu „stückeln“ sind, und die ferner von einer bereits tariflichen Bagatellregelung absieht, keinen Bedenken etwa im Hinblick auf das in § 0 Abs. 0 VwKostG M-V kodifizierte Äquivalenzprinzip. Ebenfalls hindert die Wirksamkeit des hier anzuwendenden Gebührentarifs der Umstand nicht, dass keine Aufteilung der angefallenen Gebühren unter mehrere Personen vorgesehen ist , sondern ohne „Mengenrabatt“ pro Pflichtigem gesondert abgerechnet wird. Eine Bereicherung der Landespolizei durch Gebührenerhebung ist auch in Fällen wie dem vorliegenden, in denen mehrere parallele oder kurzzeitig aufeinander folgende Personaleinsätze mit dem Ziel der Durchsetzung ähnlicher Verhaltenspflichten jeweils nach Stundensätzen zu vergüten sind, nicht zu befürchten, so dass aus der Sicht der durch die Tarifvorschrift begünstigten Seite keine Bedenken hiergegen bestehen ; und weil es nicht um die Durchsetzung einer einheitlichen oder einer gemeinschaftlich zu befolgenden Handlungspflicht, sondern jeweils um die einer höchstpersönlichen Pflicht zum Verlassen des vormaligen Versammlungsorts geht, kann es auch aus der Sicht der gebührenpflichtigen Person nicht maßgeblich darauf ankommen, ob nur gegen sie selbst oder daneben auch gegen weitere Personen zum Zwangsmittel der Anwendung unmittelbaren Zwangs gegriffen werden musste .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "§ VwKostG M-V Gebühren Tarif unmittelbarer Zwang",
+    "use_concept_lookup": true,
+    "concepts": [
+      "VwKostG",
+      "Gebührentarif",
+      "unmittelbarer Zwang",
+      "Verwaltungsrecht",
+      "Kostenersatz"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Gebühren",
+      "Polizeirecht und Kosten",
+      "Gebührenrecht und Zwangsmaßnahmen"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

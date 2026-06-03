@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nIm einstweiligen Rechtsschutzverfahren nach [REF] nimmt das Gericht eine eigene Abwägung der widerstreitenden Vollzugs und Aufschubinteressen der Beteiligten vor. Dem Charakter des Eilverfahrens nach [REF] entsprechend kann das Gericht seine vorläufige Entscheidung im Regelfall nur auf der Grundlage einer summarischen Prüfung der Sach und Rechtslage als wesentliches Element der Interessensabwägung für die Beurteilung der Rechtmäßigkeit des angeordneten Sofortvollzugs treffen. Kann wegen der besonderen Dringlichkeit oder der Komplexität der Rechtsfragen keine Abschätzung über die Erfolgsaussichten im Sinne einer Evidenzkontrolle getroffen werden, sind allein die einander gegenüber stehenden Interessen zu gewichten . Wird wie hier von einem Dritten die einem anderen erteilte und diesen begünstigende Genehmigung angegriffen, bestimmt sich die Frage, wer bis zur Hauptsacheentscheidung das Risiko der Herbeiführung vollendeter Tatsachen tragen muss, nach dem materiellen Recht, also der Erfolgsaussicht des Hauptsacherechtsbehelfs; Art 0 Abs. 0 GG lässt sich nicht entnehmen, dass eine der beiden Rechtspositionen bevorzugt wäre oder dass für ihre sofortige Ausnutzung zusätzlich ein besonderes öffentliches Interesse vorliegen müsse .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Komplexe Anfrage erfordert umfassende Recherche über verschiedene Aspekte des Eilverfahrens.",
+    "bm25_query": "einstweiliger Rechtsschutz, Interessenabwägung, Sofortvollzug, summarische Prüfung",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Einstweiliger Rechtsschutz",
+      "Sofortvollzug",
+      "Interessenabwägung",
+      "Eilverfahren",
+      "Rechtsbehelfe"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Einstweilige Verfügung und Rechtsschutz",
+      "Verwaltungsrecht und Eilverfahren",
+      "Rechtsmittel und Erfolgsaussichten"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.0,
+      "topic_match": 1.0,
+      "graph_expanded": 1.0
+    }
+  }
+}

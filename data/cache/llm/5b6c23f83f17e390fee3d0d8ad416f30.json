@@ -1,0 +1,104 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nDer in § 0 Abs. 0 Satz 0 HKG niedergelegte Grundsatz der Fachgebietsbeschränkung lässt allerdings Raum für Durchbrechungen. Er gilt mit den Worten des Bundesverfassungsgerichts als allgemeine Richtlinie und kann nicht als eine auch einzelne Ausnahmefälle ausschließende Regel aufgefasst werden. Den Gegensatz zu zulässigen Ausnahmefällen in diesem Sinne bildet eine unzulässige systematische Tätigkeit . Die Abgrenzung kann berufsrechtlich nicht anhand einer bestimmten zulässigen Quote, etwa 0 % der Fälle, erfolgen . Umgekehrt ist die gebietsfremde Tätigkeit aber auch nicht auf Notfälle oder vergleichbare Situationen beschränkt. Auszugehen ist vielmehr von einem Regel-Ausnahmeverhältnis. Für die Bejahung eines entsprechenden Ausnahmefalles müssen zwar keine Notstandssituationen vorliegen, aber doch besondere Umstände gegeben sein. Solche können etwa vorliegen, wenn es um die ausnahmsweise Mitbehandlung von Familienangehörigen eines Patienten geht oder im Einzelfall ein Patient von einem Arzt mit einer Gebietsbezeichnung anlässlich einer in seinen Tätigkeitsbereich fallenden Behandlung fachfremd anderweitig mitbehandelt wird . Ferner kann eine Ausnahme anerkannt werden, wenn die Verweisung an einen anderen Arzt unzumutbar ist. Das Bundessozialgericht spricht insoweit von zulässigen Adnexleistungen . Diese können etwa bei eng zueinander gehörenden Operationen oder bei der Mitbehandlung zusammenhängender, untergeordneter Erkrankungen auf Grund besonderen Wunsches des Patienten vorliegen . Nicht mehr als zulässige Ausnahmefälle, sondern als unzulässige Überschreitung des Fachgebiets sind danach u.a. die alleinige Behandlung eines Leukämiepatienten über Monate hinweg durch einen Urologen oder die psychotherapeutische Behandlung von vier männlichen Patienten durch einen Frauenarzt mit der Zusatzbezeichnung Psychotherapie angesehen worden. Bei den zulässigen fachfremden Behandlungsfällen muss es sich daher um besondere und sporadisch auftretende Fälle handeln. Ausgenommen sind regelmäßige und damit systematisch vorgenommene Behandlungen .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Fachgebietsbeschränkung Ausnahmefälle",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Fachgebietsbeschränkung",
+      "Ausnahmefälle",
+      "berufsrechtliche Abgrenzung",
+      "Adnexleistungen",
+      "Mitbehandlung von Angehörigen"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Medizinrecht und Fachgebietsbeschränkung",
+      "Berufsrecht und Ausnahmefälle"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.0,
+      "graph_expanded": 1.5
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch wurde bei der Arbeit wegen meines Aussehens benachteiligt. Was kann ich tun, um das zu ändern?\n\nFall-Text (gekürzt):\nTenor Der Widerspruch des Schuldners vom [DATE] gegen die Verpflichtung zur Abgabe der wiederholten eidesstattlichen Versicherung wird gemäß [REF] zurückgewiesen. Der Schuldner trägt die Kosten des Verfahrens. Gründe\nIm Termin zur Abgabe der wiederholten Abgabe der eidesstattlichen Versicherung gemäß [REF] am [DATE] hat der Schuldner Widerspruch gegen die Verpflichtung zur Abgabe der eidesstattlichen Versicherung gem. [REF] eingelegt.\n\"Ich habe die eidesstattliche Versicherung bereits am [DATE] geleistet und diese am [DATE] nachgebessert. Seit dem sind keine Veränderungen gem. [REF] eingetreten.\nAuf die ausführliche Begründung meines Rechtsanwalts G. D. G., V., vom [DATE] nehme ich Bezug. Dieses Schreiben wurde dem OGV F. per Fax übersandt und befindet sich in der Akte.\"\nDie Einkommensverhältnisse des Schuldners, wie sie in der eidesstattlichen Versicherung am [DATE] bzw. in der Nachbesserung am [DATE] angegeben wurden, stimmen nicht mehr.\nDer Gläubiger hat nachgewiesen, dass der Schuldner die in der eidesstattlichen Versicherung bzw. in der Nachbesserung angegebenen zwei Kunden nicht mehr bedient.\nDer Schuldner ist nicht anders zu behandeln wie ein Schuldner, der seinen Arbeitsplatz gewechselt hat oder ein Handelsvertreter, der nicht mehr für die bisherigen Kunden arbeitet.\nDie Kostenentscheidung beruht auf [REF] . Diesen Link können Sie kopieren und verwenden, wenn Sie genau dieses Dokument verlinken möchten:http://www.rechtsprechung.niedersachsen.de/jportal/?quelle=jlink&docid=KORE0 [DATE] &psml=bsndprod.psml&max=true\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Betrifft Zwangsvollstreckung und wiederholte eidesstattliche Versicherung; kein Bezug zu Benachteiligung wegen Aussehens oder arbeitsrechtlicher Diskriminierung."
+  }
+}

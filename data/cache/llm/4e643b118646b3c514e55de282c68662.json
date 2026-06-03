@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEine Pflicht des Antragsgegners zur Begründung der von ihm ausgesprochenen Kündigung folgt auch nicht aus § 0 Satz 0 i.V.m. [REF] . Die Kündigung eines öffentlich-rechtlichen Vertrags erfolgt durch eine öffentlich-rechtliche Willenserklärung und nicht durch einen Verwaltungsakt, so dass die auf die Handlungsform des Verwaltungsaktes bezogene Vorschrift über die Begründungspflicht nach [REF] nicht unmittelbar gilt. 0 Eine analoge Anwendung des [REF] auf die Ausübung des vertraglich vereinbarten Kündigungsrechts scheidet entgegen der Auffassung des Verwaltungsgerichts ebenfalls aus. Soweit das Verwaltungsgericht unter Bezugnahme auf die Rechtsprechung des Senats die analoge Anwendbarkeit des [REF] damit begründet hat, dass die Behörde auch bei Ausübung eines vertraglich vereinbarten Kündigungsrechts, das nicht an das Vorliegen besonderer Voraussetzungen geknüpft sei, ihr Ermessen pflichtgemäß auszuüben habe und die Kündigung zur Überprüfung der von ihr getroffenen Entscheidung daher zu begründen sei, verfängt dieses nicht. Zum einen verhält sich die vom Verwaltungsgericht in Bezug genommene Senatsentscheidung zu einer Begründungspflicht der von der Behörde bei einer Kündigung zu treffenden Ermessensentscheidung nicht. Zum anderen spricht gegen die analoge Anwendung des [REF] in einer Konstellation wie vorliegend entscheidend, dass sich die Sachlage im vorliegenden Fall wesentlich von der bei Erlass eines Verwaltungsakts, der im Hinblick auf die Klarstellungs und Beweisfunktion zu begründen ist, unterscheidet. Denn haben die Vertragsparteien einvernehmlich in einem koordinationsrechtlichen Vertrag wie hier vereinbart, dass der Vertrag ohne das Vorliegen besonderer Gründe gekündigt werden kann, sind die Vertragspartner nach dem Inhalt der getroffenen Vereinbarung gerade davon entbunden, Gründe für die von ihnen getroffene Entscheidung die Kündigung des Vertrags anzugeben. Insoweit unterscheidet sich das vertraglich vereinbarte Kündigungsrecht wie gezeigt auch wesentlich von dem gesetzlichen Kündigungsrecht nach [REF] , in welchem die Ausübung des Kündigungsrechts an das Vorliegen besonderer Voraussetzungen geknüpft ist. Hinzu kommt, dass die Behörde zur Kündigung ohne Angabe von besonderen Gründen nur berechtigt ist, wenn dieses die Vertragsparteien zuvor vereinbart haben. Die analoge Anwendung des [REF] rechtfertigt sich daher auch nicht mit der Erwägung, dass die Ausübung eines vereinbarten öffentlich-rechtlichen Kündigungsrechts durch die öffentliche Hand ähnlichen Schranken unterliege wie die eines Widerrufsvorbehaltes und daher die Kündigung ebenso wie der Widerruf eines Verwaltungsaktes zu begründen sei. Denn die Behörde kann sich einen Widerruf in einem Verwaltungsakt einseitig, ohne Mitwirkung des von diesem Begünstigten, vorbehalten, während die Vereinbarung eines vertraglichen Kündigungsrechts der Zustimmung des Vertragspartners der Behörde bedarf. Die Voraussetzungen einer analogen Anwendung des für den Verwaltungsakt geltenden Begründungserfordernisses liegen daher nicht vor .\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Konzepte und Themen.",
+    "bm25_query": "Kündigung öffentlich-rechtlicher Vertrag Begründungspflicht",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Kündigung",
+      "öffentlich-rechtlicher Vertrag",
+      "Begründungspflicht",
+      "Ermessensentscheidung",
+      "Verwaltungsakt"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Vertragsrecht und Kündigung",
+      "Verwaltungsrecht und Ermessensspielraum",
+      "Öffentlich-rechtliche Verträge"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

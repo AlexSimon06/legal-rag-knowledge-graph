@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch wurde vor einer Woche blitzen, während ich mit 70 km/h in einer 50er-Zone gefahren bin. Ich habe die Messung angezweifelt, weil ich mir sicher bin, dass ich nicht so schnell gefahren bin. Jetzt habe ich einen Bußgeldbescheid bekommen und möchte wissen, ob ich dagegen Widerspruch einlegen kann.\n\nFall-Text (gekürzt):\nTenor Der Antrag auf Bewilligung von Prozesskostenhilfe wird abgelehnt. Der Antrag auf Gewährung vorläufigen Rechtsschutzes wird auf Kosten des Antragstellers abgelehnt. Der Streitwert wird auf 0 EUR festgesetzt.\nDer Antrag auf Bewilligung von Prozesskostenhilfe ist unbeschadet der persönlichen und wirtschaftlichen Verhältnisse des Antragstellers abzulehnen, weil die beabsichtigte Rechtsverfolgung, wie sich aus Nachstehendem ergibt, keine hinreichenden Aussichten auf Erfolg bietet .\nist gemäß [REF] zulässig, jedoch nicht begründet. Die in [REF] es StVG vorgeschriebene sofortige Vollziehung der angefochtenen Anordnung einer Nachschulungsmaßnahme gemäß [REF] ist im gesetzlich vermuteten überwiegenden öffentlichen Interesse geboten. Es bestehen keine ernstlichen Zweifel an der Rechtmäßigkeit der angegriffenen Ordnungsverfügung.\nNach [REF] ist die Teilnahme an einem Aufbauseminar u. a. dann anzuordnen, wenn gegen den Inhaber einer Fahrerlaubnis auf Probe wegen einer innerhalb der Probezeit begangenen schwerwiegenden oder zwei weniger schwerwiegenden Zuwiderhandlungen rechtskräftige Entscheidungen ergangen sind, die nach [REF] in das Verkehrszentralregister einzutragen sind. Die Bewertung der Straftaten und Ordnungswidrigkeiten im Rahmen der Fahrerlaubnis auf Probe erfolgt gemäß [REF] FeV nach Anlage 0 dieser Verordnung.\nDiese Voraussetzungen liegen hier vor. Denn gegen den Antragsteller ist wegen einer Geschwindigkeitsüberschreitung am [DATE] hierbei handelt es sich um eine schwerwiegende Zuwiderhandlung am 0. April [DATE] ein mittlerweile rechtskräftiger Bußgeldbescheid ergangen. Der Antragsteller besitzt die Fahrerlaubnis der Klasse B seit dem [DATE] . Der Vorfall ereignete sich daher innerhalb der zweijährigen Probezeit.\nDer Antragsteller hat zwar vorgetragen, dass er die Zuwiderhandlung nicht begangen habe. Er hat dies jedoch nicht belegt. Insbesondere ergibt sich dies auch nicht eindeutig aus einem Vergleich des dem Bußgeldbescheid zugrundeliegenden Fotos mit dem im Verwaltungsvorgang befindlichen Foto des Antragstellers .\nDas Gericht sieht auch keinen Anlass, dieser Frage weiter nachzugehen. Gemäß [REF] ist die Fahrerlaubnisbehörde und im Anschluss daran auch das Gericht bei den Maßnahmen nach den Nummern 0 bis 0 an die rechtskräftige Entscheidung über die Straftat oder Ordnungswidrigkeit gebunden. Durch diese seit dem [DATE] geltende Vorschrift ist die zu einer früheren Fassung der Vorschrift ergangene Rechtsprechung,\nüberholt, wonach eine Bindung an die in der rechtskräftigen Entscheidung enthaltenen Sachverhaltsfeststellungen nicht anzunehmen sei, wenn gewichtige Anhaltspunkte gegen deren Richtigkeit sprächen.\nVgl. Oberverwaltungsgericht Hamburg, Beschluss vom [DATE] [REF] , NZV 0; OVG Saarlouis, Beschluss vom [DATE] [REF] , DAR 0, 0; OVG für das Land Nordrhein-Westfalen , Beschluss vom [DATE] [REF] und Beschluss vom [DATE] [REF] .\nOb die Bindung an die Feststellungen rechtskräftiger Entscheidungen auch dann gilt, wenn die Entscheidung offensichtlich unrichtig ist, braucht im vorliegenden Fall nicht entschieden zu werden. In der amtlichen Begründung zur Einführung des [REF] heißt es vor dem Hintergrund der zitierten Rechtsprechung des Bundesverwaltungsgerichts, es solle klargestellt werden, dass die Fahrerlaubnisbehörde nicht noch einmal prüfen müsse, ob der Fahranfänger die Tat tatsächlich begangen habe. Eine Ausnahme von der in [REF] gesetzlich bestimmten Bindung der Fahrerlaubnisbehörde an die rechtskräftige Entscheidung über die innerhalb der Probezeit begangene Ordnungswidrigkeit ist vor diesem Hintergrund verfassungsrechtlich jedenfalls dann nicht geboten, wenn es der Betroffene trotz bestehenden Anlasses unterlassen hat, rechtzeitig Einspruch gegen den Bußgeldbescheid einzulegen .\nDer Antragsteller hat weder substantiiert vorgetragen noch glaubhaft gemacht, dass und warum er gehindert gewesen sein sollte, gegen den Bußgeldbescheid mit der Begründung Einspruch einzulegen oder Wiedereinsetzung zu beantragen, er sei nicht der Fahrer gewesen. Angesichts dessen muss der Antragsteller die rechtskräftigen Feststellungen des Bußgeldbescheides jetzt gegen sich gelten lassen.\nDie Kostenentscheidung folgt aus [REF] ; die Streitwertfestsetzung beruht auf § 0 Abs. 0 Nr. 0 i. V. m. [REF] es und entspricht dem regelmäßig festgesetzten Wert bei Eilverfahren wegen der Anordnung eines Aufbauseminars.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Behandelt Nachschulung/Probezeit und Bindung an rechtskräftigen Bußgeldbescheid; verdeutlicht Notwendigkeit eines rechtzeitigen Einspruchs, beantwortet aber nicht direkt den Einspruch gegen aktuellen Bescheid."
+  }
+}

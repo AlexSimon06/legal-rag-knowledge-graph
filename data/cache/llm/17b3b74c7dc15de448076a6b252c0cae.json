@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMeine Krankenkasse hat die Übernahme der Kosten für eine notwendige Behandlung abgelehnt, weil die Therapie nicht im Leistungskatalog steht. Ich habe jedoch eine ärztliche Bescheinigung, dass diese Behandlung für meine Genesung wichtig ist. Ich weiß nicht, wie ich gegen die Entscheidung vorgehen kann.\n\nFall-Text (gekürzt):\nTenor Die Vollstreckung der Freiheitsstrafe aus dem Urteil des Oberlandesgerichts Düsseldorf vom [DATE] III [REF] wird bis zur Entscheidung über die Verfassungsbeschwerde längstens für die Dauer von sechs Monaten ausgesetzt. ... Gründe I.\nDas Oberlandesgericht Düsseldorf verurteilte den Beschwerdeführer am [DATE] wegen Mitgliedschaft in einer ausländischen terroristischen Vereinigung in Tateinheit mit versuchtem bandenmäßigen Betrug in 0 tateinheitlich begangenen Fällen zu einer Freiheitsstrafe von sechs Jahren.\nDer Bundesgerichtshof änderte durch Urteil vom [DATE] auf die Revisionen des Beschwerdeführers den Schuldspruch ab. Danach ist der Beschwerdeführer der Unterstützung einer ausländischen terroristischen Vereinigung in Tateinheit mit Betrug in neun sowie mit versuchtem Betrug in neunzehn tateinheitlichen Fällen schuldig. Unter Aufrechterhaltung der Feststellungen wurde der Strafausspruch aufgehoben und die Sache im Umfang der Aufhebung zu neuer Verhandlung und Entscheidung an das Oberlandesgericht Düsseldorf zurückverwiesen.\nNach [REF] kann das Bundesverfassungsgericht im Streitfall einen Zustand durch einstweilige Anordnung vorläufig regeln, wenn dies zur Abwehr schwerer Nachteile, zur Verhinderung drohender Gewalt oder aus einem anderen wichtigen Grund zum gemeinen Wohl dringend geboten ist. Dabei haben die Gründe, die für die Verfassungswidrigkeit des angegriffenen Hoheitsaktes vorgetragen werden, grundsätzlich außer Betracht zu bleiben, es sei denn, die Verfassungsbeschwerde wäre von vornherein unzulässig oder offensichtlich unbegründet . Bei offenem Ausgang muss das Bundesverfassungsgericht die Folgen, die einträten, wenn eine einstweilige Anordnung nicht erginge, die Verfassungsbeschwerde aber Erfolg hätte, gegenüber den Nachteilen abwägen, die entstünden, wenn die begehrte einstweilige Anordnung erlassen würde, der Verfassungsbeschwerde aber der Erfolg zu versagen wäre .\nDie Verfassungsbeschwerde ist weder von vornherein unzulässig noch in Gänze offensichtlich unbegründet. Im Rahmen der somit erforderlichen Abwägung überwiegen die Gründe für den Erlass einer einstweiligen Anordnung. Erginge die einstweilige Anordnung nicht, erwiese sich die Verfassungsbeschwerde später aber als begründet, könnte die Freiheitsstrafe in der Zwischenzeit vollstreckt werden. Dies wäre ein erheblicher, irreparabler Eingriff in das besonders gewichtige Recht auf die Freiheit der Person . Erginge dagegen die einstweilige Anordnung, erwiese sich die Verfassungsbeschwerde später jedoch als unbegründet, wögen die damit verbundenen Nachteile deutlich weniger schwer. Zwar könnte dann die zur Vollstreckung ausstehende Freiheitsstrafe vorübergehend nicht vollstreckt werden. Es ist jedoch nicht ersichtlich, dass durch das Zurücktreten des öffentlichen Interesses an einer nachdrücklichen und beschleunigten Vollstreckung rechtskräftig verhängter Freiheitsstrafen ein erheblicher Nachteil für das Wohl der Allgemeinheit zu besorgen wäre.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zur Aussetzung der Strafvollstreckung im Rahmen einer Verfassungsbeschwerde; keine Aussage zu Krankenkassenleistungen oder sozialrechtlichem Rechtsschutz."
+  }
+}

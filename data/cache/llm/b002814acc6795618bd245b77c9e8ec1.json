@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nIch habe einen Freund, der in einer schwierigen Situation steckt. Er hat einen Strafbefehl erhalten, weil er bei einer Schlägerei mitgemacht hat, aber er war nur zur falschen Zeit am falschen Ort. Er weiß nicht, wie er sich gegen die falsche Beschuldigung wehren kann.\n\nFall-Text (gekürzt):\nTenor Der Beschluss des Amtsgerichts Essen vom [DATE] wird aufgehoben. Der Angeklagten B wird Rechtsanwalt Dr. S aus E als Pflichtverteidiger bestellt. Die Kosten des Beschwerdeverfahrens und die notwendigen Auslagen des Beschwerdeführers trägt die Landeskasse.\nMit ihrer Beschwerde wendet sich die Angeklagte B gegen den Beschluss des Amtsgerichts vom [DATE] , mit dem der Antrag auf Bestellung eines Pflichtverteidigers abgelehnt wird.\nDie zulässige Beschwerde hat auch in der Sache Erfolg. Ein Verteidiger ist zu bestellen, da wegen der Schwierigkeit der Sach und Rechtslage die Mitwirkung eines Verteidigers geboten erscheint .\nDie Sachlage ist schwierig, da zur Klärung des Tatvorwurfs der falschen Verdächtigung und der Anstiftung zur Falschaussage zwei Geschehensabläufe zu rekonstruieren und zueinander ins Verhältnis zu setzen sind: Erstens das Geschehen um die Auseinandersetzung mit der Frau G am [DATE] , zweitens die möglichen Verdächtigungshandlungen im Verfahren [REF] der Staatsanwaltschaft Essen . Im hiesigen Verfahren muss das Tatgeschehen des früheren Verfahrens mithin inzident geprüft und sodann mit den insgesamt drei Einlassungen der Angeklagten B verglichen werden. Damit dürfte ein Normalbürger regelmäßig überfordert sein.\nHinzu kommt, dass die Hauptverhandlung ohne Aktenkenntnis, die nur einem Verteidiger gemäß [REF] zusteht, hier nicht umfassend vorbereitet werden kann, was die Schwierigkeit der Sachlage vertieft . Denn um die Tatvorwürfe zu prüfen, ist die Kenntnis der Einlassungen und der Zeugenaussagen von Bedeutung. Diese können wegen des Zeitablaufs auch nicht mehr aus dem Gedächtnis rekonstruiert werden.\nZwar hat der unverteidigte Angeklagte auf seinen Antrag einen Anspruch auf Auskünfte und Abschriften aus den Akten, wenn er sich sonst nicht angemessen verteidigen könnte . Doch erscheint die Angeklagte B im vorliegenden Fall nicht in der Lage, die für ihre Verteidigung relevanten Teile der Akten zu benennen und in ihrer Bedeutung einzuschätzen, so dass Akteneinsicht durch einen Verteidiger zwingend erforderlich ist.\nSchließlich wird wie die Verteidigung zutreffend ausführt für die Klärung der Tatvorwürfe auch die Vernehmung der Mitangeklagten N von Bedeutung sein. Auch hier wäre die Angeklagte B an einer wirksamen Verteidigung gehindert, wenn sie Vorhalte und Fragen nur vermittelt über die Vorsitzende stellen könnte.\nAuch die Rechtlage ist schwierig, und zwar betreffend den subjektiven Tatbestand des [REF] , der eine Abgrenzung der allein tatbestandlichen Absicht, ein Verfahren herbeizuführen, von anderen Vorsatzformen verlangt. Anders als bei vielen Normen des Kernstrafrechts reicht hier die Möglichkeit einer laienhaften Einschätzung des Rechts nicht aus, um sich ausreichend zu verteidigen.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Beschluss zur Pflichtverteidigung und Akteneinsicht; keine Entscheidung zur Anfechtung eines Strafbefehls wegen Schlägerei. Nur mittelbar für Verteidigungsrechte/strategisches Vorgehen relevant."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nDem haben sich der 0. Senat des BAG sowie soweit ersichtlich die 0. und 0. Kammer des LAG Rheinland-Pfalz , die 0. Kammer des LAG Hamm und die 0. Kammer des LAG Niedersachsen ohne weitere eigene Ausführungen angeschlossen.\n\nFall-Text (gekürzt):\nTenor Auf die sofortige Beschwerde des Prozessbevollmächtigten der Klägerin wird unter Zurückweisung der Beschwerde im Übrgen der Streitwertbeschluss des Arbeitsgerichts Siegburg vom [DATE] [REF] abgeändert: Der Streitwert für das Verfahren und den Vergleich wird auf 0 € festgesetzt.\nDas Arbeitsgericht hat den Kündigungsschutzantrag mit drei Gehältern und den Zeugnisantrag mit dazugehörigem Hilfsantrag mit einem Gehalt bewertet. Gegen die Bewertung des Endzeugnisses und Zwischenzeugnisses mit einem Bruttomonatsgehalt wendet sich die Beschwerde offensichtlich nicht, wie sich insbesondere aus dem Schriftsatz vom [DATE] ergibt. Die Bewertung insgesamt mit einem Monatsgehalt erscheint auch im vorliegenden Fall als zutreffend.\nOffensichtlich will der Prozessbevollmächtigte der Klägerin, wie sich aus den Schriftsätzen vom [DATE] und vom [DATE] ergibt, dass der Weiterbeschäftigungsantrag mit einem Monatsgehalt bewertet wird.\nDie Frage, ob ein sogenannter unechter Hilfsantrag auf Weiterbeschäftigung streitwertmäßig zu berücksichtigen ist, ist unter den Landesarbeitsgerichten und in der Literatur sehr umstritten . Ein Teil der Landesarbeitsgerichte berücksichtigt ihn nur dann, wenn über ihn entschieden wird. Ein anderer Teil der Rechtsprechung und der Literatur berücksichtigt ihn stets. Zu dieser letzteren Auffassung zählt die Rechtsprechung des LAG Hamm, des LAG München, des LAG Hamburg, des LAG Sachsen, des LAG Niedersachsen, des LAG Berlin, des LAG Nürnberg und teilweises auch des LAG Schleswig-Holstein .\nDiese Auffassung ist zutreffend. Der als unechter Hilfsantrag gestellte Weiterbeschäftigungsantrag ist auch dann streitwerterhöhend, wenn hierüber keine Sachentscheidung getroffen wird. Gemäß [REF] wird zwar ein hilfsweise geltend gemachter Anspruch nur dann mit dem Hauptanspruch zusammengerechnet, soweit eine Entscheidung über ihn ergeht . [REF] bezieht sich aber nur auf den echten, nicht auf den unechten bzw. uneigentlichen Hilfsantrag. Dieser steht dem echten Hilfsantrag nicht gleich. Bei einem echten Hilfsantrag will der Kläger nur mit dem einen oder mit dem anderen Antrag obsiegen. Es ist gedanklich ausgeschlossen, dass beide Ansprüche zuerkannt werden. Anders ist dies beim unechten Hilfsantrag, bei dem das wirtschaftliche Interesse am Obsiegen durch den Erfolg mit beiden Anträgen bestimmt wird .\nHinsichtlich der vereinbarten Freistellung hat das Arbeitsgericht zu Recht keinen Mehrwert angesetzt: Es entspricht sowohl der Rechtsprechung der erkennenden Kammer auch soweit ersichtlich aller übrigen Kammern des Landesarbeitsgerichts, dass eine zur vergleichsweisen Erledigung des Kündigungsschutzprozesses vereinbarte Freistellung des Arbeitnehmers von der Arbeitspflicht während der Kündigungsfrist keine Erhöhung des Gegenstandswertes für den Vergleich nach sich zieht, sofern die Parteien nicht unabhängig vom Streit über die Gesamtbeendigung des Arbeitsverhältnisses vor Abschuss des Vergleiches gerichtlich oder außergerichtlich über die Freistellung des Arbeitnehmers gestritten haben. Auf die ausführliche Begründung in der zitierten Entscheidung der erkennenden Kammer wird Bezug genommen.\nIm vorliegenden Fall war die Freistellung nicht Gegenstand des Rechtsstreits. Auch sonst ist ein Streit über die Frage, ob die Beklagte die Klägerin freistellen durfte oder umgekehrt die Klägerin einen Anspruch auf Freistellung innerhalb der Kündigungsfrist hatte, nicht ersichtlich. Insbesondere ist nicht ersichtlich, dass die Klägerin die widerrufliche Freistellung mit Schreiben vom [DATE] angegriffen hätte.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 1,
+    "reason": "Entscheidung zum Streitwert beim unechten Hilfsantrag (Weiterbeschäftigung); nennt u. a. LAG Hamm/Niedersachsen. Keine Aussage dazu, dass sich der BAG oder LAG Rheinland‑Pfalz angeschlossen haben."
+  }
+}

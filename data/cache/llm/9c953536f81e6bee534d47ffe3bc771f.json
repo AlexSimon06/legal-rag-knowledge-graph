@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nEtwas anderes ergibt sich hier auch nicht daraus, dass zwischenzeitlich die Staatsanwaltschaft mitgeteilt hat, dass nach einem nunmehr vorliegenden Gutachten von einer Strafbarkeit nach [REF] nicht mehr auszugehen ist, so dass sich die Ermittlungen nur noch auf den Vorwurf des Fahrens ohne Fahrerlaubnis gem. [REF] beziehen. Denn zum einen ist das Fahren ohne Fahrerlaubnis eine typische Verkehrsstraftat im Sinne des [REF] , die wegen der fehlenden Kraftfahreignung regelmäßig die Entziehung der Fahrerlaubnis bzw. die Verhängung einer isolierten Sperrfrist für die Neuerteilung der Fahrerlaubnis rechtfertigt . Zum anderen kommt es für das Berücksichtigungsverbot des [REF] allein darauf an, ob sich die strafrechtlichen Untersuchungen wegen eines bestimmten Lebenssachverhalts auf eine Straftat erstrecken, die ihrer Art nach die Entziehung der Fahrerlaubnis zu rechtfertigen vermag, d.h. ob es um eine Straftat im Sinne des [REF] geht, und ob das förmliche Ermittlungsverfahren noch andauert. Es ist dabei unerheblich, ob eine Fahrerlaubnisentziehung im konkreten Fall mehr oder weniger wahrscheinlich ist. Die Bindungswirkung des [REF] besteht dann ab der Einleitung des Strafverfahrens, d.h. ab diesem Zeitpunkt ist der Vorgang, auf den sich die strafrechtlichen Ermittlungen erstrecken, auch im Hinblick auf die Fahreignung vorrangig durch die Strafverfolgungsbehörden zu bewerten . Aus diesem Grund kann die Antragsgegnerin den anlässlich des Verkehrsunfalls vom [DATE] bekannt gewordenen Kokainkonsum der Antragstellerin auch wenn dieser für sich genommen nicht Gegenstand des Strafverfahrens ist jedenfalls gegenwärtig nicht zur Grundlage einer Fahrerlaubnisentziehung machen.\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und behandelt mehrere rechtliche Aspekte, daher alle Tools aktivieren.",
+    "bm25_query": "Fahren ohne Fahrerlaubnis, Fahrerlaubnisentziehung, Kokainkonsum",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Fahrerlaubnisentziehung",
+      "Verkehrsstraftat",
+      "Kraftfahreignung",
+      "Strafverfahren",
+      "Berücksichtigungsverbot"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verkehrsrecht und Fahrerlaubnis",
+      "Strafrecht und Fahrerlaubnisentziehung",
+      "Drogenkonsum im Straßenverkehr"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}

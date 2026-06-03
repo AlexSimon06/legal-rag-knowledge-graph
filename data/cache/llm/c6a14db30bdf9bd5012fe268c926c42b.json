@@ -1,0 +1,32 @@
+{
+  "payload": {
+    "model": "gpt-5",
+    "system": "Du bist ein erfahrener Rechtsgelehrter und bewertest, wie relevant ein\nUrteil oder Beschluss für eine gegebene juristische Suchanfrage ist.\n\nSkala:\n- 2 (relevant):       Entscheidet die Frage der Query direkt oder ist\n                      einschlägig für genau diese Rechtsfrage.\n- 1 (partial):        Berührt das Rechtsgebiet, beantwortet die Query\n                      aber nicht unmittelbar.\n- 0 (not_relevant):   Thematisch nicht passend.\n\nAntworte ausschließlich im vorgegebenen JSON-Schema.\n",
+    "user": "Query:\nMein Vater ist vor zwei Monaten verstorben und hat kein Testament hinterlassen. Er hinterlässt eine Frau und zwei Kinder, also uns. Nun stellt sich heraus, dass er Schulden in Höhe von 30.000 Euro hatte. Ich möchte das Erbe ausschlagen, aber weiß nicht, ob ich für die Schulden verantwortlich bin, wenn ich es nicht tue.\n\nFall-Text (gekürzt):\nTenor Auf die als sofortige Beschwerde zu wertende „Beschwerde“ der Antragstellerin wird der Nichtabhilfebeschluss des Amtsgerichts Familiengericht Köln vom [DATE] aufgehoben und die Sache zur erneuten Entscheidung im Abhilfeverfahren über die Beschwerde der Antragstellerin gegen den Beschluss des Amtsgerichts Familiengericht Köln vom [DATE] , mit welchem der Antrag der Antragstellerin auf Bewilligung von Prozesskostenhilfe zurückgewiesen worden ist, aufgehoben und zur erneuten Entscheidung an das Familiengericht zurückverwiesen.\nDie zulässige insbesondere fristgerecht eingelegte als sofortige Beschwerde zu wertende Beschwerde hat in der Sache insoweit Erfolg, als sie zur Aufhebung des Nichtabhilfebeschlusses und zur Zurückverweisung der Sache führen musste, weil die Nichtabhilfeverfügung keine verwertbar nachprüfbare Begründung enthält und damit an einem wesentlichen Verfahrensmangel leidet, der zur Aufhebung der Verfügung und zur Zurückverweisung der Sache führt. Nichtabhilfeverfügungen müssen nach herrschender Meinung in Rechtsprechung und Literatur, der der Senat schon nach bisher geltendem Recht gefolgt ist , jedenfalls dann begründet werden, wenn sich der Sach und Streitstand gegenüber demjenigen im Zeitpunkt des angefochtenen Beschlusses geändert hat, sei es auf Grund neuen Tatsachenvortrags oder aus anderen Gründen und die Begründung des angefochtenen Beschlusses allein nicht als ausreichende und tragfähige Grundlage für die Aufrechterhaltung der Entscheidung angesehen werden kann. Dies erfordert schon der grundgesetzlich garantierte Anspruch auf rechtliches Gehör . Hierbei muss es auch unter Geltung des neuen [REF] , der dem bisherigen [REF] entspricht, verbleiben .\nIn ihrer Beschwerdeschrift hat die Antragstellerin vorgetragen, dass der Antragsgegner auf die von ihm vorgetragenen ehebedingten Schulden keine Leistungen erbringt. Zutreffend ist im Grundsatz daher das Argument der Antragstellerin, dass daher vom Erwerbseinkommen des Antragsgegners keine Belastungen zur Schuldentilgung absetzbar sind. Hierauf ist das Familiengericht nicht eingegangen. Es kann nicht festgestellt werden, ob das Familiengericht daher die möglichen Belastungen des Antragsgegners von seinem Einkommen in Abzug gebracht hat, ohne zu differenzieren, ob er tatsächlich solche Schuldenlasten trägt. Soweit das Familiengericht in dem Nichtabhilfebeschluss anmerkt, dass eine Erkrankung der Antragstellerin ins Blaue hinein behauptet ist, ist hiermit wohl ersichtlich gemeint, dass der Vortrag unsubstantiiert ist. Es wird auch insoweit zu erwägen haben, ob hier die Anforderungen des Sachvortrages im Prozesskostenhilfeverfahren nicht überspannt werden. Im Übrigen hätte es insoweit eines Hinweises des Gerichts bedurft.\nAuf Grund dieses Vortrages der Antragstellerin kann nicht von vornherein ausgeschlossen werden, dass der geltend gemachte Bedarf eheprägend und der Antragsgegner in diesem Umfange auch leistungsfähig ist.\nDa die Sache auch im Prozesskostenhilfeprüfungsverfahren weiter aufklärungsbedürftig ist, wird das Familiengericht darauf hinzuwirken haben, dass sich der Antragsgegner darüber erklärt, in welchem Umfang er ehebedingte Schulden tilgt. Schließlich ist er für seine mangelnde Leistungsfähigkeit darlegungs und beweispflichtig. Auch wird der Antragstellerin Gelegenheit gegeben werden müssen, im Einzelnen darzulegen, aus welchen Gründen sie angeblich krankheitsbedingt nicht arbeitsfähig ist.\n\nWie relevant ist dieser Fall für die Query?",
+    "schema_name": "JudgeVerdict",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relevance",
+        "reason"
+      ],
+      "properties": {
+        "relevance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "reason": {
+          "type": "string",
+          "description": "Kurzbegründung (max. 200 Zeichen)."
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "relevance": 0,
+    "reason": "Beschluss zu Prozesskostenhilfe und Unterhalt (ehebedingte Schulden, Begründungspflicht). Keine Aussagen zu Erbausschlagung oder Haftung für Nachlassschulden/Erbrecht."
+  }
+}

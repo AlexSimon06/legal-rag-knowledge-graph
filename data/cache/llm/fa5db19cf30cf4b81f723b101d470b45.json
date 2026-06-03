@@ -1,0 +1,105 @@
+{
+  "payload": {
+    "model": "gpt-4o-mini",
+    "system": "Du bist ein Retrieval-Planer für ein juristisches Suchsystem.\nGegeben eine juristische Suchanfrage, erstelle einen Retrieval-Plan.\n\nVerfügbare Tools:\n\n1. **bm25**: Lexikalische Volltextsuche. Funktioniert am besten mit\n   präzisen, kurzen Suchbegriffen. Du kannst die Query reformulieren,\n   um irrelevante Füllwörter zu entfernen.\n\n2. **concept_lookup**: Sucht nach spezifischen Rechtsbegriffen im\n   Wissensgraph. Liefere 2-6 präzise juristische Fachbegriffe, die\n   als Konzepte im Graph existieren könnten (z.B. \"Beförderungsauswahl\",\n   \"dienstliche Beurteilung\", \"Gleichstellungsbeauftragte\").\n\n3. **topic_match**: Semantische Suche nach Themenfeldern. Liefere 1-3\n   übergeordnete Rechtsthemen (z.B. \"Beamtenrecht und Beförderung\",\n   \"Mietrecht und Mängelhaftung\"). Findet thematisch verwandte Fälle\n   auch ohne lexikalische Übereinstimmung.\n\n4. **graph_expanded**: Passage-informierte Graph-Expansion. Nutzt\n   Passage-Volltextsuche → extrahiert Konzepte → expandiert über\n   Sibling-Konzepte. Gut für explorative Suchen.\n\nRegeln:\n- Aktiviere IMMER bm25 (Pflicht-Baseline).\n- Aktiviere 1-3 weitere Tools je nach Query-Komplexität.\n- Für einfache, spezifische Queries: nur bm25 + concept_lookup.\n- Für komplexe, abstrakte Queries: alle Tools.\n- Die Gewichte bestimmen den Einfluss (0.0 bis 2.0).\n- Die BM25-Query sollte kürzer und präziser als die Original-Query sein.\n",
+    "user": "Query:\nBei dem Vortrag in den o.g. Schriftsätzen handelt es sich nach Auffassung des Senats nicht um eine bloße im Beschwerdeverfahren noch berücksichtigungsfähige Vertiefung und Ergänzung der fristgerecht vorgebrachten Beschwerdegründe, sondern um ein qualitativ neues Vorbringen, das der Überprüfung in einem neuen Verfahren vorbehalten ist. Aus der nunmehr beim Vater der Antragstellerin diagnostizierten Alzheimer-Erkrankung mit beginnender Demenz ergibt sich ein völlig neuer Sachverhalt, der bisher auch nicht ansatzweise Gegenstand des behördlichen Verfahrens bzw. des verwaltungsgerichtlichen Eilverfahrens war und die Frage der Betreuungsbedürftigkeit des Vaters der Antragstellerin in einem gänzlich anderen Licht erscheinen lässt. Auch die Tatsache, dass die Antragstellerin möglicherweise nicht in der Lage war, diese neue Entwicklung innerhalb der Beschwerdebegründungsfrist vorzutragen, gebietet nicht deren Berücksichtigung im Beschwerdeverfahren. Dies ergibt sich aus dem Wortlaut des [REF] , aus seiner Entstehungsgeschichte sowie dem Zweck dieser Vorschrift . Die im Gesetzgebungsverfahren gefundene und Gesetz gewordene Fassung des [REF] stellt einen Kompromiss dar zwischen dem von Bundesregierung und Rechtsausschuss des Bundestages befürworteten vollständigen Wegfall der mit dem 0. VwGOÄndG eingeführten Zulassungsbeschwerde und der uneingeschränkten Rückkehr zur früheren Rechtslage danach war die Beschwerdebegründung weder verbindlich vorgeschrieben noch eine Begründungsfrist vorgesehen und dem vom Bundesrat befürworteten Festhalten an der Zulassungsbedürftigkeit der Beschwerde nach der 0. VwGO-Novelle. Am Ziel der zulassungsfreien Beschwerde gegen Beschlüsse in vorläufigen Rechtsschutzverfahren wird zwar festgehalten. Ansonsten wird aber den Bedenken des Bundesrats weitgehend Rechnung getragen. Das Beschwerdeverfahren wird deswegen sowohl in zeitlicher Hinsicht als auch mit Blick auf den Prüfungsaufwand und Prüfungsumfang der Beschwerdegerichte gestrafft. Letzteres geschieht durch das Erfordernis, dass die Beschwerdegründe in Auseinandersetzung mit dem angefochtenen Beschluss darzulegen sind und die Prüfungskompetenz des Beschwerdegerichts auf die fristgerecht dargelegten Gründe beschränkt ist. Der Sinn des [REF] erschöpft sich damit nicht darin, die Verletzung der aus [REF] folgenden Begründungsobliegenheit zu sanktionieren. Vielmehr sollen die Beschwerdegerichte entlastet, nach Möglichkeit ungerechtfertigte Vorteile gegenüber dem Rechtsschutz vor den Oberverwaltungsgerichten in Hauptsacheverfahren verhindert und die unerwünschte \"Flucht\" in die Beschwerde vermieden werden. Insoweit enthält die Neuregelung \"Elemente des bisherigen Zulassungsrechts\" . 0\n\nErstelle einen Retrieval-Plan.",
+    "schema_name": "RetrievalPlan",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reasoning",
+        "bm25_query",
+        "use_concept_lookup",
+        "concepts",
+        "use_topic_match",
+        "topics",
+        "use_graph_expanded",
+        "weights"
+      ],
+      "properties": {
+        "reasoning": {
+          "type": "string",
+          "description": "Kurze Begründung der Strategie (max 150 Zeichen)."
+        },
+        "bm25_query": {
+          "type": "string",
+          "description": "Reformulierte Query für BM25 (kürzer, präziser)."
+        },
+        "use_concept_lookup": {
+          "type": "boolean"
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "2-6 juristische Fachbegriffe für Graph-Concept-Suche."
+        },
+        "use_topic_match": {
+          "type": "boolean"
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "1-3 übergeordnete Rechtsthemen für Topic-Matching."
+        },
+        "use_graph_expanded": {
+          "type": "boolean"
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "bm25",
+            "concept_lookup",
+            "topic_match",
+            "graph_expanded"
+          ],
+          "properties": {
+            "bm25": {
+              "type": "number"
+            },
+            "concept_lookup": {
+              "type": "number"
+            },
+            "topic_match": {
+              "type": "number"
+            },
+            "graph_expanded": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "temperature": 0.0
+  },
+  "response": {
+    "reasoning": "Die Query ist komplex und erfordert eine umfassende Analyse der rechtlichen Aspekte.",
+    "bm25_query": "neues Vorbringen im Beschwerdeverfahren",
+    "use_concept_lookup": true,
+    "concepts": [
+      "Betreuungsbedürftigkeit",
+      "Alzheimer-Erkrankung",
+      "Beschwerdeverfahren",
+      "Begründungsobliegenheit",
+      "Zulassungsbeschwerde"
+    ],
+    "use_topic_match": true,
+    "topics": [
+      "Verwaltungsrecht und Beschwerdeverfahren",
+      "Rechtsmittel und Fristen",
+      "Betreuungsrecht und Demenz"
+    ],
+    "use_graph_expanded": true,
+    "weights": {
+      "bm25": 1.0,
+      "concept_lookup": 1.5,
+      "topic_match": 1.5,
+      "graph_expanded": 1.0
+    }
+  }
+}
