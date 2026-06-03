@@ -50,13 +50,6 @@ docker compose run --rm app show-config     # aktive Konfiguration
 docker compose run --rm app check-data      # Datenstatus
 ```
 
-Schneller Funktionstest nach dem Pipeline-Aufbau:
-
-```bash
-docker compose run --rm app retrieve --split dev --mode bm25 --limit 100
-docker compose run --rm app evaluate --split dev --mode bm25
-```
-
 Der **Neo4j-Browser** ist nach `docker compose up -d neo4j` unter
 <http://localhost:7474> erreichbar (User `neo4j`, Passwort aus `.env`).
 
@@ -82,6 +75,8 @@ Nicht versioniert werden Rohdaten, BM25-Index, Graph-CSVs, Retrieval-Runs,
 Evaluationen, Modell-Caches und Docker-Volumes. Der LLM-Cache unter
 `data/cache/llm/` ist in dieser Abgabe enthalten. Details:
 [`docs/DATA.md`](docs/DATA.md).
+
+Schneller Funktionstest nach dem Pipeline-Aufbau:
 
 ---
 
